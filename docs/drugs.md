@@ -50,7 +50,7 @@ The match is **functional, not molecular**. Qwen3-8B has no receptors, no neurot
   1. Decode `x` (final norm, then `W_U [vocab x 4096]`) and keep the top 50 next-token candidates. `p_1` is their softmax at temperature 1.
   2. Flatten: `f = softmax(log(p_1) / T)` with `T > 1`. The top candidate keeps its flattened share `f[top]`.
   3. Favor related meanings: share the remaining `1 - f[top]` among the other 49 in proportion to `f[i] * exp(k * cos_i)`, with `k > 0`. `cos_i` is the cosine between the unembedding rows of candidate `i` and the top candidate, after subtracting the mean row of the whole vocabulary. The result is the target `p*`, held fixed.
-  4. Push `x` along minus the gradient of `cross_entropy(p*, p_1)`, with length up to `a * c * norm(x)`. Halve the push until the cross-entropy really drops, so it cannot overshoot. Skip it if the gradient is near 0.
+  4. Take the direction of minus the gradient of `cross_entropy(p*, p_1)`. Search along it for the length `L` with the lowest cross-entropy, up to a limit of `c * norm(x)`. Push `x` by `a * L`. So a higher dose always means a longer push, and full dose stops at the best point. Skip it if the gradient is near 0. `T`, `k` and `c` set how strong full dose is.
 - **Not guaranteed, so we check it:** predictions really get flatter, and the new words are related. A high cosine can also mean a spelling variant ("Sea", "seas"), so we look at the actual candidates before trusting `k`.
 - **Match:** fair for the effect, weak for the mechanism.
 - **Prediction:** wrong words are related in meaning to the right ones. With its placebo, they are unrelated.
