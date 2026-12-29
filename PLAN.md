@@ -4,7 +4,7 @@ Working title. A public website where people give Qwen3-8B a "drug", watch its a
 
 **Status:** plan and clickable mock-up only. Nothing has been run on a model yet. Effects, layer choices and times marked "guess" must be measured.
 
-**Decided by the user:** live prompts from version 1; category names (stimulant, hallucinogen), no exact drug names; no disclaimer; features for people who do not know interpretability. Added 2026-12-29: each drug is tested against its own placebo, the Hallucinogen stays as pure noise, and the 10 questions are locked (`docs/questions.md`). **Proposed by Claude, open to change:** everything else.
+**Decided by the user:** live prompts from version 1; category names (stimulant, hallucinogen), no exact drug names; no disclaimer; features for people who do not know interpretability. Added 2026-12-29: each drug is tested against its own placebo, drug mechanisms are chosen to match effects on the human brain as closely as possible (`docs/drugs.md`), and the 10 questions are locked (`docs/questions.md`). **Proposed by Claude, open to change:** everything else.
 
 **Question for the finding:** do different drugs change different parts of the model, or do they all cause the same damage?
 
@@ -51,7 +51,7 @@ Qwen3-8B: 36 layers, 32 query heads (8 key/value heads), head size 128, `d_model
 
 - Fix the random seed per run, or repairs cannot be compared.
 - `k` and the `tau` range are set per drug so that 100% is just past the point where the text breaks.
-- The site placebo matches Euphoric only. In the finding, six drugs are each tested against their own matched placebo: same place, same length, random direction. The Hallucinogen is already random noise, so it has no separate placebo and serves as the pure-noise reference.
+- The site placebo matches Euphoric only. In the finding, seven drugs are each tested against their own matched placebo: same place, same length, random direction.
 
 ---
 
@@ -101,7 +101,7 @@ Qwen3-8B: 36 layers, 32 query heads (8 key/value heads), head size 128, `d_model
 | Step | Output | Go on only if |
 |---|---|---|
 | 1. Drugs in a script on coe9 | 8 drugs x 5 doses x 10 questions = 400 answers, about 30 min | the answers are readable and interesting at middle doses |
-| 2. Measure | `change` for all 400 | the six tested drugs differ from their own placebos |
+| 2. Measure | `change` for all 400 | the seven tested drugs differ from their own placebos |
 | 3. Repair test | 20 cases | at least some answers come back |
 | 4. Time one full run | seconds per run | under 10 s |
 | 5. Page | mock-up joined to the real model on coe9 | 5 friends understand it without help |

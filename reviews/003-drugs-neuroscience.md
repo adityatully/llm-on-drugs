@@ -4,7 +4,7 @@ By a Claude subagent, abstracts only. This is a **summary**, not the full report
 
 | Finding | Decision |
 |---|---|
-| Hallucinogen as noise cannot be tested against its placebo, and is the weaker match. Suggests spreading to related meanings (about 60% sure it beats flatter attention) | Added as Version S. The user decides, because they chose noise |
+| Hallucinogen as noise cannot be tested against its placebo, and is the weaker match. Suggests spreading to related meanings (about 60% sure it beats flatter attention) | Adopted, with an added similarity term. Noise is now its placebo |
 | Stimulant: the MLP change is sharper gating, not higher gain. "Strong" is too high | Added a capped gain. Now "fair" |
 | Dissociative: sources show a weak, noisy signal at all delays, not fading with distance | Replaced fading with flatter, noisier attention |
 | Dissociative: the rise in pyramidal firing is missing | Not modelled, stated in the doc |

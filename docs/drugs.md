@@ -44,12 +44,17 @@ The match is **functional, not molecular**. Qwen3-8B has no receptors, no neurot
 - **Match:** fair.
 - **Prediction:** blander text, with details lost before structure. A high dose should move toward the Anaesthetic, because propofol also strengthens GABA-A.
 
-### Hallucinogen: OPEN, needs the user's decision
+### Hallucinogen: associations spread wider
 - **Brain:** psychedelics act on 5-HT2A receptors. A leading account says they relax high-level expectations ([REBUS 2019](https://scispace.com/papers/rebus-and-the-anarchic-brain-toward-a-unified-model-of-the-3gjjq1pb4h), qualified by [Safron 2020](https://scispace.com/papers/strengthened-beliefs-under-psychedelics-sebus-a-commentary-3x0sl97kh4)), with more diverse brain activity ([Singleton 2022](https://scispace.com/papers/receptor-informed-network-control-theory-links-lsd-and-59lae8ep)). On LSD, picture-naming errors fit a wider spread of related meanings ([Family 2016](https://scispace.com/papers/semantic-activation-in-lsd-evidence-from-picture-naming-2sk0zawys7), only 10 people).
-- **Version N, noise (the user's current choice):** `x + a * c * norm(x) * r` in the residual stream. `r` is a random unit vector `[4096]` that depends only on `(seed, layer, t)`. Match: weak. It cannot be tested against its own placebo.
-- **Version S, wider associations (recommended):** layers 24-34. Decode the residual (final norm, then `W_U`) and keep the top 50 next-token candidates. `p_1` is their softmax at temperature 1, and `p_T` is the same at a higher temperature, held fixed. Push `x` along minus the gradient of `cross_entropy(p_T, p_1)`, with length `a * c * norm(x)`. Skip the push if the gradient is near 0. Ignoring the norm, this direction is `sum_i (p_T[i] - p_1[i]) * W_U[i]`. We check separately that predictions really get flatter and that the new words are related, since neither is guaranteed for a large push. The model drifts toward related alternatives instead of random ones. Match: fair for the effect, weak for the mechanism.
-- **Version R, fallback:** flatter attention in layers 18-35. Match: weak to fair, and it overlaps with the Dissociative.
-- **Prediction for S:** wrong words are related to the right ones. Under N they are unrelated.
+- **Model:** layers 24-34, residual stream `x [4096]`.
+  1. Decode `x` (final norm, then `W_U [vocab x 4096]`) and keep the top 50 next-token candidates. `p_1` is their softmax at temperature 1.
+  2. Build a wider target, held fixed: `p*[i]` proportional to `p_1[i]^(1/T) * exp(k * cos_i)`. `cos_i` is the cosine between the centred unembedding rows of candidate `i` and the top candidate. `T > 1` flattens, and `k > 0` favors candidates with a related meaning over ones that only fit the grammar.
+  3. Push `x` along minus the gradient of `cross_entropy(p*, p_1)`, with length `a * c * norm(x)`. Skip the push if the gradient is near 0.
+- **Not guaranteed, so we check it:** predictions really get flatter, and the new words are related. A high cosine can also mean a spelling variant ("Sea", "seas"), so we look at the actual candidates before trusting `k`.
+- **Match:** fair for the effect, weak for the mechanism.
+- **Prediction:** wrong words are related in meaning to the right ones. With its placebo, they are unrelated.
+- **Its placebo is noise:** a random direction with the same length in the same layers. This was the earlier version of the drug.
+- **Fallback if it fails:** flatter attention in layers 18-35. Match: weak to fair, and it overlaps with the Dissociative.
 
 ### Dissociative: working memory gets weak and noisy
 - **Brain:** NMDA blockers such as ketamine weaken the stored signal and add noise, across all delays ([monkeys, Ma 2015](https://scispace.com/papers/ketamine-induced-changes-in-the-signal-and-noise-of-rule-ikotx0p2x1)). A model links this to reduced inhibition, blurrier memories and more distraction ([Murray 2014](https://scispace.com/papers/linking-microcircuit-dysfunction-to-cognitive-impairment-1t4f8a8wy7)). In rats, NMDA blockade lowers interneuron firing and raises pyramidal firing ([Homayoun 2007](https://scispace.com/papers/nmda-receptor-hypofunction-produces-opposite-effects-on-3wlyciwn1m)).
@@ -91,6 +96,7 @@ A random direction with the same length as the Euphoric's push at that token, at
 
 **Size.** At each place and token, take the drug row's `delta` = output with the drug minus output without it, from the same input. Add `Q * delta` to the placebo row at that step. Lengths then match exactly, even after the two rows diverge.
 - Attention drugs: one `delta` `[128]` per head, before `o_proj`.
+- Residual drugs (Hallucinogen, Euphoric): one `delta` `[4096]` per layer where the drug acts.
 - MLP drugs: one `delta` `[4096]`, after `down_proj`.
 - The Stimulant uses both, separately. The MLP `delta` compares the two gates on the same post-attention input, so the attention effect is not counted twice.
 

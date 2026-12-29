@@ -41,7 +41,7 @@ Do the steps in order. **At a gate, stop, report, and wait for my yes.** The pag
 |---|---|---|
 | 0. Setup | repo, `AGENTS.md`, environment check, `docs/run_format.md` | none |
 | 1. Drugs | 8 drugs x 5 doses x 10 questions = 400 answers, in a simple page I can read | **Gate 1:** I read them. Are they interesting at middle doses? |
-| 2. Measure | change maps for the 400 answers, and the separation test (section 8) | **Gate 2:** do the six tested drugs differ from their own placebos? (section 8) |
+| 2. Measure | change maps for the 400 answers, and the separation test (section 8) | **Gate 2:** do the seven tested drugs differ from their own placebos? (section 8) |
 | 3. Repair | 20 cases, one part and one whole layer each | **Gate 3:** does repair bring answers back? If not, cut or change the feature |
 | 4. Speed | seconds and memory for one full run, on a warm model | target: under 10 s |
 | 5. Join | the page connected to the real model on coe9, private | **Gate 4:** 5 friends understand it without help |
@@ -138,7 +138,8 @@ The 8 drugs, their brain evidence, formulas and controls are in `docs/drugs.md`,
 **Separation test (gate 2):**
 - One map per answer: `change` averaged over tokens, `[36 x 33]`.
 - **Main test (decided 2026-12-29): each drug against its own placebo.** Take the vector that the drug adds at its own place, keep its length, and make its direction random. Same layers, same tokens.
-- This covers six drugs: Stimulant, Depressant, Dissociative, Deliriant, Anaesthetic, Euphoric. The Hallucinogen is already a random direction of a set length, so its placebo would be the same drug. It stays as the pure-noise reference, with no claim of a special mechanism. The Placebo drug is the Euphoric's placebo.
+- This covers seven drugs: Stimulant, Depressant, Hallucinogen, Dissociative, Deliriant, Anaesthetic, Euphoric. The Placebo drug is the Euphoric's placebo.
+- **Choosing a mechanism:** take the option that best matches the drug class's effect on the human brain, based on published research. Say how strong the match is.
 - Compare drugs at the same effect size (same average KL between rows 1 and 2), not at the same dose number.
 - **Secondary, not evidence of a mechanism on its own:** can a simple nearest-average classifier name the drug from its map, on a question it has not seen? It can win by reading where we injected the drug, because layers before the first injection have `change` = 0 up to rounding. Chance is 1 in 8. Report the full confusion table.
 - Our result is false until we fail to break it. Send the test code to `review`.
