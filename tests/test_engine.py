@@ -3,7 +3,7 @@ from conftest import tiny
 from drugs.calibrate import record
 from drugs.engine import entropy_and_kl, matched_noise
 from drugs.mechanisms import Ctx, OWN, Anaesthetic, Drug, Stimulant
-from drugs import DRUGS, Engine, Row, compare_run, live_run, make_drug, placebo_mismatch, stretch_dose
+from drugs import DRUGS, Engine, Row, compare_run, live_run, make_drug, multi_run, placebo_mismatch, stretch_dose
 
 T = 10
 INSIDE = ["stimulant", "depressant", "dissociative", "deliriant", "anaesthetic"]  # act inside the parts
@@ -135,9 +135,9 @@ def test_finished_row_does_not_change_the_other(model, prompt, cal):
     free = live_run(Engine(model), *prompt, d, full, eos=set())
     stop = free["drugged"][3]
     cut = live_run(Engine(model), *prompt, d, full, eos={stop})
-    end = free["normal"].index(stop) + 1 if stop in free["normal"] else T
+    end = free["normal"].index(stop) if stop in free["normal"] else T
     assert cut["normal"] == free["normal"][:end]
-    assert len(cut["change"]) == len(cut["drugged"]) == free["drugged"].index(stop) + 1
+    assert len(cut["change"]) == len(cut["drugged"]) == free["drugged"].index(stop)
 
 
 BOTH = pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
@@ -240,3 +240,34 @@ def test_placebo_memory_is_bounded(model, prompt):
         e.start(*prompt, [Row()], 1)
         for l in range(20): matched_noise(torch.ones(1, 4), Row(placebo_of=0, placebo_seed=seed), 0, l, 0, e.perms)
     assert len(e.perms) <= 1020
+
+
+def test_end_token_is_not_a_word_and_not_measured(model, prompt):
+    d = make_drug("dissociative", model)
+    go = lambda eos: live_run(Engine(model), *prompt, d, full, eos)
+    free = go(set())
+    assert not free["finished"] and len(free["drugged"]) == T
+    end = next(t for t in free["drugged"] if t != free["drugged"][0])
+    n, m = free["drugged"].index(end), (free["normal"] + [end]).index(end)
+    cut = go({end})
+    assert cut["finished"] and cut["drugged"] == free["drugged"][:n] and cut["normal"] == free["normal"][:m]
+    for k in ("dose", "change", "arrived", "mass", "entropy", "kl"):
+        assert torch.equal(cut[k], free[k][:n]), k
+    none = go({free["drugged"][0]})  # the very first token ends the answer
+    assert none["drugged"] == [] and none["finished"] and none["normal_finished"]
+    assert all(none[k].shape == free[k][:0].shape for k in ("dose", "change", "arrived", "mass", "entropy", "kl"))
+
+
+def test_many_drugs_in_one_batch_equal_separate_runs(prompt, cal):
+    m = tiny(torch.float32).double()  # fp64, so that batch rounding cannot change a word
+    drugs = [make_drug(n, m, cal) for n in DRUGS]
+    one = [live_run(Engine(m), *prompt, d, full, eos=set()) for d in drugs]
+    stop = lambda t: [o["drugged"].index(t) if t in o["drugged"] else T for o in one]
+    eos = {max({t for o in one for t in o["drugged"]}, key=lambda t: len(set(stop(t))))}  # rows stop at different times
+    one = [live_run(Engine(m), *prompt, d, full, eos) for d in drugs]
+    many = multi_run(Engine(m), *prompt, [(d, (), ()) for d in drugs], full, eos)
+    assert len({len(o["drugged"]) for o in one}) > 1
+    for a, b in zip(one, many):
+        assert a["normal"] == b["normal"] and a["drugged"] == b["drugged"]
+        for k in ("change", "arrived", "mass", "entropy", "kl"):
+            assert len(b[k]) == len(b["drugged"]) and torch.allclose(a[k].float(), b[k].float(), atol=1e-4), k

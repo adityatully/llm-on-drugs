@@ -92,13 +92,16 @@ def first_test(model, tok, out, new=NEW, sober_file=ROOT / "results/sober_check.
     save("engine_vs_transformers", check)
 
     # 3. Dose 0, then every drug at half and full dose.
+    words = [t for t in ref.tolist() if t not in eos]
+    assert words, "the sober model wrote nothing"
     zero = live_run(engine, ids, kinds, None, [0.0] * new, eos)
-    differs = next((i for i, (a, b) in enumerate(zip_longest(zero["normal"], ref.tolist())) if a != b), None)
-    save("live_normal_row", {"same_words_as_generate": zero["normal"] == ref.tolist(), "first_difference": differs,
+    differs = next((i for i, (a, b) in enumerate(zip_longest(zero["normal"], words)) if a != b), None)
+    save("live_normal_row", {"same_words_as_generate": zero["normal"] == words, "first_difference": differs,
                              "same_words_as_drugged_row": zero["normal"] == zero["drugged"],
                              "largest_change_from_rounding": float(zero["change"].max()),
                              "largest_kl_from_rounding": float(zero["kl"].max())})
-    checks["live normal row writes the same words as generate"] = zero["normal"] == ref.tolist()
+    checks["live normal row writes the same words as generate"] = (
+        zero["normal"] == words and zero["normal_finished"] == (len(words) < len(ref)))
     short = live_run(engine, ids, kinds, None, [0.0] * 5, eos)
     checks["dose 0 is bit-for-bit the run without a drug, for all 8"] = all(
         same_run(live_run(engine, ids, kinds, make_drug(n, model, cal), [0.0] * 5, eos), short) for n in DRUGS)
@@ -149,9 +152,8 @@ def first_test(model, tok, out, new=NEW, sober_file=ROOT / "results/sober_check.
     return report
 
 
-def main(folder):
-    out = Path(folder)
-    out.mkdir(parents=True)  # a new folder every time, so an old run is never overwritten
+def load_model():
+    """Loads Qwen3-8B, only on an empty GPU. Returns tokenizer, model and the settings to save with every result."""
     require_empty_gpu()
     threading.Thread(target=yield_to_others, daemon=True).start()
     import torch, transformers
@@ -159,13 +161,21 @@ def main(folder):
     from transformers import AutoModelForCausalLM, AutoTokenizer
     torch.set_num_threads(4)
     torch.manual_seed(0)
-    tok = AutoTokenizer.from_pretrained(NAME)
-    model = AutoModelForCausalLM.from_pretrained(NAME, dtype=torch.bfloat16, attn_implementation="eager",
+    rev = Path(try_to_load_from_cache(NAME, "config.json")).parent.name  # one exact version for all files
+    tok = AutoTokenizer.from_pretrained(NAME, revision=rev)
+    model = AutoModelForCausalLM.from_pretrained(NAME, revision=rev, dtype=torch.bfloat16, attn_implementation="eager",
                                                  device_map={"": 0}).eval()
-    write(out / "setup.json", {
-        "model": NAME, "revision": Path(try_to_load_from_cache(NAME, "config.json")).parent.name, "dtype": "bf16",
+    return tok, model, {
+        "model": NAME, "revision": rev, "dtype": "bf16",
         "attention": "eager", "decoding": "greedy", "drug_seed": 0, "torch": torch.__version__,
-        "transformers": transformers.__version__, "gpu": torch.cuda.get_device_name(0)})
+        "transformers": transformers.__version__, "gpu": torch.cuda.get_device_name(0)}
+
+
+def main(folder):
+    out = Path(folder)
+    out.mkdir(parents=True)  # a new folder every time, so an old run is never overwritten
+    tok, model, setup = load_model()
+    write(out / "setup.json", setup)
     checks = first_test(model, tok, out)["checks"]
     for name, ok in checks.items(): print("ok    " if ok else "FAILED", name, flush=True)
     sys.exit(0 if all(checks.values()) else 1)

@@ -229,29 +229,49 @@ def entropy_and_kl(scores, rows):
     return ent, kl
 
 
-def live_run(engine, prompt_ids, kinds, drug, dose, eos, repair_parts=(), repair_layers=()):
-    """The site's run: rows normal, drugged, shadow. Greedy. dose has one number per possible new token."""
-    rows = [Row(), Row(drug=drug, shadow=2, repair_parts=frozenset(repair_parts),
-                       repair_layers=frozenset(repair_layers)), Row(reads=1)]
+def multi_run(engine, prompt_ids, kinds, drug_rows, dose, eos):
+    """Several drugs in one batch, all with the same dose list. Row 0 is normal. Each drug adds two rows:
+    the drugged one, and its shadow (normal model, drugged words). Greedy. dose: one number per possible new token.
+    drug_rows: list of (drug, repair_parts, repair_layers). Returns one result per drug.
+    The end-of-answer token is neither in the words nor in the measurements. `finished` says if the model wrote it."""
+    rows, D = [Row()], len(drug_rows)
+    for i, (drug, parts, layers) in enumerate(drug_rows):
+        rows += [Row(drug=drug, shadow=2 * i + 2, repair_parts=frozenset(parts), repair_layers=frozenset(layers)),
+                 Row(reads=2 * i + 1)]
+    writers = [0] + [2 * i + 1 for i in range(D)]
     first = engine.start(prompt_ids, kinds, rows, len(dose)).argmax()
-    tokens, texts, done, rec = first.repeat(3), [[], []], [False, False], []
+    tokens = first.repeat(len(rows))
+    texts, done, recs = {r: [] for r in writers}, {r: False for r in writers}, {r: [] for r in writers[1:]}
     for a in dose:
-        for r in (0, 1):
+        now = tokens.tolist()
+        for r in writers:
+            done[r] = done[r] or now[r] in eos
             if not done[r]:
-                texts[r].append(int(tokens[r]))
-                done[r] = int(tokens[r]) in eos
-        active = len(texts[1]) > len(rec)  # the drugged row wrote a token at this step
-        if all(done) and not active:
+                texts[r].append(now[r])
+        active = [r for r in recs if not done[r]]  # drugged rows that wrote a word at this step
+        if all(done.values()):
             break
         scores, info = engine.step(tokens, a)
         if active:
             ent, kl = entropy_and_kl(scores, rows)
-            rec.append({"dose": a, "change": info["change"][1], "arrived": info["arrived"][1],
-                        "mass": info["mass"][1:], "entropy": ent[1:], "kl": kl[1]})
+            for r in active:
+                recs[r].append({"dose": a, "change": info["change"][r], "arrived": info["arrived"][r],
+                                "mass": info["mass"][r:r + 2], "entropy": ent[r:r + 2], "kl": kl[r]})
         tokens = scores.argmax(-1)
-        tokens[2] = tokens[1]
-    out = {k: torch.stack([torch.as_tensor(r[k]) for r in rec]).cpu() for k in rec[0]}
-    return {"normal": texts[0], "drugged": texts[1], **out}
+        for r in recs:
+            tokens[r + 1] = tokens[r]
+    out, L, P = [], engine.L, engine.H + 1
+    empty = {"dose": (0,), "change": (0, L, P), "arrived": (0, L, P), "mass": (0, 2, L, 5), "entropy": (0, 2), "kl": (0,)}
+    for r, rec in recs.items():
+        nums = {k: torch.stack([torch.as_tensor(x[k]) for x in rec]).cpu() if rec else torch.zeros(shape)
+                for k, shape in empty.items()}
+        out.append({"normal": texts[0], "normal_finished": done[0], "drugged": texts[r], "finished": done[r], **nums})
+    return out
+
+
+def live_run(engine, prompt_ids, kinds, drug, dose, eos, repair_parts=(), repair_layers=()):
+    """The site's run: rows normal, drugged, shadow."""
+    return multi_run(engine, prompt_ids, kinds, [(drug, repair_parts, repair_layers)], dose, eos)[0]
 
 
 def placebo_mismatch(rec, rows):
