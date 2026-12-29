@@ -1,0 +1,15 @@
+1. **Blocker — `drugs/engine.py:140–146`, `tests/test_engine.py:111–118`.** Matched placebos lose their promised length and direction when added to bf16 activations. **Verified on CPU** after rows diverged, at dose 0.001. A Stimulant attention injection of norm 0.002238 became exactly zero in the placebo. An MLP injection grew by 27.5%. A Hallucinogen residual injection vanished entirely. Even at dose 0.25, attention length differed by 1.4%. Measure realized injections at all three sites, establish matching tolerances, and reject or correct mismatches before claiming equal-length comparisons.
+
+2. **Blocker — `drugs/engine.py:144–146,175`.** In fp32, `before = out[r].float()` aliases `out[r]`. The assignment overwrites `before`, making the recorded placebo delta zero. **Verified** with Stimulant at the first token, layer 0, head 0. Placebo `arrived` was 1.2201, equal to its entire `change`, although nothing had arrived. Clone `before` and test both rows’ `arrived` in both dtypes.
+
+3. **Should fix — `drugs/engine.py:99–107,114–125,142–146`.** Placebo injection precedes repair of its source. **Verified** with every Stimulant part repaired in bf16. Drugged scores matched shadow exactly, yet placebo scores differed by 1.8828. The repaired row’s attention mass also differed from shadow by 0.2603 because only `z` was copied. Apply source repairs before matching, or reject these combinations. Copy repaired heads’ weights too, or explicitly label mass as pre-repair.
+
+4. **Should fix — `drugs/engine.py:112–114,157–162`.** The sober MLP rounds SiLU before multiplication, while Stimulant computes its gate in fp32 before casting. **Verified** in bf16 with `max_gain=1,b=0`, an identity intervention. Layer-0 MLP change was 0.0026 and KL was positive. Default Stimulant at dose `1e-10` reproduced this. Compute the intervention relative to an identically evaluated baseline and test identity parameters.
+
+5. **Should fix — `drugs/engine.py:70,85,150,217,242`.** The run seed is ineffective. **Verified** that changing only `live_run(seed=0)` to `seed=123` produced identical change maps for Dissociative, Anaesthetic and Placebo. Drug-owned seeds override or bypass it. Establish one authoritative seed and test different seeds as well as repeated ones.
+
+6. **Should fix — `tests/test_engine.py:29–43,61–68,111–137`.** **Verified by in-memory mutation** that all 42 tests still passed simultaneously with shadow reading normal tokens, reversed KL, zero attention mass and time-varying supposedly fixed permutations. Assert shadow replay against the drugged sequence, asymmetric analytical KL, independently computed mass, and permutation consistency across tokens and sites.
+
+7. **Should fix — `drugs/engine.py:35–41,143`.** **Static CUDA finding, timing unmeasured.** One placebo over 100 positive-dose tokens triggers 10,800 GPU-to-host scalar checks through `.any()`. Fixed permutations are also regenerated and transferred repeatedly. Cache permutations and signs on-device and track active sites without scalar synchronization.
+
+All runtime measurements used the tiny CPU model. CUDA performance and real-model error magnitudes remain unverified.

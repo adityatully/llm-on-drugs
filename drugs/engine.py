@@ -1,0 +1,280 @@
+"""Runs Qwen3 one token at a time for several rows that share one prompt.
+
+It uses the model's own weights, but computes each layer explicitly, so a drug cannot fail silently.
+tests/ check that it gives the same scores as transformers.
+
+A "part" is one head (index 0..H-1) or the MLP (index H). Layers are 0-based.
+Timing: the prompt is read sober. Its last token gives new token 0, which is therefore always sober.
+Step i reads new token i with dose[i], and its scores choose new token i+1.
+"""
+from dataclasses import dataclass, field
+
+import torch
+from transformers.models.qwen3.modeling_qwen3 import apply_rotary_pos_emb, repeat_kv
+
+from .mechanisms import FIRST, OWN, TEMPLATE, USER, Ctx, Drug, seeded
+
+
+@dataclass
+class Row:
+    drug: Drug | None = None
+    reads: int | None = None        # read the tokens of this row instead of its own (live runs)
+    shadow: int | None = None       # sober row that this one is compared with and repaired from
+    placebo_of: int | None = None   # add the matched placebo of that drugged row
+    placebo_seed: int = 0
+    placebo_fresh: bool = False     # True: a new random direction at every token
+    scale: float = 1.0              # placebo size, 1 = same length as the drug's change
+    repair_parts: frozenset = field(default_factory=frozenset)   # {(layer, part)}
+    repair_layers: frozenset = field(default_factory=frozenset)  # {layer}: also copies the residual stream
+
+
+def matched_noise(delta, row, site, layer, t, cache):
+    """delta [P, D], one line per part -> same length, other direction. site keeps random numbers separate."""
+    P, D = delta.shape
+    if row.placebo_fresh:
+        r = torch.randn(P, D, generator=seeded(row.placebo_seed, 1, site, layer, t)).to(delta.device)
+        out = r / r.norm(dim=-1, keepdim=True) * delta.norm(dim=-1, keepdim=True)
+    else:  # one signed permutation per part, the same at every token
+        key = (row.placebo_seed, site, layer)
+        if key not in cache:
+            g = seeded(row.placebo_seed, 2, site, layer)
+            cache[key] = (torch.rand(P, D, generator=g).argsort(-1).to(delta.device),
+                          (torch.randint(2, (P, D), generator=g) * 2 - 1).to(delta.device))
+        perm, sign = cache[key]
+        out = delta.gather(-1, perm) * sign
+    return out * row.scale
+
+
+class Engine:
+    def __init__(self, model, typical_norm=None):
+        self.m, self.cfg = model, model.config
+        self.L, self.H, self.D = self.cfg.num_hidden_layers, self.cfg.num_attention_heads, self.cfg.head_dim
+        self.typical = typical_norm  # [L, H+1] or None
+        self.perms = {}
+
+    @torch.inference_mode()
+    def start(self, prompt_ids, kinds, rows, max_new):
+        """Read the prompt sober, once, and give every row its own copy of the cache. Returns scores [vocab]."""
+        n = prompt_ids.shape[-1]
+        assert len(kinds) == n and kinds[0] == FIRST
+        for i, r in enumerate(rows):
+            if r.shadow is not None:
+                s = rows[r.shadow]
+                assert s.drug is None and s.placebo_of is None and not s.repair_parts and not s.repair_layers
+            assert not (r.repair_parts or r.repair_layers) or r.shadow is not None
+            assert r.drug is None or r.placebo_of is None
+            if r.placebo_of is not None:
+                src = rows[r.placebo_of]  # a repaired drug row no longer carries the drug's full change
+                assert src.drug is not None and not src.repair_parts and not src.repair_layers
+        out = self.m(prompt_ids.view(1, -1), use_cache=True, logits_to_keep=1)
+        R, dev, dt = len(rows), prompt_ids.device, self.m.dtype
+        G = self.cfg.num_key_value_heads
+        self.K = torch.zeros(self.L, R, G, n + max_new, self.D, device=dev, dtype=dt)
+        self.V = torch.zeros_like(self.K)
+        for l, layer in enumerate(out.past_key_values.layers):
+            self.K[l, :, :, :n], self.V[l, :, :, :n] = layer.keys, layer.values
+        self.rows, self.pos = rows, n
+        if len(self.perms) > 1000: self.perms.clear()  # keeps placebo memory below about 50 MB
+        self.kinds = torch.cat([kinds.to(dev), torch.full((max_new,), OWN, device=dev)])
+        return out.logits[0, -1]
+
+    @torch.inference_mode()
+    def step(self, tokens, a):
+        """tokens [R], dose a. Returns scores [R, vocab] and a dict of measurements for this token."""
+        rows, t, R = self.rows, self.pos, len(self.rows)
+        dev = tokens.device
+        change = torch.zeros(R, self.L, self.H + 1, device=dev)
+        arrived, mass = torch.zeros_like(change), torch.zeros(R, self.L, 5, device=dev)
+        injected = torch.zeros(R, self.L, self.H + 2, device=dev)
+        kinds = self.kinds[: t + 1]
+        x = self.m.model.embed_tokens(tokens)[:, None]  # [R, 1, d]
+        rope = self.m.model.rotary_emb(x, torch.tensor([[t]], device=dev))
+        for l, layer in enumerate(self.m.model.layers):
+            ctx = Ctx(a, l, self.L, t, kinds)
+            # ---- attention ----
+            at = layer.self_attn
+            h = layer.input_layernorm(x)
+            q = at.q_norm(at.q_proj(h).view(R, 1, -1, self.D)).transpose(1, 2)
+            k = at.k_norm(at.k_proj(h).view(R, 1, -1, self.D)).transpose(1, 2)
+            v = at.v_proj(h).view(R, 1, -1, self.D).transpose(1, 2)
+            q, k = apply_rotary_pos_emb(q, k, *rope)
+            self.K[l, :, :, t], self.V[l, :, :, t] = k[:, :, 0], v[:, :, 0]
+            keys = repeat_kv(self.K[l, :, :, : t + 1], at.num_key_value_groups)    # [R, H, n, D]
+            vals = repeat_kv(self.V[l, :, :, : t + 1], at.num_key_value_groups)
+            s = (q @ keys.transpose(2, 3) * at.scaling)[:, :, 0]                   # [R, H, n]
+            w = torch.softmax(s, dim=-1, dtype=torch.float32).to(s.dtype)
+            z = (w[:, :, None] @ vals)[:, :, 0]                                    # [R, H, D]
+            dz = self._apply(z, l, t, a, 0, lambda r: self._attn(r, ctx, s, w, vals))
+            for r, row in enumerate(rows):
+                heads = [p for ll, p in row.repair_parts if ll == l and p < self.H]
+                if l in row.repair_layers: heads = list(range(self.H))
+                if heads:
+                    z[r, heads], w[r, heads] = z[row.shadow, heads], w[row.shadow, heads]
+                    dz[r, heads] = 0
+            self._measure(change, arrived, l, slice(0, self.H), z, dz)
+            injected[:, l, : self.H] = dz.norm(dim=-1)
+            mass[:, l] = self._mass(w, kinds, t)
+            x = x + at.o_proj(z.reshape(R, 1, -1))
+            # ---- MLP ----
+            h = layer.post_attention_layernorm(x)[:, 0]
+            g, u = layer.mlp.gate_proj(h), layer.mlp.up_proj(h)
+            neurons = layer.mlp.act_fn(g) * u                                     # [R, M]
+            m = layer.mlp.down_proj(neurons)                                      # [R, d]
+            out = m[:, None].clone()                                              # [R, 1, d]
+            dm = self._apply(out, l, t, a, 1, lambda r: self._mlp(r, ctx, g, neurons, m, layer))
+            for r, row in enumerate(rows):
+                if (l, self.H) in row.repair_parts or l in row.repair_layers:
+                    out[r], dm[r] = out[row.shadow], 0
+            self._measure(change, arrived, l, slice(self.H, self.H + 1), out, dm)
+            injected[:, l, self.H] = dm[:, 0].norm(dim=-1)
+            x = x + out
+            # ---- residual stream ----
+            y = x.clone()
+            dx = self._apply(y, l, t, a, 2, lambda r: self._resid(r, ctx, x))
+            for r, row in enumerate(rows):
+                if l in row.repair_layers:
+                    y[r], dx[r] = y[row.shadow], 0
+            injected[:, l, self.H + 1] = dx[:, 0].norm(dim=-1)
+            x = y
+        self.pos += 1
+        scores = self.m.lm_head(self.m.model.norm(x))[:, 0]
+        return scores, {"change": change, "arrived": arrived, "mass": mass, "injected": injected}
+
+    def _apply(self, out, l, t, a, site, drugged):
+        """Change `out` [R, P, D] in place for drugged and placebo rows.
+        Returns what was really added after rounding to the model's dtype, in fp32."""
+        delta = torch.zeros(out.shape, device=out.device)
+        if a == 0:
+            return delta
+        acted = set()
+        for r, row in enumerate(self.rows):
+            if row.drug is not None:
+                new = drugged(r)
+                if new is not None:
+                    before = out[r].float().clone()  # clone: in fp32, .float() is a view
+                    out[r] = new
+                    delta[r] = out[r].float() - before
+                    acted.add(r)
+        for r, row in enumerate(self.rows):
+            if row.placebo_of in acted:
+                before = out[r].float().clone()
+                out[r] = (before + matched_noise(delta[row.placebo_of], row, site, l, t, self.perms)).to(out.dtype)
+                delta[r] = out[r].float() - before
+        return delta
+
+    def _attn(self, r, ctx, s, w, vals):
+        res = self.rows[r].drug.attn(ctx, s[r], w[r], vals[r])
+        if res is None:
+            return None
+        w[r] = res[1]  # keep the drugged weights for the attention-mass record
+        return res[0]
+
+    def _mlp(self, r, ctx, g, neurons, m, layer):
+        res = self.rows[r].drug.mlp(ctx, g[r], neurons[r], m[r])
+        if res is None:
+            return None
+        kind, val = res
+        return (layer.mlp.down_proj(val) if kind == "neurons" else val)[None]
+
+    def _resid(self, r, ctx, x):
+        push = self.rows[r].drug.resid(ctx, x[r, 0])
+        return None if push is None else (x[r, 0].float() + push)[None]
+
+    def _measure(self, change, arrived, l, parts, out, delta):
+        for r, row in enumerate(self.rows):
+            if row.shadow is None:
+                continue
+            diff = out[r].float() - out[row.shadow].float()  # [P, D]
+            typ = 1.0 if self.typical is None else self.typical[l, parts].clamp_min(1e-6)
+            change[r, l, parts] = diff.norm(dim=-1) / typ
+            arrived[r, l, parts] = (diff - delta[r]).norm(dim=-1) / typ
+
+    def _mass(self, w, kinds, t):
+        """Mean attention over heads, on: first, template, visitor, own earlier, current token. [R, 5]"""
+        w, old = w.float().mean(1), torch.arange(t + 1, device=w.device) < t
+        groups = [(kinds == k) & old for k in (FIRST, TEMPLATE, USER, OWN)] + [~old]
+        return torch.stack([(w * g).sum(-1) for g in groups], -1)
+
+
+def stretch_dose(curve, n):
+    """64 numbers from the page -> n doses, one per new token, by straight-line interpolation."""
+    c = torch.tensor(curve, dtype=torch.float32)
+    assert len(c) >= 2 and n >= 1 and c.min() >= 0 and c.max() <= 1
+    at = torch.linspace(0, len(c) - 1, n)
+    lo = at.floor().long().clamp_max(len(c) - 2)
+    return (c[lo] + (c[lo + 1] - c[lo]) * (at - lo)).tolist()
+
+
+def token_kinds(tokenizer, message):
+    """Chat-formatted prompt ids [n] and the kind of each token (first, template or visitor)."""
+    text = tokenizer.apply_chat_template([{"role": "user", "content": message}], tokenize=False,
+                                         add_generation_prompt=True, enable_thinking=False)
+    head = "<|im_start|>user\n"
+    start = text.index(head) + len(head)
+    assert text[start:start + len(message)] == message
+    enc = tokenizer(text, add_special_tokens=False, return_offsets_mapping=True)
+    kinds = [USER if b > start and a < start + len(message) else TEMPLATE for a, b in enc["offset_mapping"]]
+    kinds[0] = FIRST
+    return torch.tensor(enc["input_ids"]), torch.tensor(kinds)
+
+
+def entropy_and_kl(scores, rows):
+    logp = torch.log_softmax(scores.float(), -1)
+    ent = -(logp.exp() * logp).sum(-1)
+    kl = torch.zeros(len(rows), device=scores.device)
+    for r, row in enumerate(rows):
+        if row.shadow is not None:
+            q = logp[row.shadow]
+            kl[r] = (q.exp() * (q - logp[r])).sum()  # KL(normal || row)
+    return ent, kl
+
+
+def live_run(engine, prompt_ids, kinds, drug, dose, eos, repair_parts=(), repair_layers=()):
+    """The site's run: rows normal, drugged, shadow. Greedy. dose has one number per possible new token."""
+    rows = [Row(), Row(drug=drug, shadow=2, repair_parts=frozenset(repair_parts),
+                       repair_layers=frozenset(repair_layers)), Row(reads=1)]
+    first = engine.start(prompt_ids, kinds, rows, len(dose)).argmax()
+    tokens, texts, done, rec = first.repeat(3), [[], []], [False, False], []
+    for a in dose:
+        for r in (0, 1):
+            if not done[r]:
+                texts[r].append(int(tokens[r]))
+                done[r] = int(tokens[r]) in eos
+        active = len(texts[1]) > len(rec)  # the drugged row wrote a token at this step
+        if all(done) and not active:
+            break
+        scores, info = engine.step(tokens, a)
+        if active:
+            ent, kl = entropy_and_kl(scores, rows)
+            rec.append({"dose": a, "change": info["change"][1], "arrived": info["arrived"][1],
+                        "mass": info["mass"][1:], "entropy": ent[1:], "kl": kl[1]})
+        tokens = scores.argmax(-1)
+        tokens[2] = tokens[1]
+    out = {k: torch.stack([torch.as_tensor(r[k]) for r in rec]).cpu() for k in rec[0]}
+    return {"normal": texts[0], "drugged": texts[1], **out}
+
+
+def placebo_mismatch(rec, rows):
+    """Largest relative gap between a placebo's real push and its target length, over the pushes that matter
+    (at least 1% of that row's largest). bf16 rounds small pushes, so check this before comparing."""
+    assert torch.isfinite(rec["injected"]).all(), "the run produced NaN or infinity"
+    worst = 0.0
+    for r, row in enumerate(rows):
+        if row.placebo_of is not None:
+            want, got = rec["injected"][:, row.placebo_of] * row.scale, rec["injected"][:, r]
+            big = want > 0.01 * want.max()
+            if big.any(): worst = max(worst, float(((got - want).abs() / want)[big].max()))
+    return worst
+
+
+def compare_run(engine, prompt_ids, kinds, tokens, rows, dose, keep_scores=False):
+    """Every row reads the same fixed tokens [T]. Used for drug vs placebo. Records are [T, R, ...]."""
+    assert len(tokens) == len(dose)
+    engine.start(prompt_ids, kinds, rows, len(tokens))
+    rec = []
+    for tok, a in zip(tokens, dose):
+        scores, info = engine.step(torch.full((len(rows),), int(tok), device=prompt_ids.device), a)
+        info["entropy"], info["kl"] = entropy_and_kl(scores, rows)
+        if keep_scores: info["scores"] = scores.float()
+        rec.append(info)
+    return {k: torch.stack([r[k] for r in rec]).cpu() for k in rec[0]}

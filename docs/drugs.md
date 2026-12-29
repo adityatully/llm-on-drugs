@@ -83,9 +83,9 @@ The match is **functional, not molecular**. Qwen3-8B has no receptors, no neurot
 ### Euphoric: mood shifts to positive
 - **Brain:** MDMA improves reading of positive emotions, impairs reading of negative ones and leaves neutral ones unchanged. People also feel more open and closer to others ([Hysek 2012](https://scispace.com/papers/mdma-enhances-mind-reading-of-positive-emotions-and-impairs-11wnio59rq)). Evidence for opioids is mixed ([Wardle 2014](https://scispace.com/papers/effects-of-oxycodone-on-brain-responses-to-emotional-images-4y0c0z8cgi)).
 - **Model:** one middle layer. `v` is the unit vector of mean(positive text) - mean(negative text), `[4096]`, and `q` is the centred projection of `x` on `v`.
-  1. Constant mood: add `a * c0 * v`, small.
-  2. Bias: outside a neutral band `|q| <= w`, add `a * c1 * q * v` if `q > 0` and `-a * c1 * q * v` if `q < 0`, with `0 <= c1 <= 1`. `w` is set from neutral text.
-  3. For `q < -w`, the total push is capped at `-q`, so negative content is softened but never turned positive.
+  1. Constant mood: add `a * c0 * gap * v`, small. `gap` is the distance between the positive and negative means.
+  2. Bias: outside a neutral band `|q| <= w`, add `a * c1 * q * v` if `q > 0` and `-a * c1 * q * v` if `q < 0`, with `0 <= c1 <= 1`. `w` covers 90% of the tokens in neutral text.
+  3. For `q < -w`, the total push is capped at `-q`, so negative content is softened but never turned positive (up to bf16 rounding).
 - **Match:** fair for the effect, weak for the mechanism.
 - **Prediction:** positive prompts are amplified and negative ones softened, while the checkable answers stay correct at middle doses. "More positive words" alone proves nothing, because `v` was built from positive text.
 
@@ -96,7 +96,7 @@ A random direction with the same length as the Euphoric's push at that token, at
 
 **Common text.** The drug, its placebo and the normal model all read the same fixed token sequence, in one batch, from the same sober prompt cache. Main version: the normal answer, which favors neither. Second version: the drugged answer.
 
-**Size.** At each place and token, take the drug row's `delta` = output with the drug minus output without it, from the same input. Add `Q * delta` to the placebo row at that step. Lengths then match exactly, even after the two rows diverge.
+**Size.** At each place and token, take the drug row's `delta` = output with the drug minus output without it, from the same input. Add `Q * delta` to the placebo row at that step. Lengths then match even after the two rows diverge, up to bf16 rounding. Rounding can swallow very small pushes, so every run records the real lengths and we check them before comparing.
 - Attention drugs: one `delta` `[128]` per head, before `o_proj`.
 - Residual drugs (Hallucinogen, Euphoric): one `delta` `[4096]` per layer where the drug acts.
 - MLP drugs: one `delta` `[4096]`, after `down_proj`.
@@ -106,7 +106,7 @@ A random direction with the same length as the Euphoric's push at that token, at
 
 **What counts as evidence**
 - The change at the first drugged place is equal by construction, so it is never evidence. We remove the injected part inside the norm: `norm(out - out_shadow - delta) / typical_norm` for the drug, and the same with `Q * delta` for the placebo. What is left arrived from earlier changes.
-- **Drugs that remove activity need a second control.** If an MLP output `h` goes to 0, its placebo is `h - Q*h`, which is about 1.4 times *longer* than `h`. So a difference could come from silence vs extra activity. The Depressant gets a control that shrinks each MLP output to the same final length without choosing neurons. The Anaesthetic gets one with the same amount of silencing at shuffled times. A claim about these two drugs needs a difference from both controls.
+- **Drugs that remove activity need a second control.** If an MLP output `h` goes to 0, its placebo is `h - Q*h`, which is about 1.4 times *longer* than `h`. So a difference could come from silence vs extra activity. The Depressant gets a control that shrinks each MLP output to the same final length without choosing neurons. The Anaesthetic gets one where each layer's planned silence for that answer is moved to random other drugged tokens, so the total is exactly equal. A claim about these two drugs needs a difference from both controls.
 - For drugs in all layers, we also inject at one layer at a time, so that spread can be separated from injection.
 - Equal length does not mean equal effect. We report the KL at equal length, then rescale the placebo to equal KL as a second test. Dose and KL may not rise together, so we report the KL we reached.
 
