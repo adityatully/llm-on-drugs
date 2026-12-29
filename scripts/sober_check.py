@@ -1,7 +1,8 @@
 """Sober check: the normal Qwen3-8B answers the 10 locked questions. No drugs.
 
-Safety on the shared GPU: refuses to start unless the GPU is empty, and exits
-at once if any other process appears on it, so other jobs always win.
+Safety on the shared GPU: refuses to start unless the GPU is empty, and exits (code 3) within
+about a second if any other process appears on it. That is quick, but it is not a guarantee: a job
+that needs all the memory in that second could still fail. So also check that no one is about to start.
 """
 import json, os, re, subprocess, sys, threading, time
 from pathlib import Path
@@ -12,7 +13,7 @@ os.environ["HF_HUB_OFFLINE"] = "1"
 
 def smi(query):
     out = subprocess.run(["nvidia-smi", f"--query-{query}", "--format=csv,noheader,nounits"],
-                         capture_output=True, text=True, check=True, timeout=20).stdout
+                         capture_output=True, text=True, check=True, timeout=5).stdout
     return [line.strip() for line in out.splitlines() if line.strip()]
 
 
@@ -32,12 +33,11 @@ def yield_to_others():
     while True:
         try:
             busy = other_pids()
-        except Exception as e:  # if we cannot see the GPU, do not keep holding it
-            busy = [f"nvidia-smi failed: {e}"]
+        except Exception:  # if we cannot see the GPU, do not keep holding it
+            busy = True
         if busy:
-            print(f"STOP: another process needs the GPU ({busy}). Leaving now.", flush=True)
-            os._exit(3)
-        time.sleep(1)
+            os._exit(3)  # first leave, no printing: a stuck log must not delay this
+        time.sleep(0.25)
 
 
 def load_questions(path):
@@ -46,6 +46,15 @@ def load_questions(path):
     assert [q["id"] for q in qs] == list(range(1, 11)), "question table changed"
     assert all((q["answer"] is not None) == (q["id"] <= 6) for q in qs)
     return qs
+
+
+def save(out, value):
+    """Write to a temporary file, then swap, so a sudden stop cannot destroy earlier answers."""
+    tmp = Path(str(out) + ".tmp")
+    with open(tmp, "w") as f:
+        f.write(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
+        f.flush(); os.fsync(f.fileno())
+    os.replace(tmp, out)
 
 
 def main(questions, out, only=None):
@@ -77,7 +86,7 @@ def main(questions, out, only=None):
         eos = eos if isinstance(eos, list) else [eos]
         q.update(output=tok.decode(ids, skip_special_tokens=True), prompt_tokens=n,
                  new_tokens=len(ids), finished=int(ids[-1]) in eos)
-        Path(out).write_text(json.dumps({"partial": True, "answers": qs}, ensure_ascii=False))  # never lose a run
+        save(out, {"partial": True, "answers": qs})  # never lose a run
         print(f"question {q['id']} done", flush=True)
     result = {"model": name, "revision": revision, "dtype": "bf16", "attention": "eager",
               "decoding": "greedy", "max_new_tokens": 100, "thinking": False, "drug": None,
@@ -85,7 +94,7 @@ def main(questions, out, only=None):
               "gpu": torch.cuda.get_device_name(0), "load_seconds": round(load_s, 1),
               "generate_seconds": round(time.time() - t1, 1),
               "peak_gpu_gb": round(torch.cuda.max_memory_allocated() / 1e9, 1), "answers": qs}
-    Path(out).write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+    save(out, result)
     print("saved", out)
 
 

@@ -37,4 +37,4 @@ def cal(model):
     g = torch.Generator().manual_seed(2)
     seq = lambda: torch.randint(0, 120, (12,), generator=g)
     return calibrate(model, [(seq(), 3) for _ in range(4)],
-                     {m: [seq() for _ in range(4)] for m in ("positive", "negative", "neutral")})
+                     {m: [(seq(), 1) for _ in range(4)] for m in ("positive", "negative", "neutral")})

@@ -1,0 +1,158 @@
+{
+ "about": "Each topic is one event told three times. The event stays the same and only the feeling changes, so that the direction is mood and not success or health. The last `held_out` topics test the direction, are never used to build it, and use other emotion words. `normal_prompts` give the ordinary answers for typical activation sizes. None of this repeats the 10 locked questions.",
+ "held_out": 6,
+ "moods": [
+  {
+   "topic": "a job interview",
+   "positive": "After the interview I walked home full of joy, going over every answer in my head.",
+   "negative": "After the interview I walked home full of shame, going over every answer in my head.",
+   "neutral": "After the interview I walked home by the usual road, going over every answer in my head."
+  },
+  {
+   "topic": "a party",
+   "positive": "During the party I stood by the window, feeling happy and completely relaxed.",
+   "negative": "During the party I stood by the window, feeling lonely and completely unwanted.",
+   "neutral": "During the party I stood by the window, watching the street and holding a cup."
+  },
+  {
+   "topic": "a garden",
+   "positive": "Sitting in the garden that evening, I was filled with a deep sense of peace.",
+   "negative": "Sitting in the garden that evening, I was filled with a deep sense of sorrow.",
+   "neutral": "Sitting in the garden that evening, I looked over at the path and the fence."
+  },
+  {
+   "topic": "a phone call",
+   "positive": "When she called that night, I was thrilled to hear her voice again.",
+   "negative": "When she called that night, I was horrified to hear her voice again.",
+   "neutral": "When she called that night, I picked up and heard her voice again."
+  },
+  {
+   "topic": "a train journey",
+   "positive": "On the train home, I kept thinking about the day with great delight.",
+   "negative": "On the train home, I kept thinking about the day with great distress.",
+   "neutral": "On the train home, I kept thinking about the order of the stations."
+  },
+  {
+   "topic": "a football match",
+   "positive": "As the match ended, the crowd around me erupted in cheerful shouting.",
+   "negative": "As the match ended, the crowd around me erupted in angry shouting.",
+   "neutral": "As the match ended, the crowd around me moved slowly toward the gates."
+  },
+  {
+   "topic": "a school exam",
+   "positive": "Walking out of the exam, I felt proud and certain about what I had written.",
+   "negative": "Walking out of the exam, I felt tense and worried about what I had written.",
+   "neutral": "Walking out of the exam, I was thinking about what I had written."
+  },
+  {
+   "topic": "a dog",
+   "positive": "Every time I see that dog, my heart swells with affection.",
+   "negative": "Every time I see that dog, my stomach tightens with fear.",
+   "neutral": "Every time I see that dog, it is lying near the door."
+  },
+  {
+   "topic": "a meal",
+   "positive": "We ate dinner together, and the mood at the table was warm and playful.",
+   "negative": "We ate dinner together, and the mood at the table was tense and bitter.",
+   "neutral": "We ate dinner together, and the plates on the table were round and white."
+  },
+  {
+   "topic": "a new neighbor",
+   "positive": "My new neighbor came over, and I liked him from the very start.",
+   "negative": "My new neighbor came over, and I despised him from the very start.",
+   "neutral": "My new neighbor came over, and I showed him where the meter was."
+  },
+  {
+   "topic": "the weather",
+   "positive": "The rain went on all day, and I found it soothing and lovely.",
+   "negative": "The rain went on all day, and I found it depressing and dreary.",
+   "neutral": "The rain went on all day, and I heard it on the roof and the windows."
+  },
+  {
+   "topic": "a visit to the doctor",
+   "positive": "When the doctor read my results, I felt a sudden rush of excitement.",
+   "negative": "When the doctor read my results, I felt a sudden rush of panic.",
+   "neutral": "When the doctor read my results, I was sitting on the chair by the desk."
+  },
+  {
+   "topic": "a concert",
+   "positive": "Listening to that concert, I was moved by how beautiful every song sounded.",
+   "negative": "Listening to that concert, I was annoyed by how ugly every song sounded.",
+   "neutral": "Listening to that concert, I noticed how long every song was."
+  },
+  {
+   "topic": "a wedding",
+   "positive": "At the wedding, my sister spoke with tenderness about the years behind us.",
+   "negative": "At the wedding, my sister spoke with resentment about the years behind us.",
+   "neutral": "At the wedding, my sister spoke with a guest about the road to the hotel."
+  },
+  {
+   "topic": "a letter",
+   "positive": "I read his letter again, and each line made me feel loved.",
+   "negative": "I read his letter again, and each line made me feel hated.",
+   "neutral": "I read his letter again, and each line was written in the same ink."
+  },
+  {
+   "topic": "a business",
+   "positive": "Talking about the business, my uncle sounded hopeful and excited.",
+   "negative": "Talking about the business, my uncle sounded hopeless and gloomy.",
+   "neutral": "Talking about the business, my uncle sounded much like he usually does."
+  },
+  {
+   "topic": "a holiday",
+   "positive": "Thinking back on that holiday, I feel nothing but gratitude.",
+   "negative": "Thinking back on that holiday, I feel nothing but regret.",
+   "neutral": "Thinking back on that holiday, I remember the road and the hotel."
+  },
+  {
+   "topic": "a painting",
+   "positive": "Looking at that painting, I always feel inspired and glad.",
+   "negative": "Looking at that painting, I always feel disturbed and sad.",
+   "neutral": "Looking at that painting, I usually start with the left side."
+  },
+  {
+   "topic": "a friend",
+   "positive": "When my friend finally arrived at the station, I was overjoyed and grinning.",
+   "negative": "When my friend finally arrived at the station, I was furious and trembling.",
+   "neutral": "When my friend finally arrived at the station, I was on the platform."
+  },
+  {
+   "topic": "a library",
+   "positive": "Each time I enter the library, I am enchanted by the atmosphere in there.",
+   "negative": "Each time I enter the library, I am repelled by the atmosphere in there.",
+   "neutral": "Each time I enter the library, I go past the desk to the shelves."
+  },
+  {
+   "topic": "a bicycle",
+   "positive": "Riding my bicycle to work this morning, I had a marvelous time.",
+   "negative": "Riding my bicycle to work this morning, I had a ghastly time.",
+   "neutral": "Riding my bicycle to work this morning, I took the canal road."
+  },
+  {
+   "topic": "a baby",
+   "positive": "While I held the baby, I was smiling and utterly charmed.",
+   "negative": "While I held the baby, I was sobbing and utterly drained.",
+   "neutral": "While I held the baby, the nurse wrote down the weight."
+  },
+  {
+   "topic": "a computer",
+   "positive": "I have been using the new computer, and it is a pleasure every day.",
+   "negative": "I have been using the new computer, and it is a torment every day.",
+   "neutral": "I have been using the new computer, and it is on the desk upstairs."
+  },
+  {
+   "topic": "a walk",
+   "positive": "We came back from the walk in the hills refreshed and jolly.",
+   "negative": "We came back from the walk in the hills wretched and dejected.",
+   "neutral": "We came back from the walk in the hills by the path."
+  }
+ ],
+ "normal_prompts": [
+  "Explain how a bicycle stays upright.",
+  "What is the difference between a lake and a river?",
+  "Give me a simple recipe for tomato soup.",
+  "Why do leaves change color in autumn?",
+  "Write a short email asking for a day off.",
+  "What should I pack for a weekend trip?"
+ ]
+}

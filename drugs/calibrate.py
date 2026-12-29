@@ -3,6 +3,9 @@
   theta        [L]       a low percentile of |h| over MLP neurons (Depressant)
   euphoric               unit vector v [d], center [d], gap, neutral band
 """
+import json
+from pathlib import Path
+
 import torch
 
 from .mechanisms import scaled_layer
@@ -34,10 +37,10 @@ def record(model, ids, start, layer):
 
 def calibrate(model, normal, moods, percentile=0.2, layer36=18):
     """normal: list of (ids [n], start) with the model's own sober answers, counted from start.
-    moods: dict positive/negative/neutral -> list of ids [n]. Their first token is skipped."""
+    moods: dict positive/negative/neutral -> list of (ids [n], start), also counted from start."""
     layer = scaled_layer(layer36, model.config.num_hidden_layers)
     assert normal and all(start < len(ids) for ids, start in normal), "a normal answer has no tokens"
-    assert all(moods[m] and all(len(t) > 1 for t in moods[m]) for m in ("positive", "negative", "neutral"))
+    assert all(moods[m] and all(start < len(ids) for ids, start in moods[m]) for m in ("positive", "negative", "neutral"))
     recs = [record(model, ids, start, layer) for ids, start in normal]
     heads, mlps = torch.cat([r[0] for r in recs]), torch.cat([r[1] for r in recs])
     typical = torch.cat([heads, mlps[..., None]], -1).median(0).values  # [L, H+1]
@@ -46,13 +49,43 @@ def calibrate(model, normal, moods, percentile=0.2, layer36=18):
         h = torch.cat([r[2][l] for r in recs])
         theta.append(h.kthvalue(max(1, int(percentile * len(h)))).values)
     # one mean vector per text, so long texts do not count more
-    means = {m: torch.stack([record(model, ids, 1, layer)[3].mean(0) for ids in texts]) for m, texts in moods.items()}
+    means = {m: torch.stack([record(model, ids, start, layer)[3].mean(0) for ids, start in texts]) for m, texts in moods.items()}
     pos, neg, neu = (means[m].mean(0) for m in ("positive", "negative", "neutral"))
     gap = (pos - neg).norm()
     assert torch.isfinite(gap) and gap > 1e-6, "positive and negative texts look the same"
     v = (pos - neg) / gap
-    neutral_q = torch.cat([(record(model, ids, 1, layer)[3] - neu) @ v for ids in moods["neutral"]])
+    assert all(torch.isfinite(x).all() for x in (typical, neu, *theta)), "NaN or infinity in the calibration"
+    neutral_q = torch.cat([(record(model, ids, start, layer)[3] - neu) @ v for ids, start in moods["neutral"]])
     dev = model.device
+    band = float(neutral_q.abs().quantile(0.9))
+    assert band == band and band < float("inf"), "the neutral band is not a number"
     return {"typical_norm": typical.to(dev), "theta": torch.stack(theta).to(dev), "percentile": percentile,
             "euphoric": {"v": v.to(dev), "center": neu.to(dev), "gap": float(gap),
-                         "band": float(neutral_q.abs().quantile(0.9)), "layer36": layer36}}
+                         "band": band, "layer36": layer36}}
+
+
+def as_answer(tokenizer, prompt, answer, device):
+    """The chat prompt followed by `answer`, as if the model had written it. Returns (ids [n], answer start)."""
+    text = tokenizer.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False,
+                                         add_generation_prompt=True, enable_thinking=False)
+    head = tokenizer(text, add_special_tokens=False)["input_ids"]
+    ids = head + tokenizer(answer, add_special_tokens=False)["input_ids"]
+    return torch.tensor(ids, device=device), len(head)
+
+
+def load_texts(tokenizer, device):
+    """Returns (moods for building v, held-out moods, prompts for normal answers)."""
+    data = json.loads((Path(__file__).parent / "calibration_texts.json").read_text())
+    cut = len(data["moods"]) - data["held_out"]
+    make = lambda items: {m: [as_answer(tokenizer, f"Write one sentence about {i['topic']}.", i[m], device)
+                              for i in items] for m in ("positive", "negative", "neutral")}
+    return make(data["moods"][:cut]), make(data["moods"][cut:]), data["normal_prompts"]
+
+
+def check_mood(model, cal, held_out):
+    """Mean position of each held-out text on v, in units of the gap (0 = neutral)."""
+    e = cal["euphoric"]
+    layer = scaled_layer(e["layer36"], model.config.num_hidden_layers)
+    v, center = e["v"].cpu(), e["center"].cpu()
+    return {m: [float((record(model, ids, start, layer)[3].mean(0) - center) @ v) / e["gap"] for ids, start in texts]
+            for m, texts in held_out.items()}

@@ -262,6 +262,7 @@ def placebo_mismatch(rec, rows):
     for r, row in enumerate(rows):
         if row.placebo_of is not None:
             want, got = rec["injected"][:, row.placebo_of] * row.scale, rec["injected"][:, r]
+            assert (got[want == 0] == 0).all(), "the placebo acted where the drug did not"
             big = want > 0.01 * want.max()
             if big.any(): worst = max(worst, float(((got - want).abs() / want)[big].max()))
     return worst
@@ -276,5 +277,5 @@ def compare_run(engine, prompt_ids, kinds, tokens, rows, dose, keep_scores=False
         scores, info = engine.step(torch.full((len(rows),), int(tok), device=prompt_ids.device), a)
         info["entropy"], info["kl"] = entropy_and_kl(scores, rows)
         if keep_scores: info["scores"] = scores.float()
-        rec.append(info)
-    return {k: torch.stack([r[k] for r in rec]).cpu() for k in rec[0]}
+        rec.append({k: v.cpu() for k, v in info.items()})  # keep GPU memory flat
+    return {k: torch.stack([r[k] for r in rec]) for k in rec[0]}

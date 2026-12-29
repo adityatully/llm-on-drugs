@@ -1,0 +1,11 @@
+1. **High — Event content is confounded with valence.** `calibration_texts.json:13–14,37–38,43–44,49–50,73–74,79–80`. Verified that outcomes change alongside feelings. Winning versus losing, passing versus failing, and health versus illness all contribute directly to `v`. Physical suffering also recurs disproportionately in negatives. I suspect the direction will encode success, health and activity. Hold events constant across more pairs and match arousal. Replace L73–74 with:
+   - “When the doctor read my results, I felt a sudden rush of excitement.”
+   - “When the doctor read my results, I felt a sudden rush of fear.”
+
+2. **High — Held-out performance can be explained by vocabulary reuse.** `:115–146`. Verified with a simple baseline awarding +1 per word exclusive to positive build texts and −1 per word exclusive to negatives. It ranks positive above negative on **5/6 held-out pairs**, tying on library. Friend reuses “proud” and “loved”, baby reuses “happy” and “awful”, walk reuses “dreadful” and “miserable”. Reserve disjoint affect vocabulary for evaluation. Replace L146 with “The walk in the hills was wretched, and I came back sore and dejected.”
+
+3. **High — Neutral calibration systematically selects factual reporting.** `:9–111`, `calibrate.py:52–61`. Verified that **14/18** build neutrals contain cardinal or ordinal numbers, versus **0/18** in either emotional group. First-person references occur in 9/18 neutrals versus 15/18 in each emotional group. Four of six held-out neutrals repeat the numerical pattern. This threatens the center and band specifically. Match perspective, concreteness and numerical content across triplets. Replace L123 with “The library is a familiar place, and I usually read there after lunch.”
+
+4. **Medium — Potentially positive neutral.** `:135`. “The baby slept in my arms” suggests tenderness and calm. Replace with “I held the baby while the nurse recorded the weight on a chart.”
+
+Verified the 18/6 split, equal positive/negative word totals, and no substantial locked-question duplication. Negation and intensifiers showed no convincing systematic polarity imbalance. Arousal differences run both ways. Activation effects remain unverified.
