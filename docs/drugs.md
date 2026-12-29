@@ -48,12 +48,14 @@ The match is **functional, not molecular**. Qwen3-8B has no receptors, no neurot
 - **Brain:** psychedelics act on 5-HT2A receptors. A leading account says they relax high-level expectations ([REBUS 2019](https://scispace.com/papers/rebus-and-the-anarchic-brain-toward-a-unified-model-of-the-3gjjq1pb4h), qualified by [Safron 2020](https://scispace.com/papers/strengthened-beliefs-under-psychedelics-sebus-a-commentary-3x0sl97kh4)), with more diverse brain activity ([Singleton 2022](https://scispace.com/papers/receptor-informed-network-control-theory-links-lsd-and-59lae8ep)). On LSD, picture-naming errors fit a wider spread of related meanings ([Family 2016](https://scispace.com/papers/semantic-activation-in-lsd-evidence-from-picture-naming-2sk0zawys7), only 10 people).
 - **Model:** layers 24-34, residual stream `x [4096]`.
   1. Decode `x` (final norm, then `W_U [vocab x 4096]`) and keep the top 50 next-token candidates. `p_1` is their softmax at temperature 1.
-  2. Build a wider target, held fixed: `p*[i]` proportional to `p_1[i]^(1/T) * exp(k * cos_i)`. `cos_i` is the cosine between the centred unembedding rows of candidate `i` and the top candidate. `T > 1` flattens, and `k > 0` favors candidates with a related meaning over ones that only fit the grammar.
-  3. Push `x` along minus the gradient of `cross_entropy(p*, p_1)`, with length `a * c * norm(x)`. Skip the push if the gradient is near 0.
+  2. Flatten: `f = softmax(log(p_1) / T)` with `T > 1`. The top candidate keeps its flattened share `f[top]`.
+  3. Favor related meanings: share the remaining `1 - f[top]` among the other 49 in proportion to `f[i] * exp(k * cos_i)`, with `k > 0`. `cos_i` is the cosine between the unembedding rows of candidate `i` and the top candidate, after subtracting the mean row of the whole vocabulary. The result is the target `p*`, held fixed.
+  4. Push `x` along minus the gradient of `cross_entropy(p*, p_1)`, with length up to `a * c * norm(x)`. Halve the push until the cross-entropy really drops, so it cannot overshoot. Skip it if the gradient is near 0.
 - **Not guaranteed, so we check it:** predictions really get flatter, and the new words are related. A high cosine can also mean a spelling variant ("Sea", "seas"), so we look at the actual candidates before trusting `k`.
 - **Match:** fair for the effect, weak for the mechanism.
 - **Prediction:** wrong words are related in meaning to the right ones. With its placebo, they are unrelated.
 - **Its placebo is noise:** a random direction with the same length in the same layers. This was the earlier version of the drug.
+- **Two extra controls**, because a random push cannot separate "related meanings" from "just flatter": the same drug with `k = 0`, and with the cosines shuffled among the 49 candidates. Compare them at equal output entropy, with blind ratings of relatedness.
 - **Fallback if it fails:** flatter attention in layers 18-35. Match: weak to fair, and it overlaps with the Dissociative.
 
 ### Dissociative: working memory gets weak and noisy

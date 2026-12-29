@@ -1,0 +1,9 @@
+1. **Sound — Target formula (L51).** \(p^*=\operatorname{softmax}(z/T+k\cos)\) is mathematically correct on the retained 50 candidates. Temperature flattens the original distribution, but the cosine tilt can more than reverse that effect. Check target entropy before applying the push.
+
+2. **High — Push can overshoot (L52).** With the target detached, the negative gradient is \(J^\top(p^*-p_1)\), where \(J\) includes the final norm. This is the correct local descent direction. Normalizing it to a fixed length discards information about distance to the target. Even a tiny mismatch can trigger a large overshoot. **Fix:** cap the step using backtracking until cross-entropy decreases. Measure final-output entropy separately.
+
+3. **High — Top-candidate exception (L51).** Setting self-cosine to zero arbitrarily favors every positively correlated alternative over the original winner. Near ties can flip aggressively, and negative cosines can actually reinforce the winner. **Fix:** preserve the temperature-only probability of the winner and redistribute the remaining mass using cosine weights.
+
+4. **Medium — Cosine validity (L51–53).** Centred unembedding similarity can reflect syntax, spelling or tokenization. The current caveat is justified. **Fix:** define centring precisely and validate against independently rated semantic relationships.
+
+5. **High — Placebo specificity (§4).** Signed permutations correctly preserve push lengths and within-layer geometry. Equal-KL matching helps, but neither control isolates semantic steering from generic flattening. **Fix:** add temperature-only (\(k=0\)) and shuffled non-top cosine controls, match output entropy, and blindly score semantic relatedness.
