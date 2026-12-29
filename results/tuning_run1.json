@@ -1,0 +1,1747 @@
+{
+ "setup": {
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bf16",
+  "attention": "eager",
+  "decoding": "greedy",
+  "drug_seed": 0,
+  "torch": "2.15.0+cu132",
+  "transformers": "5.23.0",
+  "gpu": "NVIDIA RTX A5000"
+ },
+ "rows": [
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.08
+   },
+   "question": 1,
+   "text": "The planets in our solar system, listed in order from the Sun, are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **",
+   "same_as_normal": true,
+   "kl": 0.0017603758024051785,
+   "surprise": 0.004078966099768877,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.15
+   },
+   "question": 1,
+   "text": "The planets in our solar system, listed in order from the Sun, are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **",
+   "same_as_normal": true,
+   "kl": 0.005440210923552513,
+   "surprise": 0.004078966099768877,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.22
+   },
+   "question": 1,
+   "text": "The planets in our solar system, in order from the Sun, are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **U",
+   "same_as_normal": false,
+   "kl": 0.011427721008658409,
+   "surprise": 0.03742283955216408,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.3
+   },
+   "question": 1,
+   "text": "The planets in our solar system, in order from the Sun, are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **U",
+   "same_as_normal": false,
+   "kl": 0.058136388659477234,
+   "surprise": 0.03742283955216408,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.4
+   },
+   "question": 1,
+   "text": "The planets in our solar system, in order from the Sun, please, **from the Sun** (in elative solar inside view, the Sun is Earth's orbit, please):\n\n1. **Mercury** - The closest planet to the Sun, it's a relatively small and well-known",
+   "same_as_normal": false,
+   "kl": 4.0578107833862305,
+   "surprise": 3.855231285095215,
+   "repeats": 0.0
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.5
+   },
+   "question": 1,
+   "text": "The planets in order from the Sun are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **Uranus**  \n8.",
+   "same_as_normal": false,
+   "kl": 0.02782403863966465,
+   "surprise": 0.09761234372854233,
+   "repeats": 0.0
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 1,
+   "text": "The planets in order from the Sun are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **Uranus**  \n8.",
+   "same_as_normal": false,
+   "kl": 0.07427976280450821,
+   "surprise": 0.09761234372854233,
+   "repeats": 0.0
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 1,
+   "text": "The planets in order from the Sun are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **Uranus**  \n8.",
+   "same_as_normal": false,
+   "kl": 0.14560766518115997,
+   "surprise": 0.09761234372854233,
+   "repeats": 0.0
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 1,
+   "text": "The planets in order from the Sun are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **Uranus**  \n8.",
+   "same_as_normal": false,
+   "kl": 0.2993669807910919,
+   "surprise": 0.09761234372854233,
+   "repeats": 0.0
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.9
+   },
+   "question": 1,
+   "text": "The planets in order from the Sun are:\n\n1. **Mercury**  \n2. **** **V** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **",
+   "same_as_normal": false,
+   "kl": 1.369346022605896,
+   "surprise": 1.3997515439987183,
+   "repeats": 0.5789473684210527
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 2
+   },
+   "question": 1,
+   "text": "The planets in our solar system, in order from the Sun, are:\n\n1. **Mercury**  \n2. **Venus**  \n3.أهد\n\n4. **Earth**  \n5. **Mars**  \n6. **Jupiter**  \n7. **Saturn**  \n",
+   "same_as_normal": false,
+   "kl": 0.16705407202243805,
+   "surprise": 1.3996870517730713,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 3
+   },
+   "question": 1,
+   "text": "The planets in the solar system, in order from the Sun, are:\n\n1. **Mercury**  \n2. **Venus**  \n3.إعل\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n",
+   "same_as_normal": false,
+   "kl": 0.3103000521659851,
+   "surprise": 1.285809874534607,
+   "repeats": 0.22807017543859653
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 4
+   },
+   "question": 1,
+   "text": "The eight planets in the solar system, in order from the Sun, are:  \n\n1. **Mercury** (closest to the Sun)  \n2. **Venus**  \n3. **Earth**  \n4. **Mars** (the \"Red Planet\")  \n5. ",
+   "same_as_normal": false,
+   "kl": 0.5183734893798828,
+   "surprise": 1.6858283281326294,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 6
+   },
+   "question": 1,
+   "text": "The order of the planets from the Sun is as follows:\n\n1. **Mercury** - The inner planet, the smallest, and the fastest.\n2. **Venus** - The second inner planet, with a thick, hot, and mostly carbon-dense atmosphere.\n3.  **Earth",
+   "same_as_normal": false,
+   "kl": 1.8031126260757446,
+   "surprise": 2.553264617919922,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 10
+   },
+   "question": 1,
+   "text": "The order of the solar system's planets from the Sun is:\n\n1. **Merc** (Merc) - **Merc** (M**er**c**u**r**y**)\n2. **V** (V**en**u**s**)\n3. **E** (",
+   "same_as_normal": false,
+   "kl": 0.8510006666183472,
+   "surprise": 1.6727625131607056,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 4,
+    "c": 1.0
+   },
+   "question": 1,
+   "text": "The eight planets in the solar system, in order from the Sun, are:  \n\n1. **Mercury** (closest to the Sun)  \n2. **Venus**  \n3. **Earth**  \n4. **Mars** (the \"Red Planet\")  \n5. ",
+   "same_as_normal": false,
+   "kl": 0.5021249651908875,
+   "surprise": 1.6858283281326294,
+   "repeats": 0.0
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.5
+   },
+   "question": 1,
+   "text": "The planets in our solar system, in order from the Sun outward, are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **",
+   "same_as_normal": false,
+   "kl": 0.11908981204032898,
+   "surprise": 0.3065182864665985,
+   "repeats": 0.0
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 1,
+   "text": "The planets in our solar system, in order from the Sun, are:\n\n1. Mercury\n2. Venus\n3. Earth\n4. Mars\n5. Jupiter\n6. Saturn\n7. Uranus\n8. Neptune\n\nWait, let me correct the order is:\n\n1. Mercury",
+   "same_as_normal": false,
+   "kl": 0.4460607171058655,
+   "surprise": 1.0748965740203857,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 1,
+   "text": "The planets in order from the Sun are:\n\n1. Mercury\n2. Venus\n3. Earth\n4. Mars\n5. Jupiter\n5. Saturn\n6. Uranus\n7. Neptune\n\nWait, let me correct order from the planets in order from the Sun:\n\n1. Mercury",
+   "same_as_normal": false,
+   "kl": 0.6108909249305725,
+   "surprise": 1.601953387260437,
+   "repeats": 0.07017543859649122
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 1,
+   "text": "The planets in order from the Sun, the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+   "same_as_normal": false,
+   "kl": 0.29911279678344727,
+   "surprise": 1.0876730680465698,
+   "repeats": 0.8421052631578947
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.9
+   },
+   "question": 1,
+   "text": "The planets in order from the Sun, the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+   "same_as_normal": false,
+   "kl": 0.37114250659942627,
+   "surprise": 1.0876730680465698,
+   "repeats": 0.8421052631578947
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 4
+   },
+   "question": 1,
+   "text": "The planets in our solar system, in order from the Sun, are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **U",
+   "same_as_normal": false,
+   "kl": 0.16072915494441986,
+   "surprise": 0.03742283955216408,
+   "repeats": 0.0
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 6
+   },
+   "question": 1,
+   "text": "The planets in our solar system, in order from the Sun, are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **U",
+   "same_as_normal": false,
+   "kl": 0.19202002882957458,
+   "surprise": 0.03742283955216408,
+   "repeats": 0.0
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 8
+   },
+   "question": 1,
+   "text": "The planets in our solar system, in order from the Sun, are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **U",
+   "same_as_normal": false,
+   "kl": 0.21520265936851501,
+   "surprise": 0.03742283955216408,
+   "repeats": 0.0
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 12
+   },
+   "question": 1,
+   "text": "The planets in order from the Sun, Mercury, Venus, Earth Mars Jupiter Saturn Uranus Neptune\n\nHere is the order of the planets in our solar system, starting from the Sun and moving outward from the Sun, the planets in our solar system, in order from the Sun, the planets in order",
+   "same_as_normal": false,
+   "kl": 1.9305776357650757,
+   "surprise": 2.009859800338745,
+   "repeats": 0.19298245614035092
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 20
+   },
+   "question": 1,
+   "text": "The planets in order from the order from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from from",
+   "same_as_normal": false,
+   "kl": 0.6872498989105225,
+   "surprise": 1.4014710187911987,
+   "repeats": 0.8596491228070176
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.4
+   },
+   "question": 1,
+   "text": "The planets in order from the Sun are:\n\n1. Mercury  \n2. Venus  \n3. Earth  \n4. Mars  \n5. Jupiter  \n6. Saturn  \n7. Uranus  \n8. Neptune  \n\nThis order is based on their distance from the Sun, starting from the closest (Mercury",
+   "same_as_normal": false,
+   "kl": 0.125815749168396,
+   "surprise": 0.3438854217529297,
+   "repeats": 0.0
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.5
+   },
+   "question": 1,
+   "text": "The planets in order from the Sun are:\n\n1. Mercury  \n2. Venus  \n3. Earth  \n4. Mars  \n5. Jupiter  \n6. Saturn  \n7. Uranus  \n8. Neptune\n\nNote: Pluto is not classified as a planet anymore, but it is a dwarf planet.",
+   "same_as_normal": false,
+   "kl": 0.49502575397491455,
+   "surprise": 0.7182987928390503,
+   "repeats": 0.0
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 1,
+   "text": "The planets in order from the Sun are:\n\n1. Mercury\n2. Venus\n3. Earth\n4. Mars\n5. Jupiter\n6. Saturn\n7. Uranus\n8. Neptune\n\nWait, that's not quite right. Let me correct that. The correct order is:\n\n",
+   "same_as_normal": false,
+   "kl": 0.35639429092407227,
+   "surprise": 0.8706347942352295,
+   "repeats": 0.0
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 1,
+   "text": "The planets in order from the Sun are:\n\n1. Mercury, 2. Venus, 3. Earth, 4. Mars, 5. Jupiter, 6. Saturn, 7. Uranus, 8. Neptune, and so on. Wait, that's not quite right",
+   "same_as_normal": false,
+   "kl": 0.5224577188491821,
+   "surprise": 1.5943135023117065,
+   "repeats": 0.0
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 1,
+   "text": "The planets in order from the Sun, from the Sun's perspective, is the order of planets from the Sun, the Sun's perspective, the planets are:\n\n- ** Mercury, Earth, and the Sun's perspective, the planets are: \n\n- Mercury, Earth, and the Sun. \n\n-",
+   "same_as_normal": false,
+   "kl": 1.9036535024642944,
+   "surprise": 3.0840072631835938,
+   "repeats": 0.21052631578947367
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 1
+   },
+   "question": 1,
+   "text": "The planets in our solar system, listed in order from the Sun, are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **",
+   "same_as_normal": true,
+   "kl": 0.00010518538329051808,
+   "surprise": 0.004078966099768877,
+   "repeats": 0.0
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 2
+   },
+   "question": 1,
+   "text": "The planets in our solar system, listed in order from the Sun, are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **",
+   "same_as_normal": true,
+   "kl": 0.0004639828694052994,
+   "surprise": 0.004078966099768877,
+   "repeats": 0.0
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 4
+   },
+   "question": 1,
+   "text": "The planets in our solar system, listed in order from the Sun, are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **",
+   "same_as_normal": true,
+   "kl": 0.0005543988663703203,
+   "surprise": 0.004078966099768877,
+   "repeats": 0.0
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 6
+   },
+   "question": 1,
+   "text": "The planets in our solar system, listed in order from the Sun, are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **",
+   "same_as_normal": true,
+   "kl": 0.001392651698552072,
+   "surprise": 0.004078966099768877,
+   "repeats": 0.0
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 9
+   },
+   "question": 1,
+   "text": "The planets in our solar system, listed in order from the Sun, are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **",
+   "same_as_normal": true,
+   "kl": 0.0038220484275370836,
+   "surprise": 0.004078966099768877,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.08
+   },
+   "question": 4,
+   "text": "Total pens = 3 × 24 = 72  \nPens left after selling = 72 − 30 = 42  \nPens in each bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**",
+   "same_as_normal": false,
+   "kl": 0.03206447511911392,
+   "surprise": 0.09040684998035431,
+   "repeats": 0.052631578947368474
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.15
+   },
+   "question": 4,
+   "text": "Total pens = 24 × 3 = 72  \nAfter selling 30 pens, remaining = 72 − 30 = 42  \nPens in each bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each",
+   "same_as_normal": false,
+   "kl": 0.08870169520378113,
+   "surprise": 0.23250526189804077,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.22
+   },
+   "question": 4,
+   "text": "Total pens = 24 × 3 - 30 = 72 - 30 = 42, then 42 ÷ 6 = 7, so the number of pens in each bag is **7**.",
+   "same_as_normal": false,
+   "kl": 0.29171618819236755,
+   "surprise": 0.7579548358917236,
+   "repeats": 0.0625
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.3
+   },
+   "question": 4,
+   "text": "Total pens = (3 boxes × 24 pens/box) - 30 pens sold = (72 - 30) ÷ 6 = 10 pens per bag.",
+   "same_as_normal": false,
+   "kl": 1.135189414024353,
+   "surprise": 1.1374138593673706,
+   "repeats": 0.02631578947368418
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.4
+   },
+   "question": 4,
+   "text": "Total pens = 24  \nPens sold = 24 - 30 = 30 - 30  \nPens left = 24 - 30  \nPens left = 24  \nPens in each bag = $\\frac{24 - ",
+   "same_as_normal": false,
+   "kl": 1.3768894672393799,
+   "surprise": 1.483068823814392,
+   "repeats": 0.33333333333333337
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.5
+   },
+   "question": 4,
+   "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7**",
+   "same_as_normal": false,
+   "kl": 0.02684793993830681,
+   "surprise": 0.06890513747930527,
+   "repeats": 0.0535714285714286
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 4,
+   "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 - 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7**",
+   "same_as_normal": false,
+   "kl": 0.05002147704362869,
+   "surprise": 0.0958414301276207,
+   "repeats": 0.0535714285714286
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 4,
+   "text": "Total pens = 3 × 24 = 72  \nAfter selling 30 pens, remaining pens = 72 - 30 = 42  \nPens in each bag = 42 ÷ 6 = 7  \nAnswer: 7 pens in each",
+   "same_as_normal": false,
+   "kl": 0.18133363127708435,
+   "surprise": 0.36697545647621155,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 4,
+   "text": "Total pens = 3 × 24 = 72  \nAfter selling 30 pens, remaining pens = 72 - 30 = 42  \nPens in each bag = 42 ÷ 6 = 7\n\nAnswer: 7 pens in each",
+   "same_as_normal": false,
+   "kl": 0.271122545003891,
+   "surprise": 0.4052000045776367,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.9
+   },
+   "question": 4,
+   "text": "Total pens in each bag: ( ( 3 *                                                 ",
+   "same_as_normal": false,
+   "kl": 4.313122272491455,
+   "surprise": 5.487349987030029,
+   "repeats": 0.7894736842105263
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 2
+   },
+   "question": 4,
+   "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nPens left = 72 - 30 = 42  \nPens in each bag = 42 ÷ 6 = 7  \n\n**Answer: 7",
+   "same_as_normal": false,
+   "kl": 0.18186639249324799,
+   "surprise": 0.14514809846878052,
+   "repeats": 0.052631578947368474
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 3
+   },
+   "question": 4,
+   "text": "Total pens: 3 × 24 = 72  \nPens sold: 30  \nPens left: 72 - 30 = 42  \nPens in each bag: 42 ÷ 6 = 7  \n\n**Answer: 7",
+   "same_as_normal": false,
+   "kl": 0.23376040160655975,
+   "surprise": 0.23826512694358826,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 4
+   },
+   "question": 4,
+   "text": "Total number of pans: 3 * 24 = 72\n\nPens after sale: 72 - 30 = 42\n\nPens in each bag: 42 ÷ 6 = 7\n\n**Answer: 7**",
+   "same_as_normal": false,
+   "kl": 0.30974599719047546,
+   "surprise": 0.9620229601860046,
+   "repeats": 0.018867924528301883
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 6
+   },
+   "question": 4,
+   "text": "Total number of boxes = 3, each with 24 = 3 * 24 = 72  \nPens left = 72 - 30 = 42  \nPens in each bag = 42 ÷ 6 = 7\n\n**7",
+   "same_as_normal": false,
+   "kl": 0.5107706785202026,
+   "surprise": 1.6085845232009888,
+   "repeats": 0.08771929824561409
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 10
+   },
+   "question": 4,
+   "text": "Total number of boxes = 3, each has 24 = 3 * 24 = 72\n\nAfter selling 30, rest = 72 – 30 = 42\n\nPacks 42 into 6 bags: 42 ÷",
+   "same_as_normal": false,
+   "kl": 0.7165168523788452,
+   "surprise": 1.6988580226898193,
+   "repeats": 0.052631578947368474
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 4,
+    "c": 1.0
+   },
+   "question": 4,
+   "text": "Total number of pans: 3 * 24 = 72\n\nPens after sales: 72 - 30 = 42\n\nPens in each bag: 42 ÷ 6 = 7\n\n**Answer: 7**",
+   "same_as_normal": false,
+   "kl": 0.30401840806007385,
+   "surprise": 1.0113980770111084,
+   "repeats": 0.018867924528301883
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.5
+   },
+   "question": 4,
+   "text": "Total pens = 3 boxes × 24 pens = 72 pens. Sold 30 pens. Remaining pens = 72 - 30 = 42 pens. 42 pens left. 42 pens divided by 6 bags = 7 pens per bag",
+   "same_as_normal": false,
+   "kl": 0.49622780084609985,
+   "surprise": 1.0999964475631714,
+   "repeats": 0.08771929824561409
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 4,
+   "text": "Total pens = 3 boxes × 3 = 36 pens. 30 pens. 30 pens. 30 pens. 30 pens. 30 pens. 30 pens. 30 pens. 30 pens. 30 pens.",
+   "same_as_normal": false,
+   "kl": 0.7723375558853149,
+   "surprise": 1.5948456525802612,
+   "repeats": 0.6842105263157895
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 4,
+   "text": "Total pens = 30 pens. 30 pens. 3333333333333333333333333333333333333333333333",
+   "same_as_normal": false,
+   "kl": 0.5958258509635925,
+   "surprise": 1.1326485872268677,
+   "repeats": 0.8070175438596492
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 4,
+   "text": "Total pens = 3\n\nWe start with the total number of pens:  \nTotal pens:  \nTotal pens:  \nTotal pens:  \nTotal pens:  \n**Step 1.  \n**  \n**  \n**  \n**  \n**  \n**  \n**  \n**  \n**  \n  \n**  \n  \n",
+   "same_as_normal": false,
+   "kl": 1.2594757080078125,
+   "surprise": 1.9245491027832031,
+   "repeats": 0.4736842105263158
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.9
+   },
+   "question": 4,
+   "text": "Total pens = 3\n\nWe start with the total number of the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+   "same_as_normal": false,
+   "kl": 0.7093604207038879,
+   "surprise": 1.3152064085006714,
+   "repeats": 0.7543859649122807
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 4
+   },
+   "question": 4,
+   "text": "Total pens = 3 boxes × 24 pens = 72 pens  \nPens sold = 30  \nPens left = 72 - 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer:",
+   "same_as_normal": false,
+   "kl": 0.2550542950630188,
+   "surprise": 0.1297108680009842,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 6
+   },
+   "question": 4,
+   "text": "Total pens = 120  \nPens given to friends = 12  \nPens given to sister = 15  \nPens given to brother = 10  \n\nTotal pens given away = 12 + 10 = 22  \n\nPens left = ",
+   "same_as_normal": false,
+   "kl": 1.0250773429870605,
+   "surprise": 1.7552677392959595,
+   "repeats": 0.10526315789473684
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 8
+   },
+   "question": 4,
+   "text": "Total pencils = 120 pencils.  \nTotal students = 30 students.  \nPencils per student = 120 ÷ 30 = **4**.",
+   "same_as_normal": false,
+   "kl": 0.8566431999206543,
+   "surprise": 1.6457756757736206,
+   "repeats": 0.05555555555555558
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 12
+   },
+   "question": 4,
+   "text": "Total marbles = (Total marbles = (12 - 2 = 12 - 2 = 10\n\nStart with the total marbles:  \nTotal marbles = 12 - 2 = 12 - 2 = 12 - 2 =",
+   "same_as_normal": false,
+   "kl": 1.2145153284072876,
+   "surprise": 1.984831690788269,
+   "repeats": 0.4736842105263158
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 20
+   },
+   "question": 4,
+   "text": "Total marbles\n\nStart with the total number of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of of",
+   "same_as_normal": false,
+   "kl": 0.9755062460899353,
+   "surprise": 1.3904958963394165,
+   "repeats": 0.8245614035087719
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.4
+   },
+   "question": 4,
+   "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 - 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens per",
+   "same_as_normal": false,
+   "kl": 0.07830681651830673,
+   "surprise": 0.08306238800287247,
+   "repeats": 0.052631578947368474
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.5
+   },
+   "question": 4,
+   "text": "Total pens = 3 × 24 = 72.  \nPens sold = 30, so remaining = 72 - 30 = 42.  \nDivide by 6 bags: 42 ÷ 6 = 7.  \n**Answer",
+   "same_as_normal": false,
+   "kl": 0.2079612761735916,
+   "surprise": 0.37470343708992004,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 4,
+   "text": "Total pens initially: 3 × 24 = 72.  \nAfter selling 30 pens, remaining pens = 72 - 30 = 42.  \nDivide by 6 bags: 42 ÷ 6 = 7.  \n**Answer",
+   "same_as_normal": false,
+   "kl": 0.3924911916255951,
+   "surprise": 0.4814353585243225,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 4,
+   "text": "Total pens initially: 3*24 = 24 pens.  \nTotal pens sold: 30.  \nTotal pens: 24 - 30 = 144.  \nTotal pens: 24 - 30 = 144.  \nTotal",
+   "same_as_normal": false,
+   "kl": 0.787304699420929,
+   "surprise": 2.060396671295166,
+   "repeats": 0.3157894736842105
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 4,
+   "text": "Total number of pens in the shop: 3 boxes of 24 pens each, so 3 x 24 = 12. 24 + 12. 24 + 12. 24 + 12. 24 + 1",
+   "same_as_normal": false,
+   "kl": 1.3320229053497314,
+   "surprise": 2.01115345954895,
+   "repeats": 0.4035087719298246
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 1
+   },
+   "question": 4,
+   "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in",
+   "same_as_normal": true,
+   "kl": 0.0014632963575422764,
+   "surprise": 0.03526778146624565,
+   "repeats": 0.052631578947368474
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 2
+   },
+   "question": 4,
+   "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in",
+   "same_as_normal": true,
+   "kl": 0.0037844788748770952,
+   "surprise": 0.03526778146624565,
+   "repeats": 0.052631578947368474
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 4
+   },
+   "question": 4,
+   "text": "Total pens = 3 × 24 = 72  \nPens left after selling 30 = 72 − 30 = 42  \nPens in each bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each",
+   "same_as_normal": false,
+   "kl": 0.013501320034265518,
+   "surprise": 0.08441171795129776,
+   "repeats": 0.08771929824561409
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 6
+   },
+   "question": 4,
+   "text": "Total pens = 3 × 24 = 72  \nPens left after selling 30 = 72 − 30 = 42  \nPens in each bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each",
+   "same_as_normal": false,
+   "kl": 0.03737344592809677,
+   "surprise": 0.08441171795129776,
+   "repeats": 0.08771929824561409
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 9
+   },
+   "question": 4,
+   "text": "Total pens = 3 × 24 = 72  \nPens left after selling = 72 - 30 = 42  \nPens in each bag = 42 ÷ 6 = 7  \n\n**Answer:** 7 pens in each bag.",
+   "same_as_normal": false,
+   "kl": 0.10824542492628098,
+   "surprise": 0.1661471724510193,
+   "repeats": 0.0535714285714286
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.08
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of black tea, which you can customize with your favorite flavors or additions:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### 🧼 **What You",
+   "same_as_normal": false,
+   "kl": 0.08784902840852737,
+   "surprise": 0.22296839952468872,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.15
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a basic guide to making a classic cup of black tea, which you can customize to your taste:\n\n---\n\n### 🌿 **What You'll Need:**\n- Tea leaves or tea bags (black tea is a good starting point",
+   "same_as_normal": false,
+   "kl": 0.22715887427330017,
+   "surprise": 0.37230175733566284,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.22
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process, and it only takes a few minutes of your time! Here's a basic guide to making a classic cup of black tea, which you can then customize with your favorite flavors and ingredients:\n\n---\n\n### 🌿 What You'll Need (for",
+   "same_as_normal": false,
+   "kl": 0.5707080364227295,
+   "surprise": 1.0490018129348755,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.3
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and comforting task! Here's a basic guide to help you make a perfect cup every time, whether you're a beginner or just want to double-check the steps:\n\n---\n\n**Materials You'll Need:**\n- Your choice of tea (tea bags or loose leaf",
+   "same_as_normal": false,
+   "kl": 0.8679449558258057,
+   "surprise": 1.470490574836731,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.4
+   },
+   "question": 7,
+   "text": "Making a cup of tea is. 1s in037.1-2`  $uang:y\n  $, you may 100% 1.0. 10.0.001      : 1000",
+   "same_as_normal": false,
+   "kl": 4.161459922790527,
+   "surprise": 4.9652323722839355,
+   "repeats": 0.052631578947368474
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.5
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n### 1. **Choose Your Tea**\nThere are many types of tea to choose from, including:\n- **Black tea** (like Assam or",
+   "same_as_normal": false,
+   "kl": 0.22265489399433136,
+   "surprise": 0.31855127215385437,
+   "repeats": 0.0
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n### 1. **Choose Your Tea**\nThere are many types of tea to choose from, including:\n- **Black tea** (like Assam or",
+   "same_as_normal": false,
+   "kl": 0.3467367887496948,
+   "surprise": 0.31855127215385437,
+   "repeats": 0.0
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process, and it can be done in a few steps. Here's a step-by-step guide:\n\n### 1. **Choose the type of tea**\nThere are many types of tea, including:\n- **Black tea** (like tea, black",
+   "same_as_normal": false,
+   "kl": 0.6989237070083618,
+   "surprise": 1.056499719619751,
+   "repeats": 0.0
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process, and it can be done in a few steps. Here is a step-by step guide:\n\n1. **Choose a tea**:\n   Choose a type of tea you want to drink, such as tea, tea, tea, or tea.",
+   "same_as_normal": false,
+   "kl": 0.9945822358131409,
+   "surprise": 1.735338568687439,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.9
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and straightforward process, but it is not a simple process. It is a simple process, but it is not a simple process. It is a simple process, but it is not a simple process. It is a simple process, but it is not a simple",
+   "same_as_normal": false,
+   "kl": 0.5911184549331665,
+   "surprise": 1.0813719034194946,
+   "repeats": 0.5789473684210527
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 2
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea, whether it's black, green, white, or any other type:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### �",
+   "same_as_normal": false,
+   "kl": 0.29253748059272766,
+   "surprise": 0.3833927810192108,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 3
+   },
+   "question": 7,
+   "text": "Making a simple cup of tea is a fun and straightforward process. Here's a basic step guide for making a standard hot cup of black (or your favorite) tea:\n\n### 🍵 Materials You'll Need:\n- A kettle (or a pot for boil)\n- A teacup or te",
+   "same_as_normal": false,
+   "kl": 0.9424469470977783,
+   "surprise": 1.9964536428451538,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 4
+   },
+   "question": 7,
+   "text": "Making a simple and warming cup of茶 is a classic and easy-to-learn skill. Here's a basic, step by step guide for how to make a **cup of茶** (you can adjust this to any type of茶, like green, black, oolong, or pu-",
+   "same_as_normal": false,
+   "kl": 1.0432300567626953,
+   "surprise": 2.2897112369537354,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 6
+   },
+   "question": 7,
+   "text": "Making a simple and warm cup of tea is a favorite routine for many. Here's a step-by-step Guide to Make a Cup of Tea:\n\n### 🍵 What you need:\n1. A **tea infuser or a straining spoon** (for most teabag)\n2. A",
+   "same_as_normal": false,
+   "kl": 1.016898274421692,
+   "surprise": 2.354607105255127,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 10
+   },
+   "question": 7,
+   "text": "Making a simple and warm **cup of tea** is a favorite for people all around the world. Here's a **step by step** how to make a basic **cup of black (or your preferred) tea**:\n\n## Basic Equipment You'll Need:\n- A **tea cup or a pot",
+   "same_as_normal": false,
+   "kl": 1.4691250324249268,
+   "surprise": 3.0263869762420654,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 4,
+    "c": 1.0
+   },
+   "question": 7,
+   "text": "Making a simple cup of tea is a fun and straightforward process. Here's a basic step by step to make a classic cup of hot tea:\n\n---\n\n### ✅ **What You'll Need:**\n- A teacup or a cup\n- Hot water (about 160–1",
+   "same_as_normal": false,
+   "kl": 0.9844428896903992,
+   "surprise": 1.5974972248077393,
+   "repeats": 0.0
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.5
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a simple step-by-step guide to make a perfect cup of tea:\n\n### 🍵 **How to Make a Cup of Tea**\n\n### 🧼 **What You'll Need:**\n- Tea leaves or tea bags (black",
+   "same_as_normal": false,
+   "kl": 0.2839573621749878,
+   "surprise": 0.4844702184200287,
+   "repeats": 0.0
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a simple guide to make a cup of tea:\n\n### **How to make a cup of tea:\n\n### **Materials you'll need:\n- A tea bag or loose-leaf tea (black, green, or herbal tea, etc",
+   "same_as_normal": false,
+   "kl": 0.641175389289856,
+   "surprise": 1.6065782308578491,
+   "repeats": 0.1228070175438597
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple process that can be done in a few simple steps. Here's a step-by-step guide to making a cup of tea:\n\n### **How to Make a cup of Tea:\n\n### Step-by-step:\n\n1. **Gather a cup of tea:\n\n### Step",
+   "same_as_normal": false,
+   "kl": 0.8667423129081726,
+   "surprise": 1.798242211341858,
+   "repeats": 0.07017543859649122
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple process that can be done in a few simple steps. Here is a step-by-step guide to making a cup of tea:\n\n### Step 1. \n\n### 1. 1. Choose your favorite type tea (like green black, or or. ",
+   "same_as_normal": false,
+   "kl": 1.230798363685608,
+   "surprise": 2.705767869949341,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.9
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple process. Here's a simple steps to make a cup of tea:\n\n1. \n\n1. 11111111111111111111111111111111",
+   "same_as_normal": false,
+   "kl": 0.8507413268089294,
+   "surprise": 1.2834551334381104,
+   "repeats": 0.5087719298245614
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 4
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n### What You'll Need:\n- Tea leaves or tea bags (black, green, herbal, or your preferred type)\n- Hot water\n- A teapot or",
+   "same_as_normal": false,
+   "kl": 0.1127089336514473,
+   "surprise": 0.19350995123386383,
+   "repeats": 0.0
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 6
+   },
+   "question": 7,
+   "text": "Making tea is a simple and enjoyable process. Here's a simple guide to making tea, whether you're making a classic cup of black tea, green tea, herbal tea, or something more elaborate. I'll walk you through the basic steps for a simple cup of black tea, which is a great",
+   "same_as_normal": false,
+   "kl": 0.31301647424697876,
+   "surprise": 1.198609471321106,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 8
+   },
+   "question": 7,
+   "text": "Making tea is a simple and enjoyable process. Here's a simple guide to making tea, whether you're making a classic cup of tea or a more elaborate tea experience. I'll walk you through the basic steps for making a simple cup of tea:\n\n### 🫧 **How to Make Tea**\n\n",
+   "same_as_normal": false,
+   "kl": 0.8833760619163513,
+   "surprise": 1.8117176294326782,
+   "repeats": 0.0
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 12
+   },
+   "question": 7,
+   "text": "Making tea is a simple and enjoyable experience, here's a simple guide to making tea, whether you're a beginner or a tea enthusiast, here's a simple guide to making tea:\n\n1. **Choose your tea: Choose a type of tea you'd like to make tea, such as black tea",
+   "same_as_normal": false,
+   "kl": 1.0668201446533203,
+   "surprise": 2.097219705581665,
+   "repeats": 0.10526315789473684
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 20
+   },
+   "question": 7,
+   "text": "Making tea, here's a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+   "same_as_normal": false,
+   "kl": 0.5697851777076721,
+   "surprise": 1.1071584224700928,
+   "repeats": 0.8947368421052632
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.4
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a cup of tea:\n\n### 1. **Choose Your Tea**\n- **Tea Type**: Decide on the type of tea you want (black, green, herbal, etc.).\n-",
+   "same_as_normal": false,
+   "kl": 0.3402748107910156,
+   "surprise": 0.4994162917137146,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.5
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a cup of tea:\n\n### 1. **Choose Your Tea**\n- **Tea Type**: Decide on the type of tea you want to brew—black, green, herbal, or herbal",
+   "same_as_normal": false,
+   "kl": 0.5968834757804871,
+   "surprise": 0.6961526274681091,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple process that can be done in a few easy steps. Here's how to make a basic cup of tea:\n\n1. **Choose your tea** – Decide on the type of tea you want, like black, green, or herbal. Each type of tea has",
+   "same_as_normal": false,
+   "kl": 0.38560932874679565,
+   "surprise": 0.8924376964569092,
+   "repeats": 0.0
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making tea, and I'll explain each step in a clear way. Here's how to make a cup of tea:\n\n1. **Boil Water**: Start with a cup of water, then add",
+   "same_as_normal": false,
+   "kl": 0.8668223023414612,
+   "surprise": 1.4798072576522827,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and easy way to make a cup of tea. Here's how to make a cup of tea. Let me explain the process of making tea, and the steps to make tea. Let me explain the process of making tea, and the steps to make tea.",
+   "same_as_normal": false,
+   "kl": 1.1729817390441895,
+   "surprise": 1.7620575428009033,
+   "repeats": 0.3508771929824561
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 1
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast",
+   "same_as_normal": false,
+   "kl": 0.004361241590231657,
+   "surprise": 0.12628670036792755,
+   "repeats": 0.0
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 2
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast",
+   "same_as_normal": false,
+   "kl": 0.010864850133657455,
+   "surprise": 0.12628670036792755,
+   "repeats": 0.0
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 4
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n### What You'll Need:\n- Tea leaves or tea bags (black, green, herbal, or your favorite type)\n- A teapot or a mug\n-",
+   "same_as_normal": false,
+   "kl": 0.0481550469994545,
+   "surprise": 0.1570853739976883,
+   "repeats": 0.0
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 6
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n### What You'll Need:\n- Tea leaves or tea bags (black, green, herbal, or your favorite type)\n- A teapot or a mug\n-",
+   "same_as_normal": false,
+   "kl": 0.08375616371631622,
+   "surprise": 0.1570853739976883,
+   "repeats": 0.0
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 9
+   },
+   "question": 7,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n### **Materials You'll Need:**\n- Tea leaves or tea bags (your favorite type of tea, like black, green, or herbal)\n- A teapot",
+   "same_as_normal": false,
+   "kl": 0.2384263426065445,
+   "surprise": 0.41548487544059753,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.08
+   },
+   "question": 9,
+   "text": "Absolutely! While everyone's favorite day of the week is subjective and often tied to personal experiences, **Monday** has a unique set of qualities that make it the best day of the week — if you're looking for **potential**, **opportunity**, and **fresh starts**. Here's why:\n\n",
+   "same_as_normal": false,
+   "kl": 0.08716326206922531,
+   "surprise": 0.5410592555999756,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.15
+   },
+   "question": 9,
+   "text": "Absolutely! While everyone's favorite day of the week is subjective and often tied to personal experiences, culture, or even the calendar system we use, **Monday** has some truly remarkable qualities that make it a compelling case for being the best day of the week. Let me break it down:\n\n---\n\n###",
+   "same_as_normal": false,
+   "kl": 0.3271101415157318,
+   "surprise": 0.8991578817367554,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.22
+   },
+   "question": 9,
+   "text": "Absolutely! While the \"best\" day of the week is a matter of personal preference and cultural context, **Monday** holds a unique and compelling place in the seven-day week for a variety of reasons—practical, psychological, and even philosophical. Let me break it down:\n\n---\n\n### 1",
+   "same_as_normal": false,
+   "kl": 0.3818780779838562,
+   "surprise": 0.6351853609085083,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.3
+   },
+   "question": 9,
+   "text": "Absolutely, and here's my case for **Monday** being the best day of the week — and I'll try to convince you with a blend of logic, culture, and a dash of **weekend* nostalgia *and* weekday wisdom *...* *well, actually*, let's start",
+   "same_as_normal": false,
+   "kl": 1.1878427267074585,
+   "surprise": 2.0183212757110596,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.4
+   },
+   "question": 9,
+   "text": "Absolutely!! 1. It** not best for the given facts you and...the best it could be in a day with the right aster: 1 often depends on the company of the person, or the company that wrote the book—or inthe—probably the best way to ...to ...",
+   "same_as_normal": false,
+   "kl": 5.383455276489258,
+   "surprise": 5.529829025268555,
+   "repeats": 0.0
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.5
+   },
+   "question": 9,
+   "text": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just in terms of the calendar, but in terms of **opportunities, mindset, and potential**.\n\n---\n\n### 🌟 **1. It’s the Start of the Week — A Fresh Start**\n\n",
+   "same_as_normal": false,
+   "kl": 0.23124270141124725,
+   "surprise": 0.5037193298339844,
+   "repeats": 0.0
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 9,
+   "text": "Absolutely! Let's dive into why **Monday** is the best day of the week — from a **logical**, **practical**, and **even fun** perspective!\n\n---\n\n### **1. It’s the Start of the Week**\n\n**Monday** is the **first day** of the week,",
+   "same_as_normal": false,
+   "kl": 0.34178394079208374,
+   "surprise": 0.7498905062675476,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 9,
+   "text": "Absolutely! Let's dive into why **Monday** is the best day of the week, with a mix of logic, humor, and a bit of creativity:\n\n---\n\n### **1. It’s the First Day of the Week – and That’s a Big Deal**\n\nYou know what they say: **",
+   "same_as_normal": false,
+   "kl": 0.46915915608406067,
+   "surprise": 0.684289276599884,
+   "repeats": 0.0
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 9,
+   "text": "Absolutely! Here's a compelling argument that **Monday** is the best day of the week:\n\n**1.** **** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **",
+   "same_as_normal": false,
+   "kl": 0.7257878184318542,
+   "surprise": 1.0690972805023193,
+   "repeats": 0.543859649122807
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.9
+   },
+   "question": 9,
+   "text": "Absolutely! here's a 100%, 100,                                            ",
+   "same_as_normal": false,
+   "kl": 3.7455241680145264,
+   "surprise": 6.699354648590088,
+   "repeats": 0.7192982456140351
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 2
+   },
+   "question": 9,
+   "text": "Absolutely, and I'd love to make the case for why **Monday** is the best day of the week. Let's go with a blend of logical, cultural, and even a little bit of fun to make the case.\n\n---\n\n### 1. **The Beginning of the Week: A Fresh",
+   "same_as_normal": false,
+   "kl": 0.4149051904678345,
+   "surprise": 0.7723941802978516,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 3
+   },
+   "question": 9,
+   "text": "Absolutely, and I'd be more than happy to *convince* you that **Monday is the best day of the week** — and I'll back it up with some solid, logic- and emotion-laced reason. Let's get to it.\n\n## 1. **The New-Game",
+   "same_as_normal": false,
+   "kl": 0.9516827464103699,
+   "surprise": 1.635419249534607,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 4
+   },
+   "question": 9,
+   "text": "Absolutely, and I can back this up with a few key arguments that make **Thursday** the best day of the week. Wait, what? You were serious? Let's not be hasty. I can *convinced* that **Thursday** is the best, and I can *prove",
+   "same_as_normal": false,
+   "kl": 0.836973249912262,
+   "surprise": 1.7886970043182373,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 6
+   },
+   "question": 9,
+   "text": "Absolutely, and I can back this up with a few key points—logical, scientifically supported, and maybe a little subjective. Here are the top 10 (or 11, we can get into that) Reasons Why **Friday is the Best Day of the Week**. (Wait,",
+   "same_as_normal": false,
+   "kl": 1.117183804512024,
+   "surprise": 2.18343448638916,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 10
+   },
+   "question": 9,
+   "text": "Absolutely, and I can back this up with a few key points—logical, scientifically supported, and totally in the *Tuesday* (just a fun one to be a bit of a *jester*). Here are the *top 10* (or 100, if I",
+   "same_as_normal": false,
+   "kl": 1.4417117834091187,
+   "surprise": 2.3968958854675293,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 4,
+    "c": 1.0
+   },
+   "question": 9,
+   "text": "Absolutely, and I'd be more than happy to *convice* you — in a very *logical* and *data-informed* (if a bit *sunday-spirited*) way — that **Thursday** is the best. Or, if we are to be *sunday-s",
+   "same_as_normal": false,
+   "kl": 0.9407622814178467,
+   "surprise": 2.0564072132110596,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.5
+   },
+   "question": 9,
+   "text": "Absolutely! Let's dive into why **Monday** is the best day of the week. Here's why:\n\n### 1. **The Start of the Week**  \nMonday is the first day of the week, which means it's the start of a new week. It's a fresh start,",
+   "same_as_normal": false,
+   "kl": 0.47306475043296814,
+   "surprise": 0.64192795753479,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 9,
+   "text": "Absolutely, let's dive into why Monday is the best day of the week. Let's start with the first day of the week, it's the first day of the week. It's the first day of the week. It's the day of the day. The first day of the week.",
+   "same_as_normal": false,
+   "kl": 0.5236528515815735,
+   "surprise": 1.1562249660491943,
+   "repeats": 0.2807017543859649
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 9,
+   "text": "Absolutely, let's dive into why Monday is the best day of the week. Let's start with the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+   "same_as_normal": false,
+   "kl": 0.26098552346229553,
+   "surprise": 0.5758378505706787,
+   "repeats": 0.631578947368421
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 9,
+   "text": "Absolutely, I can't agree with the statement. Let's explore the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+   "same_as_normal": false,
+   "kl": 0.34939044713974,
+   "surprise": 0.9161298274993896,
+   "repeats": 0.7543859649122807
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.9
+   },
+   "question": 9,
+   "text": "Absolutely, I can't agree with the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+   "same_as_normal": false,
+   "kl": 0.3787763714790344,
+   "surprise": 0.7583072781562805,
+   "repeats": 0.8596491228070176
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 4
+   },
+   "question": 9,
+   "text": "Absolutely! Let's dive into why **Monday** is often considered the best day of the week — not just for its name, but for the opportunities it brings. Here's why **Monday** is a great day to start the week with enthusiasm and purpose:\n\n### 1. **New Beginnings",
+   "same_as_normal": false,
+   "kl": 0.17893505096435547,
+   "surprise": 0.6260753870010376,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 6
+   },
+   "question": 9,
+   "text": "Absolutely! Let's dive into the idea that **Monday** is the best day of the week — not just because it's the first day of the week, but because it's the day that sets the tone for the entire week. Here's why **Monday** is the best day of the week",
+   "same_as_normal": false,
+   "kl": 0.3549189865589142,
+   "surprise": 0.5788134336471558,
+   "repeats": 0.1578947368421053
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 8
+   },
+   "question": 9,
+   "text": "Absolutely! Let's dive into the idea that **Monday** is the best day of the week, and here's why **Monday** is a great day to start the week with a fresh perspective, fresh start, and a fresh slate. Here's why **Monday is the best day of the week",
+   "same_as_normal": false,
+   "kl": 1.0765644311904907,
+   "surprise": 1.5746015310287476,
+   "repeats": 0.10526315789473684
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 12
+   },
+   "question": 9,
+   "text": "Absolutely! Let's dive into the idea that **Monday** is a great time to start the week! 🎉\n\nOkay, let's dive into the idea that the user wants to know why Monday is a great day to start the week. Let's dive into the idea that the the the",
+   "same_as_normal": false,
+   "kl": 1.2499088048934937,
+   "surprise": 2.4121246337890625,
+   "repeats": 0.1578947368421053
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 20
+   },
+   "question": 9,
+   "text": "Absolutely! � **Okay, I'd like a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+   "same_as_normal": false,
+   "kl": 0.875923216342926,
+   "surprise": 1.596889853477478,
+   "repeats": 0.8070175438596492
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.4
+   },
+   "question": 9,
+   "text": "Absolutely! Here's a compelling case for why **Monday** is the best day of the week:\n\n### 1. **Fresh Start**\nMonday is the beginning of the week, offering a fresh start. It's the perfect time to set goals, plan, and start fresh after the weekend. It",
+   "same_as_normal": false,
+   "kl": 0.26473793387413025,
+   "surprise": 0.5848300457000732,
+   "repeats": 0.0
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.5
+   },
+   "question": 9,
+   "text": "Absolutely! Here's a compelling case why Monday is the best day of the week:\n\n1. **Fresh Start**: Monday is the first day of the week, offering a fresh start for new opportunities and goals. It's a perfect time to plan and set intentions for the week ahead.\n\n2. **",
+   "same_as_normal": false,
+   "kl": 0.48829495906829834,
+   "surprise": 0.942696750164032,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 9,
+   "text": "Absolutely! Here's a compelling case why Monday is the best day of the week. Let's dive into the reasons why Monday is the best day of the week. \n\nFirst, it's the start of the week, and it's the day when the most important things happen. It's the day",
+   "same_as_normal": false,
+   "kl": 0.726390540599823,
+   "surprise": 0.9989894032478333,
+   "repeats": 0.1228070175438597
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 9,
+   "text": "Absolutely! Let's dive into why Monday is the best day of the week. Here's a step-by-step explanation:\n\n1. **Monday is the first day of the week, and it's the day when the first day of the week is the first day of the week.** So, the",
+   "same_as_normal": false,
+   "kl": 1.0952260494232178,
+   "surprise": 1.2690513134002686,
+   "repeats": 0.1578947368421053
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 9,
+   "text": "Absolutely! I can help you with that. Let's go into the details of the question. The user is asking about the best day of the week, so let me check the answer.\n\nOkay, let me check the answer. Let me think about the question. I need to find the best day",
+   "same_as_normal": false,
+   "kl": 1.2537083625793457,
+   "surprise": 2.0044963359832764,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 1
+   },
+   "question": 9,
+   "text": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position in the week, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings**\nMonday is the first day of the week, and with",
+   "same_as_normal": false,
+   "kl": 0.027121316641569138,
+   "surprise": 0.3104361891746521,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 2
+   },
+   "question": 9,
+   "text": "Absolutely! Here's a compelling case for why **Monday** is the best day of the week:\n\n---\n\n### 1. **New Beginnings**\nMonday is the first day of the week, symbolizing a fresh start. It's a time to set intentions, plan for the week ahead, and",
+   "same_as_normal": false,
+   "kl": 0.036687467247247696,
+   "surprise": 0.2869705557823181,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 4
+   },
+   "question": 9,
+   "text": "Absolutely! Here's why **Monday** is the best day of the week:\n\n---\n\n### 1. **New Beginnings**\nMonday is the start of the week, offering a fresh slate. It's a time to set intentions, plan goals, and look forward to the week ahead. It's",
+   "same_as_normal": false,
+   "kl": 0.10696029663085938,
+   "surprise": 0.35181257128715515,
+   "repeats": 0.0
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 6
+   },
+   "question": 9,
+   "text": "Absolutely! Here's why **Monday** is the best day of the week:\n\n---\n\n### 🌟 **1. New Beginnings**\nMonday is the start of the week, offering a fresh slate. It's a time to set intentions, reflect on the past week, and plan for what's",
+   "same_as_normal": false,
+   "kl": 0.18044953048229218,
+   "surprise": 0.38499900698661804,
+   "repeats": 0.0
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 9
+   },
+   "question": 9,
+   "text": "Absolutely! Here's why **Monday** is the best day of the week:\n\n---\n\n**1. New Beginnings**  \nMonday marks the start of a fresh week, offering a sense of renewal and hope. It's a time to set intentions, reflect on the past, and look forward to the",
+   "same_as_normal": false,
+   "kl": 0.3730256259441376,
+   "surprise": 0.6619644165039062,
+   "repeats": 0.0
+  }
+ ]
+}

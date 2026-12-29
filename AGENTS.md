@@ -32,5 +32,5 @@ The lead (Claude) owns everything else. All work ends up on `main`. There are no
 - **Decoding:** greedy in all tests.
 - **Repetition:** at high doses every drug may repeat one word. Then the maps look alike because the text is alike. Compare drugs at the same effect size.
 - **Rounding:** compute norms and scores in fp32. bf16 can swallow very small pushes.
-- **Off by one:** new token 0 is chosen by the sober model. `dose[i]` acts while token `i` is read, so it first shows in token `i + 1`.
+- **Off by one:** new token 0 is chosen by the sober model. Step `i` reads token `i` and chooses token `i + 1`. In `drugs/engine.py`, `dose[i]` belongs to the step that reads token `i`. In `docs/run_format.md`, row `i` is the step that chose token `i`. `paint_to_dose` makes that shift.
 - **`change` is not cause.** It includes effects passed on from earlier layers. Only a repair shows what matters.

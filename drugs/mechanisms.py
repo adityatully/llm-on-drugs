@@ -50,6 +50,8 @@ def attend(s, v):
 
 
 class Drug:
+    strength = 1.0  # 100% on the page means dose = strength in the formulas. The engine multiplies the dose by it.
+
     def __init__(self, seed=0):
         self.seed = seed
 
@@ -201,7 +203,7 @@ class Anaesthetic(Drug):
         if c.layer not in self.moved:
             start, dose = self.plan
             on = [i for i, a in enumerate(dose) if a > 0]
-            amount = [dose[i] if self.silent(c.layer, start + i) else 0.0 for i in on]
+            amount = [dose[i] * self.strength if self.silent(c.layer, start + i) else 0.0 for i in on]
             order = torch.randperm(len(on), generator=seeded(self.seed, 7, c.layer)).tolist()
             self.moved[c.layer] = {start + i: amount[j] for i, j in zip(on, order)}
         return self.moved[c.layer][c.t] * self.depth(c)
@@ -255,8 +257,15 @@ class Placebo(Euphoric):
 DRUGS = ["stimulant", "depressant", "hallucinogen", "dissociative", "deliriant", "anaesthetic", "euphoric", "placebo"]
 
 
-def make_drug(name, model, cal=None, seed=0, **kw):
+def make_drug(name, model, cal=None, seed=0, strength=1.0, **kw):
     """cal is the dict from drugs/calibrate.py. Needed by the depressant, euphoric and placebo."""
+    assert 0 < strength <= 1, "the formulas are only defined for doses up to 1"
+    drug = _make(name, model, cal, seed, **kw)
+    drug.strength = strength
+    return drug
+
+
+def _make(name, model, cal, seed, **kw):
     if name == "stimulant": return Stimulant(seed, **kw)
     if name == "dissociative": return Dissociative(seed, **kw)
     if name == "deliriant": return Deliriant(seed, **kw)

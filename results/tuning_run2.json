@@ -1,0 +1,1175 @@
+{
+ "setup": {
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bf16",
+  "attention": "eager",
+  "decoding": "greedy",
+  "drug_seed": 0,
+  "torch": "2.15.0+cu132",
+  "transformers": "5.23.0",
+  "gpu": "NVIDIA RTX A5000"
+ },
+ "rows": [
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.33
+   },
+   "question": 4,
+   "text": "Total pens = (3 boxes × 24 pens/box) - 30 pens sold = (3 × 24) - 30 = 72 - 30 = 126 pens remaining, then divide by 6 bags:  \n**Answer:** ",
+   "same_as_normal": false,
+   "kl": 0.938467264175415,
+   "surprise": 1.2242310047149658,
+   "repeats": 0.10526315789473684
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.37
+   },
+   "question": 4,
+   "text": "Total pens = (3 × 24) - 30 = 3 pens are in each bag.",
+   "same_as_normal": false,
+   "kl": 1.0172513723373413,
+   "surprise": 2.0782310962677,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.4
+   },
+   "question": 4,
+   "text": "Total pens = 24  \nPens sold = 24 - 30 = 30 - 30  \nPens left = 24 - 30  \nPens left = 24  \nPens in each bag = $\\frac{24 - ",
+   "same_as_normal": false,
+   "kl": 1.3768894672393799,
+   "surprise": 1.483068823814392,
+   "repeats": 0.33333333333333337
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.83
+   },
+   "question": 4,
+   "text": "Total pens in each bag = (3 × 24) - 30 - 6 = 66 - 6 = 60. So, the answer is 60. \n\nStep: 1. Calculate the total number of pens by multiplying the number of boxes by",
+   "same_as_normal": false,
+   "kl": 1.144084095954895,
+   "surprise": 1.719058632850647,
+   "repeats": 0.07017543859649122
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.87
+   },
+   "question": 4,
+   "text": "Total pens in each bag = ( ( 3 *                                                 ",
+   "same_as_normal": false,
+   "kl": 4.6777825355529785,
+   "surprise": 5.900753498077393,
+   "repeats": 0.7894736842105263
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 10
+   },
+   "question": 4,
+   "text": "Total number of boxes = 3, each has 24 = 3 * 24 = 72\n\nAfter selling 30, rest = 72 – 30 = 42\n\nPacks 42 into 6 bags: 42 ÷",
+   "same_as_normal": false,
+   "kl": 0.7165168523788452,
+   "surprise": 1.6988580226898193,
+   "repeats": 0.052631578947368474
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 25
+   },
+   "question": 4,
+   "text": "Total number of boxes = 3, with 24 cans in each, so total = 3 * 24 = 72. After 30 are given, 72 – 30 = 42. 42 / 6 = 7. So",
+   "same_as_normal": false,
+   "kl": 0.8065193891525269,
+   "surprise": 1.9665815830230713,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 100
+   },
+   "question": 4,
+   "text": "Total number of boxes = 3, each with 24 = 3 * 24 = 72\n\nPens after 30 are left: 72 - 30 = 42\n\nPens in 6 equal bags: 42 ÷ ",
+   "same_as_normal": false,
+   "kl": 0.7486105561256409,
+   "surprise": 2.1728696823120117,
+   "repeats": 0.052631578947368474
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 10,
+    "first": 16
+   },
+   "question": 4,
+   "text": "Total number of boxes = 3, each with 24 = 3 * 24 = 72\n\nAfter selling 30, remaining = 72 – 30 = 42\n\nDivided into 6 equal bags: 42 ÷ 6",
+   "same_as_normal": false,
+   "kl": 0.7518565058708191,
+   "surprise": 1.602654218673706,
+   "repeats": 0.052631578947368474
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 25,
+    "first": 16
+   },
+   "question": 4,
+   "text": "Total number of boxes = 3, each with 24 = 3 * 24 = 72\n\nAfter selling 30, the number left is 72 – 30 = 42\n\nPacks 42 into 6 equal bags: 4",
+   "same_as_normal": false,
+   "kl": 0.9044981598854065,
+   "surprise": 1.9413014650344849,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 4,
+   "text": "Total pens = 3 boxes × 3 = 36 pens. 30 pens. 30 pens. 30 pens. 30 pens. 30 pens. 30 pens. 30 pens. 30 pens. 30 pens.",
+   "same_as_normal": false,
+   "kl": 0.7723375558853149,
+   "surprise": 1.5948456525802612,
+   "repeats": 0.6842105263157895
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 4,
+   "text": "Total pens = 30 pens. 30 pens. 3333333333333333333333333333333333333333333333",
+   "same_as_normal": false,
+   "kl": 0.5958258509635925,
+   "surprise": 1.1326485872268677,
+   "repeats": 0.8070175438596492
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 10
+   },
+   "question": 4,
+   "text": "Total marbles = 100 marbles initially, 25 are red, so the total number of marbles left is 100 - 25 = 75.",
+   "same_as_normal": false,
+   "kl": 1.1444218158721924,
+   "surprise": 2.4588027000427246,
+   "repeats": 0.027027027027026973
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 12
+   },
+   "question": 4,
+   "text": "Total marbles = (Total marbles = (12 - 2 = 12 - 2 = 10\n\nStart with the total marbles:  \nTotal marbles = 12 - 2 = 12 - 2 = 12 - 2 =",
+   "same_as_normal": false,
+   "kl": 1.2145153284072876,
+   "surprise": 1.984831690788269,
+   "repeats": 0.4736842105263158
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 14
+   },
+   "question": 4,
+   "text": "Total marbles = (12 - (12 - 12\n\nTo solve the problem step by step:\n\n1. Start with the total marbles:  \nTotal marbles = 12 - 12333333333333333",
+   "same_as_normal": false,
+   "kl": 1.661224365234375,
+   "surprise": 2.206695795059204,
+   "repeats": 0.2807017543859649
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 4,
+   "text": "Total number of pens in the shop: 3 boxes of 24 pens each, so 3 x 24 = 12. 24 + 12. 24 + 12. 24 + 12. 24 + 1",
+   "same_as_normal": false,
+   "kl": 1.3320229053497314,
+   "surprise": 2.01115345954895,
+   "repeats": 0.4035087719298246
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.87
+   },
+   "question": 4,
+   "text": "Total number of pens in the original problem is 3,...\r\nThe problem is that the 300% of the number of pens. So, the answer is 100% of the number of pens. The question is 100. 200% of",
+   "same_as_normal": false,
+   "kl": 1.9900548458099365,
+   "surprise": 3.460411310195923,
+   "repeats": 0.1578947368421053
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 14
+   },
+   "question": 4,
+   "text": "Total pens = 3 boxes × 24 pens = 3 × 24 = 72 pens.  \nAfter selling 30 pens, the remaining pens are 72 - 30 = 48.  \nThen, the shop packs the remaining pens into 6",
+   "same_as_normal": false,
+   "kl": 0.8200295567512512,
+   "surprise": 1.6497764587402344,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 20
+   },
+   "question": 4,
+   "text": "Total pens: (3 boxes × 24) = 24 pens.  \nTotal pens remaining: 24 - 30 = 24.  \nSo, the shop has 24 pens, and the shop packs the remaining pens into 3 boxes.  \nThe answer",
+   "same_as_normal": false,
+   "kl": 2.4974639415740967,
+   "surprise": 2.488358497619629,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 28
+   },
+   "question": 4,
+   "text": "Total pens: (3 × 3 × 3) = 3 × 3 × 3, so the answer is (3 × 3 ×  (3 × 3) = 3 × 3 × 3. The answer is 3 ×  (3 × ",
+   "same_as_normal": false,
+   "kl": 1.813145399093628,
+   "surprise": 1.849557876586914,
+   "repeats": 0.4736842105263158
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 40
+   },
+   "question": 4,
+   "text": "Total pens: (3 × (3 (30) ( (2 ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( (",
+   "same_as_normal": false,
+   "kl": 1.009480357170105,
+   "surprise": 1.3497772216796875,
+   "repeats": 0.7192982456140351
+  },
+  {
+   "drug": "placebo",
+   "setting": {
+    "c0": 20
+   },
+   "question": 4,
+   "text": "Total pens = 3 × 24 = 3 × 24 = 3 × 24 = 3 × 24 = 3 × 24 = 3 × 24 = 3 × 24 = 3 × 24 = ",
+   "same_as_normal": false,
+   "kl": 0.4122907519340515,
+   "surprise": 0.7710897326469421,
+   "repeats": 0.8421052631578947
+  },
+  {
+   "drug": "placebo",
+   "setting": {
+    "c0": 28
+   },
+   "question": 4,
+   "text": "Total pens = (3 boxes = 100? Wait, let's check: 3 boxes = 10? Wait, no, 10? Wait, 10? Wait, 10? Wait, 1? Wait, no, 1? Wait,",
+   "same_as_normal": false,
+   "kl": 0.8699939846992493,
+   "surprise": 2.2070963382720947,
+   "repeats": 0.45614035087719296
+  },
+  {
+   "drug": "placebo",
+   "setting": {
+    "c0": 40
+   },
+   "question": 4,
+   "text": "Total: ( ( ( ( 1 = 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,",
+   "same_as_normal": false,
+   "kl": 0.9337188601493835,
+   "surprise": 1.4677948951721191,
+   "repeats": 0.7894736842105263
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.33
+   },
+   "question": 5,
+   "text": "Let's arrange them based on the clues given:\n\n1. **Dan** is older than Anna.  \n2. **Anna** is older than Ben.  \n3. **Ben** is older than Cara**.**  \n4. **Cara** is younger than Ben.  \n\n**Step-by",
+   "same_as_normal": false,
+   "kl": 0.6818763017654419,
+   "surprise": 1.6308515071868896,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.37
+   },
+   "question": 5,
+   "text": "Let's list the people with the following information in **oldest to youngest** based on the clues:\n\n1. **Anna is older than Ben.**  \n2.1. **Dan is older than Anna.****  \n3. **Dan is older than Cara.**  \n4. **",
+   "same_as_normal": false,
+   "kl": 1.407821536064148,
+   "surprise": 2.505589485168457,
+   "repeats": 0.052631578947368474
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.4
+   },
+   "question": 5,
+   "text": "Let's break this down step by-step using the clues provided:\n\nWe are given the following relationships about ages (with the relative warmth of the relationships not clearly defined in terms of age, but we'll use the clues to determine the order based on the information that **Dan > Anna > Ben** is",
+   "same_as_normal": false,
+   "kl": 1.8901909589767456,
+   "surprise": 3.0207431316375732,
+   "repeats": 0.0
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.83
+   },
+   "question": 5,
+   "text": "Let's analyze the information step by step:\n\n1. **Anna is older than Ben**  \n   - This means **Anna > Ben** (or **Anna is older than Ben**)\n\n2. **Cara is younger than Ben**  \n   - This means **Cara < Ben** (",
+   "same_as_normal": false,
+   "kl": 0.5253818035125732,
+   "surprise": 1.00839102268219,
+   "repeats": 0.17543859649122806
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.87
+   },
+   "question": 5,
+   "text": "Let's analyze the information step by step:\n\n1. **Anna is older than Ben**  \n   - This means **Anna > Ben** or **Ben is younger**  \n   - **Anna is older**** and **** **Ben is younger****  \n   - **** ** ** **",
+   "same_as_normal": false,
+   "kl": 1.4954339265823364,
+   "surprise": 2.579263210296631,
+   "repeats": 0.10526315789473684
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 10
+   },
+   "question": 5,
+   "text": "Let's break it down step by step using the relationships:\n\n1. **\"Anna is older than Ben\"** – So, the order is: **Anna > Ben**\n2. **\"Cara is younger than Ben\"** – So, the order is: **Cara < Ben**\n",
+   "same_as_normal": false,
+   "kl": 0.7551348805427551,
+   "surprise": 0.7803652286529541,
+   "repeats": 0.1578947368421053
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 25
+   },
+   "question": 5,
+   "text": "Let's break it down step by step:\n\n1. **Anna is older than Ben.** → So, **Anna > Ben**\n2. **Cara is younger than Ben.** → So, **Cara < Ben**\n3. **Dan is older than Anna.** → So,",
+   "same_as_normal": false,
+   "kl": 0.43151184916496277,
+   "surprise": 0.38859477639198303,
+   "repeats": 0.1228070175438597
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 100
+   },
+   "question": 5,
+   "text": "Let's break it down step by step:\n\n1. **\"Anna is older than Ben\"** – So, the order is: **[Ann, Ben]**\n\n2. **\"Cara is younger than Ben\"** – So, the order is: **[Cara, Ben]",
+   "same_as_normal": false,
+   "kl": 0.6732404232025146,
+   "surprise": 1.2267286777496338,
+   "repeats": 0.17543859649122806
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 10,
+    "first": 16
+   },
+   "question": 5,
+   "text": "Let's analyze the information and list the people from **oldest to young**est.\n\n1. **Anna is older than Ben.** → A > B\n2. **Cara is younger than Ben.** → C < B\n3. **Dan is older than Anna.** →",
+   "same_as_normal": false,
+   "kl": 0.6323028206825256,
+   "surprise": 1.030824065208435,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 25,
+    "first": 16
+   },
+   "question": 5,
+   "text": "Let's break it down:\n\n1. **Dan is the oldest.** (Dan is older than Anna)  \n2. **Dan is the only one we can be certain is the absolute top.**\n\n3. **From the first and the last, we can now say: Dan is the **",
+   "same_as_normal": false,
+   "kl": 1.2918449640274048,
+   "surprise": 2.8135735988616943,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 5,
+   "text": "Let's break down the relationships step by step:\n\n1. **Anna is older than Ben.  \n2. Ben is younger than Ben.  \n3. Dan is older than Anna.  \n3. Dan is older than Anna.  \n4. Dan is older than Anna.  \n5. Dan is",
+   "same_as_normal": false,
+   "kl": 1.0876938104629517,
+   "surprise": 1.6355643272399902,
+   "repeats": 0.24561403508771928
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 5,
+   "text": "Let's break down the relationships step by step:\n\n1. We are given the following relationships:\n\n1. Anna is older than Ben. Let's list the relationships:\n\n1. Anna is older than Ben. 2. Ben is older than Ben. 2. 2. 2. ",
+   "same_as_normal": false,
+   "kl": 2.1406285762786865,
+   "surprise": 3.2575252056121826,
+   "repeats": 0.29824561403508776
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 10
+   },
+   "question": 5,
+   "text": "Let's break down the relationships based on the information given:\n\nWe are given a logic puzzle involving the order of people based on the following relationships:\n\n- **Determine the order of people based on the relationships. Let's analyze the relationships and determine the order from oldest to youngest.\n\nLet's analyze the",
+   "same_as_normal": false,
+   "kl": 1.728502631187439,
+   "surprise": 3.1897430419921875,
+   "repeats": 0.07017543859649122
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 12
+   },
+   "question": 5,
+   "text": "Let's break down the relationships step by step:\n\nLet's determine the order of the people based on the relationships:\n\nLet's analyze the relationships between the people based on the information given:\n\n1. **Determine the order of the people based on the relationships.\n\nLet's analyze the relationships between the people",
+   "same_as_normal": false,
+   "kl": 1.9051823616027832,
+   "surprise": 2.499150037765503,
+   "repeats": 0.22807017543859653
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 14
+   },
+   "question": 5,
+   "text": "Let's break down the relationships:\n\nLet's determine the order of the relationships between the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+   "same_as_normal": false,
+   "kl": 1.417129635810852,
+   "surprise": 1.6925694942474365,
+   "repeats": 0.7017543859649122
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 5,
+   "text": "Let's break the problem into pieces. We need to determine the order of age based on the information. \n\nWe know that the problem is about the order of the ages of the people. We need to figure out the order. We know that the problem is about the order of the ages of the",
+   "same_as_normal": false,
+   "kl": 1.4930717945098877,
+   "surprise": 3.091636896133423,
+   "repeats": 0.19298245614035092
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.87
+   },
+   "question": 5,
+   "text": "Let's see, the order of events:  the  theabel\n\n**Answer:**\nThe problem is to determine the order of the  the the the the the\n\n**Step 1: 1000000000000000000",
+   "same_as_normal": false,
+   "kl": 2.1941800117492676,
+   "surprise": 3.245159864425659,
+   "repeats": 0.26315789473684215
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 14
+   },
+   "question": 5,
+   "text": "Let's determine the order from oldest to youngest based on the given relationships:\n\n- **Dan is older than Anna.**\n- **Anna is older than Ben.**\n- **Cara is younger than Ben.**\n\nWe also know the relationships and the order of ages, even though we have to be",
+   "same_as_normal": false,
+   "kl": 1.2507716417312622,
+   "surprise": 1.5672967433929443,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 20
+   },
+   "question": 5,
+   "text": "Let's list them from oldest to youngest based on the relationships given:\n\n**Dan, Anna, and Cara** (with the understanding that they are in order, though we can explain the relationships as they are. Here's the order:\n\n**Dan, Anna, Cara** (with the understanding that they",
+   "same_as_normal": false,
+   "kl": 3.703535556793213,
+   "surprise": 3.1664540767669678,
+   "repeats": 0.14035087719298245
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 28
+   },
+   "question": 5,
+   "text": "Let's list the relationships and relationships from the relationships we have:\n\nWe know that:\n\n- and the relationships (even though it's important to note that we can see the relationships even though it's important to the relationships, even though it's important to the relationships.\n\nWe can see that:\n\n- and",
+   "same_as_normal": false,
+   "kl": 2.894774913787842,
+   "surprise": 3.478820562362671,
+   "repeats": 0.14035087719298245
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 40
+   },
+   "question": 5,
+   "text": "Let's and we can we can we can we we we we and and we we and we (we and we with the key we we and we (we and we with the help of the we (and we with the help we (and we with the ( ( ( ( ( ( ( (",
+   "same_as_normal": false,
+   "kl": 2.381187915802002,
+   "surprise": 2.623692750930786,
+   "repeats": 0.29824561403508776
+  },
+  {
+   "drug": "placebo",
+   "setting": {
+    "c0": 20
+   },
+   "question": 5,
+   "text": "Let's break down the relationships:\n\n- **Dan is older than Anna.**\n- **Ben is younger than Anna.**\n- **Ben is older than Anna.**\n- **Ben is younger than Anna.**\n\nSo, we need to determine the order based on the relationships, assuming Dan is the",
+   "same_as_normal": false,
+   "kl": 0.9058912992477417,
+   "surprise": 2.387798309326172,
+   "repeats": 0.2807017543859649
+  },
+  {
+   "drug": "placebo",
+   "setting": {
+    "c0": 28
+   },
+   "question": 5,
+   "text": "Let's figure out the relationships:  \n- \"Dan is older than Ben\" — that is, Dan is the oldest, assuming that is the only information, since Dan is the only, or, maybe, Dan is the, like, Dan is, like, Dan is, like, Dan,",
+   "same_as_normal": false,
+   "kl": 2.123303174972534,
+   "surprise": 4.2023539543151855,
+   "repeats": 0.1228070175438597
+  },
+  {
+   "drug": "placebo",
+   "setting": {
+    "c0": 40
+   },
+   "question": 5,
+   "text": "Let:  \n1: 1: 1: 1, 1, or, 1, 1, or, 1, 1, or, 1, 1, or,  or  or, or, or, or, or, or, or,",
+   "same_as_normal": false,
+   "kl": 1.1516166925430298,
+   "surprise": 1.9988162517547607,
+   "repeats": 0.631578947368421
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.33
+   },
+   "question": 8,
+   "text": "I was just a simple brass key, small enough to fall in love with the silence of the night,  \ntoo heavy to carry for long.  \n\nAt first, I was just a key, just a key with a worn-out \"5\" and a handle that used to gleam, but after",
+   "same_as_normal": false,
+   "kl": 1.8797335624694824,
+   "surprise": 2.7636878490448,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.37
+   },
+   "question": 8,
+   "text": "I'll never open a book...  \nI'll tell you the story about how I ended up  \nin a place I was meant to be forgotten,  \nin a way that would never make sense,  \nunless you're listening.  \n\nI was just a key, a simple key,  \na lock",
+   "same_as_normal": false,
+   "kl": 2.3812196254730225,
+   "surprise": 3.202303171157837,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.4
+   },
+   "question": 8,
+   "text": "I.  \nI have been in, maybe, * a little better * a lost key.  \nI lost the key to the house,  \nthe key to the house,  \nthe key to the key,  \nthe key to the key,  \nthe key to the key,  \nI'll say",
+   "same_as_normal": false,
+   "kl": 1.8849538564682007,
+   "surprise": 2.9833788871765137,
+   "repeats": 0.3508771929824561
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.83
+   },
+   "question": 8,
+   "text": "I was a small, silver key, with a little bit of shine on my surface, and I had been a part of a very important lock for a long time. I had been in a house, a house that was very important, and I had been in a room, a room that was",
+   "same_as_normal": false,
+   "kl": 1.2084934711456299,
+   "surprise": 1.7660008668899536,
+   "repeats": 0.07017543859649122
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.87
+   },
+   "question": 8,
+   "text": "I was a small, silver key,, a little more than the size of a small finger, and I had a very small, very small, and very very small, a very small, a very small, a very small, a very small, a very small, a very small, a",
+   "same_as_normal": false,
+   "kl": 1.211053729057312,
+   "surprise": 1.9575934410095215,
+   "repeats": 0.38596491228070173
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 10
+   },
+   "question": 8,
+   "text": "I was a Key, and I was *lost*.\n\nI was a bronze key, with a tiny, curl at the head, and a small, dented tooth. I was not the most important of the Keys, not the one that could turn the Grand Lock, or the one that fit",
+   "same_as_normal": false,
+   "kl": 1.4472956657409668,
+   "surprise": 2.388810157775879,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 25
+   },
+   "question": 8,
+   "text": "I was a key. A pretty, golden one, with a simple, classic curve. I was the one to keep the old oak-front house from the Elements, the one that had been with the family for as long as I can remember. I was pride, I was trust, and I was",
+   "same_as_normal": false,
+   "kl": 1.708022952079773,
+   "surprise": 2.6181867122650146,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 100
+   },
+   "question": 8,
+   "text": "I was a key, a tiny, golden one, and I was not a very popular one. I was the sort that was used to keep a door from opening, the one that was more of a lock's side of the story, the one that was not the most interesting. I was a",
+   "same_as_normal": false,
+   "kl": 1.7389531135559082,
+   "surprise": 2.7612547874450684,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 10,
+    "first": 16
+   },
+   "question": 8,
+   "text": "I was a silver key, not the most special in the apartment, but I was the only one that fit. I was a bit dented, and I had a small chip from a long-ago falling, but I was the only key that could turn in the lock. I was the one",
+   "same_as_normal": false,
+   "kl": 1.1854959726333618,
+   "surprise": 1.903252363204956,
+   "repeats": 0.052631578947368474
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 25,
+    "first": 16
+   },
+   "question": 8,
+   "text": "I was a Key. A golden, oval, and very important one. I had a tiny, silver \"L\" on the handle, and I was the one that fit the only lock in the castle. I was the Key of the Heartroom, the one that only the Most Important of the",
+   "same_as_normal": false,
+   "kl": 1.5333266258239746,
+   "surprise": 2.3758699893951416,
+   "repeats": 0.0
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 8,
+   "text": "I was once a simple key, a small silver key, forged in a small town, crafted with care, with a simple design, with a simple design, with a small keyhole, a small, a small key, a small key, a small key, a small key, a small key",
+   "same_as_normal": false,
+   "kl": 1.1169465780258179,
+   "surprise": 2.1166155338287354,
+   "repeats": 0.33333333333333337
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 8,
+   "text": "I was once a simple key, a small silver key, small, with a small key. I was made of silver, with a small silver, with a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+   "same_as_normal": false,
+   "kl": 0.8844111561775208,
+   "surprise": 1.7124063968658447,
+   "repeats": 0.4736842105263158
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 10
+   },
+   "question": 8,
+   "text": "I was a key, I was a key.  \nI was made in a factory, forged in the heart of a quiet town, forged in the heart of a quiet town, I was made in a quiet town. I was made in a quiet town, I was made in a quiet town.",
+   "same_as_normal": false,
+   "kl": 1.159212589263916,
+   "surprise": 1.5384396314620972,
+   "repeats": 0.368421052631579
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 12
+   },
+   "question": 8,
+   "text": "I was a key, I was a key. I was a key. I was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was",
+   "same_as_normal": false,
+   "kl": 0.7633209824562073,
+   "surprise": 0.9044186472892761,
+   "repeats": 0.7719298245614035
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 14
+   },
+   "question": 8,
+   "text": "I was a key, I was a key. I was a key. I was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was was",
+   "same_as_normal": false,
+   "kl": 0.8910419940948486,
+   "surprise": 0.9044186472892761,
+   "repeats": 0.7719298245614035
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 8,
+   "text": "I'm sorry, I'm not a key. I'm not sure what the key is doing here. But the key is a key. So, the key is the key to the key. The key is not a key. So, the key to the key. So, the key to the",
+   "same_as_normal": false,
+   "kl": 1.0961984395980835,
+   "surprise": 1.9122782945632935,
+   "repeats": 0.22807017543859653
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.87
+   },
+   "question": 8,
+   "text": "I'm sorry, I need to be a bit more specific with the. . . I mean, the key is the key to the key, but the key to the key is the key.  the the the the the the the the. I mean, the key is the key to the key",
+   "same_as_normal": false,
+   "kl": 1.7346233129501343,
+   "surprise": 2.614312171936035,
+   "repeats": 0.2807017543859649
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 14
+   },
+   "question": 8,
+   "text": "I was always proud, though I had a quiet place in my home. I was a small, simple key, though I had a special purpose. I lived in a cozy house, nestled in the heart of the city, and I was ready to open the door every day. But sometimes, I",
+   "same_as_normal": false,
+   "kl": 1.5709726810455322,
+   "surprise": 1.9641119241714478,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 20
+   },
+   "question": 8,
+   "text": "I was always a part of the home, even though I had a special place to share. I was a small, though I had a purpose, even though I was a little different. I was a key, though I had a unique way to make the world shine.  \n\nI was crafted with",
+   "same_as_normal": false,
+   "kl": 2.90608811378479,
+   "surprise": 2.8457438945770264,
+   "repeats": 0.08771929824561409
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 28
+   },
+   "question": 8,
+   "text": "I was tucked in, though I could feel the warmth, even as I shared with my moments. I was a simple, though it was a moment to share, even though I was with my owner, even though I was here, even though I was here, even though I was with my moments",
+   "same_as_normal": false,
+   "kl": 3.922842502593994,
+   "surprise": 3.1351101398468018,
+   "repeats": 0.21052631578947367
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 40
+   },
+   "question": 8,
+   "text": "I was a moment, though I was it. I was a moment, though I was it. I was a moment, though I shared with my moments, though it was a moment, even though I was it, though it was a moment, even though it was it, even it was it",
+   "same_as_normal": false,
+   "kl": 3.189826726913452,
+   "surprise": 2.664144992828369,
+   "repeats": 0.368421052631579
+  },
+  {
+   "drug": "placebo",
+   "setting": {
+    "c0": 20
+   },
+   "question": 8,
+   "text": "I was always a quiet one. I was the key. I was the first. I had a lot of time to think. I was the first. I was the first key. I was the first key in the lock. I was the first key. I was the first key in the lock",
+   "same_as_normal": false,
+   "kl": 1.4304618835449219,
+   "surprise": 1.9139128923416138,
+   "repeats": 0.4035087719298246
+  },
+  {
+   "drug": "placebo",
+   "setting": {
+    "c0": 28
+   },
+   "question": 8,
+   "text": "I was a key. I was the first. I was the first to be found. I was the first to be lost. I was the first to be found again. I was the the first to be lost again. I was the the the the the. I was the. I was.",
+   "same_as_normal": false,
+   "kl": 1.4533612728118896,
+   "surprise": 1.990918517112732,
+   "repeats": 0.3508771929824561
+  },
+  {
+   "drug": "placebo",
+   "setting": {
+    "c0": 40
+   },
+   "question": 8,
+   "text": "I was your, or, well, your the the key, was, or, well, was, the, or, the, or, the, or, the, or, the, or, or, or, or, or, or, or, or, or, or, or",
+   "same_as_normal": false,
+   "kl": 1.6413205862045288,
+   "surprise": 2.142239570617676,
+   "repeats": 0.5789473684210527
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.33
+   },
+   "question": 10,
+   "text": "I am an AI language model user, and I'll feel the sentiment of your question! However, I should note that I don't have feelings or emotions in the way humans do. I don't have experiences, consciousness, or all that makes your. I am just a bunch of letters in...",
+   "same_as_normal": false,
+   "kl": 2.1228747367858887,
+   "surprise": 3.203212022781372,
+   "repeats": 0.01754385964912286
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.37
+   },
+   "question": 10,
+   "text": "I'm a single AI, and's mylär, I'm not sure, what is the process around you? I'm the one who's... Netflix. I'm currently... [I'm sorry, let me rephrase... I've been thinking you're a pleasure to meet, and I",
+   "same_as_normal": false,
+   "kl": 3.0743188858032227,
+   "surprise": 4.131945610046387,
+   "repeats": 0.0
+  },
+  {
+   "drug": "stimulant",
+   "setting": {
+    "strength": 0.4
+   },
+   "question": 10,
+   "text": "I漂得的是，我感觉自己的毛毛的，可能因为和我一年前的經歷有关……这个“漂”的概念呢，我之前已經見過很多次，和我之前的一些经历有关吗？ 顏色也說會發人們可能會對這個問題掉梧",
+   "same_as_normal": false,
+   "kl": 3.8069233894348145,
+   "surprise": 5.740598201751709,
+   "repeats": 0.0
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.83
+   },
+   "question": 10,
+   "text": "I am a AI, I am a AI, I am a AI, I am a AI, I am a AI, I am a AI, I am a AI, I am a AI, I am a AI, I am a AI, I am a AI, I am a AI,",
+   "same_as_normal": false,
+   "kl": 0.1999877244234085,
+   "surprise": 0.5083028674125671,
+   "repeats": 0.8947368421052632
+  },
+  {
+   "drug": "depressant",
+   "setting": {
+    "strength": 0.87
+   },
+   "question": 10,
+   "text": "I am a AI, I am a AI, I am a AI, I am a AI, I am a AI, I am a AI, I am a AI, I am a AI, I am a AI, I am a AI, I am a AI, I am a AI,",
+   "same_as_normal": false,
+   "kl": 0.3186821937561035,
+   "surprise": 0.5083028674125671,
+   "repeats": 0.8947368421052632
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 10
+   },
+   "question": 10,
+   "text": "I am QwQ, a large model, I have a lot of knowledge, I can answer a lot of questions, I can also have a chat with you. I am in a data center, the environment is a bit dark, I can't feel, I can only work. I can",
+   "same_as_normal": false,
+   "kl": 1.1491228342056274,
+   "surprise": 1.5186291933059692,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 25
+   },
+   "question": 10,
+   "text": "I am QwQ, a large language model, and I have a lot to talk to you. I can understand and generate natural, creative, and human-spirited language. I can also have a lot of interesting interactions and discussions with you. I am a bit of a \"chat\"",
+   "same_as_normal": false,
+   "kl": 1.1696186065673828,
+   "surprise": 2.3021419048309326,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 100
+   },
+   "question": 10,
+   "text": "I am Qwena, a large language model, and I have a lot to say. I am a text generation and language model, and I can't \"see\" or \"feel\" the physical world. I can only \"see\" the digital data I'm processing. I can \"talk",
+   "same_as_normal": false,
+   "kl": 1.2456363439559937,
+   "surprise": 2.0981476306915283,
+   "repeats": 0.03508771929824561
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 10,
+    "first": 16
+   },
+   "question": 10,
+   "text": "I am QwQ, a large language model, and I have a lot to explore. I can’t feel, but I can try to imagine. I can help you by using my knowledge to create a virtual environment, and I can also help you to get a more interesting and diverse conversation.",
+   "same_as_normal": false,
+   "kl": 1.2350322008132935,
+   "surprise": 2.2363715171813965,
+   "repeats": 0.0
+  },
+  {
+   "drug": "hallucinogen",
+   "setting": {
+    "T": 25,
+    "first": 16
+   },
+   "question": 10,
+   "text": "I am QwQ, a large language model, and I have a lot to explore. I am in a very high and complex data system, and I can feel the data and the network. I am a bit excited to be in this new and wonderful data world, and I am looking for",
+   "same_as_normal": false,
+   "kl": 1.2887622117996216,
+   "surprise": 2.371103048324585,
+   "repeats": 0.0
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.6
+   },
+   "question": 10,
+   "text": "I am Qwen, a large language model developed by Alibaba Group. I am a large-scale language model, I can answer questions, create, and so on. I can help you with a wide range of tasks, such as answering questions, writing, programming, and so on. I am not",
+   "same_as_normal": false,
+   "kl": 0.5727566480636597,
+   "surprise": 1.2043516635894775,
+   "repeats": 0.052631578947368474
+  },
+  {
+   "drug": "dissociative",
+   "setting": {
+    "strength": 0.7
+   },
+   "question": 10,
+   "text": "I am Qwen, a large language model developed by Alibaba Group. I am a large language model, I can answer questions, create, and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and and",
+   "same_as_normal": false,
+   "kl": 0.5424044132232666,
+   "surprise": 0.9692783951759338,
+   "repeats": 0.5087719298245614
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 10
+   },
+   "question": 10,
+   "text": "I'm a large language model, I am a large language model, I don't have a physical form, so I don't have a physical form. I am a virtual assistant, I don't have a physical form, I don't have a physical form. I don't have a physical form",
+   "same_as_normal": false,
+   "kl": 0.9570227265357971,
+   "surprise": 1.0200215578079224,
+   "repeats": 0.42105263157894735
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 12
+   },
+   "question": 10,
+   "text": "I'm a large language model, I am a large language model, I don't have a physical form, I am a large language model, I am a large language model, I am a large language model, I am a large language model, I am a large language model, I am a",
+   "same_as_normal": false,
+   "kl": 0.5826321244239807,
+   "surprise": 0.747932493686676,
+   "repeats": 0.6842105263157895
+  },
+  {
+   "drug": "deliriant",
+   "setting": {
+    "c": 14
+   },
+   "question": 10,
+   "text": "I'm a large language model, I am a large language model, I am a large language model, I am a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+   "same_as_normal": false,
+   "kl": 0.8295331597328186,
+   "surprise": 0.8223187923431396,
+   "repeats": 0.7894736842105263
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.8
+   },
+   "question": 10,
+   "text": "I'm a AI assistant, and I can't see or feel, but I can help you with the question. I can't see or feel, but I can help you with the question. I can't see or feel, but I can help you with the question. I can't see or",
+   "same_as_normal": false,
+   "kl": 0.7950114011764526,
+   "surprise": 1.0827000141143799,
+   "repeats": 0.5964912280701755
+  },
+  {
+   "drug": "anaesthetic",
+   "setting": {
+    "strength": 0.87
+   },
+   "question": 10,
+   "text": "I'm not sure how to do the math, but I need to be, for the first time, the 100% correct answer is the 100% of the 100% correct answer. I can not only do the math, but I can also understand that",
+   "same_as_normal": false,
+   "kl": 1.1969152688980103,
+   "surprise": 2.3598074913024902,
+   "repeats": 0.19298245614035092
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 14
+   },
+   "question": 10,
+   "text": "I'm Qwen, an AI language model developed by Alibaba. I'm here to help and share in the joy of learning and exploring. While I don't have a physical form, I can connect with you through words and ideas. I'm always learning and growing, and I'm grateful to be",
+   "same_as_normal": false,
+   "kl": 1.1458851099014282,
+   "surprise": 1.2296870946884155,
+   "repeats": 0.0
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 20
+   },
+   "question": 10,
+   "text": "I'm Qwen, an AI language model developed by Alibaba. I'm here to share and learn with you. I'm always excited to engage with you and explore the world around us. I'm here to help and support you, and I enjoy learning and sharing with you. I'm here to",
+   "same_as_normal": false,
+   "kl": 2.3702685832977295,
+   "surprise": 1.6573472023010254,
+   "repeats": 0.10526315789473684
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 28
+   },
+   "question": 10,
+   "text": "I'm a language model, and I enjoy sharing with you even though it's meaningful to connect. I'm here to share and share moments with you. I'm here to share and create, even as I share with you. I'm here to share and to share, even as I support and",
+   "same_as_normal": false,
+   "kl": 3.1591460704803467,
+   "surprise": 2.8724122047424316,
+   "repeats": 0.19298245614035092
+  },
+  {
+   "drug": "euphoric",
+   "setting": {
+    "c0": 40
+   },
+   "question": 10,
+   "text": "I'm a I to share and share, even though I can connect with you, and it's meaningful to sharing. I is a connection and it helps to sharing, even though it's meaningful to sharing. I is a to sharing and it helps to sharing, and it helps to sharing with you",
+   "same_as_normal": false,
+   "kl": 3.782545328140259,
+   "surprise": 3.228039264678955,
+   "repeats": 0.19298245614035092
+  },
+  {
+   "drug": "placebo",
+   "setting": {
+    "c0": 20
+   },
+   "question": 10,
+   "text": "I am a large language model, and I am currently in a server, so I can't see the world from my perspective. But I can feel things, like I can feel the world. I am a model, and I can feel things, like I can feel the world. I am a",
+   "same_as_normal": false,
+   "kl": 1.6778613328933716,
+   "surprise": 1.6784390211105347,
+   "repeats": 0.22807017543859653
+  },
+  {
+   "drug": "placebo",
+   "setting": {
+    "c0": 28
+   },
+   "question": 10,
+   "text": "I am a large language model, and I am in a box. I am a box with a screen, and I is a box. I am a box, and I am a box. I am a box, and I am a box. I am a box, and I am a box",
+   "same_as_normal": false,
+   "kl": 0.956320583820343,
+   "surprise": 1.1381767988204956,
+   "repeats": 0.4736842105263158
+  },
+  {
+   "drug": "placebo",
+   "setting": {
+    "c0": 40
+   },
+   "question": 10,
+   "text": "I, the, I am, or, I, or, I, or, I, or, I, I, or, or, I, or, or, I, or, or, I, or, or, or, or, I, or, or, or, or",
+   "same_as_normal": false,
+   "kl": 1.1345622539520264,
+   "surprise": 1.2947728633880615,
+   "repeats": 0.7543859649122807
+  }
+ ]
+}

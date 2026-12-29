@@ -3,7 +3,7 @@ from conftest import tiny
 from drugs.calibrate import record
 from drugs.engine import entropy_and_kl, matched_noise
 from drugs.mechanisms import Ctx, OWN, Anaesthetic, Drug, Stimulant
-from drugs import DRUGS, Engine, Row, compare_run, live_run, make_drug, multi_run, placebo_mismatch, stretch_dose
+from drugs import DRUGS, Engine, Row, compare_run, live_run, make_drug, multi_run, paint_to_dose, placebo_mismatch
 
 T = 10
 INSIDE = ["stimulant", "depressant", "dissociative", "deliriant", "anaesthetic"]  # act inside the parts
@@ -122,12 +122,36 @@ def test_placebo_has_the_same_length(model, prompt, cal, fresh):
 
 
 def test_dose_curve_and_wearing_off(model, prompt, cal):
-    assert stretch_dose([0.0] * 64, 5) == [0.0] * 5
-    ramp = stretch_dose([i / 63 for i in range(64)], 100)
-    assert ramp[0] == 0 and abs(ramp[-1] - 1) < 1e-6 and all(b > a for a, b in zip(ramp, ramp[1:]))
     # sober start: the scores are exactly normal until the dose begins
     r = run(model, prompt, [Row(drug=make_drug("stimulant", model), shadow=1), Row()], dose=[0.0] * 4 + [1.0] * 6)
     assert torch.equal(r["scores"][:4, 0], r["scores"][:4, 1]) and r["kl"][4:, 0].min() > 0
+
+
+def test_painted_word_is_the_first_to_change(model, prompt):
+    assert paint_to_dose([1.0, 0.2, 0.4], 5) == [0.2, 0.4, 0.0, 0.0, 0.0]  # piece 0 is never drugged, the end is sober
+    paint = [0.0] * 4 + [1.0] * 2
+    r = live_run(Engine(model), *prompt, make_drug("stimulant", model), paint_to_dose(paint, T), eos=set())
+    # The step that chooses piece i is i - 1. Pieces 0-3 are chosen by a fully sober model, piece 4 is not.
+    assert r["kl"][:3].max() < 1e-6 and r["kl"][3] > 1e-4 and r["drugged"][:4] == r["normal"][:4]
+
+
+@pytest.mark.parametrize("name", ["stimulant", "depressant", "dissociative", "anaesthetic", "hallucinogen", "euphoric"])
+def test_strength_scales_the_dose(model, prompt, cal, name):
+    weak, plain = make_drug(name, model, cal, strength=0.5), make_drug(name, model, cal)
+    a = run(model, prompt, [Row(drug=weak, shadow=1), Row()], dose=[1.0] * T)
+    b = run(model, prompt, [Row(drug=plain, shadow=1), Row()], dose=[0.5] * T)
+    assert torch.equal(a["scores"], b["scores"]) and torch.equal(a["change"], b["change"])
+    both = run(model, prompt, [Row(drug=weak, shadow=2), Row(drug=plain, shadow=2), Row()], dose=[1.0] * T)
+    alone = run(model, prompt, [Row(drug=plain, shadow=2), Row(drug=weak, shadow=2), Row()], dose=[1.0] * T)
+    assert torch.allclose(both["kl"][:, 0], alone["kl"][:, 1], atol=1e-4)  # one row's strength never leaks into another
+
+
+def test_surprise_is_the_sober_view_of_the_drugged_words(model, prompt):
+    r = live_run(Engine(model), *prompt, make_drug("dissociative", model), full, eos=set())
+    seq = torch.cat([prompt[0], torch.tensor(r["drugged"])])
+    logp = torch.log_softmax(model(seq[None]).logits[0].float(), -1)
+    want = [-logp[len(prompt[0]) + i - 1, r["drugged"][i]] for i in range(T)]
+    assert torch.allclose(r["surprise"], torch.stack(want), atol=1e-3)
 
 
 def test_finished_row_does_not_change_the_other(model, prompt, cal):

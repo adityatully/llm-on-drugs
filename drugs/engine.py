@@ -104,7 +104,7 @@ class Engine:
             s = (q @ keys.transpose(2, 3) * at.scaling)[:, :, 0]                   # [R, H, n]
             w = torch.softmax(s, dim=-1, dtype=torch.float32).to(s.dtype)
             z = (w[:, :, None] @ vals)[:, :, 0]                                    # [R, H, D]
-            dz = self._apply(z, l, t, a, 0, lambda r: self._attn(r, ctx, s, w, vals))
+            dz = self._apply(z, l, t, a, 0, ctx, lambda r: self._attn(r, ctx, s, w, vals))
             for r, row in enumerate(rows):
                 heads = [p for ll, p in row.repair_parts if ll == l and p < self.H]
                 if l in row.repair_layers: heads = list(range(self.H))
@@ -121,7 +121,7 @@ class Engine:
             neurons = layer.mlp.act_fn(g) * u                                     # [R, M]
             m = layer.mlp.down_proj(neurons)                                      # [R, d]
             out = m[:, None].clone()                                              # [R, 1, d]
-            dm = self._apply(out, l, t, a, 1, lambda r: self._mlp(r, ctx, g, neurons, m, layer))
+            dm = self._apply(out, l, t, a, 1, ctx, lambda r: self._mlp(r, ctx, g, neurons, m, layer))
             for r, row in enumerate(rows):
                 if (l, self.H) in row.repair_parts or l in row.repair_layers:
                     out[r], dm[r] = out[row.shadow], 0
@@ -130,7 +130,7 @@ class Engine:
             x = x + out
             # ---- residual stream ----
             y = x.clone()
-            dx = self._apply(y, l, t, a, 2, lambda r: self._resid(r, ctx, x))
+            dx = self._apply(y, l, t, a, 2, ctx, lambda r: self._resid(r, ctx, x))
             for r, row in enumerate(rows):
                 if l in row.repair_layers:
                     y[r], dx[r] = y[row.shadow], 0
@@ -140,7 +140,7 @@ class Engine:
         scores = self.m.lm_head(self.m.model.norm(x))[:, 0]
         return scores, {"change": change, "arrived": arrived, "mass": mass, "injected": injected}
 
-    def _apply(self, out, l, t, a, site, drugged):
+    def _apply(self, out, l, t, a, site, ctx, drugged):
         """Change `out` [R, P, D] in place for drugged and placebo rows.
         Returns what was really added after rounding to the model's dtype, in fp32."""
         delta = torch.zeros(out.shape, device=out.device)
@@ -149,6 +149,7 @@ class Engine:
         acted = set()
         for r, row in enumerate(self.rows):
             if row.drug is not None:
+                ctx.a = a * row.drug.strength
                 new = drugged(r)
                 if new is not None:
                     before = out[r].float().clone()  # clone: in fp32, .float() is a view
@@ -196,13 +197,12 @@ class Engine:
         return torch.stack([(w * g).sum(-1) for g in groups], -1)
 
 
-def stretch_dose(curve, n):
-    """64 numbers from the page -> n doses, one per new token, by straight-line interpolation."""
-    c = torch.tensor(curve, dtype=torch.float32)
-    assert len(c) >= 2 and n >= 1 and c.min() >= 0 and c.max() <= 1
-    at = torch.linspace(0, len(c) - 1, n)
-    lo = at.floor().long().clamp_max(len(c) - 2)
-    return (c[lo] + (c[lo + 1] - c[lo]) * (at - lo)).tolist()
+def paint_to_dose(paint, n):
+    """paint[i] = dose the visitor painted on word-piece i of the normal answer -> n doses, one per step.
+    Step i reads piece i and chooses piece i + 1, so it takes paint[i + 1]. Piece 0 is always sober.
+    Past the end of the paint the model is sober."""
+    assert all(0 <= a <= 1 for a in paint), "a dose must be between 0 and 1"
+    return [float(paint[i + 1]) if i + 1 < len(paint) else 0.0 for i in range(n)]
 
 
 def token_kinds(tokenizer, message):
@@ -239,8 +239,9 @@ def multi_run(engine, prompt_ids, kinds, drug_rows, dose, eos):
         rows += [Row(drug=drug, shadow=2 * i + 2, repair_parts=frozenset(parts), repair_layers=frozenset(layers)),
                  Row(reads=2 * i + 1)]
     writers = [0] + [2 * i + 1 for i in range(D)]
-    first = engine.start(prompt_ids, kinds, rows, len(dose)).argmax()
-    tokens = first.repeat(len(rows))
+    first = engine.start(prompt_ids, kinds, rows, len(dose))
+    sober = torch.log_softmax(first.float().reshape(-1), -1).repeat(len(rows), 1)  # [R, vocab], what each row expects next
+    tokens = first.argmax().repeat(len(rows))
     texts, done, recs = {r: [] for r in writers}, {r: False for r in writers}, {r: [] for r in writers[1:]}
     for a in dose:
         now = tokens.tolist()
@@ -255,13 +256,15 @@ def multi_run(engine, prompt_ids, kinds, drug_rows, dose, eos):
         if active:
             ent, kl = entropy_and_kl(scores, rows)
             for r in active:
-                recs[r].append({"dose": a, "change": info["change"][r], "arrived": info["arrived"][r],
+                # surprise[i]: how unlikely the sober model (shadow row) found word i, after reading the words before it
+                recs[r].append({"surprise": -sober[r + 1, now[r]], "dose": a, "change": info["change"][r], "arrived": info["arrived"][r],
                                 "mass": info["mass"][r:r + 2], "entropy": ent[r:r + 2], "kl": kl[r]})
+        sober = torch.log_softmax(scores.float(), -1)
         tokens = scores.argmax(-1)
         for r in recs:
             tokens[r + 1] = tokens[r]
     out, L, P = [], engine.L, engine.H + 1
-    empty = {"dose": (0,), "change": (0, L, P), "arrived": (0, L, P), "mass": (0, 2, L, 5), "entropy": (0, 2), "kl": (0,)}
+    empty = {"dose": (0,), "change": (0, L, P), "arrived": (0, L, P), "mass": (0, 2, L, 5), "entropy": (0, 2), "kl": (0,), "surprise": (0,)}
     for r, rec in recs.items():
         nums = {k: torch.stack([torch.as_tensor(x[k]) for x in rec]).cpu() if rec else torch.zeros(shape)
                 for k, shape in empty.items()}

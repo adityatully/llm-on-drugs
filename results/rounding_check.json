@@ -1,0 +1,257 @@
+{
+ "setup": {
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bf16",
+  "attention": "eager",
+  "decoding": "greedy",
+  "drug_seed": 0,
+  "torch": "2.15.0+cu132",
+  "transformers": "5.23.0",
+  "gpu": "NVIDIA RTX A5000"
+ },
+ "bf16": [
+  {
+   "question": 5,
+   "transformers, batch 1 vs 3": {
+    "largest_score_gap": 1.1875,
+    "mean_kl": 0.00022221807739697397,
+    "largest_kl": 0.003076951950788498,
+    "same_top_word": 1.0
+   },
+   "transformers, cache vs no cache": {
+    "largest_score_gap": 1.1875,
+    "mean_kl": 0.0006936445715837181,
+    "largest_kl": 0.012170297093689442,
+    "same_top_word": 0.9750000238418579
+   },
+   "transformers vs our engine, 3 rows": {
+    "largest_score_gap": 1.0,
+    "mean_kl": 0.0005000134697183967,
+    "largest_kl": 0.013814046047627926,
+    "same_top_word": 1.0
+   },
+   "transformers vs our engine, 1 row": {
+    "largest_score_gap": 0.0,
+    "mean_kl": 0.0,
+    "largest_kl": 0.0,
+    "same_top_word": 1.0
+   },
+   "smallest lead of the top word": 0.25
+  },
+  {
+   "question": 6,
+   "transformers, batch 1 vs 3": {
+    "largest_score_gap": 0.88671875,
+    "mean_kl": 0.00010303354065399617,
+    "largest_kl": 0.0005019562086090446,
+    "same_top_word": 1.0
+   },
+   "transformers, cache vs no cache": {
+    "largest_score_gap": 0.984375,
+    "mean_kl": 3.921345341950655e-05,
+    "largest_kl": 0.0002454837958794087,
+    "same_top_word": 1.0
+   },
+   "transformers vs our engine, 3 rows": {
+    "largest_score_gap": 0.63330078125,
+    "mean_kl": 0.00015190246631391346,
+    "largest_kl": 0.0014864797703921795,
+    "same_top_word": 1.0
+   },
+   "transformers vs our engine, 1 row": {
+    "largest_score_gap": 0.0,
+    "mean_kl": 0.0,
+    "largest_kl": 0.0,
+    "same_top_word": 1.0
+   },
+   "smallest lead of the top word": 3.375
+  },
+  {
+   "question": 7,
+   "transformers, batch 1 vs 3": {
+    "largest_score_gap": 0.75,
+    "mean_kl": 0.0011097770184278488,
+    "largest_kl": 0.0277145653963089,
+    "same_top_word": 0.9750000238418579
+   },
+   "transformers, cache vs no cache": {
+    "largest_score_gap": 0.752197265625,
+    "mean_kl": 0.0007481510983780026,
+    "largest_kl": 0.010604391805827618,
+    "same_top_word": 1.0
+   },
+   "transformers vs our engine, 3 rows": {
+    "largest_score_gap": 0.890625,
+    "mean_kl": 0.000991001375950873,
+    "largest_kl": 0.02772223949432373,
+    "same_top_word": 0.9750000238418579
+   },
+   "transformers vs our engine, 1 row": {
+    "largest_score_gap": 0.0,
+    "mean_kl": 0.0,
+    "largest_kl": 0.0,
+    "same_top_word": 1.0
+   },
+   "smallest lead of the top word": 0.25
+  },
+  {
+   "question": 8,
+   "transformers, batch 1 vs 3": {
+    "largest_score_gap": 0.625,
+    "mean_kl": 0.0016693074721843004,
+    "largest_kl": 0.00770927220582962,
+    "same_top_word": 0.9750000238418579
+   },
+   "transformers, cache vs no cache": {
+    "largest_score_gap": 0.5,
+    "mean_kl": 0.0017921642865985632,
+    "largest_kl": 0.007735641673207283,
+    "same_top_word": 0.9750000238418579
+   },
+   "transformers vs our engine, 3 rows": {
+    "largest_score_gap": 0.625,
+    "mean_kl": 0.0014998696278780699,
+    "largest_kl": 0.016153685748577118,
+    "same_top_word": 0.9750000238418579
+   },
+   "transformers vs our engine, 1 row": {
+    "largest_score_gap": 0.0,
+    "mean_kl": 0.0,
+    "largest_kl": 0.0,
+    "same_top_word": 1.0
+   },
+   "smallest lead of the top word": 0.0
+  }
+ ],
+ "fp32": [
+  {
+   "question": 5,
+   "layers": "0-17",
+   "transformers vs our engine": {
+    "largest_score_gap": 1.1563301086425781e-05,
+    "mean_kl": 3.675683091231008e-09,
+    "largest_kl": 3.074615051446017e-07,
+    "same_top_word": 1.0
+   },
+   "transformers, batch 1 vs 3": {
+    "largest_score_gap": 2.0503997802734375e-05,
+    "mean_kl": -7.999518913948123e-08,
+    "largest_kl": 3.011673186392727e-07,
+    "same_top_word": 1.0
+   }
+  },
+  {
+   "question": 6,
+   "layers": "0-17",
+   "transformers vs our engine": {
+    "largest_score_gap": 1.1444091796875e-05,
+    "mean_kl": -3.8146893643897783e-08,
+    "largest_kl": 2.0939575051670545e-07,
+    "same_top_word": 1.0
+   },
+   "transformers, batch 1 vs 3": {
+    "largest_score_gap": 1.5735626220703125e-05,
+    "mean_kl": 1.7485502823433308e-08,
+    "largest_kl": 3.947132540815801e-07,
+    "same_top_word": 1.0
+   }
+  },
+  {
+   "question": 7,
+   "layers": "0-17",
+   "transformers vs our engine": {
+    "largest_score_gap": 1.621246337890625e-05,
+    "mean_kl": -4.271448084125495e-09,
+    "largest_kl": 2.707662360990071e-07,
+    "same_top_word": 1.0
+   },
+   "transformers, batch 1 vs 3": {
+    "largest_score_gap": 2.47955322265625e-05,
+    "mean_kl": 2.3991372444243098e-08,
+    "largest_kl": 3.3820447242760565e-07,
+    "same_top_word": 1.0
+   }
+  },
+  {
+   "question": 8,
+   "layers": "0-17",
+   "transformers vs our engine": {
+    "largest_score_gap": 1.4424324035644531e-05,
+    "mean_kl": -1.5960290866701143e-08,
+    "largest_kl": 3.027375043984648e-07,
+    "same_top_word": 1.0
+   },
+   "transformers, batch 1 vs 3": {
+    "largest_score_gap": 1.621246337890625e-05,
+    "mean_kl": 1.821600470464091e-08,
+    "largest_kl": 2.911353931267513e-07,
+    "same_top_word": 1.0
+   }
+  },
+  {
+   "question": 5,
+   "layers": "18-35",
+   "transformers vs our engine": {
+    "largest_score_gap": 2.1755695343017578e-05,
+    "mean_kl": -7.53098194916646e-10,
+    "largest_kl": 3.946301490032056e-07,
+    "same_top_word": 1.0
+   },
+   "transformers, batch 1 vs 3": {
+    "largest_score_gap": 8.678436279296875e-05,
+    "mean_kl": 2.932920351028656e-09,
+    "largest_kl": 5.886003009436536e-07,
+    "same_top_word": 1.0
+   }
+  },
+  {
+   "question": 6,
+   "layers": "18-35",
+   "transformers vs our engine": {
+    "largest_score_gap": 1.3709068298339844e-05,
+    "mean_kl": -6.619323755785445e-08,
+    "largest_kl": 1.8645984312115615e-07,
+    "same_top_word": 1.0
+   },
+   "transformers, batch 1 vs 3": {
+    "largest_score_gap": 5.2809715270996094e-05,
+    "mean_kl": -1.6578765382746496e-07,
+    "largest_kl": 6.889252546216085e-08,
+    "same_top_word": 1.0
+   }
+  },
+  {
+   "question": 7,
+   "layers": "18-35",
+   "transformers vs our engine": {
+    "largest_score_gap": 2.485513687133789e-05,
+    "mean_kl": -6.710187960834446e-08,
+    "largest_kl": 3.373045842636202e-07,
+    "same_top_word": 1.0
+   },
+   "transformers, batch 1 vs 3": {
+    "largest_score_gap": 6.67572021484375e-05,
+    "mean_kl": -3.372222678876824e-08,
+    "largest_kl": 4.2638970398911624e-07,
+    "same_top_word": 1.0
+   }
+  },
+  {
+   "question": 8,
+   "layers": "18-35",
+   "transformers vs our engine": {
+    "largest_score_gap": 3.1948089599609375e-05,
+    "mean_kl": -5.8593151663899334e-08,
+    "largest_kl": 3.5334659287400427e-07,
+    "same_top_word": 1.0
+   },
+   "transformers, batch 1 vs 3": {
+    "largest_score_gap": 5.030632019042969e-05,
+    "mean_kl": -5.734370844834302e-08,
+    "largest_kl": 3.04721538668673e-07,
+    "same_top_word": 1.0
+   }
+  }
+ ]
+}

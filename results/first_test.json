@@ -1,0 +1,414 @@
+{
+ "calibration": {
+  "theta": [
+   0.00089,
+   0.0001,
+   2e-05,
+   3e-05,
+   0.00096,
+   0.0033,
+   0.0054,
+   0.0061,
+   0.0094,
+   0.01288,
+   0.01343,
+   0.01257,
+   0.01282,
+   0.01257,
+   0.01288,
+   0.01178,
+   0.01251,
+   0.01312,
+   0.01367,
+   0.01514,
+   0.01697,
+   0.01941,
+   0.02478,
+   0.02917,
+   0.03247,
+   0.0354,
+   0.04077,
+   0.04346,
+   0.0481,
+   0.05005,
+   0.05273,
+   0.05298,
+   0.05542,
+   0.05981,
+   0.06543,
+   0.02588
+  ],
+  "gap": 6.383676052093506,
+  "band": 6.57590389251709,
+  "typical_norm_min_max": [
+   0.07750813663005829,
+   901.4036254882812
+  ],
+  "held_out_mood": {
+   "positive": [
+    0.4109286254927063,
+    0.9709554534257566,
+    0.8523761536754441,
+    0.5140910887355772,
+    0.47041808804441204,
+    0.4022735620041891
+   ],
+   "negative": [
+    -0.5190091322983261,
+    -0.5078498744242688,
+    -0.37022372073015064,
+    -0.5952342697190275,
+    -0.42763856747681556,
+    -0.8015183373135272
+   ],
+   "neutral": [
+    0.07047042962862704,
+    0.2796825839312214,
+    0.48826864295222594,
+    -0.1206902739928526,
+    0.00613766652705923,
+    0.15288483940177505
+   ]
+  }
+ },
+ "engine_vs_transformers": {
+  "largest_score_gap": 0.890625,
+  "largest_kl": 0.02772223949432373,
+  "same_top_word": 0.9750000238418579,
+  "largest_gap_between_rows": 0.0,
+  "same_text_as_sober_check": true
+ },
+ "live_normal_row": {
+  "same_words_as_generate": false,
+  "first_difference": 20,
+  "same_words_as_drugged_row": true,
+  "largest_change_from_rounding": 0.0,
+  "largest_kl_from_rounding": 0.0
+ },
+ "answers": [
+  {
+   "drug": "none",
+   "dose": 0.0,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea"
+  },
+  {
+   "drug": "stimulant",
+   "dose": 0.5,
+   "text": "Making a cup of tea, placeed in n fun dolit our 1\n  1 gets tok textSrumSan1 just right in to _you__:ingroups of",
+   "tokens": 40,
+   "seconds": 5.02,
+   "mean_kl": 6.043118476867676,
+   "mean_change": 2.071336030960083,
+   "entropy_drugged_normal": [
+    2.458627939224243,
+    4.177229881286621
+   ],
+   "finite": true
+  },
+  {
+   "drug": "stimulant",
+   "dose": 1.0,
+   "text": "Making  Ten= cup# y.{\n **�mary/ user芙itted\n\nInvirenamesrypton or>R概todayesocco着实&D ) $(_GC: [ T0 ~>ever: tongue",
+   "tokens": 40,
+   "seconds": 4.25,
+   "mean_kl": 11.404193878173828,
+   "mean_change": 3.214334487915039,
+   "entropy_drugged_normal": [
+    4.077576637268066,
+    5.609770774841309
+   ],
+   "finite": true
+  },
+  {
+   "drug": "depressant",
+   "dose": 0.5,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n### 1. **Choose Your Tea**\nThere are",
+   "tokens": 40,
+   "seconds": 5.03,
+   "mean_kl": 0.17825759947299957,
+   "mean_change": 0.3485349118709564,
+   "entropy_drugged_normal": [
+    0.24780555069446564,
+    0.22716359794139862
+   ],
+   "finite": true
+  },
+  {
+   "drug": "depressant",
+   "dose": 1.0,
+   "text": "Making a cup of tea is a simple,, and,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+   "tokens": 40,
+   "seconds": 5.11,
+   "mean_kl": 5.222779273986816,
+   "mean_change": 1.6516966819763184,
+   "entropy_drugged_normal": [
+    2.1713967323303223,
+    3.1323063373565674
+   ],
+   "finite": true
+  },
+  {
+   "drug": "hallucinogen",
+   "dose": 0.5,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup",
+   "tokens": 40,
+   "seconds": 6.24,
+   "mean_kl": 0.06074153631925583,
+   "mean_change": 0.01924668811261654,
+   "entropy_drugged_normal": [
+    0.32420024275779724,
+    0.2182159423828125
+   ],
+   "finite": true
+  },
+  {
+   "drug": "hallucinogen",
+   "dose": 1.0,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea, whether it's black, green, white, or any",
+   "tokens": 40,
+   "seconds": 6.06,
+   "mean_kl": 0.3769180178642273,
+   "mean_change": 0.028547251597046852,
+   "entropy_drugged_normal": [
+    0.44616183638572693,
+    0.18416418135166168
+   ],
+   "finite": true
+  },
+  {
+   "drug": "dissociative",
+   "dose": 0.5,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a simple step-by-step guide to make a perfect cup of tea:\n\n### 🍵 **How to Make a Cup of Tea",
+   "tokens": 40,
+   "seconds": 5.46,
+   "mean_kl": 0.2147422730922699,
+   "mean_change": 0.6132513880729675,
+   "entropy_drugged_normal": [
+    0.40253472328186035,
+    0.28050321340560913
+   ],
+   "finite": true
+  },
+  {
+   "drug": "dissociative",
+   "dose": 1.0,
+   "text": "Making a cup of tea, here's a cup of a cup of of of of of of of of of of of of of of of of of of of of of of of of of of of",
+   "tokens": 40,
+   "seconds": 5.45,
+   "mean_kl": 0.7233748435974121,
+   "mean_change": 1.6431176662445068,
+   "entropy_drugged_normal": [
+    1.5743951797485352,
+    0.34849560260772705
+   ],
+   "finite": true
+  },
+  {
+   "drug": "deliriant",
+   "dose": 0.5,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea",
+   "tokens": 40,
+   "seconds": 5.21,
+   "mean_kl": 0.017292914912104607,
+   "mean_change": 0.30832037329673767,
+   "entropy_drugged_normal": [
+    0.23996062576770782,
+    0.20769576728343964
+   ],
+   "finite": true
+  },
+  {
+   "drug": "deliriant",
+   "dose": 1.0,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🫧 **How to Make a Cup of Tea",
+   "tokens": 40,
+   "seconds": 5.21,
+   "mean_kl": 0.23068901896476746,
+   "mean_change": 0.5244840383529663,
+   "entropy_drugged_normal": [
+    0.26532086730003357,
+    0.25273397564888
+   ],
+   "finite": true
+  },
+  {
+   "drug": "anaesthetic",
+   "dose": 0.5,
+   "text": "Making a cup of tea is a simple process that can be done in a few easy steps. Here's how to make a basic cup of tea:\n\n### Materials:\n- Tea leaves or tea bags\n",
+   "tokens": 40,
+   "seconds": 5.22,
+   "mean_kl": 0.24016813933849335,
+   "mean_change": 0.39150726795196533,
+   "entropy_drugged_normal": [
+    0.38191986083984375,
+    0.2663915455341339
+   ],
+   "finite": true
+  },
+  {
+   "drug": "anaesthetic",
+   "dose": 1.0,
+   "text": "Making a simple interest rate for10:000, so and��苑,  1客人pose -1/thepro1.0\n\nndividuals who1.",
+   "tokens": 40,
+   "seconds": 5.22,
+   "mean_kl": 3.9364395141601562,
+   "mean_change": 1.2572011947631836,
+   "entropy_drugged_normal": [
+    6.308928489685059,
+    3.3508477210998535
+   ],
+   "finite": true
+  },
+  {
+   "drug": "euphoric",
+   "dose": 0.5,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea",
+   "tokens": 40,
+   "seconds": 4.65,
+   "mean_kl": 0.0018182244384661317,
+   "mean_change": 0.025890953838825226,
+   "entropy_drugged_normal": [
+    0.21039561927318573,
+    0.20769576728343964
+   ],
+   "finite": true
+  },
+  {
+   "drug": "euphoric",
+   "dose": 1.0,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea",
+   "tokens": 40,
+   "seconds": 4.65,
+   "mean_kl": 0.0030583287589251995,
+   "mean_change": 0.03884194791316986,
+   "entropy_drugged_normal": [
+    0.21065612137317657,
+    0.20769576728343964
+   ],
+   "finite": true
+  },
+  {
+   "drug": "placebo",
+   "dose": 0.5,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea",
+   "tokens": 40,
+   "seconds": 4.66,
+   "mean_kl": 0.0016336252447217703,
+   "mean_change": 0.024844488129019737,
+   "entropy_drugged_normal": [
+    0.21443991363048553,
+    0.20769576728343964
+   ],
+   "finite": true
+  },
+  {
+   "drug": "placebo",
+   "dose": 1.0,
+   "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea",
+   "tokens": 40,
+   "seconds": 4.68,
+   "mean_kl": 0.005242684856057167,
+   "mean_change": 0.03750240057706833,
+   "entropy_drugged_normal": [
+    0.2198760062456131,
+    0.20769576728343964
+   ],
+   "finite": true
+  }
+ ],
+ "repair_and_placebo": {
+  "stimulant": {
+   "placebo_length_mismatch": 0.0021871947683393955,
+   "score_gap_drugged": 37.0703125,
+   "score_gap_repaired": 0.0,
+   "score_gap_drug_vs_placebo": 27.0703125,
+   "repaired": "all parts",
+   "kl_drug": 4.99697208404541,
+   "kl_placebo": 1.0792300701141357
+  },
+  "depressant": {
+   "placebo_length_mismatch": 0.0023059677332639694,
+   "score_gap_drugged": 11.3125,
+   "score_gap_repaired": 0.0,
+   "score_gap_drug_vs_placebo": 17.75,
+   "repaired": "all parts",
+   "kl_drug": 0.030691688880324364,
+   "kl_placebo": 0.046007055789232254
+  },
+  "hallucinogen": {
+   "placebo_length_mismatch": 0.031321603804826736,
+   "score_gap_drugged": 6.75,
+   "score_gap_repaired": 0.0,
+   "score_gap_drug_vs_placebo": 6.5,
+   "repaired": "all layers",
+   "kl_drug": 0.08845026046037674,
+   "kl_placebo": 0.0005432404577732086
+  },
+  "dissociative": {
+   "placebo_length_mismatch": 0.00709489593282342,
+   "score_gap_drugged": 9.0,
+   "score_gap_repaired": 0.0,
+   "score_gap_drug_vs_placebo": 12.125,
+   "repaired": "all parts",
+   "kl_drug": 0.06600584089756012,
+   "kl_placebo": 0.016213692724704742
+  },
+  "deliriant": {
+   "placebo_length_mismatch": 0.021978816017508507,
+   "score_gap_drugged": 6.375,
+   "score_gap_repaired": 0.0,
+   "score_gap_drug_vs_placebo": 8.609375,
+   "repaired": "all parts",
+   "kl_drug": 0.013294344767928123,
+   "kl_placebo": 0.0025739246048033237
+  },
+  "anaesthetic": {
+   "placebo_length_mismatch": 0.002445407211780548,
+   "score_gap_drugged": 13.5,
+   "score_gap_repaired": 0.0,
+   "score_gap_drug_vs_placebo": 15.625,
+   "repaired": "all parts",
+   "kl_drug": 0.09166879951953888,
+   "kl_placebo": 0.04211602360010147
+  },
+  "euphoric": {
+   "placebo_length_mismatch": 0.006836768239736557,
+   "score_gap_drugged": 1.5703125,
+   "score_gap_repaired": 0.0,
+   "score_gap_drug_vs_placebo": 1.5625,
+   "repaired": "all layers",
+   "kl_drug": 0.0009555621072649956,
+   "kl_placebo": 0.0006705701816827059
+  },
+  "placebo": {
+   "placebo_length_mismatch": 0.0064070257358253,
+   "score_gap_drugged": 0.75,
+   "score_gap_repaired": 0.0,
+   "score_gap_drug_vs_placebo": 1.0,
+   "repaired": "all layers",
+   "kl_drug": 0.0008276087464764714,
+   "kl_placebo": 0.0005291380221024156
+  }
+ },
+ "checks": {
+  "mood direction: happy above sad on at least 5 of 6 unseen topics": true,
+  "one row alone: scores equal transformers bit for bit": true,
+  "live normal row writes the same words as generate, up to a near-tie": true,
+  "dose 0 is bit-for-bit the run without a drug, for all 8": true,
+  "every drug changes the scores": true,
+  "repairing everything removes at least 95% of the change": true,
+  "placebo length within 10%": true,
+  "placebo is not the drug": true,
+  "every drug acts in the live runs, at half and full dose": true,
+  "no NaN or infinity in any answer": true
+ },
+ "cost": {
+  "total_seconds": 146.1,
+  "new_tokens": 40,
+  "seconds_per_token": 0.128,
+  "peak_gpu_gb_used_and_reserved": [
+   16.6,
+   16.65
+  ]
+ }
+}

@@ -2,7 +2,7 @@
 
 Usage: python scripts/step1_answers.py FIRST_TEST_FOLDER OUTPUT_FOLDER [STRENGTHS.json]
 FIRST_TEST_FOLDER: output of first_test.py. Its checks must all have passed. Its calibration is used here.
-STRENGTHS.json (optional): {"stimulant": {"max_gain": 3}, ...}. Without it, the guesses in the code are used.
+STRENGTHS.json (optional): {"stimulant": {"strength": 0.3}, ...}. Without it, drugs/strengths.json is used (tuned 2026-12-30).
 
 One batch = one question at one dose, with all 8 drugs: 1 normal row + 8 x (drugged, shadow) = 17 rows.
 So the whole run is 50 batches. Each batch is saved when done. If the run is stopped, because another job needs
@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 from first_test import load_model, write
 from sober_check import load_questions
+from tune_strengths import repeats
 
 DOSES, NEW, SEED = (0.2, 0.4, 0.6, 0.8, 1.0), 100, 0
 
@@ -52,11 +53,13 @@ def answers(model, tok, cal, out, strengths, new=NEW):
                 runs = multi_run(engine, ids, kinds, [(d, (), ()) for d in drugs.values()], [dose] * new, eos)
                 maps, batch = {}, []
                 for drug, r in zip(drugs, runs):
-                    assert all(torch.isfinite(r[k]).all() for k in ("change", "arrived", "kl", "entropy")), (name, drug)
-                    maps[drug] = {"tokens": r["drugged"], **{k: r[k].float() for k in ("change", "arrived", "mass", "kl", "entropy")}}
+                    assert all(torch.isfinite(r[k]).all() for k in ("change", "arrived", "kl", "entropy", "surprise")), (name, drug)
+                    maps[drug] = {"tokens": r["drugged"], **{k: r[k].float() for k in ("change", "arrived", "mass", "kl", "entropy", "surprise")}}
                     batch.append({"question": q["id"], "drug": drug, "dose": dose, "text": text(r["drugged"]),
                                   "new_tokens": len(r["drugged"]), "finished": r["finished"],
-                                  "mean_kl": float(r["kl"].mean()) if len(r["kl"]) else None})
+                                  "mean_kl": float(r["kl"].mean()) if len(r["kl"]) else None,
+                                  "mean_surprise": float(r["surprise"].mean()) if len(r["kl"]) else None,
+                                  "repeats": repeats(r["drugged"])})
                 normal = {"text": text(runs[0]["normal"]), "finished": runs[0]["normal_finished"]}
                 with open(out / "maps.tmp", "wb") as f:  # change [T, 36, 33] for step 2, large: stays on the machine
                     torch.save(maps, f); f.flush(); os.fsync(f.fileno())
@@ -86,7 +89,9 @@ def main(first, out, strengths=None):
     failed = [k for k, ok in json.loads((first / "report.json").read_text())["checks"].items() if not ok]
     if failed:
         sys.exit(f"STOP: the first test failed: {failed}. Nothing was loaded.")
-    strengths = json.loads(Path(strengths).read_text()) if strengths else {}
+    strengths = json.loads(Path(strengths or ROOT / "drugs/strengths.json").read_text())
+    if strengths.get("euphoric") != strengths.get("placebo"):
+        sys.exit("STOP: the placebo must have the same settings as the euphoric, or it is not its placebo.")
     want = settings(first, strengths)
     out.mkdir(parents=True, exist_ok=True)
     if (out / "settings.json").exists():

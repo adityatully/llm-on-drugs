@@ -1,0 +1,8 @@
+{"stimulant":[{"strength":0.33},{"strength":0.37},{"strength":0.4}],
+"depressant":[{"strength":0.83},{"strength":0.87}],
+"hallucinogen":[{"T":10},{"T":25},{"T":100},{"T":10,"first":16},{"T":25,"first":16}],
+"dissociative":[{"strength":0.6},{"strength":0.7}],
+"deliriant":[{"c":10},{"c":12},{"c":14}],
+"anaesthetic":[{"strength":0.8},{"strength":0.87}],
+"euphoric":[{"c0":14},{"c0":20},{"c0":28},{"c0":40}],
+"placebo":[{"c0":20},{"c0":28},{"c0":40}]}

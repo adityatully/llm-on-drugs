@@ -87,8 +87,17 @@ def first_test(model, tok, out, new=NEW, sober_file=ROOT / "results/sober_check.
     if Path(sober_file).exists():
         old = json.loads(Path(sober_file).read_text())["answers"][6]["output"]
         check["same_text_as_sober_check"] = len(ref) > 0 and old.startswith(tok.decode(ref, skip_special_tokens=True).rstrip("\ufffd"))
-    checks["engine agrees with transformers: KL below 0.01, same top word in 95%"] = (
-        check["largest_kl"] < 0.01 and check["same_top_word"] >= 0.95)
+    # Several rows give small bf16 rounding gaps, also between transformers and itself (scripts/rounding_check.py).
+    # With one row there is no such excuse: the scores must be equal bit for bit.
+    alone = compare_run(engine, ids, kinds, ref.tolist(), [Row()], [0.0] * len(ref), keep_scores=True)["scores"][:, 0]
+    checks["one row alone: scores equal transformers bit for bit"] = torch.equal(alone, theirs)
+    # Every sober row in batches of 3 and 17 rows. Limits: about twice what transformers differs from itself (max 0.028).
+    for rows in (3, 17):
+        s = compare_run(engine, ids, kinds, ref.tolist(), [Row() for _ in range(rows)], [0.0] * len(ref), keep_scores=True)["scores"]
+        each = [(lp(theirs).exp() * (lp(theirs) - lp(s[:, r]))).sum(-1) for r in range(rows)]
+        check[f"{rows}_rows_kl_max_mean"] = [float(torch.stack(each).max()), float(torch.stack(each).mean(1).max())]
+    checks["batches of 3 and 17: every sober row within rounding (KL max 0.06, mean 0.005)"] = all(
+        check[f"{r}_rows_kl_max_mean"][0] < 0.06 and check[f"{r}_rows_kl_max_mean"][1] < 0.005 for r in (3, 17))
     save("engine_vs_transformers", check)
 
     # 3. Dose 0, then every drug at half and full dose.
@@ -100,8 +109,13 @@ def first_test(model, tok, out, new=NEW, sober_file=ROOT / "results/sober_check.
                              "same_words_as_drugged_row": zero["normal"] == zero["drugged"],
                              "largest_change_from_rounding": float(zero["change"].max()),
                              "largest_kl_from_rounding": float(zero["kl"].max())})
-    checks["live normal row writes the same words as generate"] = (
-        zero["normal"] == words and zero["normal_finished"] == (len(words) < len(ref)))
+    # Words may differ from generate only at a near-tie: transformers must score OUR word within 0.5 of its own winner.
+    def lead(i):
+        if i == 0 or i > len(theirs): return 99.0
+        row = theirs[i - 1]
+        return float(row.max() - (row[zero["normal"][i]] if i < len(zero["normal"]) else row[sorted(eos)].max()))
+    checks["live normal row writes the same words as generate, up to a near-tie"] = (
+        differs is None or lead(differs) <= 0.5)
     short = live_run(engine, ids, kinds, None, [0.0] * 5, eos)
     checks["dose 0 is bit-for-bit the run without a drug, for all 8"] = all(
         same_run(live_run(engine, ids, kinds, make_drug(n, model, cal), [0.0] * 5, eos), short) for n in DRUGS)

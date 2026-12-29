@@ -1,0 +1,10 @@
+{
+ "stimulant": {"strength": 0.39},
+ "depressant": {"strength": 0.84},
+ "hallucinogen": {"T": 25},
+ "dissociative": {"strength": 0.6},
+ "deliriant": {"c": 11},
+ "anaesthetic": {"strength": 0.75},
+ "euphoric": {"c0": 20},
+ "placebo": {"c0": 20}
+}
