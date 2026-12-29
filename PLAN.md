@@ -4,7 +4,7 @@ Working title. A public website where people give Qwen3-8B a "drug", watch its a
 
 **Status:** plan and clickable mock-up only. Nothing has been run on a model yet. Effects, layer choices and times marked "guess" must be measured.
 
-**Decided by the user:** live prompts from version 1; category names (stimulant, hallucinogen), no exact drug names; no disclaimer; features for people who do not know interpretability. Added 2026-12-29: each drug is tested against its own placebo, drug mechanisms are chosen to match effects on the human brain as closely as possible (`docs/drugs.md`), and the 10 questions are locked (`docs/questions.md`). **Proposed by Claude, open to change:** everything else.
+**Decided by the user:** live prompts from version 1; category names (stimulant, hallucinogen), no exact drug names; no disclaimer; features for people who do not know interpretability. Added 2026-12-29: each drug is tested against its own placebo, drug mechanisms are chosen to match effects on the human brain as closely as possible (`docs/drugs.md`), and the 10 questions are locked (`docs/questions.md`). Added 2026-12-30: visitors dose the answer by painting over the words of the normal answer. This replaces drawing a curve (feature 3). **Proposed by Claude, open to change:** everything else.
 
 **Question for the finding:** do different drugs change different parts of the model, or do they all cause the same damage?
 
