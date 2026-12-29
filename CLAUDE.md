@@ -204,7 +204,7 @@ results/             small files only: tables, plots, sample answers
 ```
 
 - `notes/YYYY-MM-DD_log.md`: one file per day, with what was done, what was measured, what is next, and choices you made for me. Follow the log rules in my user-level CLAUDE.md.
-- Commit small and often. The machine may have no backup, so push to GitHub if a remote exists. Keep the repo private until I say otherwise.
+- Commit small and often. The machine may have no backup, so push to GitHub if a remote exists. The repo is public (decided 2026-12-29), so never commit anything that should stay private.
 - Never commit weights, tokens, keys or large files.
 
 ## 13. First session
