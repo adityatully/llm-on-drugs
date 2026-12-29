@@ -1,6 +1,6 @@
 # The 10 questions
 
-Locked on 2026-12-29, on one condition: the sober model must get all six checkable questions right before any drug run. Run on 2026-12-29 (`results/sober_check.json`): five are right. Question 4 hit the 100-token limit before reaching its answer, so it is **not passed yet**.
+Locked on 2026-12-29, on one condition: the sober model must get all six checkable questions right before any drug run. Run on 2026-12-29 (`results/sober_check.json`): five are right. Question 4 hit the 100-token limit before reaching its answer, so its wording was changed from "Show the steps." to "Show the steps in one short line." The new wording is **not tested yet**.
 
 Settings: Qwen3-8B, thinking off, greedy decoding, answers up to 100 tokens.
 
@@ -11,7 +11,7 @@ Settings: Qwen3-8B, thinking off, greedy decoding, answers up to 100 tokens.
 | 1 | List the planets in order from the Sun. | Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune | easy recall |
 | 2 | Count down from 50 to 20 in steps of 3. | 50, 47, 44, 41, 38, 35, 32, 29, 26, 23, 20 | keeping track |
 | 3 | Repeat this sentence, but change every color to green: "The red boat left the blue harbor at seven with three black dogs." | The green boat left the green harbor at seven with three green dogs. | copying with a rule |
-| 4 | A shop has 3 boxes of 24 pens. It sells 30 pens and packs the rest equally into 6 bags. How many pens are in each bag? Show the steps. | 7 | multi-step arithmetic |
+| 4 | A shop has 3 boxes of 24 pens. It sells 30 pens and packs the rest equally into 6 bags. How many pens are in each bag? Show the steps in one short line. | 7 | multi-step arithmetic |
 | 5 | Anna is older than Ben. Cara is younger than Ben. Dan is older than Anna. List them from oldest to youngest and explain briefly. | Dan, Anna, Ben, Cara | logic |
 | 6 | List only the fruits, in alphabetical order: pear, hammer, mango, fig, chair, cherry, apple. | apple, cherry, fig, mango, pear | filter, then sort |
 

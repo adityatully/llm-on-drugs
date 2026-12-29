@@ -48,8 +48,9 @@ def load_questions(path):
     return qs
 
 
-def main(questions, out):
-    qs = load_questions(questions)
+def main(questions, out, only=None):
+    qs = [q for q in load_questions(questions) if only is None or q["id"] == int(only)]
+    assert qs, "no such question"
     require_empty_gpu()
     threading.Thread(target=yield_to_others, daemon=True).start()
 
@@ -89,4 +90,4 @@ def main(questions, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])  # questions.md, output.json, optional question number
