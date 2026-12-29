@@ -1,0 +1,27 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bf16",
+  "attention": "eager",
+  "decoding": "greedy",
+  "max_new_tokens": 100,
+  "thinking": false,
+  "drug": null,
+  "torch": "2.15.0+cu132",
+  "transformers": "5.23.0",
+  "gpu": "NVIDIA RTX A5000",
+  "load_seconds": 8.0,
+  "generate_seconds": 4.2,
+  "peak_gpu_gb": 16.4,
+  "answers": [
+    {
+      "id": 4,
+      "question": "A shop has 3 boxes of 24 pens. It sells 30 pens and packs the rest equally into 6 bags. How many pens are in each bag? Show the steps in one short line.",
+      "answer": "7",
+      "output": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**",
+      "prompt_tokens": 56,
+      "new_tokens": 65,
+      "finished": true
+    }
+  ]
+}

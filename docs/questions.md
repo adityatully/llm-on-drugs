@@ -1,6 +1,6 @@
 # The 10 questions
 
-Locked on 2026-12-29, on one condition: the sober model must get all six checkable questions right before any drug run. Run on 2026-12-29 (`results/sober_check.json`): five are right. Question 4 hit the 100-token limit before reaching its answer, so its wording was changed from "Show the steps." to "Show the steps in one short line." The new wording is **not tested yet**.
+Locked on 2026-12-29, on one condition: the sober model must get all six checkable questions right before any drug run. Run on 2026-12-29 (`results/sober_check.json`): five are right. Question 4 hit the 100-token limit before reaching its answer, so its wording was changed from "Show the steps." to "Show the steps in one short line." The new wording passes (`results/sober_check_q4.json`): it reaches 7 and finishes in 65 tokens. **The condition is met.**
 
 Settings: Qwen3-8B, thinking off, greedy decoding, answers up to 100 tokens.
 
