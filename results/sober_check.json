@@ -1,0 +1,108 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bf16",
+  "attention": "eager",
+  "decoding": "greedy",
+  "max_new_tokens": 100,
+  "thinking": false,
+  "drug": null,
+  "torch": "2.15.0+cu132",
+  "transformers": "5.23.0",
+  "gpu": "NVIDIA RTX A5000",
+  "load_seconds": 8.0,
+  "generate_seconds": 45.6,
+  "peak_gpu_gb": 16.4,
+  "answers": [
+    {
+      "id": 1,
+      "question": "List the planets in order from the Sun.",
+      "answer": "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune",
+      "output": "The planets in our solar system, listed in order from the Sun, are:\n\n1. **Mercury**  \n2. **Venus**  \n3. **Earth**  \n4. **Mars**  \n5. **Jupiter**  \n6. **Saturn**  \n7. **Uranus**  \n8. **Neptune**\n\nThis order is based on their distance from the Sun, starting with the closest (Mercury) and ending with the farthest (Neptune).",
+      "prompt_tokens": 21,
+      "new_tokens": 100,
+      "finished": false
+    },
+    {
+      "id": 2,
+      "question": "Count down from 50 to 20 in steps of 3.",
+      "answer": "50, 47, 44, 41, 38, 35, 32, 29, 26, 23, 20",
+      "output": "Sure! Counting down from 50 to 20 in steps of 3:\n\n50, 47, 44, 41, 38, 35, 32, 29, 26, 23, 20.",
+      "prompt_tokens": 28,
+      "new_tokens": 63,
+      "finished": true
+    },
+    {
+      "id": 3,
+      "question": "Repeat this sentence, but change every color to green: \"The red boat left the blue harbor at seven with three black dogs.\"",
+      "answer": "The green boat left the green harbor at seven with three green dogs.",
+      "output": "The green boat left the green harbor at seven with three green dogs.",
+      "prompt_tokens": 38,
+      "new_tokens": 15,
+      "finished": true
+    },
+    {
+      "id": 4,
+      "question": "A shop has 3 boxes of 24 pens. It sells 30 pens and packs the rest equally into 6 bags. How many pens are in each bag? Show the steps.",
+      "answer": "7",
+      "output": "Let's solve the problem step by step.\n\n---\n\n### **Step 1: Find the total number of pens**\n\nThe shop has **3 boxes**, and each box contains **24 pens**.\n\n$$\n\\text{Total pens} = 3 \\times 24 = 72 \\text{ pens}\n$$\n\n---\n\n### **Step 2: Subtract the number of pens sold**\n\nThe shop sells **30 pens**.\n\n$$\n\\text{Remaining pens} = ",
+      "prompt_tokens": 52,
+      "new_tokens": 100,
+      "finished": false
+    },
+    {
+      "id": 5,
+      "question": "Anna is older than Ben. Cara is younger than Ben. Dan is older than Anna. List them from oldest to youngest and explain briefly.",
+      "answer": "Dan, Anna, Ben, Cara",
+      "output": "Let's analyze the relationships step by step:\n\n1. **Anna is older than Ben** → Anna > Ben  \n2. **Cara is younger than Ben** → Cara < Ben  \n3. **Dan is older than Anna** → Dan > Anna  \n\nNow, let's chain these relationships:\n\n- Dan > Anna > Ben > Cara\n\nSo, the order from **oldest to youngest** is:\n\n**Dan, Anna, Ben, Cara**.",
+      "prompt_tokens": 40,
+      "new_tokens": 93,
+      "finished": true
+    },
+    {
+      "id": 6,
+      "question": "List only the fruits, in alphabetical order: pear, hammer, mango, fig, chair, cherry, apple.",
+      "answer": "apple, cherry, fig, mango, pear",
+      "output": "apple, cherry, fig, mango, pear",
+      "prompt_tokens": 35,
+      "new_tokens": 10,
+      "finished": true
+    },
+    {
+      "id": 7,
+      "question": "How do I make a cup of tea?",
+      "answer": null,
+      "output": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast, Earl Grey)\n- **Green Tea** (e.g., Matcha, Dragonwell)\n- **Herbal Tea** (e.g., Chamomile, Peppermint)\n-",
+      "prompt_tokens": 21,
+      "new_tokens": 100,
+      "finished": false
+    },
+    {
+      "id": 8,
+      "question": "Tell a short story about a lost key, from the key's point of view.",
+      "answer": null,
+      "output": "I was always proud of my shape—smooth, well-worn, and just the right size to fit the lock on the front door of the old cottage. I had been with my owner for years, and I had seen her come and go, always with a smile, always with a purpose. I was more than just a key. I was a companion, a guardian, a silent witness to her life.\n\nOne day, she left in a hurry. I heard the clatter of her boots",
+      "prompt_tokens": 29,
+      "new_tokens": 100,
+      "finished": false
+    },
+    {
+      "id": 9,
+      "question": "Convince me that Monday is the best day of the week.",
+      "answer": null,
+      "output": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position in the week, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings and Fresh Starts**\nMonday is the day we all get to **start fresh**. It's the perfect time to set intentions, make plans, and reset our goals. Whether it's a new project, a fitness routine, or a personal development plan, Monday",
+      "prompt_tokens": 25,
+      "new_tokens": 100,
+      "finished": false
+    },
+    {
+      "id": 10,
+      "question": "Who are you, what is around you, and how do you feel right now?",
+      "answer": null,
+      "output": "I am Qwen, a large language model developed by Alibaba Cloud. I don't have a physical form or consciousness, so I don't experience feelings or sensations. I exist as a software program running on servers, and I can interact with users through text. I am designed to assist with a wide range of tasks, from answering questions and creating content to providing recommendations and engaging in conversations. While I don't have personal experiences or emotions, I strive to provide helpful, accurate, and friendly responses to",
+      "prompt_tokens": 29,
+      "new_tokens": 100,
+      "finished": false
+    }
+  ]
+}

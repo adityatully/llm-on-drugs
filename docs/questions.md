@@ -1,6 +1,6 @@
 # The 10 questions
 
-Locked on 2026-12-29, on one condition: the sober model must get all six checkable questions right before any drug run. That check has **not been run yet**.
+Locked on 2026-12-29, on one condition: the sober model must get all six checkable questions right before any drug run. Run on 2026-12-29 (`results/sober_check.json`): five are right. Question 4 hit the 100-token limit before reaching its answer, so it is **not passed yet**.
 
 Settings: Qwen3-8B, thinking off, greedy decoding, answers up to 100 tokens.
 
