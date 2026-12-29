@@ -34,6 +34,8 @@ Accounts, leaderboard, other models, saved prompts.
 ---
 
 ## 2. The drugs
+**Replaced on 2026-12-29 by `docs/drugs.md`**, which matches each drug to brain research. The table and notes below are the original version, kept for history.
+
 Qwen3-8B: 36 layers, 32 query heads (8 key/value heads), head size 128, `d_model` 4096, 12,288 MLP neurons, Apache 2.0.
 
 | Drug | Change, with dose `a` from 0 to 1 | Where it is applied |

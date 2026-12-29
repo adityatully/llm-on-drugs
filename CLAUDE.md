@@ -113,7 +113,7 @@ change[t, l, k]    [T, 36, 33]    norm(out[1] - out[2]) / typical_norm[l, k]
 
 **Random drugs:** the random numbers must depend only on `(seed, layer, token position)`. Otherwise a repair run is not comparable with the first run.
 
-The 8 drugs and their formulas are in `PLAN.md`, section 2. The layers and maximum strengths there are guesses. Tune the maximum so that 100% is just past the point where the text breaks.
+The 8 drugs, their brain evidence, formulas and controls are in `docs/drugs.md`, which replaces the table in `PLAN.md`, section 2. The layers and maximum strengths there are guesses. Tune the maximum so that 100% is just past the point where the text breaks.
 
 ## 7. Traps
 
@@ -194,6 +194,7 @@ A negative result is a result. If all drugs look like damage, tell me plainly.
 CLAUDE.md  AGENTS.md  PLAN.md  IDEAS.md  mockup.html
 notes/YYYY-MM-DD_log.md   one log per day
 docs/questions.md    the 10 locked questions and their answers
+docs/drugs.md        how each drug works, and its controls
 docs/run_format.md   the data contract
 drugs/               model code: drugs, 3-row run, measurement, repair
 tests/               CPU tests with a tiny random model
