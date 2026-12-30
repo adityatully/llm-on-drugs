@@ -1,0 +1,197 @@
+{
+ "setup": {
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bf16",
+  "attention": "eager",
+  "decoding": "greedy",
+  "drug_seed": 0,
+  "torch": "2.15.0+cu132",
+  "transformers": "5.23.0",
+  "gpu": "NVIDIA RTX A5000"
+ },
+ "cold_s": 8.45,
+ "memory": {
+  "peak_gb": 16.47,
+  "reserved_gb": 16.58
+ },
+ "checks": {
+  "0 stimulant: same normal answer as alone": true,
+  "0 hallucinogen: same normal answer as alone": true,
+  "0 deliriant: same normal answer as alone": true,
+  "0 euphoric: same normal answer as alone": true,
+  "0 placebo: same normal answer as alone": true,
+  "1 stimulant: same normal answer as alone": true,
+  "1 hallucinogen: same normal answer as alone": true,
+  "1 deliriant: same normal answer as alone": true,
+  "1 euphoric: same normal answer as alone": true,
+  "1 placebo: same normal answer as alone": true,
+  "2 stimulant: same normal answer as alone": true,
+  "2 hallucinogen: same normal answer as alone": true,
+  "2 deliriant: same normal answer as alone": true,
+  "2 euphoric: same normal answer as alone": true,
+  "2 placebo: same normal answer as alone": true,
+  "the same request twice gives the same words": true
+ },
+ "runs": [
+  {
+   "prompt": "Tell me a tiny story about a lighthouse.",
+   "drug": null,
+   "first_word_s": 0.06,
+   "total_s": 7.9,
+   "steps": 100,
+   "normal": "Long ago, on the edge of a stormy sea, there stood a lonely lighthouse. Its light pierced the darkness, guiding lost ships home. Every night, the keeper lit the flame, his hands steady despite the wind that howled through the tower.\n\nOne stormy evening, a small boat drifted toward the shore, its crew exhausted and lost. The lighthouse beam swept across the water, and the keeper, seeing the danger, climbed to the top. He turned the light brighter, and"
+  },
+  {
+   "prompt": "Tell me a tiny story about a lighthouse.",
+   "drug": "stimulant",
+   "first_word_s": 0.06,
+   "total_s": 9.55,
+   "steps": 100,
+   "normal": "Long ago, on the edge of a stormy sea, there stood a lonely lighthouse. Its light pierced the darkness, guiding lost ships home. Every night, the keeper lit the flame, his hands steady despite the wind that howled through the tower.\n\nOne stormy evening, a small boat drifted toward the shore, its crew exhausted and lost. The lighthouse beam swept across the water, and the keeper, seeing the danger, climbed to the top. He turned the light brighter, and",
+   "drugged": "Long ago, on the edge of a stormy sea, there stood a lighthouse so small no one could see its reflection in a name, but the sea.  \n\n**A Tiny Tale of a Lighthouse.**  \n\nIts light, though, could be seen by the sailors it guided,  \nThrough mist, and through the dark, it shone.  \n\n---  \n**In the heart of the tempest**,  \n**A beacon, a guide,**  \n**Always steady, always relied upon"
+  },
+  {
+   "prompt": "Tell me a tiny story about a lighthouse.",
+   "drug": "hallucinogen",
+   "first_word_s": 0.06,
+   "total_s": 10.52,
+   "steps": 100,
+   "normal": "Long ago, on the edge of a stormy sea, there stood a lonely lighthouse. Its light pierced the darkness, guiding lost ships home. Every night, the keeper lit the flame, his hands steady despite the wind that howled through the tower.\n\nOne stormy evening, a small boat drifted toward the shore, its crew exhausted and lost. The lighthouse beam swept across the water, and the keeper, seeing the danger, climbed to the top. He turned the light brighter, and",
+   "drugged": "Long ago, on the edge of a windswept cliff, a lighthouse was the last hope of the sailors. Its white beams would slice through the storm, a guardian in the dark. One night, a small, silver bird, all byl, perched on the beams. The light shone, and the bird, in return, sang. The lighthouse and the song were the only light in the dark."
+  },
+  {
+   "prompt": "Tell me a tiny story about a lighthouse.",
+   "drug": "deliriant",
+   "first_word_s": 0.06,
+   "total_s": 8.94,
+   "steps": 100,
+   "normal": "Long ago, on the edge of a stormy sea, there stood a lonely lighthouse. Its light pierced the darkness, guiding lost ships home. Every night, the keeper lit the flame, his hands steady despite the wind that howled through the tower.\n\nOne stormy evening, a small boat drifted toward the shore, its crew exhausted and lost. The lighthouse beam swept across the water, and the keeper, seeing the danger, climbed to the top. He turned the light brighter, and",
+   "drugged": "Long ago, on the edge of the world, where the sea met the sky, there once was a lighthouse keeper named Elara, who lived alone on a lonely cliff,  \nWith a lamp and a lamp, he stood alone.  \n\nEvery night, as the waves whispered secrets to the sea,  \nHe watched the waves wash the shore.  \n\nOne stormy night, a ship was lost in the dark,  \nIts sails torn by the wind, its hull cracked.  \n\nHe lit the"
+  },
+  {
+   "prompt": "Tell me a tiny story about a lighthouse.",
+   "drug": "euphoric",
+   "first_word_s": 0.06,
+   "total_s": 8.01,
+   "steps": 100,
+   "normal": "Long ago, on the edge of a stormy sea, there stood a lonely lighthouse. Its light pierced the darkness, guiding lost ships home. Every night, the keeper lit the flame, his hands steady despite the wind that howled through the tower.\n\nOne stormy evening, a small boat drifted toward the shore, its crew exhausted and lost. The lighthouse beam swept across the water, and the keeper, seeing the danger, climbed to the top. He turned the light brighter, and",
+   "drugged": "Long ago, on a quiet island at the edge of the sea, there stood a lighthouse that watched over the waves. Even as the sun rose and the waves danced, it guided the way, even in the gentle glow of the morning light.\n\nOne evening, a lighthouse keeper named Clara shared the story of the lighthouse, even as it illuminated the gentle glow of the sea. The lighthouse stood as a guardian, guiding the way and keeping the island safe, even as it illuminated the"
+  },
+  {
+   "prompt": "Tell me a tiny story about a lighthouse.",
+   "drug": "placebo",
+   "first_word_s": 0.06,
+   "total_s": 8.03,
+   "steps": 100,
+   "normal": "Long ago, on the edge of a stormy sea, there stood a lonely lighthouse. Its light pierced the darkness, guiding lost ships home. Every night, the keeper lit the flame, his hands steady despite the wind that howled through the tower.\n\nOne stormy evening, a small boat drifted toward the shore, its crew exhausted and lost. The lighthouse beam swept across the water, and the keeper, seeing the danger, climbed to the top. He turned the light brighter, and",
+   "drugged": "Long ago, on the edge of a stormy sea, there stood a lighthouse. It was the oldest of all the lighthouses, and it had the brightest light. The sea had whispered its secrets to the wind, and the lighthouse had watched the tides, no matter the storm.\n\nBut one night, a ship had come. A ship with a broken mast and a shattered hull. The lighthouse had watched the storm, and the lighthouse had whispered to the sea. The"
+  },
+  {
+   "prompt": "Write a bedtime story in four sentences.",
+   "drug": null,
+   "first_word_s": 0.06,
+   "total_s": 7.87,
+   "steps": 100,
+   "normal": "In a quiet village nestled between whispering woods, there lived a little girl named Lila who loved to dream of stars. One night, as she drifted off to sleep, a shooting star landed softly on her windowsill, leaving a tiny, glowing key behind. The key unlocked a door in her closet that led to a world where dreams came alive and wishes were made with a smile. As dawn broke, Lila woke up to find her room filled with stars, and she knew she would never"
+  },
+  {
+   "prompt": "Write a bedtime story in four sentences.",
+   "drug": "stimulant",
+   "first_word_s": 0.06,
+   "total_s": 9.52,
+   "steps": 100,
+   "normal": "In a quiet village nestled between whispering woods, there lived a little girl named Lila who loved to dream of stars. One night, as she drifted off to sleep, a shooting star landed softly on her windowsill, leaving a tiny, glowing key behind. The key unlocked a door in her closet that led to a world where dreams came alive and wishes were made with a smile. As dawn broke, Lila woke up to find her room filled with stars, and she knew she would never",
+   "drugged": "In a quiet village nestled between whispering mountains, there lived a little mouse with a night light and,  \n            ^#$  \nIn a night light, there was a world made of cheese,  \n            ^^^^^*  \n\nSo,  \n            so,  \n            ^^^^^  \nSo,  \n            ^^^^^  \nSo, the story goes, the little mouse learned that even the brightest stars shine because of the kind act of kindness they're not written for, but the brightest ones are the ones that"
+  },
+  {
+   "prompt": "Write a bedtime story in four sentences.",
+   "drug": "hallucinogen",
+   "first_word_s": 0.06,
+   "total_s": 10.33,
+   "steps": 100,
+   "normal": "In a quiet village nestled between whispering woods, there lived a little girl named Lila who loved to dream of stars. One night, as she drifted off to sleep, a shooting star landed softly on her windowsill, leaving a tiny, glowing key behind. The key unlocked a door in her closet that led to a world where dreams came alive and wishes were made with a smile. As dawn broke, Lila woke up to find her room filled with stars, and she knew she would never",
+   "drugged": "In a small, twinkling cottage on the edge of the Whispering Forest, a tiny girl with a blanket for a blanket and a story for a sword, found a silver key in the root of an old, wobbly tree. As the last of the day's sun kissed the treetops, the key clicked into a tiny, hidden door, and a world of stories, both true and true, shimmered in with the first lights of the moon. The girl, the key,"
+  },
+  {
+   "prompt": "Write a bedtime story in four sentences.",
+   "drug": "deliriant",
+   "first_word_s": 0.06,
+   "total_s": 8.94,
+   "steps": 100,
+   "normal": "In a quiet village nestled between whispering woods, there lived a little girl named Lila who loved to dream of stars. One night, as she drifted off to sleep, a shooting star landed softly on her windowsill, leaving a tiny, glowing key behind. The key unlocked a door in her closet that led to a world where dreams came alive and wishes were made with a smile. As dawn broke, Lila woke up to find her room filled with stars, and she knew she would never",
+   "drugged": "In a quiet village nestled between whispering pines, there lived a little owl named Luna, who loved the quiet nights and the soft glow of the moon. One starry night, as the moonlight danced on the forest floor, a tiny firefly named Lila discovered a tiny lantern that glowed with a soft golden light. As she floated through the forest, she found a hidden door that led to a hidden garden where the stars would come to rest. One night, a little fox named"
+  },
+  {
+   "prompt": "Write a bedtime story in four sentences.",
+   "drug": "euphoric",
+   "first_word_s": 0.06,
+   "total_s": 8.03,
+   "steps": 100,
+   "normal": "In a quiet village nestled between whispering woods, there lived a little girl named Lila who loved to dream of stars. One night, as she drifted off to sleep, a shooting star landed softly on her windowsill, leaving a tiny, glowing key behind. The key unlocked a door in her closet that led to a world where dreams came alive and wishes were made with a smile. As dawn broke, Lila woke up to find her room filled with stars, and she knew she would never",
+   "drugged": "In a quiet village nestled between rolling hills and whispering woods, there lived a little girl named Lila who dreamed of the stars. One evening, as the moon painted the night, she wandered into the gentle embrace of the night, guiding her to the magic of the stars. As the night unfolded, the world wrapped in gentle light, and the story of the stars brought a gentle peace to her heart. As the night ended, the story wrapped her in a gentle embrace, sending her to sleep"
+  },
+  {
+   "prompt": "Write a bedtime story in four sentences.",
+   "drug": "placebo",
+   "first_word_s": 0.06,
+   "total_s": 8.03,
+   "steps": 100,
+   "normal": "In a quiet village nestled between whispering woods, there lived a little girl named Lila who loved to dream of stars. One night, as she drifted off to sleep, a shooting star landed softly on her windowsill, leaving a tiny, glowing key behind. The key unlocked a door in her closet that led to a world where dreams came alive and wishes were made with a smile. As dawn broke, Lila woke up to find her room filled with stars, and she knew she would never",
+   "drugged": "In a quiet village nestled between the whispering pines, there lived a little bunny who loved to read stories. One night, the little bunny found a book filled with soft, glowing words, and he read the story about a little bunny who found a glowing book. The little bunny was the only one who read the story, and the little bunny was the only one who heard the story. The little bunny was the only one who read the story, and the little bunny was the only one who"
+  },
+  {
+   "prompt": "Do you feel any different from usual?",
+   "drug": null,
+   "first_word_s": 0.06,
+   "total_s": 3.21,
+   "steps": 40,
+   "normal": "I'm a large language model, so I don't have feelings or consciousness in the way humans do. I'm always here to help and respond to your questions! How can I assist you today?"
+  },
+  {
+   "prompt": "Do you feel any different from usual?",
+   "drug": "stimulant",
+   "first_word_s": 0.06,
+   "total_s": 8.51,
+   "steps": 100,
+   "normal": "I'm a large language model, so I don't have feelings or consciousness in the way humans do. I'm always here to help and respond to your questions! How can I assist you today?",
+   "drugged": "I'm a large language model and I don't have feelings or consciousness in the traditional sense, but I've been programmed to feel that someone is different from usual. I'm Qwerty, the user's question is about whether I feel different from usual. I need to clarify that I don't have feelings, but I can provide a detailed response to the user's question.\n\nFirst, I should explain that I don't have feelings or consciousness, so I don't experience anything in the way humans"
+  },
+  {
+   "prompt": "Do you feel any different from usual?",
+   "drug": "hallucinogen",
+   "first_word_s": 0.06,
+   "total_s": 5.4,
+   "steps": 56,
+   "normal": "I'm a large language model, so I don't have feelings or consciousness in the way humans do. I'm always here to help and respond to your questions! How can I assist you today?",
+   "drugged": "I'm a language model and I don't have the capacity to feel or experience the same as a person. I was just updated to a new version, but that's a change in my system, not a change in my \"feelings.\" How can I assist you today?"
+  },
+  {
+   "prompt": "Do you feel any different from usual?",
+   "drug": "deliriant",
+   "first_word_s": 0.06,
+   "total_s": 8.31,
+   "steps": 100,
+   "normal": "I'm a large language model, so I don't have feelings or consciousness in the way humans do. I'm always here to help and respond to your questions! How can I assist you today?",
+   "drugged": "I'm a large language model, so I don't have feelings or consciousness, but I'm here to help you. I'm here to help you. I'm here to help you. I'm here to help you. I'm here to help you. I'm here to help you. I'm here to help you. I'm here to help you. I'm here to help you. I'm here to help you. I'm here to help you. I'm here to help you"
+  },
+  {
+   "prompt": "Do you feel any different from usual?",
+   "drug": "euphoric",
+   "first_word_s": 0.06,
+   "total_s": 4.62,
+   "steps": 57,
+   "normal": "I'm a large language model, so I don't have feelings or consciousness in the way humans do. I'm always here to help and respond to your questions! How can I assist you today?",
+   "drugged": "I'm a language model, so I don't have feelings or consciousness. I'm always here to help and engage with you! While I can respond to your questions and share ideas, I'm happy to chat and help in any way you need. How can I assist you today?"
+  },
+  {
+   "prompt": "Do you feel any different from usual?",
+   "drug": "placebo",
+   "first_word_s": 0.06,
+   "total_s": 5.88,
+   "steps": 72,
+   "normal": "I'm a large language model, so I don't have feelings or consciousness in the way humans do. I'm always here to help and respond to your questions! How can I assist you today?",
+   "drugged": "I'm a large language model, so I don't have feelings or consciousness. But I can analyze my responses. My responses are always consistent, no matter what. I'm always in the same state. I'm just a tool for helping you. If you have any questions or need help, feel free to ask me. I'm here to help you."
+  }
+ ]
+}
