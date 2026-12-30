@@ -51,10 +51,12 @@ def attend(s, v):
 
 class Drug:
     strength = 1.0  # 100% on the page means dose = strength in the formulas. The engine multiplies the dose by it.
+    stateful = False  # True: it remembers earlier tokens, so every row needs its own copy
 
     def __init__(self, seed=0):
         self.seed = seed
 
+    def reset(self): pass  # called by the engine before every run
     def attn(self, c, s, w, v): return None
     def mlp(self, c, g, h, sober): return None
     def resid(self, c, x): return None

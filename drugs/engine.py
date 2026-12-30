@@ -67,6 +67,10 @@ class Engine:
             if r.placebo_of is not None:
                 src = rows[r.placebo_of]  # a repaired drug row no longer carries the drug's full change
                 assert src.drug is not None and not src.repair_parts and not src.repair_layers
+        memory = [id(r.drug) for r in rows if r.drug is not None and r.drug.stateful]
+        assert len(set(memory)) == len(memory), "a drug with a memory cannot be shared by two rows"
+        for r in rows:
+            if r.drug is not None: r.drug.reset()
         out = self.m(prompt_ids.view(1, -1), use_cache=True, logits_to_keep=1)
         R, dev, dt = len(rows), prompt_ids.device, self.m.dtype
         G = self.cfg.num_key_value_heads
@@ -237,11 +241,12 @@ def entropy_and_kl(scores, rows):
 def multi_run(engine, prompt_ids, kinds, drug_rows, dose, eos):
     """Several drugs in one batch, all with the same dose list. Row 0 is normal. Each drug adds two rows:
     the drugged one, and its shadow (normal model, drugged words). Greedy. dose: one number per possible new token.
-    drug_rows: list of (drug, repair_parts, repair_layers). Returns one result per drug.
+    drug_rows: list of (drug, repair_parts, repair_layers), and optionally a twin_seed. Returns one result per drug.
+    push: length of everything the drug added at that token, over all places together.
     The end-of-answer token is neither in the words nor in the measurements. `finished` says if the model wrote it."""
     rows, D = [Row()], len(drug_rows)
-    for i, (drug, parts, layers) in enumerate(drug_rows):
-        rows += [Row(drug=drug, shadow=2 * i + 2, repair_parts=frozenset(parts), repair_layers=frozenset(layers)),
+    for i, (drug, parts, layers, *twin) in enumerate(drug_rows):
+        rows += [Row(drug=drug, twin_seed=twin[0] if twin else None, shadow=2 * i + 2, repair_parts=frozenset(parts), repair_layers=frozenset(layers)),
                  Row(reads=2 * i + 1)]
     writers = [0] + [2 * i + 1 for i in range(D)]
     first = engine.start(prompt_ids, kinds, rows, len(dose))
@@ -263,13 +268,14 @@ def multi_run(engine, prompt_ids, kinds, drug_rows, dose, eos):
             for r in active:
                 # surprise[i]: how unlikely the sober model (shadow row) found word i, after reading the words before it
                 recs[r].append({"surprise": -sober[r + 1, now[r]], "dose": a, "change": info["change"][r], "arrived": info["arrived"][r],
-                                "mass": info["mass"][r:r + 2], "entropy": ent[r:r + 2], "kl": kl[r]})
+                                "mass": info["mass"][r:r + 2], "entropy": ent[r:r + 2], "kl": kl[r],
+                                "push": info["injected"][r].norm()})
         sober = torch.log_softmax(scores.float(), -1)
         tokens = scores.argmax(-1)
         for r in recs:
             tokens[r + 1] = tokens[r]
     out, L, P = [], engine.L, engine.H + 1
-    empty = {"dose": (0,), "change": (0, L, P), "arrived": (0, L, P), "mass": (0, 2, L, 5), "entropy": (0, 2), "kl": (0,), "surprise": (0,)}
+    empty = {"dose": (0,), "change": (0, L, P), "arrived": (0, L, P), "mass": (0, 2, L, 5), "entropy": (0, 2), "kl": (0,), "surprise": (0,), "push": (0,)}
     for r, rec in recs.items():
         nums = {k: torch.stack([torch.as_tensor(x[k]) for x in rec]).cpu() if rec else torch.zeros(shape)
                 for k, shape in empty.items()}

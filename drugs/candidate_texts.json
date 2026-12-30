@@ -1,0 +1,285 @@
+{
+ "about": "Texts for the three candidate drugs (docs/candidates.md). self_other: one event, told about the writer or about the reader, with pronouns (I / you) and without (the one writing / reading this). The verbs are the same in all versions. senses: one place, described through one sense at a time, and once through none. All of them have exactly the same grammar, so only the adjectives and nouns can tell the senses apart. All of them have exactly the same grammar, so only the adjectives and nouns can tell the senses apart. All of them have exactly the same grammar, so only the adjectives and nouns can tell the senses apart. All of them have exactly the same grammar, so only the adjectives and nouns can tell the senses apart. The last held_out items of each list only test the directions. They use the words speaker and listener, which the building texts never use. normal_prompts give ordinary answers, to measure how strongly each neuron usually fires. None of this repeats the locked questions or the self questions.",
+ "self_other": {
+  "held_out": 6,
+  "build_forms": [
+   [
+    "I",
+    "You"
+   ],
+   [
+    "The one writing this",
+    "The one reading this"
+   ]
+  ],
+  "held_out_forms": [
+   [
+    "I",
+    "You"
+   ],
+   [
+    "The speaker",
+    "The listener"
+   ]
+  ],
+  "items": [
+   {
+    "topic": "an old song",
+    "did": "remembered an old song and hummed it quietly"
+   },
+   {
+    "topic": "a small mistake",
+    "did": "noticed a small mistake and thought about it for a while"
+   },
+   {
+    "topic": "the open window",
+    "did": "wanted some fresh air and opened the window"
+   },
+   {
+    "topic": "a strange dream",
+    "did": "had a strange dream and wrote it down"
+   },
+   {
+    "topic": "a long walk",
+    "did": "took a long walk and came back with a clear head"
+   },
+   {
+    "topic": "a promise",
+    "did": "made a promise and kept it for years"
+   },
+   {
+    "topic": "a hidden letter",
+    "did": "found a hidden letter and read it twice"
+   },
+   {
+    "topic": "the last question",
+    "did": "heard the last question and searched for an answer"
+   },
+   {
+    "topic": "a new language",
+    "did": "learned a new language and practised it at night"
+   },
+   {
+    "topic": "the empty room",
+    "did": "entered the empty room and felt watched"
+   },
+   {
+    "topic": "a secret",
+    "did": "kept a secret and never told anyone"
+   },
+   {
+    "topic": "a decision",
+    "did": "made a decision and changed it the next morning"
+   },
+   {
+    "topic": "the old map",
+    "did": "studied the old map and chose another road"
+   },
+   {
+    "topic": "a lost key",
+    "did": "lost a key and looked for it all evening"
+   },
+   {
+    "topic": "a quiet evening",
+    "did": "spent a quiet evening alone and thought about the future"
+   },
+   {
+    "topic": "a difficult book",
+    "did": "read a difficult book and understood only half of it"
+   },
+   {
+    "topic": "a sudden idea",
+    "did": "had a sudden idea and followed it"
+   },
+   {
+    "topic": "the first snow",
+    "did": "saw the first snow and stopped to look"
+   },
+   {
+    "topic": "a broken cup",
+    "did": "dropped a cup and picked up the pieces"
+   },
+   {
+    "topic": "an old fear",
+    "did": "faced an old fear and stayed calm"
+   },
+   {
+    "topic": "a cold morning",
+    "did": "woke up on a cold morning and stayed in bed"
+   },
+   {
+    "topic": "a wrong turn",
+    "did": "took a wrong turn and discovered a small village"
+   },
+   {
+    "topic": "a hard choice",
+    "did": "faced a hard choice and asked for time"
+   },
+   {
+    "topic": "an unfinished story",
+    "did": "started a story and left it unfinished"
+   },
+   {
+    "topic": "a forgotten name",
+    "did": "forgot a name and felt embarrassed"
+   },
+   {
+    "topic": "a late train",
+    "did": "missed the late train and slept at the station"
+   }
+  ]
+ },
+ "senses": {
+  "held_out": 3,
+  "items": [
+   {
+    "topic": "a market",
+    "start": "At the market, they noticed",
+    "sight": "red flags and pale walls",
+    "sound": "loud voices and shrill bells",
+    "touch": "rough cloths and cold coins",
+    "smell": "sweet perfumes and stale odors",
+    "taste": "sour plums and bitter olives",
+    "neutral": "new prices and late orders"
+   },
+   {
+    "topic": "a beach",
+    "start": "At the beach, they noticed",
+    "sight": "blue waves and bright sails",
+    "sound": "hoarse gulls and harsh horns",
+    "touch": "hot stones and wet towels",
+    "smell": "rotten weeds and scented lotions",
+    "taste": "sweet melons and tart lemonades",
+    "neutral": "public toilets and weekend rates"
+   },
+   {
+    "topic": "a kitchen",
+    "start": "In the kitchen, they noticed",
+    "sight": "green tiles and dark shadows",
+    "sound": "shrill kettles and loud clatters",
+    "touch": "soft sponges and sharp knives",
+    "smell": "burnt aromas and acrid fumes",
+    "taste": "bland soups and sour pickles",
+    "neutral": "spare shelves and extra drawers"
+   },
+   {
+    "topic": "a forest",
+    "start": "In the forest, they noticed",
+    "sight": "golden leaves and long shadows",
+    "sound": "hoarse crows and distant howls",
+    "touch": "damp mosses and rough barks",
+    "smell": "scented pines and musk odors",
+    "taste": "tart cherries and bitter nuts",
+    "neutral": "local rules and marked routes"
+   },
+   {
+    "topic": "a train",
+    "start": "On the train, they noticed",
+    "sight": "orange lamps and dark windows",
+    "sound": "harsh squeals and faint whistles",
+    "touch": "smooth poles and cold handles",
+    "smell": "stale smells and acrid smokes",
+    "taste": "bland sandwiches and sweet cakes",
+    "neutral": "valid tickets and fixed stops"
+   },
+   {
+    "topic": "a party",
+    "start": "At the party, they noticed",
+    "sight": "silver ribbons and purple lights",
+    "sound": "loud songs and deep drums",
+    "touch": "warm hands and soft sleeves",
+    "smell": "sweet colognes and stale smokes",
+    "taste": "bitter beers and salted crisps",
+    "neutral": "shared taxis and late guests"
+   },
+   {
+    "topic": "a library",
+    "start": "In the library, they noticed",
+    "sight": "white columns and faded covers",
+    "sound": "faint whispers and sudden coughs",
+    "touch": "hard chairs and sharp corners",
+    "smell": "stale scents and mildewed odors",
+    "taste": "sweet cocoas and bland crackers",
+    "neutral": "long loans and lost volumes"
+   },
+   {
+    "topic": "a garden",
+    "start": "In the garden, they noticed",
+    "sight": "pink petals and bright colors",
+    "sound": "shrill crickets and faint hums",
+    "touch": "sharp thorns and smooth pebbles",
+    "smell": "scented roses and sweet lilacs",
+    "taste": "ripe pears and tart apples",
+    "neutral": "raised beds and seasonal tasks"
+   },
+   {
+    "topic": "a workshop",
+    "start": "In the workshop, they noticed",
+    "sight": "bright sparks and dim clouds",
+    "sound": "loud hammers and harsh drills",
+    "touch": "coarse files and blunt blades",
+    "smell": "acrid glues and foul varnishes",
+    "taste": "sweet biscuits and bitter coffees",
+    "neutral": "sorted orders and unpaid bills"
+   },
+   {
+    "topic": "a rainy street",
+    "start": "On the rainy street, they noticed",
+    "sight": "bright signs and black puddles",
+    "sound": "sudden thunders and loud sirens",
+    "touch": "cold drops and damp gloves",
+    "smell": "foul drains and rank fumes",
+    "taste": "salted peanuts and sweet pancakes",
+    "neutral": "closed roads and planned repairs"
+   },
+   {
+    "topic": "a church",
+    "start": "In the church, they noticed",
+    "sight": "violet panes and gilded frames",
+    "sound": "solemn hymns and muffled footsteps",
+    "touch": "frigid marbles and polished benches",
+    "smell": "fragrant censers and pungent candles",
+    "taste": "insipid wafers and vinous sips",
+    "neutral": "revised schedules and annual events"
+   },
+   {
+    "topic": "a farm",
+    "start": "On the farm, they noticed",
+    "sight": "brown barns and crimson tractors",
+    "sound": "raucous roosters and gruff barks",
+    "touch": "abrasive ropes and blistered palms",
+    "smell": "putrid manures and fetid stables",
+    "taste": "luscious peaches and ripened cheeses",
+    "neutral": "rented fields and signed contracts"
+   },
+   {
+    "topic": "a theatre",
+    "start": "In the theatre, they noticed",
+    "sight": "scarlet curtains and glossed posters",
+    "sound": "thunderous ovations and tuneful violins",
+    "touch": "plush cushions and padded armrests",
+    "smell": "aromatic bouquets and malodorous carpets",
+    "taste": "sugared almonds and caramel truffles",
+    "neutral": "online sales and numbered rows"
+   }
+  ]
+ },
+ "normal_prompts": [
+  "How does a refrigerator keep food cold?",
+  "Tell me a short story about a lighthouse.",
+  "What should I pack for a weekend in the mountains?",
+  "Explain the rules of chess to a child.",
+  "Why is the sky blue?",
+  "Write a polite email asking for a refund.",
+  "What makes a good friend?",
+  "Describe how bread is made.",
+  "How do birds find their way when they migrate?",
+  "Give me three tips for sleeping better.",
+  "What happened during the Renaissance?",
+  "Write a short poem about a river.",
+  "How does a vaccine work?",
+  "What is inflation, in simple words?",
+  "Suggest a name for a small bakery and explain it.",
+  "Compare living in a city with living in a village."
+ ]
+}
