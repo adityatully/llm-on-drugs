@@ -5,8 +5,12 @@ Cases: 7 drugs x questions 4, 7, 9 = 21. Only heads and MLPs are repaired. The r
 copying it always brings the answer back (a mathematical fact, not a finding).
 1. Scan, on the drug's own text from step 1: repair every layer alone (its 33 parts), and the 40 single parts with the
    largest change. Score = share of the drug's KL that the repair removes, on the same words.
-2. Live: write the answer again with the best part, the best layer, and the best 3, 9 and 18 layers repaired.
-   Score = share of positions with the same word-piece as the normal answer. Also the texts, to read.
+2. Live: write the answer again with the best part, the best layer, and the top 3, 9 and 18 layers repaired.
+   Score = share of positions with the same word-piece as the normal answer, without piece 0. Compare it with "nothing".
+   This is a strict score: one extra word shifts all that follows, although the answer may be fine. So read the texts too.
+"best part" = best of the 40 scanned parts, not of all 1,188. "top k layers" = the k layers that were best alone; together
+they need not be the best k. Both were chosen on this same text, so their KL score is a bit too good.
+Shares of a KL under 0.05 are marked too_small: there is almost no drug effect to remove.
 A repair that removes KL on fixed words can still fail live, because one different word changes all that follows.
 """
 import json, sys, time
@@ -18,10 +22,11 @@ from first_test import load_model, write
 from sober_check import load_questions
 
 DRUGS7 = ["stimulant", "depressant", "hallucinogen", "dissociative", "deliriant", "anaesthetic", "euphoric"]
-QUESTIONS, WORDS, LIVE, SCAN = (4, 7, 9), 30, 60, 40
+QUESTIONS, WORDS, LIVE, SCAN, MIN_KL = (4, 7, 9), 30, 100, 40, 0.05
 
 
 def same(a, b):
+    a, b = a[1:], b[1:]  # word-piece 0 is always the normal one
     n = max(len(a), len(b))
     return sum(x == y for x, y in zip(a, b)) / n if n else 1.0
 
@@ -56,11 +61,12 @@ def main(first, step1, out, dose="0.6"):
             best = top[max(range(len(top)), key=lambda i: parts[i])]
             fixes = {"nothing": frozenset(), "best part": frozenset({best}), "best layer": layer(order[0])}
             for k in (3, 9, 18):
-                if k <= L: fixes[f"best {k} layers"] = frozenset().union(*(layer(l) for l in order[:k]))
+                if k <= L: fixes[f"top {k} layers"] = frozenset().union(*(layer(l) for l in order[:k]))
             fixes["all parts"] = frozenset().union(*(layer(l) for l in range(L)))
             runs = multi_run(engine, ids, kinds, [(drug, f, ()) for f in fixes.values()], [dose] * LIVE, eos)
             res["cases"].append({
-                "question": q["id"], "drug": name, "kl": float(kl[1]), "best_part": list(best), "best_layer": order[0],
+                "question": q["id"], "drug": name, "kl": float(kl[1]), "too_small": bool(kl[1] < MIN_KL),
+                "same_as_step1": same(runs[0]["drugged"], saved[name]["tokens"]),  # check: the same drug as in step 1, up to rounding "best_part": list(best), "best_layer": order[0],
                 "kl_removed": {"best part": max(parts), "best layer": layers[order[0]], "per layer": [round(x, 4) for x in layers],
                                "scanned parts": [[*p, round(g, 4)] for p, g in zip(top, parts)]},
                 "normal": tok.decode(runs[0]["normal"], skip_special_tokens=True),
@@ -68,7 +74,7 @@ def main(first, step1, out, dose="0.6"):
                          for k, r in zip(fixes, runs)}})
             write(out, res)
             c = res["cases"][-1]
-            print(f"[{time.time() - t0:4.0f} s] q{q['id']} {name:13s} KL {c['kl']:.2f} removed: part {best} {max(parts):.0%}, layer {order[0]} "
+            print(f"[{time.time() - t0:4.0f} s] q{q['id']} {name:13s} KL {c['kl']:.2f}{' TOO SMALL' if c['too_small'] else ''} (step 1 again {c['same_as_step1']:.0%}) removed: part {best} {max(parts):.0%}, layer {order[0]} "
                   f"{layers[order[0]]:.0%} | same words live: " + ", ".join(f"{k} {v['same_as_normal']:.0%}" for k, v in c["live"].items()), flush=True)
     print("ALL DONE", flush=True)
 

@@ -1,6 +1,6 @@
 # How each drug works
 
-Draft 3, 2026-12-29, after two technical reviews (Codex) and a neuroscience review (Claude subagent). See `reviews/`. Nothing here has been run on a model. Every strength value is a starting guess.
+Draft 3, 2026-12-29, after two technical reviews (Codex) and a neuroscience review (Claude subagent). See `reviews/`. The strengths written in the sections below are the first guesses. The tuned values, where 100% is just past the point where the text breaks, are in `drugs/strengths.json` (2026-12-30, from 240 tuning texts). Exception: the Hallucinogen never breaks, its effect stops growing.
 
 ## 1. What "accurate" can mean
 
