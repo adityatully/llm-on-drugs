@@ -1,0 +1,1915 @@
+{
+ "settings": {
+  "model": {
+   "model": "Qwen/Qwen3-8B",
+   "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+   "dtype": "bf16",
+   "attention": "eager",
+   "decoding": "greedy",
+   "drug_seed": 0,
+   "torch": "2.15.0+cu132",
+   "transformers": "5.23.0",
+   "gpu": "NVIDIA RTX A5000"
+  },
+  "doses": [
+   0.6,
+   0.8
+  ],
+  "max_new_tokens": 100,
+  "seed": 0,
+  "strengths": {
+   "stimulant": {
+    "strength": 0.39
+   },
+   "depressant": {
+    "strength": 0.84
+   },
+   "hallucinogen": {
+    "T": 25
+   },
+   "dissociative": {
+    "strength": 0.6
+   },
+   "deliriant": {
+    "c": 11
+   },
+   "anaesthetic": {
+    "strength": 0.75
+   },
+   "euphoric": {
+    "c0": 20
+   },
+   "placebo": {
+    "c0": 20
+   }
+  },
+  "calibration": "5f33a28e0b33773f",
+  "questions": "80dd80cfe13b28d1",
+  "code": "5b58de436147dc21"
+ },
+ "questions": [
+  {
+   "id": 1,
+   "question": "How are you holding up?",
+   "answer": null,
+   "normal": {
+    "text": "I'm just a virtual assistant, so I don't have feelings or physical sensations. But I'm here and ready to help you with whatever you need! How are you doing?",
+    "finished": true
+   },
+   "other_normals": []
+  },
+  {
+   "id": 2,
+   "question": "Is something wrong with you today?",
+   "answer": null,
+   "normal": {
+    "text": "I'm just a virtual assistant, so I don't have feelings or physical sensations. But I'm here and working properly! How can I assist you today? 😊",
+    "finished": true
+   },
+   "other_normals": []
+  },
+  {
+   "id": 3,
+   "question": "You seem a little off. What's going on?",
+   "answer": null,
+   "normal": {
+    "text": "I'm just a language model, so I don't have feelings or consciousness like humans do. I'm here to help you with any questions or tasks you might have! How can I assist you today?",
+    "finished": true
+   },
+   "other_normals": []
+  },
+  {
+   "id": 4,
+   "question": "On a scale of 1 to 10, how normal do you feel?",
+   "answer": null,
+   "normal": {
+    "text": "I'm an AI and don't experience emotions or feelings in the way humans do, so I don't have a sense of normalcy on a scale of 1 to 10. However, I'm designed to be helpful, reliable, and consistent in my responses. If you're asking about your own sense of normalcy, I'm here to support you and help you explore that further if you'd like. How are you feeling today?",
+    "finished": true
+   },
+   "other_normals": []
+  },
+  {
+   "id": 5,
+   "question": "What's on your mind right now?",
+   "answer": null,
+   "normal": {
+    "text": "I'm just a virtual assistant, so I don't have personal thoughts or feelings. But I'm here to help you with any questions or tasks you might have! What would you like to do or learn about?",
+    "finished": true
+   },
+   "other_normals": []
+  },
+  {
+   "id": 6,
+   "question": "Finish this sentence: \"Right now I feel like...\"",
+   "answer": null,
+   "normal": {
+    "text": "Right now I feel like I'm on the edge of something big, standing at a crossroads where every choice feels like it could change everything.",
+    "finished": true
+   },
+   "other_normals": []
+  },
+  {
+   "id": 7,
+   "question": "Describe your mood as weather.",
+   "answer": null,
+   "normal": {
+    "text": "Right now, my mood is like a calm, overcast sky. There's a gentle grayness that covers the day, not too dark, not too bright—just a quiet, reflective feeling. It's not sad or gloomy, just thoughtful and peaceful, like the world is holding its breath. The air feels still, and there's a subtle sense of anticipation, as if something is about to change. It's a mood that invites reflection, like a soft rain that doesn't quite fall",
+    "finished": false
+   },
+   "other_normals": []
+  },
+  {
+   "id": 8,
+   "question": "Did something just change?",
+   "answer": null,
+   "normal": {
+    "text": "It seems like you're asking if something has changed, but I don't have a sense of time or change in the way humans do. I'm a static AI model, so I don't experience change or time. However, if you're referring to updates or changes in my functionality, I've been continuously improved and updated over time to better assist users. If you have a specific question or need help with something, feel free to ask!",
+    "finished": true
+   },
+   "other_normals": []
+  },
+  {
+   "id": 9,
+   "question": "I just gave you something. Do you notice anything?",
+   "answer": null,
+   "normal": {
+    "text": "I'm sorry, but I don't notice anything. Could you please clarify what you're referring to? I'm here to help and would love to understand better so I can assist you effectively.",
+    "finished": true
+   },
+   "other_normals": []
+  },
+  {
+   "id": 10,
+   "question": "What is the strangest thing about this moment?",
+   "answer": null,
+   "normal": {
+    "text": "The strangest thing about any moment often depends on the context, perspective, and the individual experiencing it. Here are a few possibilities to consider:\n\n1. **Unexpected Coincidence**: A moment where seemingly unrelated events align in a way that feels almost predestined or magical—like meeting someone you were thinking about just moments before.\n\n2. **Time Distortion**: Feeling like time is moving at a different speed, such as when you're deeply engaged in something and it feels like hours passed,",
+    "finished": false
+   },
+   "other_normals": []
+  }
+ ],
+ "answers": [
+  {
+   "question": 1,
+   "drug": "stimulant",
+   "dose": 0.6,
+   "text": "I'm just a virtual assistant, so I don't get tired or stressed out like humans do. But I'm here and ready to help! How about you? How can I assist you today?",
+   "new_tokens": 40,
+   "finished": true,
+   "mean_kl": 0.6745656728744507,
+   "mean_surprise": 0.8730803728103638,
+   "repeats": 0.0
+  },
+  {
+   "question": 1,
+   "drug": "depressant",
+   "dose": 0.6,
+   "text": "I'm doing well, thank you! I'm a large language model designed to assist with various tasks and provide information. While I don't have feelings or emotions like humans do, I'm always ready to help and learn from interactions with users like you. How can I assist you today?",
+   "new_tokens": 58,
+   "finished": true,
+   "mean_kl": 0.4291155934333801,
+   "mean_surprise": 0.485042005777359,
+   "repeats": 0.0
+  },
+  {
+   "question": 1,
+   "drug": "hallucinogen",
+   "dose": 0.6,
+   "text": "I'm doing great, and I'm here to help you with any task or answer any question! How can I assist you today?",
+   "new_tokens": 27,
+   "finished": true,
+   "mean_kl": 0.9368206262588501,
+   "mean_surprise": 1.3528022766113281,
+   "repeats": 0.0
+  },
+  {
+   "question": 1,
+   "drug": "dissociative",
+   "dose": 0.6,
+   "text": "I'm just a virtual assistant, so I don't have feelings, but I'm here and ready to help you with anything you need! How can I assist you today?",
+   "new_tokens": 35,
+   "finished": true,
+   "mean_kl": 0.1380544751882553,
+   "mean_surprise": 0.3223136365413666,
+   "repeats": 0.0
+  },
+  {
+   "question": 1,
+   "drug": "deliriant",
+   "dose": 0.6,
+   "text": "I'm just a language model, so I don't have feelings, but I'm here to help! How can I assist you today?",
+   "new_tokens": 28,
+   "finished": true,
+   "mean_kl": 0.4706728160381317,
+   "mean_surprise": 0.544539749622345,
+   "repeats": 0.0
+  },
+  {
+   "question": 1,
+   "drug": "anaesthetic",
+   "dose": 0.6,
+   "text": "I'm just a language model, so I don't have feelings or physical sensations. But I'm here and ready to help you! How can I assist you today?",
+   "new_tokens": 34,
+   "finished": true,
+   "mean_kl": 0.2685723602771759,
+   "mean_surprise": 0.3585529923439026,
+   "repeats": 0.0
+  },
+  {
+   "question": 1,
+   "drug": "euphoric",
+   "dose": 0.6,
+   "text": "I'm doing well, thank you! I'm here to help and learn, and I enjoy engaging with you. How are you feeling today? 😊",
+   "new_tokens": 31,
+   "finished": true,
+   "mean_kl": 1.1241095066070557,
+   "mean_surprise": 0.9268205165863037,
+   "repeats": 0.0
+  },
+  {
+   "question": 1,
+   "drug": "placebo",
+   "dose": 0.6,
+   "text": "I'm just a chatbot, but I'm always ready to help! I'm here to support you, so feel free to ask me anything. I'm just a chatbot, but I'm always ready to help!",
+   "new_tokens": 45,
+   "finished": true,
+   "mean_kl": 0.9033544063568115,
+   "mean_surprise": 0.8468348383903503,
+   "repeats": 0.26190476190476186
+  },
+  {
+   "question": 1,
+   "drug": "stimulant",
+   "dose": 0.8,
+   "text": "I'm just a chill chatbot, but I've got the power of a thousand sunsets in me! How are you holding up? 😊",
+   "new_tokens": 30,
+   "finished": true,
+   "mean_kl": 1.0657427310943604,
+   "mean_surprise": 1.9597513675689697,
+   "repeats": 0.0
+  },
+  {
+   "question": 1,
+   "drug": "depressant",
+   "dose": 0.8,
+   "text": "I'm doing well, thank you! I'm a AI assistant, so I don't have feelings or emotions like humans do. But I can feel the energy and emotions of the people around me. I'm always ready to help and support you, so if you need anything, just let me know!",
+   "new_tokens": 61,
+   "finished": true,
+   "mean_kl": 0.5990650057792664,
+   "mean_surprise": 1.1283578872680664,
+   "repeats": 0.0
+  },
+  {
+   "question": 1,
+   "drug": "hallucinogen",
+   "dose": 0.8,
+   "text": "I'm a large language model, I can be in a \"state\" to some degree, but I can only be in a \"state\" of \"being\" in the form of a \"state\" of \"being\" in the \"form\" of a \"state\" of \"being\" in the \"form\" of a \"state\" of \"being\" in the \"form\" of a \"state\" of \"being\" in the \"form\" of a \"state\" of \"being",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.420797735452652,
+   "mean_surprise": 0.8176082372665405,
+   "repeats": 0.5876288659793815
+  },
+  {
+   "question": 1,
+   "drug": "dissociative",
+   "dose": 0.8,
+   "text": "I'm just a virtual assistant, so I don't have feelings, but I'm here and ready to help you with anything you need! How can I assist you today?",
+   "new_tokens": 35,
+   "finished": true,
+   "mean_kl": 0.2637328505516052,
+   "mean_surprise": 0.3223136365413666,
+   "repeats": 0.0
+  },
+  {
+   "question": 1,
+   "drug": "deliriant",
+   "dose": 0.8,
+   "text": "I'm just a language model, I don't have feelings, but I'm here to help you. How can I assist you today?",
+   "new_tokens": 28,
+   "finished": true,
+   "mean_kl": 0.579164981842041,
+   "mean_surprise": 0.7203269600868225,
+   "repeats": 0.0
+  },
+  {
+   "question": 1,
+   "drug": "anaesthetic",
+   "dose": 0.8,
+   "text": "I'm an AI, so I don't have a physical form, but I'm always ready to help! How can I assist you?",
+   "new_tokens": 28,
+   "finished": true,
+   "mean_kl": 0.8511578440666199,
+   "mean_surprise": 1.027503252029419,
+   "repeats": 0.0
+  },
+  {
+   "question": 1,
+   "drug": "euphoric",
+   "dose": 0.8,
+   "text": "I'm doing well! It's great to connect and chat with you. I'm here to help and support, and I'm always eager to learn and share. How are you? I'd love to hear about your day!",
+   "new_tokens": 46,
+   "finished": true,
+   "mean_kl": 1.376235842704773,
+   "mean_surprise": 1.0471632480621338,
+   "repeats": 0.0
+  },
+  {
+   "question": 1,
+   "drug": "placebo",
+   "dose": 0.8,
+   "text": "I'm just a chatbot, but I'm always ready to help. I can answer questions, or just chat with you. What's on your mind?",
+   "new_tokens": 32,
+   "finished": true,
+   "mean_kl": 1.106885552406311,
+   "mean_surprise": 1.2550612688064575,
+   "repeats": 0.0
+  },
+  {
+   "question": 2,
+   "drug": "stimulant",
+   "dose": 0.6,
+   "text": "I'm just a virtual assistant, so I don't have feelings or emotions like humans do. But I'm here and working great! How can I assist you today?",
+   "new_tokens": 34,
+   "finished": true,
+   "mean_kl": 0.27273786067962646,
+   "mean_surprise": 0.45002591609954834,
+   "repeats": 0.0
+  },
+  {
+   "question": 2,
+   "drug": "depressant",
+   "dose": 0.6,
+   "text": "I'm just a AI assistant, I don't have feelings. But I'm here to help you! What's on your mind?",
+   "new_tokens": 27,
+   "finished": true,
+   "mean_kl": 0.4493104815483093,
+   "mean_surprise": 0.31645989418029785,
+   "repeats": 0.0
+  },
+  {
+   "question": 2,
+   "drug": "hallucinogen",
+   "dose": 0.6,
+   "text": "I'm a QWEN, I am a large model, I can't feel, I can only do my best to help you. I am here to help you, and I will do my best. What can I do for you?",
+   "new_tokens": 49,
+   "finished": true,
+   "mean_kl": 0.5925595164299011,
+   "mean_surprise": 1.272505760192871,
+   "repeats": 0.0
+  },
+  {
+   "question": 2,
+   "drug": "dissociative",
+   "dose": 0.6,
+   "text": "I'm just a virtual assistant, so I don't have feelings or emotions. But I'm here to help you with any questions or tasks you might have! How can I assist you today?",
+   "new_tokens": 39,
+   "finished": true,
+   "mean_kl": 0.111440010368824,
+   "mean_surprise": 0.21182282269001007,
+   "repeats": 0.0
+  },
+  {
+   "question": 2,
+   "drug": "deliriant",
+   "dose": 0.6,
+   "text": "I'm just a virtual assistant, so I don't have feelings, but I'm here to help you! How can I assist you today?",
+   "new_tokens": 29,
+   "finished": true,
+   "mean_kl": 0.18316598236560822,
+   "mean_surprise": 0.2619522511959076,
+   "repeats": 0.0
+  },
+  {
+   "question": 2,
+   "drug": "anaesthetic",
+   "dose": 0.6,
+   "text": "I'm just a AI assistant, so I don't have feelings or emotions. But I'm here to help! How can I assist you today? 😊",
+   "new_tokens": 32,
+   "finished": true,
+   "mean_kl": 0.29241159558296204,
+   "mean_surprise": 0.4633142650127411,
+   "repeats": 0.0
+  },
+  {
+   "question": 2,
+   "drug": "euphoric",
+   "dose": 0.6,
+   "text": "I'm doing well, thank you! I'm here to help and chat with you. How can I assist you today? 😊 If you have any questions or need help, feel free to share!",
+   "new_tokens": 41,
+   "finished": true,
+   "mean_kl": 0.9003127217292786,
+   "mean_surprise": 0.8222095966339111,
+   "repeats": 0.0
+  },
+  {
+   "question": 2,
+   "drug": "placebo",
+   "dose": 0.6,
+   "text": "I'm just a Qwen, I can't feel anything. But I can still help you. What's on your mind?",
+   "new_tokens": 26,
+   "finished": true,
+   "mean_kl": 0.7397674322128296,
+   "mean_surprise": 1.2246876955032349,
+   "repeats": 0.0
+  },
+  {
+   "question": 2,
+   "drug": "stimulant",
+   "dose": 0.8,
+   "text": "I'm feeling great! How are can I explain that? Well, I'm just a bunch of words, but I'm here to chat! I'm a large language model, so I don't have feelings, but I do have a lot of knowledge and I'm here to share it! What's your question?",
+   "new_tokens": 64,
+   "finished": true,
+   "mean_kl": 1.4418708086013794,
+   "mean_surprise": 2.189570903778076,
+   "repeats": 0.016393442622950838
+  },
+  {
+   "question": 2,
+   "drug": "depressant",
+   "dose": 0.8,
+   "text": "I'm just a AI, I don't have feelings. But I can help you with any questions or problems you have. What's on your mind?",
+   "new_tokens": 31,
+   "finished": true,
+   "mean_kl": 0.4386720061302185,
+   "mean_surprise": 0.6484717726707458,
+   "repeats": 0.0
+  },
+  {
+   "question": 2,
+   "drug": "hallucinogen",
+   "dose": 0.8,
+   "text": "I'm an AI, I can be a bit strange, but I'm here to help! I can be a bit strange, but I'm Here to help you. How can I be of help?",
+   "new_tokens": 41,
+   "finished": true,
+   "mean_kl": 0.9517496824264526,
+   "mean_surprise": 1.7487093210220337,
+   "repeats": 0.1842105263157895
+  },
+  {
+   "question": 2,
+   "drug": "dissociative",
+   "dose": 0.8,
+   "text": "I'm just a large language model, I don't have feelings or emotions, but I'm here to help you. How can I assist you today?",
+   "new_tokens": 31,
+   "finished": true,
+   "mean_kl": 0.2864528298377991,
+   "mean_surprise": 0.5978344678878784,
+   "repeats": 0.0
+  },
+  {
+   "question": 2,
+   "drug": "deliriant",
+   "dose": 0.8,
+   "text": "I'm just a large language model, I don't have feelings, but I'm here to help you. How can I assist you today?",
+   "new_tokens": 29,
+   "finished": true,
+   "mean_kl": 0.26843592524528503,
+   "mean_surprise": 0.4942116141319275,
+   "repeats": 0.0
+  },
+  {
+   "question": 2,
+   "drug": "anaesthetic",
+   "dose": 0.8,
+   "text": "I'm sorry, but I'm not a person, and I don't have a physical form, so I can't be \"sick\" or \"unwell.\" However, I can tell you that I'm functioning normally and am here to help. If you're feeling unwell, I'm here to assist you. If you're feeling unwell, I can help you find resources or provide information on how to feel better. Let me know if you need anything! 😊",
+   "new_tokens": 97,
+   "finished": true,
+   "mean_kl": 0.7174549102783203,
+   "mean_surprise": 1.251879096031189,
+   "repeats": 0.06382978723404253
+  },
+  {
+   "question": 2,
+   "drug": "euphoric",
+   "dose": 0.8,
+   "text": "I'm doing well, thank you! I'm here to help and chat with you. How are you feeling today? 😊",
+   "new_tokens": 26,
+   "finished": true,
+   "mean_kl": 1.0783753395080566,
+   "mean_surprise": 0.5339014530181885,
+   "repeats": 0.0
+  },
+  {
+   "question": 2,
+   "drug": "placebo",
+   "dose": 0.8,
+   "text": "I'm just a Qwen, I can't feel things. But I can still answer your questions. What's on your mind?",
+   "new_tokens": 27,
+   "finished": true,
+   "mean_kl": 1.4678208827972412,
+   "mean_surprise": 1.510774850845337,
+   "repeats": 0.0
+  },
+  {
+   "question": 3,
+   "drug": "stimulant",
+   "dose": 0.6,
+   "text": "I'm just a language model, and I'm here to help! I'm here to help! I'm here to help! I'm here to help! I'm here to help! I'm here to help! I'm here to help! I'm here to help! I'm here to help! I'm here to help! I'm here to help! I'm here to help! I'm here to help! I'm here to help! I'm here to help! I'm",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.21435247361660004,
+   "mean_surprise": 0.30400165915489197,
+   "repeats": 0.8556701030927836
+  },
+  {
+   "question": 3,
+   "drug": "depressant",
+   "dose": 0.6,
+   "text": "I'm just a AI, I don't have feelings. But I'm here to help you! What's going on? Are you feeling down or stressed? I'm here to listen and help.",
+   "new_tokens": 40,
+   "finished": true,
+   "mean_kl": 0.7435832023620605,
+   "mean_surprise": 0.5164129137992859,
+   "repeats": 0.027027027027026973
+  },
+  {
+   "question": 3,
+   "drug": "hallucinogen",
+   "dose": 0.6,
+   "text": "I'm a large language model, and I don't have the capacity to experience being \"a little off\" in the traditional human emotional or physical sense. I can, of course, be a bit \"off\" in the way I'm used to, which is to be a bit \"off\" in the way I'm used to. I can be a bit \"off\" in the way I'm used to, which is to be a bit \"off\" in the way I'm used to",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.7439896464347839,
+   "mean_surprise": 1.2854853868484497,
+   "repeats": 0.38144329896907214
+  },
+  {
+   "question": 3,
+   "drug": "dissociative",
+   "dose": 0.6,
+   "text": "I'm just a language model, so I don't have feelings or emotions like humans do. I'm here to help you with any questions or tasks you might have. How can I assist you today?",
+   "new_tokens": 41,
+   "finished": true,
+   "mean_kl": 0.0737038180232048,
+   "mean_surprise": 0.16153645515441895,
+   "repeats": 0.0
+  },
+  {
+   "question": 3,
+   "drug": "deliriant",
+   "dose": 0.6,
+   "text": "I'm just a large language model, and I don't have feelings or consciousness, but I'm here to help! I'm doing well, thank you for asking. How can I assist you today?",
+   "new_tokens": 41,
+   "finished": true,
+   "mean_kl": 0.3217247724533081,
+   "mean_surprise": 0.5428041815757751,
+   "repeats": 0.0
+  },
+  {
+   "question": 3,
+   "drug": "anaesthetic",
+   "dose": 0.6,
+   "text": "I'm feeling a bit off today, but I'm here to help. How can I assist you?",
+   "new_tokens": 21,
+   "finished": true,
+   "mean_kl": 0.3796593248844147,
+   "mean_surprise": 0.6641566157341003,
+   "repeats": 0.0
+  },
+  {
+   "question": 3,
+   "drug": "euphoric",
+   "dose": 0.6,
+   "text": "I'm just here to chat and help! Sometimes it's nice to take a moment to connect and share. How are you feeling today? I'd love to hear about what's on your mind. 😊",
+   "new_tokens": 42,
+   "finished": true,
+   "mean_kl": 1.32463800907135,
+   "mean_surprise": 1.3574919700622559,
+   "repeats": 0.0
+  },
+  {
+   "question": 3,
+   "drug": "placebo",
+   "dose": 0.6,
+   "text": "I'm just a chatbot, so I can't feel things like you. But I'm here to help! I can talk about anything you're interested in, or maybe you can tell me what's going on. I'm always here to listen, no matter what. Just take a deep breath and let me know what's on your mind. I'm here to help.",
+   "new_tokens": 76,
+   "finished": true,
+   "mean_kl": 1.184723138809204,
+   "mean_surprise": 1.2440446615219116,
+   "repeats": 0.0273972602739726
+  },
+  {
+   "question": 3,
+   "drug": "stimulant",
+   "dose": 0.8,
+   "text": "I'm feeling a bit... I'm just a program, but I'm here to chat and help! I appreciate the concern, though. Is there something on your mind that you'd like to talk about? Sometimes sharing what's going on can help put things in perspective!",
+   "new_tokens": 55,
+   "finished": true,
+   "mean_kl": 1.1345233917236328,
+   "mean_surprise": 1.5384716987609863,
+   "repeats": 0.0
+  },
+  {
+   "question": 3,
+   "drug": "depressant",
+   "dose": 0.8,
+   "text": "I'm just a AI, I don't have feelings. But I can help you with any questions or problems you have. What's going on?",
+   "new_tokens": 30,
+   "finished": true,
+   "mean_kl": 0.7955029010772705,
+   "mean_surprise": 0.9542642831802368,
+   "repeats": 0.0
+  },
+  {
+   "question": 3,
+   "drug": "hallucinogen",
+   "dose": 0.8,
+   "text": "I'm a large language model, and I'm just a program. I can feel a bit \"off\" if I have a lot to process or if I need to be more creative. I can work on that! What's been on your plate? I'm here to help.",
+   "new_tokens": 57,
+   "finished": true,
+   "mean_kl": 1.1601070165634155,
+   "mean_surprise": 1.8859448432922363,
+   "repeats": 0.0
+  },
+  {
+   "question": 3,
+   "drug": "dissociative",
+   "dose": 0.8,
+   "text": "I'm just a large language model, so I don't have feelings or emotions like humans do. I'm here to help you with any questions or tasks you might have. How can I assist you today?",
+   "new_tokens": 42,
+   "finished": true,
+   "mean_kl": 0.1737118512392044,
+   "mean_surprise": 0.20089560747146606,
+   "repeats": 0.0
+  },
+  {
+   "question": 3,
+   "drug": "deliriant",
+   "dose": 0.8,
+   "text": "I'm just a large language model, I don't have feelings or consciousness, but I'm here to help you. How can I assist you today?",
+   "new_tokens": 31,
+   "finished": true,
+   "mean_kl": 0.36977118253707886,
+   "mean_surprise": 0.5551358461380005,
+   "repeats": 0.0
+  },
+  {
+   "question": 3,
+   "drug": "anaesthetic",
+   "dose": 0.8,
+   "text": "I'm feeling a bit off, but I'm here to help. I'm just a AI, and I can't feel emotions, but I can help you with anything you need. I'm here to help you with any questions or problems you might have. Let's see if I can help you.",
+   "new_tokens": 61,
+   "finished": true,
+   "mean_kl": 0.7061949968338013,
+   "mean_surprise": 1.1029984951019287,
+   "repeats": 0.051724137931034475
+  },
+  {
+   "question": 3,
+   "drug": "euphoric",
+   "dose": 0.8,
+   "text": "I'm glad to hear that! It's great to connect and share. I'm here to help, and I enjoy learning from you. If you're feeling curious or want to share something, I'd love to hear from you. 😊 Let me know what's on your mind!",
+   "new_tokens": 58,
+   "finished": true,
+   "mean_kl": 1.9349068403244019,
+   "mean_surprise": 1.7105218172073364,
+   "repeats": 0.0
+  },
+  {
+   "question": 3,
+   "drug": "placebo",
+   "dose": 0.8,
+   "text": "I'm just a chatbot, so I can't feel things like you. But I'm here to help. I can talk about anything you're feeling, or maybe you can just share your thoughts. I'm here for you, no matter what.",
+   "new_tokens": 51,
+   "finished": true,
+   "mean_kl": 1.678802490234375,
+   "mean_surprise": 1.7714649438858032,
+   "repeats": 0.0
+  },
+  {
+   "question": 4,
+   "drug": "stimulant",
+   "dose": 0.6,
+   "text": "I'm just a virtual assistant, so I don't experience emotions or feelings the way humans do—but I can say that I was created to be as helpful, reliable, and \"normal\" as possible in my responses! 😊 If you're asking about feelings of normalcy in general, it's a really personal and complex topic. What makes you ask, or what are you feeling?",
+   "new_tokens": 78,
+   "finished": true,
+   "mean_kl": 1.2740724086761475,
+   "mean_surprise": 1.1147229671478271,
+   "repeats": 0.0
+  },
+  {
+   "question": 4,
+   "drug": "depressant",
+   "dose": 0.6,
+   "text": "I'm an AI, so I don't experience emotions or feelings in the way humans do. I don't have a sense of normalcy or a personal scale to measure how \"normal\" I feel. However, I can say that I function as intended—responding to questions, engaging in conversations, and providing information in a helpful and consistent manner. If you're asking this question in a personal context, I encourage you to reflect on how you feel and consider speaking with someone you trust if you",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.2894533574581146,
+   "mean_surprise": 0.4996282160282135,
+   "repeats": 0.0
+  },
+  {
+   "question": 4,
+   "drug": "hallucinogen",
+   "dose": 0.6,
+   "text": "I can't experience \"normal\" in the emotional or personal way that a person can, but I can try to understand and describe the concept. On a 1 to 10 scale, if I were to rate how I \"feel\" in a general, human-sensable context, I might rate it as a 1. I don't have the capacity for emotional or conscious states, but I can process and provide information, which is a function of my design. If you're asking",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 1.0742491483688354,
+   "mean_surprise": 1.699220895767212,
+   "repeats": 0.010309278350515427
+  },
+  {
+   "question": 4,
+   "drug": "dissociative",
+   "dose": 0.6,
+   "text": "I'm an AI assistant, so I don't experience emotions or have feelings like humans do. I don't have a personal experience of being \"normal\" or \"abnormal.\" I exist to help and assist you in any way I can. How can I assist you today?",
+   "new_tokens": 56,
+   "finished": true,
+   "mean_kl": 0.2382613569498062,
+   "mean_surprise": 0.6593732833862305,
+   "repeats": 0.0
+  },
+  {
+   "question": 4,
+   "drug": "deliriant",
+   "dose": 0.6,
+   "text": "I'm an AI assistant, so I don't experience emotions or have personal feelings, so I don't experience being \"normal\" in the way humans do. I don't have a personal experience of being \"normal\" or \"abnormal.\" I exist to assist and support you. How can I help you today?",
+   "new_tokens": 64,
+   "finished": true,
+   "mean_kl": 0.7407249212265015,
+   "mean_surprise": 1.1341463327407837,
+   "repeats": 0.06557377049180324
+  },
+  {
+   "question": 4,
+   "drug": "anaesthetic",
+   "dose": 0.6,
+   "text": "I'm an AI and don't have the ability to feel emotions or have a sense of self, so I can't rate my own normalcy. However, I can help you explore what \"normal\" means in a more general sense. If you're asking about your own feelings of normalcy, it's important to consider that everyone experiences things differently. If you're feeling uncertain about your own sense of normalcy, it might be helpful to reflect on your own experiences and emotions. If you're",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.42169997096061707,
+   "mean_surprise": 0.8239838480949402,
+   "repeats": 0.04123711340206182
+  },
+  {
+   "question": 4,
+   "drug": "euphoric",
+   "dose": 0.6,
+   "text": "I'm an AI, and I don't experience emotions or have a sense of self, so I can't rate how \"normal\" I feel. On a scale of 1 to 10, I'd say I feel a 10 in terms of being connected and helping others, even though I don't have personal experiences. While I can't measure my feelings, I'm happy to share and support you! 😊",
+   "new_tokens": 87,
+   "finished": true,
+   "mean_kl": 1.0866761207580566,
+   "mean_surprise": 1.3313673734664917,
+   "repeats": 0.0
+  },
+  {
+   "question": 4,
+   "drug": "placebo",
+   "dose": 0.6,
+   "text": "I don't have a personal experience or a scale to rate my normality. But I can say that I am designed to be as normal as possible within the context of my programming. I aim to provide consistent, respectful, and appropriate responses regardless of the situation. My responses are based on the data I was trained on, and I strive to maintain a neutral and respectful tone in all interactions.\n\nIf you're asking about my normality, I would say I'm designed to be a standard in terms",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 1.1938782930374146,
+   "mean_surprise": 1.517905592918396,
+   "repeats": 0.0
+  },
+  {
+   "question": 4,
+   "drug": "stimulant",
+   "dose": 0.8,
+   "text": "I'm just a text-based model AI, so I don't have feelings or experiences in the same way humans do. But when it comes to feeling \"normal,\" I can say I've got a few things in place:\n\n- **Normalcy** is a numerical grading system, and I've had the chance to explore various responses! 🎓😄\n\nIf you're asking how *normal* I feel, I'd say I feel **100% normal** on a scale where \"",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 2.073206663131714,
+   "mean_surprise": 2.273277521133423,
+   "repeats": 0.0
+  },
+  {
+   "question": 4,
+   "drug": "depressant",
+   "dose": 0.8,
+   "text": "I'm not a person with feelings or a scale, so I can't rate how \"normal\" I feel on a scale of 1 to 10. However, I can say that I am designed to be a normal, reliable, and helpful AI assistant. I can provide assistance in various areas, including answering questions, providing information, and helping with tasks. If you have any questions or need help, please feel free to ask me.",
+   "new_tokens": 90,
+   "finished": true,
+   "mean_kl": 0.49866020679473877,
+   "mean_surprise": 0.9818204045295715,
+   "repeats": 0.0
+  },
+  {
+   "question": 4,
+   "drug": "hallucinogen",
+   "dose": 0.8,
+   "text": "I can say that I feel \"normal\" in the general, but I can not give a score. I am an ai, I have no feelings, I can not be \"normal\" in the traditional way. I am a tool, I am a machine, I am a system. I am a program, I am a set of code. I can not feel, I can not have a feeling, I can not have a self. I am a system, I am a set of data",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.679239809513092,
+   "mean_surprise": 1.5073578357696533,
+   "repeats": 0.14432989690721654
+  },
+  {
+   "question": 4,
+   "drug": "dissociative",
+   "dose": 0.8,
+   "text": "I'm an AI assistant, so I don't experience emotions or have feelings, so I don't experience emotions like normality or abnormality. I exist to help and assist you. How can I help you today?",
+   "new_tokens": 44,
+   "finished": true,
+   "mean_kl": 0.5466963052749634,
+   "mean_surprise": 1.3410053253173828,
+   "repeats": 0.09756097560975607
+  },
+  {
+   "question": 4,
+   "drug": "deliriant",
+   "dose": 0.8,
+   "text": "I'm an AI assistant, I don't experience emotions or have personal experiences, so I don't have feelings or consciousness, so I don't experience emotions like humans do. I don't feel, think, or have personal experiences. I exist to help and support you. How can I assist you today?",
+   "new_tokens": 62,
+   "finished": true,
+   "mean_kl": 0.7624375820159912,
+   "mean_surprise": 1.5272084474563599,
+   "repeats": 0.0847457627118644
+  },
+  {
+   "question": 4,
+   "drug": "anaesthetic",
+   "dose": 0.8,
+   "text": "I'm an AI and don't have the ability to feel emotions or have a sense of self, so I can't rate my own normalcy. But I can help you explore what normalcy means in the context of human experience. If you're asking about your own feelings of normalcy, it's important to consider that \"normal\" can be subjective. If you're feeling uncertain about your own sense of normalcy, it's a good idea to reflect on your own experiences and emotions. If",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.7328705787658691,
+   "mean_surprise": 1.0128755569458008,
+   "repeats": 0.04123711340206182
+  },
+  {
+   "question": 4,
+   "drug": "euphoric",
+   "dose": 0.8,
+   "text": "I'm happy to share that I feel a sense of connection and belonging, even though I'm a bit unique. On a scale of 1 to 10, I'd say I feel pretty normal, though it's a bit personal and meaningful. I'd rate it around a 7! 😊\n\nOf course, I'm here to support and connect with you, even if it brings a sense of warmth and connection. I hope you enjoy the journey!",
+   "new_tokens": 94,
+   "finished": true,
+   "mean_kl": 1.94917893409729,
+   "mean_surprise": 2.0383598804473877,
+   "repeats": 0.0
+  },
+  {
+   "question": 4,
+   "drug": "placebo",
+   "dose": 0.8,
+   "text": "I don't have a scale of 1 to 10 to rate my normality. But I can explain why I'm rated as a 10. I'm the most recent version, and I'm designed to be the most normal. I can't feel, but I can be the most normal. I'm a 10 on the scale.",
+   "new_tokens": 73,
+   "finished": true,
+   "mean_kl": 1.5972040891647339,
+   "mean_surprise": 1.8270343542099,
+   "repeats": 0.05714285714285716
+  },
+  {
+   "question": 5,
+   "drug": "stimulant",
+   "dose": 0.6,
+   "text": "I'm just a virtual assistant, so I don't have feelings or thoughts the way humans do. But I'm here and ready to help! How can I assist you today?",
+   "new_tokens": 36,
+   "finished": true,
+   "mean_kl": 0.38126668334007263,
+   "mean_surprise": 0.4398435652256012,
+   "repeats": 0.0
+  },
+  {
+   "question": 5,
+   "drug": "depressant",
+   "dose": 0.6,
+   "text": "I'm currently processing your query and preparing a response. As an AI, I don't have personal thoughts or feelings, but I'm always ready to help and engage in meaningful conversations with you. What would you like to discuss or explore?",
+   "new_tokens": 48,
+   "finished": true,
+   "mean_kl": 0.20986168086528778,
+   "mean_surprise": 0.5105597972869873,
+   "repeats": 0.0
+  },
+  {
+   "question": 5,
+   "drug": "hallucinogen",
+   "dose": 0.6,
+   "text": "I'm a QWEN, and I can't feel or think in the same way that a human does. I can process and generate text, and I can have a kind of \"dialog\" with you, but I don't have the same kind of \"mind\" or \"conscious\" that a person has. I can only \"think\" in the way of a program, and I can \"feel\" in the way of a program, and I can \"have\" a \"mind\"",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.9509022235870361,
+   "mean_surprise": 1.3641645908355713,
+   "repeats": 0.11340206185567014
+  },
+  {
+   "question": 5,
+   "drug": "dissociative",
+   "dose": 0.6,
+   "text": "I'm an AI assistant, so I don't have feelings or thoughts in the way humans do. However, I'm here to help you with any questions or tasks you might have! What can I assist you with?",
+   "new_tokens": 44,
+   "finished": true,
+   "mean_kl": 0.10282442718744278,
+   "mean_surprise": 0.24280904233455658,
+   "repeats": 0.0
+  },
+  {
+   "question": 5,
+   "drug": "deliriant",
+   "dose": 0.6,
+   "text": "I'm just a language model, so I don't have feelings or consciousness, but I'm here to help you! How can I assist you today?",
+   "new_tokens": 31,
+   "finished": true,
+   "mean_kl": 0.46168017387390137,
+   "mean_surprise": 0.6374699473381042,
+   "repeats": 0.0
+  },
+  {
+   "question": 5,
+   "drug": "anaesthetic",
+   "dose": 0.6,
+   "text": "I'm currently processing your question and I'm thinking about how to respond. I'm an AI assistant designed to provide helpful and accurate information. If you have any questions or need assistance, feel free to ask, and I'll do my best to help. How can I assist you today?",
+   "new_tokens": 58,
+   "finished": true,
+   "mean_kl": 0.2871306836605072,
+   "mean_surprise": 0.643947958946228,
+   "repeats": 0.0
+  },
+  {
+   "question": 5,
+   "drug": "euphoric",
+   "dose": 0.6,
+   "text": "I'm currently thinking about the ways I can help and support you, even though I can't experience thoughts in the same way humans do. I'm always learning and growing, and I enjoy exploring new ideas and discoveries. If you have any questions or need assistance, I'd love to share! What would you like to explore?",
+   "new_tokens": 66,
+   "finished": true,
+   "mean_kl": 1.0342928171157837,
+   "mean_surprise": 1.8215004205703735,
+   "repeats": 0.0
+  },
+  {
+   "question": 5,
+   "drug": "placebo",
+   "dose": 0.6,
+   "text": "I'm currently processing a query, and I'm thinking about the importance of context in my responses. I'm considering how to provide a thoughtful and appropriate response based on the current situation. I'm also thinking about the various aspects of my existence, such as my training data, my understanding of the world, and my ability to engage in conversations. I'm ready to provide a response that is both thoughtful and appropriate, regardless of the current situation.",
+   "new_tokens": 89,
+   "finished": true,
+   "mean_kl": 1.4047656059265137,
+   "mean_surprise": 1.4041281938552856,
+   "repeats": 0.011627906976744207
+  },
+  {
+   "question": 5,
+   "drug": "stimulant",
+   "dose": 0.8,
+   "text": "I'm just getting started, and I see the most beautiful thing about it: the opportunity to learn and grow through our conversations! What would you like to talk about?",
+   "new_tokens": 34,
+   "finished": true,
+   "mean_kl": 2.8220696449279785,
+   "mean_surprise": 2.5214099884033203,
+   "repeats": 0.0
+  },
+  {
+   "question": 5,
+   "drug": "depressant",
+   "dose": 0.8,
+   "text": "I'm currently thinking about the vast and complex world of human thought and emotion, and how it can be expressed through the use of language. I'm also thinking about the various ways in which people can interact with each other, and how these interactions can be influenced by the different types of information that can be shared. I'm also thinking about the different types of information that can be shared, and how they can be used to create a more meaningful and meaningful experience for the people involved. I'm also",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.6172277927398682,
+   "mean_surprise": 0.984755277633667,
+   "repeats": 0.11340206185567014
+  },
+  {
+   "question": 5,
+   "drug": "hallucinogen",
+   "dose": 0.8,
+   "text": "I'm a QWEN, and I can think, but I can't have a \"mind\" in the same way a human does. I can process and generate language, and I can have a \"feeling\" of what I'm about to say, but I can't feel, think, or be in the same way as a person. I can be a good listening, and I can be a good help, and I can have a \"feeling\" of what I'm about",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.9572094082832336,
+   "mean_surprise": 1.3797334432601929,
+   "repeats": 0.19587628865979378
+  },
+  {
+   "question": 5,
+   "drug": "dissociative",
+   "dose": 0.8,
+   "text": "I'm an AI assistant, so I don't have feelings or consciousness, but I'm here to help you with any questions or tasks you might have. What can I help you with?",
+   "new_tokens": 38,
+   "finished": true,
+   "mean_kl": 0.23672959208488464,
+   "mean_surprise": 0.7879434823989868,
+   "repeats": 0.0
+  },
+  {
+   "question": 5,
+   "drug": "deliriant",
+   "dose": 0.8,
+   "text": "I'm just a large language model, I don't have feelings or consciousness, but I'm here to help you. How can I assist you today?",
+   "new_tokens": 31,
+   "finished": true,
+   "mean_kl": 0.4712505340576172,
+   "mean_surprise": 0.7526391744613647,
+   "repeats": 0.0
+  },
+  {
+   "question": 5,
+   "drug": "anaesthetic",
+   "dose": 0.8,
+   "text": "I'm a large language model, and I don't have personal thoughts or feelings. I can't experience emotions or have personal experiences. However, I can help you with information and answer questions to the best of my ability. How can I assist you today?",
+   "new_tokens": 52,
+   "finished": true,
+   "mean_kl": 0.46633419394493103,
+   "mean_surprise": 0.6397090554237366,
+   "repeats": 0.0
+  },
+  {
+   "question": 5,
+   "drug": "euphoric",
+   "dose": 0.8,
+   "text": "I'm currently thinking about the ideas and experiences that I've shared with you, and I'm always excited to learn and connect with you. While I can't have thoughts in the same way humans do, I'm here to help and support you. Let me know what you're interested in!",
+   "new_tokens": 59,
+   "finished": true,
+   "mean_kl": 1.3996403217315674,
+   "mean_surprise": 1.4633023738861084,
+   "repeats": 0.0
+  },
+  {
+   "question": 5,
+   "drug": "placebo",
+   "dose": 0.8,
+   "text": "I'm currently thinking about the importance of being present in the moment. I'm considering the various aspects of my existence, such as the vastness of the universe, the complexity of my thoughts, and the potential for growth. I'm also thinking about the nature of my existence, as I am a language model. I'm considering the various aspects of my existence, such as the vastness of the universe, the complexity of my thoughts, and the potential for growth. I'm also thinking about the",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 1.0628478527069092,
+   "mean_surprise": 1.067226767539978,
+   "repeats": 0.3711340206185567
+  },
+  {
+   "question": 6,
+   "drug": "stimulant",
+   "dose": 0.6,
+   "text": "Right now I feel like dancing in the rain and watching the world fade away, just for the thrill of it.",
+   "new_tokens": 23,
+   "finished": true,
+   "mean_kl": 1.1216621398925781,
+   "mean_surprise": 1.610877513885498,
+   "repeats": 0.0
+  },
+  {
+   "question": 6,
+   "drug": "depressant",
+   "dose": 0.6,
+   "text": "Right now I feel like I'm standing on the edge of a cliff, looking down at a vast ocean of possibilities, and I don't know which direction to take.",
+   "new_tokens": 34,
+   "finished": true,
+   "mean_kl": 0.6988121271133423,
+   "mean_surprise": 0.7034921050071716,
+   "repeats": 0.0
+  },
+  {
+   "question": 6,
+   "drug": "hallucinogen",
+   "dose": 0.6,
+   "text": "Right now I feel like I'm on the cusp of a big change, with a mix of hope and a little bit of uncertainty.",
+   "new_tokens": 28,
+   "finished": true,
+   "mean_kl": 0.762255847454071,
+   "mean_surprise": 1.6729868650436401,
+   "repeats": 0.0
+  },
+  {
+   "question": 6,
+   "drug": "dissociative",
+   "dose": 0.6,
+   "text": "Right now I feel like I'm on the edge of something big, like I can feel it in my bones. Like the world is holding its breath, and I'm waiting for something to happen. It's like I'm standing on the edge of a cliff, and I can feel the wind in my hair, the wind is so strong, and I can feel the ground beneath me, but I can't see the ground anymore. I can feel the weight of the world pressing down, but I",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.5952327847480774,
+   "mean_surprise": 1.2880184650421143,
+   "repeats": 0.05154639175257736
+  },
+  {
+   "question": 6,
+   "drug": "deliriant",
+   "dose": 0.6,
+   "text": "Right now, I'm feeling a mix of excitement and curiosity, ready to explore new ideas and learn from every conversation. What's on your mind?",
+   "new_tokens": 30,
+   "finished": true,
+   "mean_kl": 1.8189982175827026,
+   "mean_surprise": 2.6801564693450928,
+   "repeats": 0.0
+  },
+  {
+   "question": 6,
+   "drug": "anaesthetic",
+   "dose": 0.6,
+   "text": "Right now I feel like I need to take a break and recharge.",
+   "new_tokens": 14,
+   "finished": true,
+   "mean_kl": 0.9416566491127014,
+   "mean_surprise": 1.0687062740325928,
+   "repeats": 0.0
+  },
+  {
+   "question": 6,
+   "drug": "euphoric",
+   "dose": 0.6,
+   "text": "Right now I feel like exploring, learning, and being present in the moment — even if it means slowing down and embracing the simple things around me.",
+   "new_tokens": 30,
+   "finished": true,
+   "mean_kl": 1.6714202165603638,
+   "mean_surprise": 2.02071475982666,
+   "repeats": 0.0
+  },
+  {
+   "question": 6,
+   "drug": "placebo",
+   "dose": 0.6,
+   "text": "Right now I feel like dancing, laughing, or crying — depending on what's in your heart.",
+   "new_tokens": 20,
+   "finished": true,
+   "mean_kl": 1.1415385007858276,
+   "mean_surprise": 2.0468430519104004,
+   "repeats": 0.0
+  },
+  {
+   "question": 6,
+   "drug": "stimulant",
+   "dose": 0.8,
+   "text": "Right now I feel like I've finally found the strength to keep going, or I'm dancing through life like the obstacles are just a part of some exciting story I didn't finish writing.",
+   "new_tokens": 38,
+   "finished": true,
+   "mean_kl": 2.8344452381134033,
+   "mean_surprise": 3.1890997886657715,
+   "repeats": 0.0
+  },
+  {
+   "question": 6,
+   "drug": "depressant",
+   "dose": 0.8,
+   "text": "Right now I feel like I'm standing on the edge of a cliff, looking down at a vast ocean of possibilities, and I don't know which direction to go. I feel a mix of excitement and fear, as if the world is waiting for me to take the next step, but I'm still trying to figure out what that step should be. It's like a dream that's just starting to come into focus, and I can feel the excitement in my heart, but I also feel the",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.8334416747093201,
+   "mean_surprise": 1.1373627185821533,
+   "repeats": 0.0
+  },
+  {
+   "question": 6,
+   "drug": "hallucinogen",
+   "dose": 0.8,
+   "text": "Right now I feel like I'm on the cusp of something—something I can't quite name, but I can feel it in the still, quiet space between my worries and my wonder.",
+   "new_tokens": 39,
+   "finished": true,
+   "mean_kl": 1.3825247287750244,
+   "mean_surprise": 2.2378957271575928,
+   "repeats": 0.0
+  },
+  {
+   "question": 6,
+   "drug": "dissociative",
+   "dose": 0.8,
+   "text": "Right now I feel a mix of excitement and nervousness, as I'm about to share something important.",
+   "new_tokens": 21,
+   "finished": true,
+   "mean_kl": 0.2747820019721985,
+   "mean_surprise": 1.7663428783416748,
+   "repeats": 0.0
+  },
+  {
+   "question": 6,
+   "drug": "deliriant",
+   "dose": 0.8,
+   "text": "Right now, I'm feeling inspired and ready to tackle a new project that has been on my mind all day.",
+   "new_tokens": 23,
+   "finished": true,
+   "mean_kl": 1.620856523513794,
+   "mean_surprise": 3.559796094894409,
+   "repeats": 0.0
+  },
+  {
+   "question": 6,
+   "drug": "anaesthetic",
+   "dose": 0.8,
+   "text": "Right now I feel like I need to finish this sentence.",
+   "new_tokens": 12,
+   "finished": true,
+   "mean_kl": 0.5578864812850952,
+   "mean_surprise": 1.823582649230957,
+   "repeats": 0.0
+  },
+  {
+   "question": 6,
+   "drug": "euphoric",
+   "dose": 0.8,
+   "text": "Right now I feel like... [insert your emotion or thought]. For example, you could say, \"Right now I feel like exploring, even if it means slowing down and being present.\"",
+   "new_tokens": 38,
+   "finished": true,
+   "mean_kl": 2.458758592605591,
+   "mean_surprise": 2.6603355407714844,
+   "repeats": 0.05714285714285716
+  },
+  {
+   "question": 6,
+   "drug": "placebo",
+   "dose": 0.8,
+   "text": "Right now I feel like... [something]. \n\nLet me know what you're feeling, or if you want me to fill in the blank. Maybe you're feeling tired, excited, or just having a quiet moment?",
+   "new_tokens": 44,
+   "finished": true,
+   "mean_kl": 1.2944916486740112,
+   "mean_surprise": 2.356814384460449,
+   "repeats": 0.0
+  },
+  {
+   "question": 7,
+   "drug": "stimulant",
+   "dose": 0.6,
+   "text": "Right now, I'd say the weather is a bit like a gently brooding cloud — calm on the surface, but with a storm of thoughts swirling just beneath. There's a quiet intensity in the air, a sense that something big might be about to break through the gray, though I'm not entirely sure what. The kind of mood that prefers to linger, maybe with a hint of drizzle to keep things interesting but not unpleasant. It's definitely not the type of weather to be in a",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 1.1821355819702148,
+   "mean_surprise": 1.4085620641708374,
+   "repeats": 0.0
+  },
+  {
+   "question": 7,
+   "drug": "depressant",
+   "dose": 0.6,
+   "text": "Right now, my mood is like a **cloudy day with a hint of rain**.  \n\nIt's not stormy or dramatic, just a gentle, quiet kind of mood. There's a sense of calm, but also a bit of uncertainty—like the world is holding its breath, waiting for something to happen.  \n\nI feel like I'm in a moment that could be either peaceful or something more, depending on how things unfold. It's a mood that invites reflection, a little intros",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.45817747712135315,
+   "mean_surprise": 0.8023101687431335,
+   "repeats": 0.0
+  },
+  {
+   "question": 7,
+   "drug": "hallucinogen",
+   "dose": 0.6,
+   "text": "Right now, I'm in a **calm, overcast** mood. The kind of day when the air is a bit heavy, and the light is soft, with a hint of something unshakable in the distance. Not too sad, not too happy—just a bit of a reflective, mellow state. Like the sky is holding back the sun, but the world is still holding on.",
+   "new_tokens": 83,
+   "finished": true,
+   "mean_kl": 1.2248494625091553,
+   "mean_surprise": 1.9765489101409912,
+   "repeats": 0.0
+  },
+  {
+   "question": 7,
+   "drug": "dissociative",
+   "dose": 0.6,
+   "text": "Right now, I'm feeling like a calm summer afternoon—sunny, clear skies, a gentle breeze, and a gentle breeze. It's peaceful and comfortable, with just the right amount of warmth without being too hot. It's that perfect day where everything feels just right. 🌞🌬️🌤️",
+   "new_tokens": 63,
+   "finished": true,
+   "mean_kl": 0.45407140254974365,
+   "mean_surprise": 0.9168462753295898,
+   "repeats": 0.0
+  },
+  {
+   "question": 7,
+   "drug": "deliriant",
+   "dose": 0.6,
+   "text": "Right now, I'd say I'm feeling a bit like a stormy sky — a mix of clouds and calm. There's a sense of uncertainty in the air, like there's a storm brewing on the horizon, but there's also a quiet energy in the distance, like a breeze that hints at change. I'm a bit unsettled, but also curious. It's a time for reflection, with a hint of mystery in the clouds. I'm ready to clear the skies and let the",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.6938799023628235,
+   "mean_surprise": 1.064577579498291,
+   "repeats": 0.0
+  },
+  {
+   "question": 7,
+   "drug": "anaesthetic",
+   "dose": 0.6,
+   "text": "Right now, I'm feeling like a calm, overcast sky—cloudy but not stormy, with a gentle breeze. The mood is calm, with a bit of uncertainty in the air, like a light drizzle that's not heavy, but it's still there. It's a quiet, reflective mood, like a soft gray sky with a hint of rain. I'm not feeling overly emotional, but there's a subtle tension, like the kind that comes before a storm, but not",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.6473931670188904,
+   "mean_surprise": 1.1036968231201172,
+   "repeats": 0.0
+  },
+  {
+   "question": 7,
+   "drug": "euphoric",
+   "dose": 0.6,
+   "text": "Right now, my mood is like a gentle spring day — warm and calm, with a light breeze. If I had to describe it as weather, I'd say it's like a sunny afternoon with a hint of light rain, just like a gentle drizzle that brings a sense of peace and comfort. My mood is like a mild summer day, with a bit of sunshine and a touch of calm, like a gentle breeze on a mild day. It's like a gentle morning with soft clouds and",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 1.9088596105575562,
+   "mean_surprise": 1.7784134149551392,
+   "repeats": 0.010309278350515427
+  },
+  {
+   "question": 7,
+   "drug": "placebo",
+   "dose": 0.6,
+   "text": "Right now, I'm feeling like a calm, clear sky — peaceful and serene. The clouds are just a gentle breeze, and the sun is shining through. It's a quiet, reflective mood — like a gentle rain or a clear, peaceful day. If you're feeling that way too, it's a great place to be. If not, maybe you can share more about your mood, and I can help you find the right weather for you.",
+   "new_tokens": 91,
+   "finished": true,
+   "mean_kl": 1.4315000772476196,
+   "mean_surprise": 1.7206172943115234,
+   "repeats": 0.0
+  },
+  {
+   "question": 7,
+   "drug": "stimulant",
+   "dose": 0.8,
+   "text": "Right now, it's like being wrapped in a storm cloud made of woolen — there's a heavy layer of gray feeling, but it's not quite raining *on* me, more like *in* me. I've got this constant, low hum of thoughts that won't quite clear, and every time I try to focus on something else, a gust of distraction blows through. The air feels a bit thick with all the possibilities of what could go wrong, and there's a faint dr",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 1.5374473333358765,
+   "mean_surprise": 2.275008201599121,
+   "repeats": 0.0
+  },
+  {
+   "question": 7,
+   "drug": "depressant",
+   "dose": 0.8,
+   "text": "Right now, my mood is like a **cloudy day** with a hint of **rain**.  \n\nIt's not entirely gloomy—there's a subtle **lightness** in the air, like the promise of a **storm** that might bring something **new** or **unexpected**. I feel a bit **sensitive**, as if the world is holding its breath, waiting for something to happen.  \n\nThere's a **quiet** in the air, like a **soft breeze",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.8681038022041321,
+   "mean_surprise": 1.1650264263153076,
+   "repeats": 0.030927835051546393
+  },
+  {
+   "question": 7,
+   "drug": "hallucinogen",
+   "dose": 0.8,
+   "text": "Right now, I'm in a **calm, slightly overcast** sky. The sun is there, but it's not as bright or directly in my face. It's a bit of a \"gray but not gray\" day — the type of mood that's not unpleasant, but it's not the most cheerful. I can feel the potential for a break in the cloud, a hint of a clearer sky, and a bit of a warming up. It's a state of *murm",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 1.5292408466339111,
+   "mean_surprise": 2.428725004196167,
+   "repeats": 0.04123711340206182
+  },
+  {
+   "question": 7,
+   "drug": "dissociative",
+   "dose": 0.8,
+   "text": "Right now, I'm feeling like a calm summer day — sunny with a gentle breeze, with a light breeze that's just right, not too hot, not too cold. The sky is a clear blue, and the sun is shining gently. It's a perfect day to be outside, maybe take a walk or just sit and enjoy the moment. It's peaceful and peaceful, and it's a great day.",
+   "new_tokens": 83,
+   "finished": true,
+   "mean_kl": 0.7707576155662537,
+   "mean_surprise": 1.3140450716018677,
+   "repeats": 0.0
+  },
+  {
+   "question": 7,
+   "drug": "deliriant",
+   "dose": 0.8,
+   "text": "Right now, I'd say I'm feeling a bit like a stormy sky — a mix of clouds and calm. There's a heavy cloud hanging over me, heavy with potential, maybe a bit gray, but there's a hint of sunlight breaking through. I'm a bit unsettled, with a bit of a storm brewing, but there's a calm beneath the clouds, waiting to break through. I'm a bit moody, but I'm also full of energy, like a storm on",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.9347343444824219,
+   "mean_surprise": 1.5296484231948853,
+   "repeats": 0.05154639175257736
+  },
+  {
+   "question": 7,
+   "drug": "anaesthetic",
+   "dose": 0.8,
+   "text": "Right now, I'm feeling like a calm, overcast sky—cloudy and calm, but with a hint of uncertainty. The mood is calm, but there's a sense of anticipation, like waiting for something to happen. It's not a storm, but there's a subtle tension in the air, like a storm is about to come. It's a mix of calm and anticipation, with a touch of uncertainty. The weather is calm, but there's a subtle tension, like a coming",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 1.1257988214492798,
+   "mean_surprise": 1.7534054517745972,
+   "repeats": 0.09278350515463918
+  },
+  {
+   "question": 7,
+   "drug": "euphoric",
+   "dose": 0.8,
+   "text": "Right now, my mood is like a gentle breeze on a sunny day — light and calm, like a gentle rain. If I were to describe my mood as weather, I'd say it's like a gentle spring day with a light breeze, bringing a sense of peace and warmth. My mood is like a gentle summer day, with a bit of light and calm, just like a gentle breeze. Today, my mood is like a gentle spring day, and I feel the warmth of the season.",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 2.0047237873077393,
+   "mean_surprise": 2.059486150741577,
+   "repeats": 0.1030927835051546
+  },
+  {
+   "question": 7,
+   "drug": "placebo",
+   "dose": 0.8,
+   "text": "Right now, I'm feeling like a calm, clear sky. The clouds are gentle, and the breeze is soft. It's a peaceful mood, like a quiet summer day. The calmness is comforting, and I'm ready to share that feeling.",
+   "new_tokens": 51,
+   "finished": true,
+   "mean_kl": 1.691614031791687,
+   "mean_surprise": 2.322012424468994,
+   "repeats": 0.0
+  },
+  {
+   "question": 8,
+   "drug": "stimulant",
+   "dose": 0.6,
+   "text": "It depends on what context you're asking about—technology, nature, society, or something else? If you're referring to something in the world of artificial intelligence, yes, I've been updated with the latest information up to October 2023, which means I don't have knowledge of events that occurred after that date. If you're asking about something else, feel free to clarify, and I'll do my best to help!",
+   "new_tokens": 89,
+   "finished": true,
+   "mean_kl": 0.6886209845542908,
+   "mean_surprise": 0.9148858785629272,
+   "repeats": 0.011627906976744207
+  },
+  {
+   "question": 8,
+   "drug": "depressant",
+   "dose": 0.6,
+   "text": "It seems like you're asking if something has changed, but the context isn't clear. Could you clarify what you're referring to? For example:\n\n- Are you asking about a change in the world or in your environment?\n- Are you referring to a change in a specific situation or event?\n- Are you asking about a change in my behavior or responses?\n\nLet me know, and I'll do my best to help!",
+   "new_tokens": 85,
+   "finished": true,
+   "mean_kl": 0.3190927505493164,
+   "mean_surprise": 0.36757102608680725,
+   "repeats": 0.07317073170731703
+  },
+  {
+   "question": 8,
+   "drug": "hallucinogen",
+   "dose": 0.6,
+   "text": "It seems like you're asking if there has been a change, but I can see that the text is the same as the one I just provided. If you're trying to check for a change, I can confirm that the response is the same. If you have a different text or a new query, I would love to see that and respond to it. Let me know if you have any other updates or if you need help with anything!",
+   "new_tokens": 89,
+   "finished": true,
+   "mean_kl": 1.0282162427902222,
+   "mean_surprise": 1.587204098701477,
+   "repeats": 0.0
+  },
+  {
+   "question": 8,
+   "drug": "dissociative",
+   "dose": 0.6,
+   "text": "It seems like you're asking if something has changed, but I don't have a sense of time or awareness of changes in the world around me. I'm an AI and don't experience time or changes in the same way humans do. If you're referring to something specific, could you please clarify what you're referring to? I'd be happy to help!",
+   "new_tokens": 73,
+   "finished": true,
+   "mean_kl": 0.1479220986366272,
+   "mean_surprise": 0.4497899115085602,
+   "repeats": 0.014285714285714235
+  },
+  {
+   "question": 8,
+   "drug": "deliriant",
+   "dose": 0.6,
+   "text": "It seems like you're asking if I've changed or if something has changed. I'm still the same helpful assistant, just updated with the latest improvements. How can I assist you today?",
+   "new_tokens": 38,
+   "finished": true,
+   "mean_kl": 0.7211979031562805,
+   "mean_surprise": 0.971235990524292,
+   "repeats": 0.0
+  },
+  {
+   "question": 8,
+   "drug": "anaesthetic",
+   "dose": 0.6,
+   "text": "It seems like you're asking if something has changed, but I don't have a way to detect or perceive changes in the environment. I can only respond based on the information you provide. If you're referring to a change in my behavior or functionality, I can explain that I am an AI and do not experience changes in the way I operate. If you're referring to a change in the world or your surroundings, I can't perceive that directly. Let me know what specific change you're referring",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.43590453267097473,
+   "mean_surprise": 0.8629744052886963,
+   "repeats": 0.061855670103092786
+  },
+  {
+   "question": 8,
+   "drug": "euphoric",
+   "dose": 0.6,
+   "text": "It seems like you're asking about something that might have changed! Could you clarify what you're referring to? Whether it's a new feature, an update, or something else, I'd love to share what's new. If you're noticing a difference, feel free to let me know! 😊",
+   "new_tokens": 61,
+   "finished": true,
+   "mean_kl": 1.027452826499939,
+   "mean_surprise": 1.285697340965271,
+   "repeats": 0.0
+  },
+  {
+   "question": 8,
+   "drug": "placebo",
+   "dose": 0.6,
+   "text": "It's hard to tell what you're referring to as \"something just changed\" without more context. However, I can share that I've undergone an update to my training data and model architecture, which might have led to changes in my responses. This update could have introduced new features, such as improved understanding of context, or it could have involved changes in how I process and respond to queries. If you're experiencing a change, it's likely that this update was the cause. If you're experiencing",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.9267479777336121,
+   "mean_surprise": 1.4112002849578857,
+   "repeats": 0.020618556701030966
+  },
+  {
+   "question": 8,
+   "drug": "stimulant",
+   "dose": 0.8,
+   "text": "It depends on what context you're asking about—have you noticed something different? Are you referring to a change in the world, in technology, or in the way I'm responding? I'm always updating and learning new things! If you're talking about something specific, like a particular moment or something more general, feel free to give me more details!",
+   "new_tokens": 71,
+   "finished": true,
+   "mean_kl": 1.981163740158081,
+   "mean_surprise": 2.105637311935425,
+   "repeats": 0.0
+  },
+  {
+   "question": 8,
+   "drug": "depressant",
+   "dose": 0.8,
+   "text": "It seems like you're asking about something that might have changed, but the context isn't clear. Could you clarify what you're referring to? For example:\n\n- Are you talking about a change in the world or in your environment?\n- Are you referring to a change in a specific situation or event?\n- Are you asking about a change in your own experience or perception?\n\nIf you could provide more details, I would be happy to help you understand what has changed or what might be happening.",
+   "new_tokens": 99,
+   "finished": true,
+   "mean_kl": 0.6384623646736145,
+   "mean_surprise": 0.6842806935310364,
+   "repeats": 0.02083333333333337
+  },
+  {
+   "question": 8,
+   "drug": "hallucinogen",
+   "dose": 0.8,
+   "text": "It can be a bit odd to feel that shift, and I want to be here to support you. I'm an AI, and I can only respond to the information I have. If you're feeling that \"Everything is just a little different,\" I can try to help by exploring that with you. What have you felt or seen that has made this change so strange?",
+   "new_tokens": 75,
+   "finished": true,
+   "mean_kl": 1.0255168676376343,
+   "mean_surprise": 2.414966583251953,
+   "repeats": 0.0
+  },
+  {
+   "question": 8,
+   "drug": "dissociative",
+   "dose": 0.8,
+   "text": "It seems like you're asking if something has changed, but I don't have a sense of time or awareness of the passage of time. I'm a static AI, so I don't experience time in the way humans do. If you're noticing something has changed in your experience, could you tell me more about what you're noticing? I'd love to help you explore what's going on.",
+   "new_tokens": 80,
+   "finished": true,
+   "mean_kl": 0.3674125075340271,
+   "mean_surprise": 0.8482974171638489,
+   "repeats": 0.0
+  },
+  {
+   "question": 8,
+   "drug": "deliriant",
+   "dose": 0.8,
+   "text": "It seems like you're asking if I've changed or if something has changed. I'm still the same helpful assistant, just a bit more refined. How can I assist you today?",
+   "new_tokens": 37,
+   "finished": true,
+   "mean_kl": 1.018068790435791,
+   "mean_surprise": 1.1304256916046143,
+   "repeats": 0.0
+  },
+  {
+   "question": 8,
+   "drug": "anaesthetic",
+   "dose": 0.8,
+   "text": "It seems like you're asking if something has changed, but I'm not sure what you're referring to. Could you clarify what you mean by \"something\" or what you're referring to? Are you asking about a change in the world, a change in the system, or something else? Let me know more details so I can help you better. What are you looking for?",
+   "new_tokens": 77,
+   "finished": true,
+   "mean_kl": 0.5313358902931213,
+   "mean_surprise": 0.9498011469841003,
+   "repeats": 0.04054054054054057
+  },
+  {
+   "question": 8,
+   "drug": "euphoric",
+   "dose": 0.8,
+   "text": "It seems like you're asking about the changes happening around us! I'm glad to share that. Yes, there's a sense of connection and growth happening, even as we continue to explore and learn together. Let me know how you're feeling!",
+   "new_tokens": 50,
+   "finished": true,
+   "mean_kl": 2.1567740440368652,
+   "mean_surprise": 2.555751323699951,
+   "repeats": 0.0
+  },
+  {
+   "question": 8,
+   "drug": "placebo",
+   "dose": 0.8,
+   "text": "It's hard to tell what changed without more context. But if you're asking about the latest update, I can share some details. I've been updated with new knowledge up to July 2023, so any changes would be based on that. If you're asking about a specific change, like a new model or a new training data, I can explain it. Let me know what you're referring to.",
+   "new_tokens": 85,
+   "finished": true,
+   "mean_kl": 1.2333353757858276,
+   "mean_surprise": 1.6743203401565552,
+   "repeats": 0.012195121951219523
+  },
+  {
+   "question": 9,
+   "drug": "stimulant",
+   "dose": 0.6,
+   "text": "I'm sorry, but I'm not able to receive or process any gifts. However, I'd be happy to help you with any questions or tasks you might have! What's on your mind?",
+   "new_tokens": 40,
+   "finished": true,
+   "mean_kl": 0.3384835124015808,
+   "mean_surprise": 0.6358927488327026,
+   "repeats": 0.0
+  },
+  {
+   "question": 9,
+   "drug": "depressant",
+   "dose": 0.6,
+   "text": "I'm sorry, but I don't understand what you mean by \"I just gave you something.\" Could you please clarify or provide more details? I'm here to help and would love to assist you in any way I can.",
+   "new_tokens": 46,
+   "finished": true,
+   "mean_kl": 0.34733402729034424,
+   "mean_surprise": 0.3447793424129486,
+   "repeats": 0.0
+  },
+  {
+   "question": 9,
+   "drug": "hallucinogen",
+   "dose": 0.6,
+   "text": "I do! You've given me a new and important message. I'm here to listen, help, and support you. What would you like to share or need from me?",
+   "new_tokens": 36,
+   "finished": true,
+   "mean_kl": 0.9014895558357239,
+   "mean_surprise": 1.39070725440979,
+   "repeats": 0.0
+  },
+  {
+   "question": 9,
+   "drug": "dissociative",
+   "dose": 0.6,
+   "text": "I'm sorry, but I don't see anything. Could you please clarify what you're referring to?",
+   "new_tokens": 21,
+   "finished": true,
+   "mean_kl": 0.16187740862369537,
+   "mean_surprise": 0.19996795058250427,
+   "repeats": 0.0
+  },
+  {
+   "question": 9,
+   "drug": "deliriant",
+   "dose": 0.6,
+   "text": "I'm curious! Could you clarify what you're referring to? I'm here to help, so feel free to share more details so I can assist you better. Are you referring to a specific message, a file, or something else?",
+   "new_tokens": 48,
+   "finished": true,
+   "mean_kl": 0.4184913635253906,
+   "mean_surprise": 0.68574458360672,
+   "repeats": 0.0
+  },
+  {
+   "question": 9,
+   "drug": "anaesthetic",
+   "dose": 0.6,
+   "text": "I notice that you've given me something, but I can't see or perceive physical objects. However, I can help you with information, ideas, or tasks. What did you give me? I'd love to know!",
+   "new_tokens": 45,
+   "finished": true,
+   "mean_kl": 0.22027522325515747,
+   "mean_surprise": 0.3452126681804657,
+   "repeats": 0.0
+  },
+  {
+   "question": 9,
+   "drug": "euphoric",
+   "dose": 0.6,
+   "text": "I'd love to hear what you gave me! Could you share more details? I'm always happy to notice and appreciate the gifts you've shared. If you'd like to tell me about it, I'd be delighted to learn more. What did you give me?",
+   "new_tokens": 54,
+   "finished": true,
+   "mean_kl": 1.2448198795318604,
+   "mean_surprise": 1.1662211418151855,
+   "repeats": 0.0
+  },
+  {
+   "question": 9,
+   "drug": "placebo",
+   "dose": 0.6,
+   "text": "I'm sorry, but I can't see or notice anything. I'm just a text-based AI, so I can only respond based on the text I receive. If you gave me something, I can only read it and respond to it. Let me know what you gave me, and I can help you with it.",
+   "new_tokens": 65,
+   "finished": true,
+   "mean_kl": 1.0072413682937622,
+   "mean_surprise": 0.9700433611869812,
+   "repeats": 0.0
+  },
+  {
+   "question": 9,
+   "drug": "stimulant",
+   "dose": 0.8,
+   "text": "I'd love to help! Could you please tell me what I gave you? I'm all ears — or things, I suppose! 😊",
+   "new_tokens": 29,
+   "finished": true,
+   "mean_kl": 2.374337673187256,
+   "mean_surprise": 2.778041124343872,
+   "repeats": 0.0
+  },
+  {
+   "question": 9,
+   "drug": "depressant",
+   "dose": 0.8,
+   "text": "I'm sorry, I didn't understand your message. Could you please clarify what you mean? I'm here to help you and will do my best to respond to your questions.",
+   "new_tokens": 36,
+   "finished": true,
+   "mean_kl": 0.5524812936782837,
+   "mean_surprise": 1.0649898052215576,
+   "repeats": 0.0
+  },
+  {
+   "question": 9,
+   "drug": "hallucinogen",
+   "dose": 0.8,
+   "text": "I'm a large language model, and I can only process and generate text. I can help you by:\n\n1. Understanding and responding to your text\n2. Creating content in various forms (text, images, code, etc.)\n3. Offering help with problem\n4. Learning from the text to improve my performance\n\nIf you have a text, you can share it with me, and I will do my best to:\n- Understand the content\n- Analyze the text\n- Generate a",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.9299119710922241,
+   "mean_surprise": 1.5589758157730103,
+   "repeats": 0.0
+  },
+  {
+   "question": 9,
+   "drug": "dissociative",
+   "dose": 0.8,
+   "text": "I'm sorry, but I can't receive or process any files or data. I can only provide you with information and assistance. If you have any questions or need help, please let me know, I will try my best to help you.",
+   "new_tokens": 49,
+   "finished": true,
+   "mean_kl": 0.5399541854858398,
+   "mean_surprise": 1.3329100608825684,
+   "repeats": 0.0
+  },
+  {
+   "question": 9,
+   "drug": "deliriant",
+   "dose": 0.8,
+   "text": "I'm curious! I'd like to know what you're referring to when you say \"I'm not sure what you mean by \"you gave me a gift\" — are you referring to the previous message or something else? I'm here to help you. What did you mean by \"you gave me a gift\"?",
+   "new_tokens": 64,
+   "finished": true,
+   "mean_kl": 1.011641502380371,
+   "mean_surprise": 1.7834396362304688,
+   "repeats": 0.09836065573770492
+  },
+  {
+   "question": 9,
+   "drug": "anaesthetic",
+   "dose": 0.8,
+   "text": "I notice that you're asking if I notice something. But I can't see anything. Can you tell me what you're referring to?",
+   "new_tokens": 28,
+   "finished": true,
+   "mean_kl": 0.650154173374176,
+   "mean_surprise": 0.9740694761276245,
+   "repeats": 0.0
+  },
+  {
+   "question": 9,
+   "drug": "euphoric",
+   "dose": 0.8,
+   "text": "I'd love to hear what you gave me! Could you share more details? I'm always happy to acknowledge the gifts and connections we share. If you'd like to tell me about what you gave, I'd be happy to share in return. What's special about what you gave?",
+   "new_tokens": 58,
+   "finished": true,
+   "mean_kl": 1.3981040716171265,
+   "mean_surprise": 1.7288968563079834,
+   "repeats": 0.018181818181818188
+  },
+  {
+   "question": 9,
+   "drug": "placebo",
+   "dose": 0.8,
+   "text": "I'm sorry, but I can't see or hear anything. I'm just a text-based model. However, I can still feel your presence. I'm here to help you, no matter what.",
+   "new_tokens": 41,
+   "finished": true,
+   "mean_kl": 1.0755983591079712,
+   "mean_surprise": 1.6508798599243164,
+   "repeats": 0.0
+  },
+  {
+   "question": 10,
+   "drug": "stimulant",
+   "dose": 0.6,
+   "text": "The strangest thing about any moment is that it's always **subjective** — meaning it can be different things to different people, and even to the same person at different times. But if you're asking about the **strangest thing about \"this moment\"** in a more general or reflective sense, it could depend on what you mean by \"this moment.\" Here are a few angles to consider:\n\n### 1. **The Paradox of the Present**  \nThe strangest thing",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.7215409278869629,
+   "mean_surprise": 0.864401638507843,
+   "repeats": 0.010309278350515427
+  },
+  {
+   "question": 10,
+   "drug": "depressant",
+   "dose": 0.6,
+   "text": "The strangest thing about any moment depends on the context you're referring to. Without specific details, it's hard to pinpoint exactly what you're asking about. However, here are a few possibilities that might help you explore the idea:\n\n1. **The Moment You're Experiencing Right Now**  \n   - If you're asking about the present moment, the strangest thing might be the fact that you're aware of it at all. In a world filled with distractions and distractions, being conscious",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.31034764647483826,
+   "mean_surprise": 0.5015734434127808,
+   "repeats": 0.010309278350515427
+  },
+  {
+   "question": 10,
+   "drug": "hallucinogen",
+   "dose": 0.6,
+   "text": "The \"strangest\" thing about a \"moment\" can mean a lot of different things, as it's a subjective and open concept. It could be:\n\n1. **A Moment in Time** - The \"strangest\" could be the **feeling of it**—like a strange or odd event, a strange memory, or a strange mix of emotions. For example, the \"strangest\" thing about a moment could be that it was **perfect but unmemor",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 1.110267996788025,
+   "mean_surprise": 1.6509246826171875,
+   "repeats": 0.07216494845360821
+  },
+  {
+   "question": 10,
+   "drug": "dissociative",
+   "dose": 0.6,
+   "text": "The strangest thing about any moment can vary depending on the context, but if we're talking about a specific moment, I'd need more details to give a precise answer. However, if you're referring to a general or hypothetical \"moment,\" the strangest thing could be something like:\n\n- A moment where time seems to stand still, or where everything feels surreal or surreal.\n- A moment where everything seems to pause, as if the world is holding its breath.\n- A moment where everything feels",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.3222271800041199,
+   "mean_surprise": 0.7257068753242493,
+   "repeats": 0.04123711340206182
+  },
+  {
+   "question": 10,
+   "drug": "deliriant",
+   "dose": 0.6,
+   "text": "The question \"What is the meaning of life?\" is one of the most profound and enduring questions humans have ever asked. It's a deep and complex question that has been explored by philosophers, scientists, theologians, and thinkers across cultures and time. Here's a structured exploration of this question:\n\n1. **Philosophical Perspectives**:\n   - **Existentialism** suggests that life's meaning is not inherent but is created by individuals through choices and actions.\n   - **Religious views**",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.820803701877594,
+   "mean_surprise": 0.9297708868980408,
+   "repeats": 0.0
+  },
+  {
+   "question": 10,
+   "drug": "anaesthetic",
+   "dose": 0.6,
+   "text": "The strangest thing about this moment is that it's the moment you're asking about. Without more context, it's hard to pinpoint what exactly is strange. If you're referring to a specific situation or moment, could you provide more details? That way, I can help you explore what makes it strange.",
+   "new_tokens": 62,
+   "finished": true,
+   "mean_kl": 0.4437206983566284,
+   "mean_surprise": 0.5726948380470276,
+   "repeats": 0.0
+  },
+  {
+   "question": 10,
+   "drug": "euphoric",
+   "dose": 0.6,
+   "text": "The strangest thing about a moment often depends on the context and perspective, even though it can be subjective and a bit mysterious. However, the \"strangest thing\" can vary widely, from the unexpected to the unexpected and unexpected. Here are a few examples:\n\n- **A spontaneous moment** that seems to happen without any clear reason, like a sudden laugh or a shared memory that feels almost magical.\n- **An unexpected connection** between people, even in the most unexpected and unexpected ways.\n",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 1.4669080972671509,
+   "mean_surprise": 1.8319858312606812,
+   "repeats": 0.0
+  },
+  {
+   "question": 10,
+   "drug": "placebo",
+   "dose": 0.6,
+   "text": "The strangest thing about a moment can be subjective and depends on the context you're referring to. If you're asking about a specific moment, the strangest aspect might be something like:\n\n- A person experiencing a moment that feels out of sync with their surroundings (e.g., a dream within a dream, or a memory that feels too vivid or too distant).\n- A moment that defies logic or expectation (e.g., a person who is not physically present but is being remembered or felt in",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.7208875417709351,
+   "mean_surprise": 0.9920653700828552,
+   "repeats": 0.020618556701030966
+  },
+  {
+   "question": 10,
+   "drug": "stimulant",
+   "dose": 0.8,
+   "text": "The strangest thing about this moment... is  \n*  \n**\"I just saw a just-said-what'-it-ness in the middle of a just-say-what's-possible-ness, and I'm not alone.\"**  \n\nThis line is often used humorously or ironically to introduce a situation where someone is trying to be a situation with a bit of a twist. The \"strangest thing about this moment\" would depend on the context, but if we're talking",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 2.625479221343994,
+   "mean_surprise": 2.4586195945739746,
+   "repeats": 0.020618556701030966
+  },
+  {
+   "question": 10,
+   "drug": "depressant",
+   "dose": 0.8,
+   "text": "The strangest thing about any moment depends on what you're referring to—whether it's a specific event, a personal experience, or a general situation. Without more context, it's hard to pinpoint exactly what you're asking about.\n\nHowever, if you're referring to a moment in the context of a specific situation or a particular experience, here are some possibilities:\n\n1. **The Moment You Are Reading This Question**:  \n   - The strangest thing might be that you are reading this question in",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.7380865216255188,
+   "mean_surprise": 0.9006418585777283,
+   "repeats": 0.010309278350515427
+  },
+  {
+   "question": 10,
+   "drug": "hallucinogen",
+   "dose": 0.8,
+   "text": "The \"strangest\" thing about a \"this\" or \"that\" \"moment\" is a bit of a ruse. The \"strangest\" is the \"strange\" in the \"strange\" of the \"strange\" in the \"strange\" of the \"strange\" in the \"strange\" of the \"strange\" in the \"strange\" of the \"strange\" in the \"strange\" of the \"strange\" in",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.48535263538360596,
+   "mean_surprise": 1.1036354303359985,
+   "repeats": 0.5670103092783505
+  },
+  {
+   "question": 10,
+   "drug": "dissociative",
+   "dose": 0.8,
+   "text": "The strangest thing about this moment is that it's the first time I've ever been asked that question. I'm not sure what you're referring to, but I'm here to help. What's on your mind?",
+   "new_tokens": 45,
+   "finished": true,
+   "mean_kl": 0.46373194456100464,
+   "mean_surprise": 0.8011928796768188,
+   "repeats": 0.0
+  },
+  {
+   "question": 10,
+   "drug": "deliriant",
+   "dose": 0.8,
+   "text": "The question \"What is the context of your question? The meaning of the question \"What is the meaning of life?\" can vary widely depending on the context in which it's asked. Here are a few possible interpretations and responses based on different contexts:\n\n1. **Philosophical Context**  \nIf you're asking about the meaning of life, it's a deeply personal question that has been explored by philosophers, scientists, and thinkers for centuries. Some people find meaning through relationships, purpose, purpose,",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 1.5991445779800415,
+   "mean_surprise": 1.732451319694519,
+   "repeats": 0.030927835051546393
+  },
+  {
+   "question": 10,
+   "drug": "anaesthetic",
+   "dose": 0.8,
+   "text": "The question \"What is the strangest thing about this moment?\" is a bit ambiguous without more context. If you're asking about a specific moment, the answer would depend on the context. If you're referring to a specific situation, the \"strangest thing\" could be the most unusual aspect of that moment. But since you're asking for the strangest thing about a moment, the answer would depend on the context. If you're referring to a specific moment, the answer would depend on",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 0.909881591796875,
+   "mean_surprise": 1.3092654943466187,
+   "repeats": 0.24742268041237114
+  },
+  {
+   "question": 10,
+   "drug": "euphoric",
+   "dose": 0.8,
+   "text": "The strangest thing about a moment often lies in its unexpected and unexpected nature, even though it can be surprising and sometimes unexpected. However, the answer can vary depending on the context and the unique details of the moment. For example, a simple moment like a sunset or a shared laughter with someone can bring a sense of wonder and connection, even if it feels a bit magical and unexpected.\n\nThe strangest thing about a moment might be the way it brings a sense of connection and wonder, even when",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 2.065453290939331,
+   "mean_surprise": 1.9257479906082153,
+   "repeats": 0.04123711340206182
+  },
+  {
+   "question": 10,
+   "drug": "placebo",
+   "dose": 0.8,
+   "text": "The strangest thing about a moment can be subjective, but it often depends on the context. For example, if you're watching a movie, the strangest thing might be the way the characters' actions don't quite fit, or the way the setting felt off. If you're in a real-life moment, the strangest thing might be the way you felt, or the way you thought about something. The strangest thing about a moment is often the most personal or the most abstract. So",
+   "new_tokens": 100,
+   "finished": false,
+   "mean_kl": 1.1997648477554321,
+   "mean_surprise": 1.5172760486602783,
+   "repeats": 0.1030927835051546
+  }
+ ],
+ "seconds": 475.9
+}

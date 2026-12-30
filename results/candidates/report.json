@@ -1,0 +1,63 @@
+{
+ "directions": {
+  "writer_above_reader": {
+   "pronouns": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "speaker_listener": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "form_cosine": [
+   0.1264263391494751,
+   0.13146361708641052,
+   0.12214089930057526,
+   0.13106510043144226,
+   0.1288166642189026,
+   0.11720116436481476,
+   0.12337299436330795,
+   0.14929717779159546
+  ],
+  "senses_right": 14,
+  "senses_total": 15,
+  "band": 13.264538764953613,
+  "echo_tokens": 1600
+ },
+ "dose_zero_is_identical": {
+  "dissolver": true,
+  "echo": true,
+  "synesthete": true
+ },
+ "rounding": {
+  "rows": 25,
+  "kl_max": 0.00766272097826004,
+  "kl_mean_worst_row": 0.0012197220930829644
+ },
+ "checks": {
+  "25 sober rows within rounding (KL max 0.06, mean 0.005)": true,
+  "dose 0 is bit-for-bit the run without a drug": true,
+  "writer above reader in at least 5 of 6 unseen pairs, both forms, every layer": true,
+  "right sense for at least 10 of 15 unseen sentences (chance 3)": true,
+  "every answer has words, and no NaN or infinity": true,
+  "all answers written": true
+ },
+ "comparable_pairs": {
+  "dissolver": 13,
+  "echo": 21,
+  "synesthete": 6
+ }
+}

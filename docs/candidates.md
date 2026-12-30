@@ -1,6 +1,6 @@
 # Three candidate drugs
 
-Written 2026-12-30, after the idea round (`reviews/021-idea-round.md`). The user said yes to building them. They have **not** run on the real model yet. They join the page only if the screening below says they do something of their own. Code: `drugs/candidates.py`. Texts: `drugs/candidate_texts.json`.
+Written 2026-12-30, after the idea round (`reviews/021-idea-round.md`). The user said yes to building them. Screened on 2026-12-30: only Echo did something its control did not (first look, one control seed, see the log). They join the page only if the user says so. Code: `drugs/candidates.py`. Texts: `drugs/candidate_texts.json`.
 
 Shared terms: `a` = dose (0 to 1), `x [4096]` = residual stream of the current token after a layer, `h [12288]` = MLP neurons of a layer. Layers are 0-based here. None of the three touches attention, because four of the first eight drugs already do and look alike inside. At dose 0 the code is skipped.
 

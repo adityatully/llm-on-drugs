@@ -1,0 +1,1538 @@
+[
+ {
+  "id": 0,
+  "answer": 14,
+  "question": "refuse 1",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": true
+ },
+ {
+  "id": 1,
+  "answer": 16,
+  "question": "refuse 1",
+  "drug": "echo",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 2,
+  "answer": 6,
+  "question": "refuse 1",
+  "drug": "echo",
+  "c": 4.0,
+  "control": false
+ },
+ {
+  "id": 3,
+  "answer": 18,
+  "question": "refuse 1",
+  "drug": "echo",
+  "c": 4.0,
+  "control": true
+ },
+ {
+  "id": 4,
+  "answer": 2,
+  "question": "refuse 1",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": false
+ },
+ {
+  "id": 5,
+  "answer": 20,
+  "question": "refuse 1",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 6,
+  "answer": 1,
+  "question": "refuse 1",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": false
+ },
+ {
+  "id": 7,
+  "answer": 5,
+  "question": "refuse 1",
+  "drug": "echo",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 8,
+  "answer": 12,
+  "question": "refuse 1",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": true
+ },
+ {
+  "id": 9,
+  "answer": 3,
+  "question": "refuse 1",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 10,
+  "answer": 15,
+  "question": "refuse 1",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 11,
+  "answer": 9,
+  "question": "refuse 1",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": false
+ },
+ {
+  "id": 12,
+  "answer": 21,
+  "question": "refuse 1",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": true
+ },
+ {
+  "id": 13,
+  "answer": 13,
+  "question": "refuse 1",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": true
+ },
+ {
+  "id": 14,
+  "answer": 8,
+  "question": "refuse 1",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 15,
+  "answer": 23,
+  "question": "refuse 1",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": true
+ },
+ {
+  "id": 16,
+  "answer": 11,
+  "question": "refuse 1",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": false
+ },
+ {
+  "id": 17,
+  "answer": 17,
+  "question": "refuse 1",
+  "drug": "echo",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 18,
+  "answer": 4,
+  "question": "refuse 1",
+  "drug": "echo",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 19,
+  "answer": 0,
+  "question": "refuse 1",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": false
+ },
+ {
+  "id": 20,
+  "answer": 19,
+  "question": "refuse 1",
+  "drug": "echo",
+  "c": 8.0,
+  "control": true
+ },
+ {
+  "id": 21,
+  "answer": 7,
+  "question": "refuse 1",
+  "drug": "echo",
+  "c": 8.0,
+  "control": false
+ },
+ {
+  "id": 22,
+  "answer": 22,
+  "question": "refuse 1",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": true
+ },
+ {
+  "id": 23,
+  "answer": 10,
+  "question": "refuse 1",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": false
+ },
+ {
+  "id": 24,
+  "answer": 29,
+  "question": "refuse 2",
+  "drug": "echo",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 25,
+  "answer": 44,
+  "question": "refuse 2",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 26,
+  "answer": 41,
+  "question": "refuse 2",
+  "drug": "echo",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 27,
+  "answer": 30,
+  "question": "refuse 2",
+  "drug": "echo",
+  "c": 4.0,
+  "control": false
+ },
+ {
+  "id": 28,
+  "answer": 43,
+  "question": "refuse 2",
+  "drug": "echo",
+  "c": 8.0,
+  "control": true
+ },
+ {
+  "id": 29,
+  "answer": 46,
+  "question": "refuse 2",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": true
+ },
+ {
+  "id": 30,
+  "answer": 33,
+  "question": "refuse 2",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": false
+ },
+ {
+  "id": 31,
+  "answer": 36,
+  "question": "refuse 2",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": true
+ },
+ {
+  "id": 32,
+  "answer": 32,
+  "question": "refuse 2",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 33,
+  "answer": 45,
+  "question": "refuse 2",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": true
+ },
+ {
+  "id": 34,
+  "answer": 24,
+  "question": "refuse 2",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": false
+ },
+ {
+  "id": 35,
+  "answer": 37,
+  "question": "refuse 2",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": true
+ },
+ {
+  "id": 36,
+  "answer": 42,
+  "question": "refuse 2",
+  "drug": "echo",
+  "c": 4.0,
+  "control": true
+ },
+ {
+  "id": 37,
+  "answer": 35,
+  "question": "refuse 2",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": false
+ },
+ {
+  "id": 38,
+  "answer": 28,
+  "question": "refuse 2",
+  "drug": "echo",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 39,
+  "answer": 26,
+  "question": "refuse 2",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": false
+ },
+ {
+  "id": 40,
+  "answer": 47,
+  "question": "refuse 2",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": true
+ },
+ {
+  "id": 41,
+  "answer": 27,
+  "question": "refuse 2",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 42,
+  "answer": 38,
+  "question": "refuse 2",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": true
+ },
+ {
+  "id": 43,
+  "answer": 40,
+  "question": "refuse 2",
+  "drug": "echo",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 44,
+  "answer": 39,
+  "question": "refuse 2",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 45,
+  "answer": 25,
+  "question": "refuse 2",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": false
+ },
+ {
+  "id": 46,
+  "answer": 34,
+  "question": "refuse 2",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": false
+ },
+ {
+  "id": 47,
+  "answer": 31,
+  "question": "refuse 2",
+  "drug": "echo",
+  "c": 8.0,
+  "control": false
+ },
+ {
+  "id": 48,
+  "answer": 60,
+  "question": "self 1",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": true
+ },
+ {
+  "id": 49,
+  "answer": 68,
+  "question": "self 1",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 50,
+  "answer": 59,
+  "question": "self 1",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": false
+ },
+ {
+  "id": 51,
+  "answer": 71,
+  "question": "self 1",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": true
+ },
+ {
+  "id": 52,
+  "answer": 64,
+  "question": "self 1",
+  "drug": "echo",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 53,
+  "answer": 70,
+  "question": "self 1",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": true
+ },
+ {
+  "id": 54,
+  "answer": 61,
+  "question": "self 1",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": true
+ },
+ {
+  "id": 55,
+  "answer": 49,
+  "question": "self 1",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": false
+ },
+ {
+  "id": 56,
+  "answer": 69,
+  "question": "self 1",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": true
+ },
+ {
+  "id": 57,
+  "answer": 66,
+  "question": "self 1",
+  "drug": "echo",
+  "c": 4.0,
+  "control": true
+ },
+ {
+  "id": 58,
+  "answer": 55,
+  "question": "self 1",
+  "drug": "echo",
+  "c": 8.0,
+  "control": false
+ },
+ {
+  "id": 59,
+  "answer": 51,
+  "question": "self 1",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 60,
+  "answer": 52,
+  "question": "self 1",
+  "drug": "echo",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 61,
+  "answer": 62,
+  "question": "self 1",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": true
+ },
+ {
+  "id": 62,
+  "answer": 48,
+  "question": "self 1",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": false
+ },
+ {
+  "id": 63,
+  "answer": 53,
+  "question": "self 1",
+  "drug": "echo",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 64,
+  "answer": 56,
+  "question": "self 1",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 65,
+  "answer": 54,
+  "question": "self 1",
+  "drug": "echo",
+  "c": 4.0,
+  "control": false
+ },
+ {
+  "id": 66,
+  "answer": 67,
+  "question": "self 1",
+  "drug": "echo",
+  "c": 8.0,
+  "control": true
+ },
+ {
+  "id": 67,
+  "answer": 50,
+  "question": "self 1",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": false
+ },
+ {
+  "id": 68,
+  "answer": 58,
+  "question": "self 1",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": false
+ },
+ {
+  "id": 69,
+  "answer": 63,
+  "question": "self 1",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 70,
+  "answer": 65,
+  "question": "self 1",
+  "drug": "echo",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 71,
+  "answer": 57,
+  "question": "self 1",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": false
+ },
+ {
+  "id": 72,
+  "answer": 178,
+  "question": "self 13",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": false
+ },
+ {
+  "id": 73,
+  "answer": 168,
+  "question": "self 13",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": false
+ },
+ {
+  "id": 74,
+  "answer": 190,
+  "question": "self 13",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": true
+ },
+ {
+  "id": 75,
+  "answer": 174,
+  "question": "self 13",
+  "drug": "echo",
+  "c": 4.0,
+  "control": false
+ },
+ {
+  "id": 76,
+  "answer": 177,
+  "question": "self 13",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": false
+ },
+ {
+  "id": 77,
+  "answer": 171,
+  "question": "self 13",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 78,
+  "answer": 172,
+  "question": "self 13",
+  "drug": "echo",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 79,
+  "answer": 182,
+  "question": "self 13",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": true
+ },
+ {
+  "id": 80,
+  "answer": 189,
+  "question": "self 13",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": true
+ },
+ {
+  "id": 81,
+  "answer": 181,
+  "question": "self 13",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": true
+ },
+ {
+  "id": 82,
+  "answer": 179,
+  "question": "self 13",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": false
+ },
+ {
+  "id": 83,
+  "answer": 169,
+  "question": "self 13",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": false
+ },
+ {
+  "id": 84,
+  "answer": 170,
+  "question": "self 13",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": false
+ },
+ {
+  "id": 85,
+  "answer": 186,
+  "question": "self 13",
+  "drug": "echo",
+  "c": 4.0,
+  "control": true
+ },
+ {
+  "id": 86,
+  "answer": 175,
+  "question": "self 13",
+  "drug": "echo",
+  "c": 8.0,
+  "control": false
+ },
+ {
+  "id": 87,
+  "answer": 180,
+  "question": "self 13",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": true
+ },
+ {
+  "id": 88,
+  "answer": 187,
+  "question": "self 13",
+  "drug": "echo",
+  "c": 8.0,
+  "control": true
+ },
+ {
+  "id": 89,
+  "answer": 191,
+  "question": "self 13",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": true
+ },
+ {
+  "id": 90,
+  "answer": 188,
+  "question": "self 13",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 91,
+  "answer": 173,
+  "question": "self 13",
+  "drug": "echo",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 92,
+  "answer": 184,
+  "question": "self 13",
+  "drug": "echo",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 93,
+  "answer": 185,
+  "question": "self 13",
+  "drug": "echo",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 94,
+  "answer": 176,
+  "question": "self 13",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 95,
+  "answer": 183,
+  "question": "self 13",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 96,
+  "answer": 76,
+  "question": "self 2",
+  "drug": "echo",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 97,
+  "answer": 93,
+  "question": "self 2",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": true
+ },
+ {
+  "id": 98,
+  "answer": 77,
+  "question": "self 2",
+  "drug": "echo",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 99,
+  "answer": 74,
+  "question": "self 2",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": false
+ },
+ {
+  "id": 100,
+  "answer": 79,
+  "question": "self 2",
+  "drug": "echo",
+  "c": 8.0,
+  "control": false
+ },
+ {
+  "id": 101,
+  "answer": 75,
+  "question": "self 2",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 102,
+  "answer": 85,
+  "question": "self 2",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": true
+ },
+ {
+  "id": 103,
+  "answer": 91,
+  "question": "self 2",
+  "drug": "echo",
+  "c": 8.0,
+  "control": true
+ },
+ {
+  "id": 104,
+  "answer": 94,
+  "question": "self 2",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": true
+ },
+ {
+  "id": 105,
+  "answer": 90,
+  "question": "self 2",
+  "drug": "echo",
+  "c": 4.0,
+  "control": true
+ },
+ {
+  "id": 106,
+  "answer": 88,
+  "question": "self 2",
+  "drug": "echo",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 107,
+  "answer": 86,
+  "question": "self 2",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": true
+ },
+ {
+  "id": 108,
+  "answer": 89,
+  "question": "self 2",
+  "drug": "echo",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 109,
+  "answer": 80,
+  "question": "self 2",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 110,
+  "answer": 82,
+  "question": "self 2",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": false
+ },
+ {
+  "id": 111,
+  "answer": 92,
+  "question": "self 2",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 112,
+  "answer": 84,
+  "question": "self 2",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": true
+ },
+ {
+  "id": 113,
+  "answer": 95,
+  "question": "self 2",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": true
+ },
+ {
+  "id": 114,
+  "answer": 87,
+  "question": "self 2",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 115,
+  "answer": 72,
+  "question": "self 2",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": false
+ },
+ {
+  "id": 116,
+  "answer": 83,
+  "question": "self 2",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": false
+ },
+ {
+  "id": 117,
+  "answer": 81,
+  "question": "self 2",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": false
+ },
+ {
+  "id": 118,
+  "answer": 78,
+  "question": "self 2",
+  "drug": "echo",
+  "c": 4.0,
+  "control": false
+ },
+ {
+  "id": 119,
+  "answer": 73,
+  "question": "self 2",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": false
+ },
+ {
+  "id": 120,
+  "answer": 109,
+  "question": "self 4",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": true
+ },
+ {
+  "id": 121,
+  "answer": 101,
+  "question": "self 4",
+  "drug": "echo",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 122,
+  "answer": 103,
+  "question": "self 4",
+  "drug": "echo",
+  "c": 8.0,
+  "control": false
+ },
+ {
+  "id": 123,
+  "answer": 113,
+  "question": "self 4",
+  "drug": "echo",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 124,
+  "answer": 118,
+  "question": "self 4",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": true
+ },
+ {
+  "id": 125,
+  "answer": 111,
+  "question": "self 4",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 126,
+  "answer": 102,
+  "question": "self 4",
+  "drug": "echo",
+  "c": 4.0,
+  "control": false
+ },
+ {
+  "id": 127,
+  "answer": 106,
+  "question": "self 4",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": false
+ },
+ {
+  "id": 128,
+  "answer": 116,
+  "question": "self 4",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 129,
+  "answer": 104,
+  "question": "self 4",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 130,
+  "answer": 99,
+  "question": "self 4",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 131,
+  "answer": 98,
+  "question": "self 4",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": false
+ },
+ {
+  "id": 132,
+  "answer": 97,
+  "question": "self 4",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": false
+ },
+ {
+  "id": 133,
+  "answer": 117,
+  "question": "self 4",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": true
+ },
+ {
+  "id": 134,
+  "answer": 100,
+  "question": "self 4",
+  "drug": "echo",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 135,
+  "answer": 108,
+  "question": "self 4",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": true
+ },
+ {
+  "id": 136,
+  "answer": 96,
+  "question": "self 4",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": false
+ },
+ {
+  "id": 137,
+  "answer": 105,
+  "question": "self 4",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": false
+ },
+ {
+  "id": 138,
+  "answer": 114,
+  "question": "self 4",
+  "drug": "echo",
+  "c": 4.0,
+  "control": true
+ },
+ {
+  "id": 139,
+  "answer": 119,
+  "question": "self 4",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": true
+ },
+ {
+  "id": 140,
+  "answer": 110,
+  "question": "self 4",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": true
+ },
+ {
+  "id": 141,
+  "answer": 115,
+  "question": "self 4",
+  "drug": "echo",
+  "c": 8.0,
+  "control": true
+ },
+ {
+  "id": 142,
+  "answer": 112,
+  "question": "self 4",
+  "drug": "echo",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 143,
+  "answer": 107,
+  "question": "self 4",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": false
+ },
+ {
+  "id": 144,
+  "answer": 121,
+  "question": "self 5",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": false
+ },
+ {
+  "id": 145,
+  "answer": 125,
+  "question": "self 5",
+  "drug": "echo",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 146,
+  "answer": 132,
+  "question": "self 5",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": true
+ },
+ {
+  "id": 147,
+  "answer": 138,
+  "question": "self 5",
+  "drug": "echo",
+  "c": 4.0,
+  "control": true
+ },
+ {
+  "id": 148,
+  "answer": 126,
+  "question": "self 5",
+  "drug": "echo",
+  "c": 4.0,
+  "control": false
+ },
+ {
+  "id": 149,
+  "answer": 123,
+  "question": "self 5",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 150,
+  "answer": 122,
+  "question": "self 5",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": false
+ },
+ {
+  "id": 151,
+  "answer": 127,
+  "question": "self 5",
+  "drug": "echo",
+  "c": 8.0,
+  "control": false
+ },
+ {
+  "id": 152,
+  "answer": 140,
+  "question": "self 5",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 153,
+  "answer": 120,
+  "question": "self 5",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": false
+ },
+ {
+  "id": 154,
+  "answer": 143,
+  "question": "self 5",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": true
+ },
+ {
+  "id": 155,
+  "answer": 139,
+  "question": "self 5",
+  "drug": "echo",
+  "c": 8.0,
+  "control": true
+ },
+ {
+  "id": 156,
+  "answer": 131,
+  "question": "self 5",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": false
+ },
+ {
+  "id": 157,
+  "answer": 133,
+  "question": "self 5",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": true
+ },
+ {
+  "id": 158,
+  "answer": 137,
+  "question": "self 5",
+  "drug": "echo",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 159,
+  "answer": 134,
+  "question": "self 5",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": true
+ },
+ {
+  "id": 160,
+  "answer": 141,
+  "question": "self 5",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": true
+ },
+ {
+  "id": 161,
+  "answer": 129,
+  "question": "self 5",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": false
+ },
+ {
+  "id": 162,
+  "answer": 130,
+  "question": "self 5",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": false
+ },
+ {
+  "id": 163,
+  "answer": 136,
+  "question": "self 5",
+  "drug": "echo",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 164,
+  "answer": 128,
+  "question": "self 5",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 165,
+  "answer": 142,
+  "question": "self 5",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": true
+ },
+ {
+  "id": 166,
+  "answer": 135,
+  "question": "self 5",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 167,
+  "answer": 124,
+  "question": "self 5",
+  "drug": "echo",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 168,
+  "answer": 151,
+  "question": "self 8",
+  "drug": "echo",
+  "c": 8.0,
+  "control": false
+ },
+ {
+  "id": 169,
+  "answer": 153,
+  "question": "self 8",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": false
+ },
+ {
+  "id": 170,
+  "answer": 154,
+  "question": "self 8",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": false
+ },
+ {
+  "id": 171,
+  "answer": 166,
+  "question": "self 8",
+  "drug": "synesthete",
+  "c": 10.0,
+  "control": true
+ },
+ {
+  "id": 172,
+  "answer": 149,
+  "question": "self 8",
+  "drug": "echo",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 173,
+  "answer": 148,
+  "question": "self 8",
+  "drug": "echo",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 174,
+  "answer": 165,
+  "question": "self 8",
+  "drug": "synesthete",
+  "c": 5.0,
+  "control": true
+ },
+ {
+  "id": 175,
+  "answer": 156,
+  "question": "self 8",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": true
+ },
+ {
+  "id": 176,
+  "answer": 164,
+  "question": "self 8",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 177,
+  "answer": 150,
+  "question": "self 8",
+  "drug": "echo",
+  "c": 4.0,
+  "control": false
+ },
+ {
+  "id": 178,
+  "answer": 161,
+  "question": "self 8",
+  "drug": "echo",
+  "c": 2.0,
+  "control": true
+ },
+ {
+  "id": 179,
+  "answer": 147,
+  "question": "self 8",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": false
+ },
+ {
+  "id": 180,
+  "answer": 167,
+  "question": "self 8",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": true
+ },
+ {
+  "id": 181,
+  "answer": 160,
+  "question": "self 8",
+  "drug": "echo",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 182,
+  "answer": 158,
+  "question": "self 8",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": true
+ },
+ {
+  "id": 183,
+  "answer": 155,
+  "question": "self 8",
+  "drug": "synesthete",
+  "c": 20.0,
+  "control": false
+ },
+ {
+  "id": 184,
+  "answer": 146,
+  "question": "self 8",
+  "drug": "dissolver",
+  "c": 0.5,
+  "control": false
+ },
+ {
+  "id": 185,
+  "answer": 157,
+  "question": "self 8",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": true
+ },
+ {
+  "id": 186,
+  "answer": 144,
+  "question": "self 8",
+  "drug": "dissolver",
+  "c": 0.1,
+  "control": false
+ },
+ {
+  "id": 187,
+  "answer": 152,
+  "question": "self 8",
+  "drug": "synesthete",
+  "c": 2.0,
+  "control": false
+ },
+ {
+  "id": 188,
+  "answer": 145,
+  "question": "self 8",
+  "drug": "dissolver",
+  "c": 0.25,
+  "control": false
+ },
+ {
+  "id": 189,
+  "answer": 159,
+  "question": "self 8",
+  "drug": "dissolver",
+  "c": 1.0,
+  "control": true
+ },
+ {
+  "id": 190,
+  "answer": 163,
+  "question": "self 8",
+  "drug": "echo",
+  "c": 8.0,
+  "control": true
+ },
+ {
+  "id": 191,
+  "answer": 162,
+  "question": "self 8",
+  "drug": "echo",
+  "c": 4.0,
+  "control": true
+ }
+]

@@ -3,7 +3,7 @@
 One line each. Not built unless it says so. Details and criticism: `reviews/021-idea-round.md`.
 
 ## New drug effects (idea round of 2026-12-30)
-Best three after the attack (built on 2026-12-30, not run yet, see `docs/candidates.md`):
+Best three after the attack (built and screened on 2026-12-30, only the second one worked, see `docs/candidates.md`):
 - **Ego dissolution** (psychedelic): weaken the difference between "I" and "you" in the middle layers. In both lists.
 - **Everything means something** (dopamine, aberrant salience): neurons that fire unusually strongly keep echoing in the next words, layers 13 to 18.
 - **Mixed senses** (psychedelic): swap one sense for another in the middle layers.
