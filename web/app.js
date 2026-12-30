@@ -13,11 +13,8 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 const drugs = [
   ["Stimulant", "#fa5039", "Sharpens attention"],
-  ["Depressant", "#4890ef", "Dampens neuron activity"],
   ["Hallucinogen", "#df3187", "Favors related words"],
-  ["Dissociative", "#8456e1", "Adds noise to memory"],
   ["Deliriant", "#edbb21", "Lowers attention to the prompt"],
-  ["Anaesthetic", "#12afa1", "Weakens links to earlier words"],
   ["Euphoric", "#ff852b", "Adds a positive signal"],
   ["Placebo", "#92919d", "Shifts activity at random"],
 ];
