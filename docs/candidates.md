@@ -1,6 +1,6 @@
 # Three candidate drugs
 
-Written 2026-12-30, after the idea round (`reviews/021-idea-round.md`). The user said yes to building them. Screened on 2026-12-30: only Echo did something its control did not (first look, one control seed, see the log). They join the page only if the user says so. Code: `drugs/candidates.py`. Texts: `drugs/candidate_texts.json`.
+Written 2026-12-30, after the idea round (`reviews/021-idea-round.md`). The user said yes to building them. **Outcome on 2026-12-30: none of the three passed.** The Dissolver was too weak and the Synesthete acted rarely and broke words. Echo looked good in the screening but failed the proper test. See the log. Code: `drugs/candidates.py`. Texts: `drugs/candidate_texts.json`.
 
 Shared terms: `a` = dose (0 to 1), `x [4096]` = residual stream of the current token after a layer, `h [12288]` = MLP neurons of a layer. Layers are 0-based here. None of the three touches attention, because four of the first eight drugs already do and look alike inside. At dose 0 the code is skipped.
 
