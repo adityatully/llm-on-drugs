@@ -7,6 +7,7 @@ GPU safety as in the scripts: starts only on an empty GPU, and quits at once if 
 Other people work on this machine, so the page opens only with the secret key in the address that is printed at the start.
 
 GET  /     the page (only the files in FILES)
+GET  /live tells the page that a model is running here
 POST /run  {"prompt", "drug", "paint"} -> the events of docs/run_format.md
 One run at a time, because there is one GPU. The next visitor waits up to WAIT seconds.
 Prompts and answers are never written to disk or to the log. The filter on prompts and answers is not built yet:
@@ -19,7 +20,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FILES = {"/": ("index.html", "text/html"), "/index.html": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
-         "/app.js": ("app.js", "text/javascript"), "/core.js": ("core.js", "text/javascript")}
+         "/app.js": ("app.js", "text/javascript"), "/core.js": ("core.js", "text/javascript"), "/mind.js": ("mind.js", "text/javascript"),
+         "/replays/index.json": ("replays/index.json", "application/json"),
+         **{f"/replays/{f.name}": (f"replays/{f.name}", "application/octet-stream") for f in (ROOT / "web/replays").glob("*.bin")}}
 MAX_BODY, WAIT, MAX_VISITS = 32_000, 25, 16
 
 
@@ -82,6 +85,8 @@ def make_handler(runner, port, key):
             self.wfile.write(data)
 
         def do_GET(self):
+            if self.path == "/live" and self.headers.get("Host") in hosts and self.has_key():
+                return self.answer(200, "application/json", b'{"live": true}')
             name, kind = FILES.get(self.path.split("?")[0], (None, None))
             opened = secrets.compare_digest(self.path.encode(), f"/?key={key}".encode())
             if self.headers.get("Host") not in hosts or name is None or not (opened or self.has_key()):

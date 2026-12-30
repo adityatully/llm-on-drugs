@@ -1,4 +1,4 @@
-import { wordsFromPieces, paintPerPiece, decodeChange, readEvents } from "./core.js";
+import { wordsFromPieces, paintPerPiece, decodeChange, readEvents, styleWords, replayLight, liveLight } from "./core.js";
 
 const results = [];
 let failures = 0;
@@ -107,6 +107,81 @@ for (const size of [1, 7, 10000]) {
     equal(good, [["🌊\n\nevent: x", ""], null]);
     equal(failed, [["a"], "Busy"]);
     equal(cut, [["a"], "The answer stopped early"]);
+  });
+}
+
+const plain = pieces => styleWords(wordsFromPieces(pieces)).map(w => w.gap + w.parts.map(p => p.text).join("") + w.after).join("");
+check("Formatting marks become styles, all other text stays", () => {
+  equal(plain(["Hi", " **", "bold", "**", " and", " *it", "*", " 3", " *", " 4"]), "Hi bold and it 3 * 4");
+  equal(plain(["A", "\n\n", "##", " Title", "\n\n", "---", "\n", "end"]), "A\n Title\n\nend");
+  const [first, second] = styleWords(wordsFromPieces(["**One", "**", " two"]));
+  equal([first.parts, second.parts], [[{ text: "One", bold: true, italic: false }], [{ text: "two", bold: false, italic: false }]]);
+});
+
+check("Stars in sums are not formatting", () => {
+  equal(plain(["2", "*3", "=6", " x", "**2", " 3*4", " **V**en**us**"]), "2*3=6 x**2 3*4 Venus");
+  equal(plain(["2", "**", "-", "3", " x", "**y", " (", "x", "+", "1", ")*", "2"]), "2**-3 x**y (x+1)*2");
+  equal(plain(["2", " **", " ", "3", " x", "**y", "**z"]), "2 ** 3 x**y**z");
+  equal(liveLight(btoa("\0".repeat(1188)), 8, 8).top, null);
+});
+
+check("A later word never changes the style of an earlier one", () => {
+  const all = ["**V", "**en", "**us", "**", " *a", " b", "*", "\n", "#", " c", " **d"];
+  const full = styleWords(wordsFromPieces(all));
+  for (let n = 1; n < all.length; n++) {
+    const words = wordsFromPieces(all.slice(0, n));
+    equal(styleWords(words).slice(0, -1), full.slice(0, words.length - 1));
+  }
+});
+
+check("Recorded and live light use the same order and brightness", () => {
+  const packed = new Uint8Array(2 * 594);
+  packed[594] = 0xf0; packed[594 + 16] = 0x0a; // row 1: part 0 = 15, part 33 = 10
+  const light = replayLight(packed, 1);
+  equal([light[0], light[1], light[33]], [1, 0, Math.fround(10 / 15)]);
+  const bytes = new Uint8Array(1188);
+  bytes[33 * 5 + 32] = 255; bytes[7] = 51;
+  const live = liveLight(btoa(String.fromCharCode(...bytes)), 8, 8);
+  equal(live.top, [5, 32]);
+  equal([live.light[33 * 5 + 32], live.light[7]], [1, Math.fround(Math.sqrt(0.2))]);
+});
+
+if (typeof process !== "undefined") {
+  const { readFileSync } = await import("node:fs");
+  const at = name => new URL(name, import.meta.url);
+  const index = JSON.parse(readFileSync(at("replays/index.json"), "utf8"));
+  check("Every recording has one map row per word piece", () => {
+    for (const item of index.questions) for (const [drug, runs] of Object.entries(item.runs)) {
+      const rows = runs.reduce((sum, run) => sum + run.tokens.length, 0);
+      equal(runs.length, item.doses.length);
+      equal(readFileSync(at(`replays/${item.id}-${drug}.bin`)).length, rows * 594);
+      for (const run of runs) equal(run.top.length, run.tokens.length);
+    }
+  });
+  const { buildPoints } = await import("./mind.js");
+  check("Every head and MLP has light on the brain, on a phone too", () => {
+    for (const density of [34, 86]) {
+      const points = buildPoints(density), count = new Map();
+      equal(points.some(Number.isNaN), false);
+      for (let i = 0; i < points.length; i += 11) {
+        if (points[i + 3] >= 0) count.set(points[i + 3] * 33 + points[i + 4], (count.get(points[i + 3] * 33 + points[i + 4]) ?? 0) + 1);
+      }
+      equal(count.size, 36 * 33);
+      const slow = new Set(); // the slowest device draws the first 30 percent
+      for (let i = 0; i < points.length * 0.3; i += 11) if (points[i + 3] >= 0) slow.add(points[i + 3] * 33 + points[i + 4]);
+      equal(slow.size, 36 * 33);
+      if (Math.min(...count.values()) < 8) throw new Error("A part has too few points");
+    }
+  });
+  check("Every quote on the first screen is really in its recording", () => {
+    const source = readFileSync(at("app.js"), "utf8");
+    const found = [...source.matchAll(/id: "(\w+)", name[^\n]*first: \["([\w-]+)", ([\d.]+)\],\n\s*quote: "(.*)",/g)];
+    equal(found.length, 5);
+    for (const [, drug, id, dose, quote] of found) {
+      const item = index.questions.find(q => q.id === id);
+      const text = item.runs[drug][item.doses.indexOf(+dose)].tokens.join("").replace(/\s+/g, " ");
+      if (!text.includes(quote)) throw new Error(drug + ": not in the recording");
+    }
   });
 }
 

@@ -15,3 +15,7 @@ The rest:
 - Missing memory (benzodiazepine): the painted words are stored weakly, so the model may contradict them later. Attention again.
 - Blackout (alcohol): own older words are hidden. Attention again, probably loops.
 - Trails (psychedelic): the recent past stays in the present. Weak evidence, probably loops.
+
+## Page (2026-12-31)
+- Sound: a low hum that bends with the drug and the dose.
+- A short clip or picture of a run that people can share.

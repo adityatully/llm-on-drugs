@@ -70,3 +70,67 @@ export async function* readEvents(body) {
     reader.cancel().catch(() => {});
   }
 }
+
+// Formatting marks become bold and italic. Everything else stays as written.
+// Returns one { gap, parts: [{ text, bold, italic }], after } per word. A later word
+// never changes an earlier one, so the page can redraw only the last word.
+const oneLine = blank => blank.includes("\n") ? "\n" : blank;
+
+export function styleWords(words) {
+  let bold = false, italic = false, heading = false, lineStart = true;
+  return words.map(({ text }) => {
+    const gap = text.match(/^\s*/)[0];
+    let body = text.slice(gap.length);
+    const after = body.match(/\s*$/)[0];
+    body = body.slice(0, body.length - after.length);
+    if (gap.includes("\n")) { bold = italic = heading = false; lineStart = true; }
+    const parts = [];
+    if (lineStart && /^#{1,6}$/.test(body)) { heading = true; body = ""; }
+    else if (lineStart && /^(-{3,}|\*{3,})$/.test(body)) body = body.replace(/[-*]/g, "");
+    else if (lineStart && /^\*$/.test(body)) body = "•";
+    if (body.trim()) lineStart = false;
+    const push = character => {
+      const last = parts.at(-1), strong = bold || heading;
+      if (last && last.bold === strong && last.italic === italic) last.text += character;
+      else parts.push({ text: character, bold: strong, italic });
+    };
+    for (let i = 0; i < body.length; i++) {
+      const math = /[\w)\]]/.test(body[i - 1] ?? ""); // a star after a letter, a number or a bracket: 3**2, (x+1)*2
+      if (body[i] !== "*") push(body[i]);
+      else if (body[i + 1] === "*") {
+        const pair = body.startsWith("**") && /^\p{L}+\*\*/u.test(body.slice(i + 2)); // the second pair in **V**en**us**
+        if (bold || pair || (!math && i + 2 < body.length)) bold = !bold;
+        else push("**");
+        i++;
+      }
+      else if (italic || (/\S/.test(body[i + 1] ?? "") && !math)) italic = !italic;
+      else push("*");
+    }
+    if (after.includes("\n")) { bold = italic = heading = false; lineStart = true; }
+    return { gap: oneLine(gap), parts, after: oneLine(after) };
+  });
+}
+
+// Recorded maps: two parts per byte, 36 * 33 / 2 = 594 bytes per word piece.
+export function replayLight(bytes, row) {
+  const light = new Float32Array(36 * 33);
+  for (let i = 0; i < 594; i++) {
+    const byte = bytes[row * 594 + i];
+    light[2 * i] = (byte >> 4) / 15;
+    light[2 * i + 1] = (byte & 15) / 15;
+  }
+  return light;
+}
+
+// Live maps: one byte per part, 255 = max. Same brightness rule as the recordings.
+export function liveLight(data, max, scale) {
+  const bytes = atob(data);
+  if (bytes.length !== 36 * 33) throw new Error("Invalid change size");
+  let top = 0;
+  const light = Float32Array.from(bytes, (character, i) => {
+    const byte = character.charCodeAt(0);
+    if (byte > bytes.charCodeAt(top)) top = i;
+    return Math.sqrt(Math.min(1, byte * max / 255 / scale));
+  });
+  return { light, top: bytes.charCodeAt(top) ? [Math.floor(top / 33), top % 33] : null };
+}

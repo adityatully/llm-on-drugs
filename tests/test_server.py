@@ -158,8 +158,9 @@ def test_only_the_page_is_served(port):
         c = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
         c.request("GET", path, headers={"Cookie": cookie, **({"Host": host} if host else {})})
         return c.getresponse()
-    for path in ("/", "/app.js", "/core.js", "/style.css", "/?x=1"): assert get(path).status == 200
-    for path in ("/fake_run.json", "/../server.py", "/web/app.js", "/CLAUDE.md", "/run"): assert get(path).status == 404
+    for path in ("/", "/app.js", "/core.js", "/mind.js", "/style.css", "/?x=1", "/live", "/replays/index.json", "/replays/key-placebo.bin"): assert get(path).status == 200
+    assert json.loads(get("/live").read()) == {"live": True} and get("/live", cookie="").status == 404
+    for path in ("/fake_run.json", "/replays/", "/replays/../app.js", "/../server.py", "/web/app.js", "/CLAUDE.md", "/run"): assert get(path).status == 404
     assert get("/", host="evil.example").status == 404
     for cookie in ("", "key=", "key=wrong", "key=\xe9", ";;="): assert get("/", cookie=cookie).status == 404
     assert get("/?key=wrong", cookie="").status == 404
