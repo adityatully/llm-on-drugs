@@ -1,4 +1,4 @@
-import { wordsFromPieces, paintPerPiece, decodeChange } from "./core.js";
+import { wordsFromPieces, paintPerPiece, decodeChange, readEvents } from "./core.js";
 
 const results = [];
 let failures = 0;
@@ -29,6 +29,14 @@ check("Spaces and newlines start words, punctuation stays attached", () => {
     { text: " seaweed.", start: 3, end: 6 },
     { text: "\n🌊", start: 6, end: 9 },
   ]);
+});
+
+check("Real Qwen pieces: a blank at the end of a token, and an emoji split after a space", () => {
+  const line = wordsFromPieces(["Tea", ".\n", "Next", " one"]);
+  equal(line.map(word => word.text), ["Tea.\n", "Next", " one"]);
+  equal(paintPerPiece(line, [0, 1, 0.4]), [0, 0, 1, 0.4]);
+  const emoji = wordsFromPieces(["Te", "a", "", "", " 🌊"]);
+  equal(paintPerPiece(emoji, [0, 1]), [0, 0, 1, 1, 1]);
 });
 
 check("Joining preserves every character", () => {
@@ -70,6 +78,37 @@ check("Change rejects truncated data", () => {
   }
   throw new Error("Accepted a one-byte row");
 });
+
+async function collect(text, size) {
+  const bytes = new TextEncoder().encode(text);
+  const body = new ReadableStream({
+    start(controller) {
+      for (let i = 0; i < bytes.length; i += size) controller.enqueue(bytes.slice(i, i + size));
+      controller.close();
+    },
+  });
+  const events = [];
+  let error = null;
+  try {
+    for await (const event of readEvents(body)) events.push(event.text);
+  } catch (caught) {
+    error = caught.visitorMessage ?? caught.message;
+  }
+  return [events, error];
+}
+
+const token = text => `event: token\ndata: ${JSON.stringify({ text })}\n\n`;
+const begin = "event: start\ndata: {}\n\n";
+for (const size of [1, 7, 10000]) {
+  const good = await collect(begin + token("🌊\n\nevent: x") + token("") + 'event: done\ndata: {"seconds":1}\n\n', size);
+  const failed = await collect(begin + token("a") + 'event: error\ndata: {"message":"Busy"}\n\n', size);
+  const cut = await collect(begin + token("a"), size);
+  check(`Events survive chunks of ${size} bytes, errors and early ends are reported`, () => {
+    equal(good, [["🌊\n\nevent: x", ""], null]);
+    equal(failed, [["a"], "Busy"]);
+    equal(cut, [["a"], "The answer stopped early"]);
+  });
+}
 
 const report = [...results, "", failures ? failures + " failed" : "All checks passed"].join("\n");
 if (typeof document === "undefined") {

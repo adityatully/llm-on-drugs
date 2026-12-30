@@ -1,4 +1,4 @@
-import { wordsFromPieces, paintPerPiece } from "./core.js";
+import { wordsFromPieces, paintPerPiece, readEvents } from "./core.js";
 
 const byId = id => document.getElementById(id);
 const promptInput = byId("prompt");
@@ -9,6 +9,7 @@ const stop = byId("stop");
 const status = byId("status");
 const hint = byId("hint");
 const instruction = hint.textContent;
+const fake = new URLSearchParams(location.search).has("fake");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 const drugs = [
@@ -27,35 +28,38 @@ let doses = [];
 let targets = [];
 let current = 0;
 let stroke;
-let normalRequest = 0;
-let outputRequest = 0;
-let timer;
+let normalRequest = new AbortController();
+let outputRequest = new AbortController();
 let hintTimer;
 
-// This is the only data boundary. The fixture has aligned alternatives so
-// each painted token can be replaced independently, including subwords.
-async function getRun({ prompt, drug, paint }) {
-  const response = await fetch("./fake_run.json");
+// This is the only data boundary. Both sources yield the token events of
+// docs/run_format.md. Made-up data appears only when the address ends in ?fake.
+async function* fakeRun({ drug, paint }, signal) {
+  const response = await fetch("./fake_run.json", { signal });
   if (!response.ok) throw new Error("Sample unavailable");
   const sample = await response.json();
   const tokens = sample.normal.tokens;
-  const normal = { tokens, paint: paint ?? tokens.map(() => 0) };
-  if (!drug) return { format: sample.format, prompt, drug: null, normal };
-
-  const dose = sample.drugged.tokens.map((_, i) => paint[i] ?? 0);
-  const drugged = {
-    tokens: sample.drugged.tokens.map((piece, i) =>
-      dose[i] || i >= tokens.length ? piece : tokens[i]),
-    dose,
-  };
-  // Keep the synthetic change rows aligned with the selected pieces.
-  const bytes = atob(sample.change.data);
-  const rowSize = 36 * 33;
-  const data = dose.map((value, i) => value
-    ? bytes.slice(i * rowSize, (i + 1) * rowSize)
-    : "\0".repeat(rowSize)).join("");
-  return { ...sample, prompt, drug, normal, drugged, change: { ...sample.change, data: btoa(data) } };
+  for (const [i, text] of tokens.entries()) yield { row: "normal", i, text };
+  if (!drug) return;
+  for (const [i, piece] of sample.drugged.tokens.entries()) {
+    const dose = paint[i] ?? 0;
+    await new Promise(resolve => setTimeout(resolve, 40));
+    yield { row: "drugged", i, text: dose || i >= tokens.length ? piece : tokens[i], dose };
+  }
 }
+
+async function* liveRun(request, signal) {
+  const response = await fetch("./run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(request),
+    signal,
+  });
+  if (!response.ok) throw new Error("Server answered " + response.status);
+  yield* readEvents(response.body);
+}
+
+const getRun = fake ? fakeRun : liveRun;
 
 function selectDrug() {
   for (const button of byId("shelf").children) {
@@ -214,7 +218,6 @@ normal.onlostpointercapture = normal.onpointercancel = event => {
 };
 
 function finish(message) {
-  clearTimeout(timer);
   document.body.style.removeProperty("--wash");
   stop.hidden = true;
   give.textContent = "Give the drug";
@@ -223,7 +226,8 @@ function finish(message) {
 }
 
 function resetOutput() {
-  outputRequest++;
+  outputRequest.abort();
+  outputRequest = new AbortController();
   drugged.replaceChildren();
   byId("retry-drugged").hidden = true;
   finish(selectedDrug + " selected.");
@@ -236,47 +240,36 @@ async function loadNormal() {
   hint.textContent = instruction;
   resetOutput();
   give.disabled = true;
+  words = [];
   normal.replaceChildren();
   byId("retry-normal").hidden = true;
   const state = byId("normal-state");
-  state.textContent = "Loading answer…";
-  const id = ++normalRequest;
+  state.textContent = "Writing…";
+  normalRequest.abort();
+  const request = normalRequest = new AbortController();
+  const tokens = [];
   try {
-    const run = await getRun({ prompt, drug: null, paint: null });
-    if (id !== normalRequest) return;
-    if (!run.normal.tokens.join("").trim()) {
+    for await (const { row, text } of getRun({ prompt, drug: null, paint: null }, request.signal)) {
+      if (request.signal.aborted) return;
+      if (row !== "normal") continue;
+      tokens.push(text);
+      normal.textContent = tokens.join("");
+    }
+    if (request.signal.aborted) return;
+    normal.replaceChildren();
+    if (!tokens.join("").trim()) {
       state.textContent = "The normal answer was empty.";
       return;
     }
-    showNormal(run.normal.tokens);
+    showNormal(tokens);
     state.textContent = "";
     give.disabled = false;
-  } catch {
-    if (id !== normalRequest) return;
-    state.textContent = "Couldn’t load the normal answer.";
+  } catch (error) {
+    if (request.signal.aborted) return;
+    normal.replaceChildren();
+    state.textContent = error.visitorMessage ?? "Couldn’t load the normal answer.";
     byId("retry-normal").hidden = false;
   }
-}
-
-function write({ tokens, dose }) {
-  const output = wordsFromPieces(tokens);
-  if (!tokens.join("").trim()) {
-    finish("The drugged answer was empty.");
-    return;
-  }
-  status.textContent = "Writing…";
-  let i = 0;
-  function next() {
-    do {
-      const word = output[i++];
-      const amount = dose[word.start] ?? 0;
-      appendWord(drugged, word.text, amount);
-      if (!reducedMotion.matches) document.body.style.setProperty("--wash", amount * 13 + "%");
-    } while (reducedMotion.matches && i < output.length);
-    if (i < output.length) timer = setTimeout(next, 60);
-    else finish(selectedDrug + " sample.");
-  }
-  next();
 }
 
 async function giveDrug() {
@@ -285,19 +278,27 @@ async function giveDrug() {
     return;
   }
   resetOutput();
-  const id = outputRequest;
+  const request = outputRequest;
+  const drug = selectedDrug;
   give.textContent = "Restart";
   stop.hidden = false;
   drugged.setAttribute("aria-busy", "true");
-  status.textContent = "Loading answer…";
+  status.textContent = "Writing…";
+  const tokens = [];
   try {
-    const run = await getRun({
-      prompt, drug: selectedDrug.toLowerCase(), paint: paintPerPiece(words, doses),
-    });
-    if (id === outputRequest) write(run.drugged);
-  } catch {
-    if (id !== outputRequest) return;
-    finish("Couldn’t load the drugged answer.");
+    const run = { prompt, drug: drug.toLowerCase(), paint: paintPerPiece(words, doses) };
+    for await (const event of getRun(run, request.signal)) {
+      if (request.signal.aborted) return;
+      if (event.row !== "drugged") continue;
+      tokens.push(event.text);
+      appendWord(drugged, event.text, event.dose);
+      if (!reducedMotion.matches) document.body.style.setProperty("--wash", event.dose * 13 + "%");
+    }
+    if (request.signal.aborted) return;
+    finish(tokens.join("").trim() ? drug + (fake ? " sample." : " answer.") : "The drugged answer was empty.");
+  } catch (error) {
+    if (request.signal.aborted) return;
+    finish(error.visitorMessage ?? "Couldn’t load the drugged answer.");
     byId("retry-drugged").hidden = false;
   }
 }
@@ -318,11 +319,12 @@ byId("retry-normal").onclick = loadNormal;
 byId("retry-drugged").onclick = giveDrug;
 give.onclick = giveDrug;
 stop.onclick = () => {
-  outputRequest++;
+  outputRequest.abort();
   finish("Stopped.");
   give.focus();
 };
 
+byId("banner").hidden = byId("sample-note").hidden = !fake;
 promptInput.value = examples[0].textContent;
 selectDrug();
 loadNormal();
