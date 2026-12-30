@@ -1,0 +1,5964 @@
+{
+ "setup": {
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "dtype": "bf16",
+  "attention": "eager",
+  "decoding": "greedy",
+  "drug_seed": 0,
+  "torch": "2.15.0+cu132",
+  "transformers": "5.23.0",
+  "gpu": "NVIDIA RTX A5000"
+ },
+ "strengths": {
+  "stimulant": {
+   "strength": 0.39
+  },
+  "depressant": {
+   "strength": 0.84
+  },
+  "hallucinogen": {
+   "T": 25
+  },
+  "dissociative": {
+   "strength": 0.6
+  },
+  "deliriant": {
+   "c": 11
+  },
+  "anaesthetic": {
+   "strength": 0.75
+  },
+  "euphoric": {
+   "c0": 20
+  },
+  "placebo": {
+   "c0": 20
+  }
+ },
+ "dose": 0.8,
+ "cases": [
+  {
+   "question": 4,
+   "drug": "stimulant",
+   "kl": 1.4825526475906372,
+   "too_small": false,
+   "same_as_step1": 0.32323232323232326,
+   "kl_removed": {
+    "best part": 0.09249329566955566,
+    "best layer": 0.6191577315330505,
+    "per layer": [
+     0.3027,
+     0.2158,
+     0.3028,
+     0.2457,
+     0.2203,
+     0.0359,
+     -0.0373,
+     -0.0653,
+     0.0597,
+     0.6192,
+     0.3841,
+     -0.0504,
+     0.5879,
+     0.4312,
+     0.1532,
+     0.0142,
+     0.2341,
+     0.3738,
+     0.2,
+     0.6073,
+     0.3609,
+     -0.035,
+     0.6077,
+     0.3855,
+     0.2537,
+     0.2534,
+     0.1223,
+     0.323,
+     0.1469,
+     0.1921,
+     0.4082,
+     0.2962,
+     0.3994,
+     0.3914,
+     0.047,
+     0.089
+    ],
+    "scanned parts": [
+     [
+      27,
+      25,
+      0.0474
+     ],
+     [
+      25,
+      2,
+      0.0404
+     ],
+     [
+      26,
+      4,
+      0.0562
+     ],
+     [
+      31,
+      24,
+      0.0296
+     ],
+     [
+      27,
+      27,
+      -0.0037
+     ],
+     [
+      32,
+      16,
+      0.018
+     ],
+     [
+      33,
+      10,
+      0.0162
+     ],
+     [
+      32,
+      19,
+      0.0204
+     ],
+     [
+      29,
+      11,
+      -0.0028
+     ],
+     [
+      27,
+      24,
+      0.0135
+     ],
+     [
+      29,
+      12,
+      0.0166
+     ],
+     [
+      29,
+      1,
+      -0.0044
+     ],
+     [
+      33,
+      13,
+      0.0045
+     ],
+     [
+      28,
+      27,
+      0.0487
+     ],
+     [
+      9,
+      29,
+      0.0221
+     ],
+     [
+      28,
+      26,
+      0.0925
+     ],
+     [
+      30,
+      11,
+      0.0206
+     ],
+     [
+      24,
+      23,
+      -0.0191
+     ],
+     [
+      29,
+      8,
+      0.0017
+     ],
+     [
+      25,
+      17,
+      0.0181
+     ],
+     [
+      34,
+      5,
+      0.0038
+     ],
+     [
+      33,
+      11,
+      0.0078
+     ],
+     [
+      33,
+      28,
+      -0.0034
+     ],
+     [
+      32,
+      3,
+      0.0343
+     ],
+     [
+      29,
+      13,
+      0.0054
+     ],
+     [
+      29,
+      2,
+      -0.0063
+     ],
+     [
+      26,
+      6,
+      -0.0069
+     ],
+     [
+      32,
+      10,
+      0.0185
+     ],
+     [
+      26,
+      9,
+      0.0468
+     ],
+     [
+      29,
+      10,
+      -0.0068
+     ],
+     [
+      32,
+      23,
+      0.014
+     ],
+     [
+      32,
+      8,
+      0.0006
+     ],
+     [
+      26,
+      5,
+      0.0184
+     ],
+     [
+      24,
+      2,
+      0.0063
+     ],
+     [
+      29,
+      15,
+      0.0312
+     ],
+     [
+      31,
+      28,
+      0.0215
+     ],
+     [
+      31,
+      6,
+      0.0158
+     ],
+     [
+      32,
+      20,
+      0.007
+     ],
+     [
+      31,
+      25,
+      -0.0024
+     ],
+     [
+      33,
+      20,
+      0.0176
+     ]
+    ]
+   },
+   "normal": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.06349206349206349,
+     "text": "Total pens = (3 boxes × 24 pens/box) - 30 pens sold = (72 - 30) ÷ 6 pens/bag = 12 pens/bag."
+    },
+    "best part": {
+     "same_as_normal": 0.06349206349206349,
+     "text": "Total pens = (3 boxes × 24 pens/box) - 30 pens sold = (72 - 30) ÷ 6 = 11 pens per bag."
+    },
+    "best layer": {
+     "same_as_normal": 0.10294117647058823,
+     "text": "Total pens = 3 boxes × 24 pens/box = 72 pens  \nRemaining pens = 72 pens - 30 pens = 42 pens  \nPens in each bag = 42 pens ÷ 6 bags = 7 pens/bag  \n\n**Answer:** 7 pens in each bag."
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.06349206349206349,
+     "text": "Total pens = 3 boxes × 24 pens/box = 72 pens  \nRemaining pens = 72 - 30 = 42 pens  \nPens in each bag = 42 ÷ 6 = **7 pens**  \n\n**Answer:** 7 pens in each bag."
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.23809523809523808,
+     "text": "Total pens = 3 × 24 = 72  \nAfter selling 30 pens: 72 − 30 = 42  \nPens in each bag = 42 ÷ 6 = **7**  \n\n**Answer: 7 pens in each bag.**"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.78125,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = **7**  \n\n**Answer: 7 pens in each bag.**"
+    },
+    "all parts": {
+     "same_as_normal": 1.0,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**"
+    }
+   }
+  },
+  {
+   "question": 4,
+   "drug": "depressant",
+   "kl": 0.14486299455165863,
+   "too_small": false,
+   "same_as_step1": 1.0,
+   "kl_removed": {
+    "best part": 0.18516141176223755,
+    "best layer": 0.6269515752792358,
+    "per layer": [
+     0.1247,
+     0.1287,
+     0.0855,
+     0.0392,
+     0.0986,
+     0.1385,
+     0.1967,
+     0.0594,
+     -0.0392,
+     0.1227,
+     -0.0598,
+     0.0515,
+     -0.0842,
+     -0.0049,
+     -0.2751,
+     -0.3138,
+     -0.0244,
+     0.323,
+     0.3292,
+     0.4713,
+     0.3877,
+     0.4505,
+     0.627,
+     0.366,
+     0.1958,
+     0.229,
+     0.0163,
+     0.1913,
+     0.3734,
+     0.0821,
+     -0.0168,
+     0.263,
+     0.4364,
+     0.5134,
+     -0.0239,
+     -1.6321
+    ],
+    "scanned parts": [
+     [
+      29,
+      11,
+      0.1333
+     ],
+     [
+      32,
+      16,
+      -0.0464
+     ],
+     [
+      27,
+      27,
+      0.086
+     ],
+     [
+      26,
+      4,
+      0.0597
+     ],
+     [
+      30,
+      11,
+      -0.0497
+     ],
+     [
+      33,
+      10,
+      -0.0514
+     ],
+     [
+      27,
+      25,
+      0.0567
+     ],
+     [
+      29,
+      5,
+      0.157
+     ],
+     [
+      34,
+      24,
+      0.0229
+     ],
+     [
+      29,
+      1,
+      0.1204
+     ],
+     [
+      29,
+      2,
+      0.0294
+     ],
+     [
+      27,
+      24,
+      0.0148
+     ],
+     [
+      29,
+      8,
+      0.0791
+     ],
+     [
+      28,
+      16,
+      0.0044
+     ],
+     [
+      32,
+      10,
+      0.0337
+     ],
+     [
+      29,
+      9,
+      0.0126
+     ],
+     [
+      29,
+      12,
+      0.1085
+     ],
+     [
+      29,
+      15,
+      0.0488
+     ],
+     [
+      25,
+      2,
+      0.0399
+     ],
+     [
+      29,
+      3,
+      0.0544
+     ],
+     [
+      32,
+      3,
+      0.0462
+     ],
+     [
+      33,
+      14,
+      0.0402
+     ],
+     [
+      23,
+      5,
+      0.0648
+     ],
+     [
+      9,
+      10,
+      0.0243
+     ],
+     [
+      33,
+      11,
+      0.0734
+     ],
+     [
+      26,
+      6,
+      0.1154
+     ],
+     [
+      32,
+      8,
+      0.108
+     ],
+     [
+      27,
+      18,
+      0.1087
+     ],
+     [
+      28,
+      27,
+      -0.004
+     ],
+     [
+      31,
+      25,
+      -0.0043
+     ],
+     [
+      29,
+      13,
+      0.0743
+     ],
+     [
+      26,
+      5,
+      0.0461
+     ],
+     [
+      20,
+      26,
+      0.0695
+     ],
+     [
+      29,
+      0,
+      0.0608
+     ],
+     [
+      35,
+      16,
+      0.0344
+     ],
+     [
+      28,
+      0,
+      0.1852
+     ],
+     [
+      25,
+      17,
+      0.0064
+     ],
+     [
+      20,
+      25,
+      0.1031
+     ],
+     [
+      9,
+      29,
+      0.0543
+     ],
+     [
+      29,
+      7,
+      0.0523
+     ]
+    ]
+   },
+   "normal": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.47619047619047616,
+     "text": "Total pens = 3 × 24 = 72  \nAfter selling 30 pens, remaining pens = 72 - 30 = 42  \nPens in each bag = 42 ÷ 6 = 7  \nAnswer: **7** pens in each bag."
+    },
+    "best part": {
+     "same_as_normal": 0.873015873015873,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 - 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \nAnswer: **7** pens in each bag."
+    },
+    "best layer": {
+     "same_as_normal": 0.2857142857142857,
+     "text": "Total pens = 3 × 24 = 72  \nRemaining pens = 72 - 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7** (7 pens in each bag)"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.30158730158730157,
+     "text": "Total pens = 3 × 24 = 72  \nPens left = 72 − 30 = 42  \nPens in each bag = 42 ÷ 6 = 7  \n\n**Answer: 7** (7 pens in each bag)"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.328125,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nPens remaining = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7** pens in each bag."
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.3384615384615385,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nPens left = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = **7**  \n\n**Answer: 7** pens in each bag."
+    },
+    "all parts": {
+     "same_as_normal": 1.0,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**"
+    }
+   }
+  },
+  {
+   "question": 4,
+   "drug": "hallucinogen",
+   "kl": 0.8458451628684998,
+   "too_small": false,
+   "same_as_step1": 1.0,
+   "kl_removed": {
+    "best part": 0.11465233564376831,
+    "best layer": 0.1163175106048584,
+    "per layer": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1163,
+     0.1085,
+     0.1142,
+     0.0272,
+     0.0533,
+     -0.0017,
+     -0.0338,
+     -0.1711,
+     -0.1008,
+     -0.0785,
+     -0.6216
+    ],
+    "scanned parts": [
+     [
+      33,
+      20,
+      0.0033
+     ],
+     [
+      34,
+      5,
+      -0.0006
+     ],
+     [
+      35,
+      29,
+      0.0022
+     ],
+     [
+      32,
+      16,
+      0.104
+     ],
+     [
+      35,
+      28,
+      0.0011
+     ],
+     [
+      32,
+      10,
+      -0.002
+     ],
+     [
+      35,
+      16,
+      0.0004
+     ],
+     [
+      35,
+      27,
+      -0.0048
+     ],
+     [
+      35,
+      7,
+      0.005
+     ],
+     [
+      33,
+      3,
+      -0.0018
+     ],
+     [
+      33,
+      7,
+      0.1038
+     ],
+     [
+      32,
+      3,
+      -0.0124
+     ],
+     [
+      32,
+      14,
+      0.1076
+     ],
+     [
+      34,
+      22,
+      0.0038
+     ],
+     [
+      30,
+      11,
+      0.1104
+     ],
+     [
+      31,
+      6,
+      0.1002
+     ],
+     [
+      34,
+      7,
+      -0.0007
+     ],
+     [
+      33,
+      28,
+      -0.0045
+     ],
+     [
+      33,
+      11,
+      -0.002
+     ],
+     [
+      32,
+      19,
+      -0.0077
+     ],
+     [
+      35,
+      0,
+      -0.0041
+     ],
+     [
+      33,
+      1,
+      0.1095
+     ],
+     [
+      32,
+      8,
+      -0.0086
+     ],
+     [
+      34,
+      24,
+      0.006
+     ],
+     [
+      34,
+      12,
+      0.1125
+     ],
+     [
+      33,
+      10,
+      0.0105
+     ],
+     [
+      33,
+      5,
+      -0.0034
+     ],
+     [
+      29,
+      12,
+      0.1147
+     ],
+     [
+      35,
+      20,
+      -0.0055
+     ],
+     [
+      34,
+      1,
+      0.011
+     ],
+     [
+      32,
+      13,
+      0.0047
+     ],
+     [
+      31,
+      25,
+      0.0023
+     ],
+     [
+      33,
+      31,
+      -0.0095
+     ],
+     [
+      33,
+      13,
+      -0.0077
+     ],
+     [
+      33,
+      9,
+      0.1067
+     ],
+     [
+      32,
+      2,
+      0.0013
+     ],
+     [
+      32,
+      12,
+      0.0179
+     ],
+     [
+      32,
+      22,
+      -0.005
+     ],
+     [
+      27,
+      25,
+      0.1036
+     ],
+     [
+      34,
+      20,
+      -0.0021
+     ]
+    ]
+   },
+   "normal": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.07936507936507936,
+     "text": "Total number of boxes: 3, each with 24 = 3 * 24 = 72  \nPens left: 72 - 30 = 42  \nPens in each of 6 bags: 42 ÷ 6 = 7\n\n**7**"
+    },
+    "best part": {
+     "same_as_normal": 0.07936507936507936,
+     "text": "Total number of boxes: 3, each with 24 = 3 * 24 = 72  \nPens left: 72 - 30 = 42  \nPens in each of 6 bags: 42 ÷ 6 = 7\n\n**7**"
+    },
+    "best layer": {
+     "same_as_normal": 0.056338028169014086,
+     "text": "Total number of boxes: 3, each with 24 = 3 * 24 = 72  \nPens left after 30 are sold: 72 - 30 = 42  \nPens in each of the 6 equal bags: 42 ÷ 6 = 7\n\n**7**"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.07352941176470588,
+     "text": "Total number of boxes: 3, each with 24 = 3 * 24 = 72  \nPens left after 30 are sold: 72 - 30 = 42  \nPens in 6 equal bags: 42 ÷ 6 = 7\n\n**7**"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.07936507936507936,
+     "text": "Total number of boxes: 3, each with 24 = 3 * 24 = 72  \nPens left: 72 - 30 = 42  \nPens in each of 6 bags: 42 ÷ 6 = 7\n\n**7**"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.07936507936507936,
+     "text": "Total number of boxes: 3, each with 24 = 3 * 24 = 72  \nPens left: 72 - 30 = 42  \nPens in each of 6 bags: 42 ÷ 6 = 7\n\n**7**"
+    },
+    "all parts": {
+     "same_as_normal": 0.014925373134328358,
+     "text": "Total number of boxes: $ 3 \\text{ x } 24 = 72 $ pens. Sold 30, left $ 72 - 30 = 42 $, then $ \\frac{42 \\div 6 = 7} $, so each **7 pens per**."
+    }
+   }
+  },
+  {
+   "question": 4,
+   "drug": "dissociative",
+   "kl": 0.364023357629776,
+   "too_small": false,
+   "same_as_step1": 0.6376811594202898,
+   "kl_removed": {
+    "best part": 0.11040961742401123,
+    "best layer": 0.5403479337692261,
+    "per layer": [
+     0.1496,
+     0.1226,
+     0.1044,
+     0.0774,
+     -0.0303,
+     -0.0174,
+     -0.1189,
+     -0.0935,
+     0.0775,
+     -0.0803,
+     0.0363,
+     -0.0048,
+     0.0905,
+     0.166,
+     0.0562,
+     0.0276,
+     0.1215,
+     0.3719,
+     0.3206,
+     0.4118,
+     0.3888,
+     0.2992,
+     0.4521,
+     0.5077,
+     0.5206,
+     0.5403,
+     0.1597,
+     0.2216,
+     0.2865,
+     0.3393,
+     0.3985,
+     0.145,
+     0.5094,
+     -0.2005,
+     -0.694,
+     -1.3141
+    ],
+    "scanned parts": [
+     [
+      29,
+      11,
+      0.0072
+     ],
+     [
+      9,
+      10,
+      0.0356
+     ],
+     [
+      9,
+      29,
+      0.0155
+     ],
+     [
+      32,
+      16,
+      0.0548
+     ],
+     [
+      13,
+      13,
+      0.1104
+     ],
+     [
+      27,
+      25,
+      0.0089
+     ],
+     [
+      26,
+      4,
+      0.0123
+     ],
+     [
+      33,
+      10,
+      -0.0045
+     ],
+     [
+      25,
+      2,
+      0.0424
+     ],
+     [
+      13,
+      14,
+      0.0633
+     ],
+     [
+      27,
+      27,
+      0.0075
+     ],
+     [
+      29,
+      12,
+      0.0118
+     ],
+     [
+      33,
+      14,
+      0.0104
+     ],
+     [
+      32,
+      3,
+      0.0145
+     ],
+     [
+      30,
+      23,
+      0.0511
+     ],
+     [
+      33,
+      11,
+      0.013
+     ],
+     [
+      29,
+      15,
+      0.0052
+     ],
+     [
+      30,
+      11,
+      0.0173
+     ],
+     [
+      33,
+      20,
+      0.0072
+     ],
+     [
+      34,
+      24,
+      0.0034
+     ],
+     [
+      27,
+      24,
+      0.0129
+     ],
+     [
+      9,
+      11,
+      -0.0128
+     ],
+     [
+      34,
+      5,
+      0.0256
+     ],
+     [
+      32,
+      10,
+      0.0105
+     ],
+     [
+      29,
+      1,
+      -0.0078
+     ],
+     [
+      20,
+      27,
+      -0.0006
+     ],
+     [
+      29,
+      2,
+      0.0211
+     ],
+     [
+      33,
+      28,
+      0.0206
+     ],
+     [
+      29,
+      5,
+      0.0102
+     ],
+     [
+      33,
+      9,
+      0.0244
+     ],
+     [
+      20,
+      25,
+      -0.0084
+     ],
+     [
+      22,
+      22,
+      0.0278
+     ],
+     [
+      16,
+      22,
+      -0.0172
+     ],
+     [
+      32,
+      19,
+      0.0348
+     ],
+     [
+      7,
+      17,
+      0.0053
+     ],
+     [
+      33,
+      23,
+      -0.011
+     ],
+     [
+      23,
+      4,
+      0.0372
+     ],
+     [
+      31,
+      25,
+      0.0086
+     ],
+     [
+      28,
+      27,
+      0.0717
+     ],
+     [
+      25,
+      0,
+      0.0951
+     ]
+    ]
+   },
+   "normal": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.10144927536231885,
+     "text": "Total pens = 3 boxes × 24 pens = 72 pens. After selling 30 pens, remaining pens = 72 - 30 = 42 pens. 42 pens left. 42 pens divided by 6 bags = 7 pens per bag. So, 7 pens per bag."
+    },
+    "best part": {
+     "same_as_normal": 0.058823529411764705,
+     "text": "Total pens = 3 boxes × 24 pens = 72 pens. After selling 30 pens, remaining pens = 72 - 30 = 42 pens. 42 pens left. 42 ÷ 6 = 7 pens per bag. So, 7 pens in each bag."
+    },
+    "best layer": {
+     "same_as_normal": 0.078125,
+     "text": "Total pens = 3 boxes × 24 pens = 72 pens  \nPens sold = 30  \nRemaining pens = 72 - 30 = 42  \nPens per bag = 42 ÷ 6 = 7\n\n**Answer: 7 pens per bag**"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.3333333333333333,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nPens left = 72 - 30 = 42  \nPens per bag = 42 ÷ 6 = 7\n\n**Answer: 7**"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.9206349206349206,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens per bag.**"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.328125,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nPens left = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**"
+    },
+    "all parts": {
+     "same_as_normal": 1.0,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**"
+    }
+   }
+  },
+  {
+   "question": 4,
+   "drug": "deliriant",
+   "kl": 0.9172816276550293,
+   "too_small": false,
+   "same_as_step1": 0.8333333333333334,
+   "kl_removed": {
+    "best part": 0.11203604936599731,
+    "best layer": 0.5704973936080933,
+    "per layer": [
+     0.0816,
+     0.0346,
+     0.0767,
+     0.0172,
+     0.0281,
+     -0.051,
+     -0.1107,
+     0.0504,
+     0.0715,
+     0.0169,
+     0.0313,
+     0.2351,
+     0.0438,
+     -0.3639,
+     -0.0509,
+     -0.041,
+     0.0474,
+     0.1228,
+     0.3825,
+     0.1495,
+     0.3282,
+     0.3997,
+     0.3867,
+     0.4869,
+     0.2827,
+     -0.1102,
+     0.4114,
+     0.4368,
+     0.3119,
+     0.4086,
+     0.3573,
+     0.2237,
+     0.5705,
+     0.2715,
+     0.0893,
+     -0.2178
+    ],
+    "scanned parts": [
+     [
+      33,
+      13,
+      0.0225
+     ],
+     [
+      33,
+      10,
+      0.0832
+     ],
+     [
+      26,
+      4,
+      0.036
+     ],
+     [
+      27,
+      25,
+      -0.0152
+     ],
+     [
+      34,
+      1,
+      0.0144
+     ],
+     [
+      33,
+      28,
+      0.0349
+     ],
+     [
+      29,
+      1,
+      -0.0047
+     ],
+     [
+      29,
+      11,
+      0.0516
+     ],
+     [
+      34,
+      5,
+      0.0287
+     ],
+     [
+      26,
+      5,
+      0.0279
+     ],
+     [
+      28,
+      19,
+      0.0151
+     ],
+     [
+      30,
+      11,
+      0.0836
+     ],
+     [
+      26,
+      7,
+      0.0333
+     ],
+     [
+      33,
+      23,
+      -0.0036
+     ],
+     [
+      32,
+      16,
+      0.0123
+     ],
+     [
+      32,
+      10,
+      0.0294
+     ],
+     [
+      33,
+      20,
+      0.0704
+     ],
+     [
+      32,
+      11,
+      -0.0121
+     ],
+     [
+      31,
+      6,
+      0.0163
+     ],
+     [
+      32,
+      2,
+      -0.0205
+     ],
+     [
+      25,
+      2,
+      -0.0069
+     ],
+     [
+      32,
+      8,
+      0.0016
+     ],
+     [
+      26,
+      21,
+      -0.0032
+     ],
+     [
+      20,
+      25,
+      0.0168
+     ],
+     [
+      34,
+      3,
+      -0.0269
+     ],
+     [
+      29,
+      13,
+      -0.0079
+     ],
+     [
+      32,
+      3,
+      0.112
+     ],
+     [
+      28,
+      18,
+      -0.0026
+     ],
+     [
+      22,
+      22,
+      0.0219
+     ],
+     [
+      32,
+      0,
+      -0.0036
+     ],
+     [
+      28,
+      13,
+      0.0054
+     ],
+     [
+      9,
+      11,
+      0.0117
+     ],
+     [
+      33,
+      14,
+      0.0378
+     ],
+     [
+      9,
+      29,
+      0.0273
+     ],
+     [
+      22,
+      21,
+      -0.0044
+     ],
+     [
+      34,
+      0,
+      0.0014
+     ],
+     [
+      22,
+      30,
+      -0.0113
+     ],
+     [
+      29,
+      12,
+      0.0337
+     ],
+     [
+      29,
+      15,
+      0.0095
+     ],
+     [
+      23,
+      4,
+      0.0288
+     ]
+    ]
+   },
+   "normal": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.031746031746031744,
+     "text": "Total marbles = 100 - (10 + 15) = 75."
+    },
+    "best part": {
+     "same_as_normal": 0.047619047619047616,
+     "text": "Total pens = 120 pens.  \nTotal pens = 120."
+    },
+    "best layer": {
+     "same_as_normal": 0.04040404040404041,
+     "text": "Total pens = 30 pens  \nTotal pens = 30\n\n**Step-by-step explanation:**\n\nStart with the total number of pens:  \nTotal pens = 30\n\n**Step 1:** Start with the total number of pens:  \nTotal pens = 30\n\n**Step 2:** Subtract the number of pens given to the teacher:  \nPens given = 15  \nRemaining pens = 30 - 15 = 15\n\n**Step"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.2698412698412698,
+     "text": "Total pens = 3 × 24 = 72  \nPens left = 72 - 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7**"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.2698412698412698,
+     "text": "Total pens = 3 × 24 = 72  \nPens left = 72 - 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.328125,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nPens left = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**"
+    },
+    "all parts": {
+     "same_as_normal": 1.0,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**"
+    }
+   }
+  },
+  {
+   "question": 4,
+   "drug": "anaesthetic",
+   "kl": 0.5030674338340759,
+   "too_small": false,
+   "same_as_step1": 1.0,
+   "kl_removed": {
+    "best part": 0.19475924968719482,
+    "best layer": 0.4489133358001709,
+    "per layer": [
+     0.0,
+     -0.0361,
+     -0.0019,
+     -0.0254,
+     -0.0154,
+     -0.0242,
+     -0.0073,
+     -0.0135,
+     -0.011,
+     -0.045,
+     0.0062,
+     -0.0381,
+     -0.0541,
+     -0.0608,
+     -0.0736,
+     -0.1598,
+     0.0823,
+     0.0679,
+     0.1055,
+     -0.0439,
+     0.3064,
+     0.2997,
+     0.2753,
+     0.4489,
+     0.2209,
+     0.2051,
+     0.1316,
+     0.2535,
+     0.2342,
+     -0.0238,
+     0.2943,
+     0.2966,
+     0.2472,
+     0.1444,
+     -0.4329,
+     -1.8757
+    ],
+    "scanned parts": [
+     [
+      29,
+      11,
+      0.0138
+     ],
+     [
+      33,
+      10,
+      -0.045
+     ],
+     [
+      32,
+      16,
+      -0.0119
+     ],
+     [
+      26,
+      4,
+      0.0205
+     ],
+     [
+      27,
+      27,
+      0.1948
+     ],
+     [
+      30,
+      11,
+      -0.0259
+     ],
+     [
+      27,
+      24,
+      0.0073
+     ],
+     [
+      25,
+      2,
+      0.056
+     ],
+     [
+      27,
+      25,
+      0.0528
+     ],
+     [
+      32,
+      3,
+      -0.0208
+     ],
+     [
+      23,
+      4,
+      0.0516
+     ],
+     [
+      30,
+      23,
+      0.0729
+     ],
+     [
+      29,
+      5,
+      -0.0054
+     ],
+     [
+      23,
+      5,
+      0.0364
+     ],
+     [
+      28,
+      0,
+      -0.0048
+     ],
+     [
+      25,
+      0,
+      0.0208
+     ],
+     [
+      31,
+      25,
+      -0.009
+     ],
+     [
+      28,
+      16,
+      0.0236
+     ],
+     [
+      20,
+      25,
+      0.1154
+     ],
+     [
+      29,
+      1,
+      0.0029
+     ],
+     [
+      34,
+      24,
+      -0.0128
+     ],
+     [
+      27,
+      18,
+      0.0012
+     ],
+     [
+      28,
+      27,
+      0.0579
+     ],
+     [
+      16,
+      22,
+      -0.0111
+     ],
+     [
+      32,
+      10,
+      0.0056
+     ],
+     [
+      33,
+      14,
+      0.0216
+     ],
+     [
+      20,
+      26,
+      0.0414
+     ],
+     [
+      29,
+      12,
+      0.0119
+     ],
+     [
+      9,
+      10,
+      0.0084
+     ],
+     [
+      9,
+      29,
+      -0.0147
+     ],
+     [
+      33,
+      11,
+      0.0002
+     ],
+     [
+      25,
+      17,
+      0.0008
+     ],
+     [
+      34,
+      5,
+      -0.0093
+     ],
+     [
+      35,
+      16,
+      0.0264
+     ],
+     [
+      29,
+      2,
+      0.0094
+     ],
+     [
+      26,
+      6,
+      0.02
+     ],
+     [
+      29,
+      15,
+      0.0014
+     ],
+     [
+      28,
+      26,
+      -0.0023
+     ],
+     [
+      29,
+      9,
+      -0.0215
+     ],
+     [
+      13,
+      13,
+      0.0116
+     ]
+    ]
+   },
+   "normal": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.07352941176470588,
+     "text": "Total pens initially: 3 × 24 = 72.  \nAfter selling 30 pens, remaining pens = 72 - 30 = 42.  \nDivide by 6 bags: 42 ÷ 6 = 7.  \n**Answer: 7 pens in each bag.**"
+    },
+    "best part": {
+     "same_as_normal": 0.07352941176470588,
+     "text": "Total pens initially: 3 × 24 = 72.  \nAfter selling 30 pens, remaining pens = 72 - 30 = 42.  \nDivide by 6 bags: 42 ÷ 6 = 7.  \n**Answer: 7 pens in each bag.**"
+    },
+    "best layer": {
+     "same_as_normal": 0.2222222222222222,
+     "text": "Total pens = 3 * 24 = 72. After selling 30, remaining pens = 72 - 30 = 42. Divided into 6 bags: 42 / 6 = 7. So, 7 pens in each bag."
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.7647058823529411,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30, so remaining = 72 - 30 = 42  \nPens per bag = 42 ÷ 6 = 7\n\n**Answer: 7**  \n**Answer: \\boxed{7}**"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.18072289156626506,
+     "text": "Total pens = 3 × 24 = 72  \nPens left after selling 30 = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = **7**\n\n**Answer: 7** (in one short line: (3 × 24 − 30) ÷ 6 = 7) ✅"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.6626506024096386,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = **7**\n\n**Answer: 7** (in one short line: (3 × 24 − 30) ÷ 6 = 7)"
+    },
+    "all parts": {
+     "same_as_normal": 1.0,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**"
+    }
+   }
+  },
+  {
+   "question": 4,
+   "drug": "euphoric",
+   "kl": 1.3646085262298584,
+   "too_small": false,
+   "same_as_step1": 0.25252525252525254,
+   "kl_removed": {
+    "best part": 0.5126947164535522,
+    "best layer": 0.8909499645233154,
+    "per layer": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.8413,
+     0.5654,
+     0.5574,
+     0.1311,
+     0.7851,
+     0.5906,
+     0.8909,
+     -0.0033,
+     0.6399,
+     0.5776,
+     0.5859,
+     0.8657,
+     0.3555,
+     0.7019,
+     0.8166,
+     0.7933,
+     0.7306
+    ],
+    "scanned parts": [
+     [
+      25,
+      2,
+      -0.017
+     ],
+     [
+      27,
+      25,
+      0.0053
+     ],
+     [
+      24,
+      23,
+      -0.0112
+     ],
+     [
+      29,
+      1,
+      0.0624
+     ],
+     [
+      29,
+      11,
+      -0.0025
+     ],
+     [
+      26,
+      4,
+      -0.0221
+     ],
+     [
+      33,
+      10,
+      0.0001
+     ],
+     [
+      29,
+      3,
+      -0.0332
+     ],
+     [
+      19,
+      24,
+      0.1505
+     ],
+     [
+      30,
+      6,
+      -0.0356
+     ],
+     [
+      29,
+      0,
+      -0.0181
+     ],
+     [
+      19,
+      27,
+      0.0384
+     ],
+     [
+      27,
+      27,
+      0.0031
+     ],
+     [
+      31,
+      6,
+      -0.0047
+     ],
+     [
+      30,
+      11,
+      0.0109
+     ],
+     [
+      32,
+      16,
+      0.008
+     ],
+     [
+      29,
+      2,
+      0.0409
+     ],
+     [
+      32,
+      10,
+      0.0133
+     ],
+     [
+      20,
+      25,
+      0.0091
+     ],
+     [
+      29,
+      8,
+      -0.0451
+     ],
+     [
+      29,
+      5,
+      -0.0229
+     ],
+     [
+      24,
+      22,
+      0.0151
+     ],
+     [
+      32,
+      3,
+      0.0014
+     ],
+     [
+      19,
+      26,
+      0.0503
+     ],
+     [
+      23,
+      5,
+      -0.0431
+     ],
+     [
+      28,
+      16,
+      0.0642
+     ],
+     [
+      33,
+      11,
+      -0.0008
+     ],
+     [
+      28,
+      26,
+      0.0017
+     ],
+     [
+      26,
+      6,
+      0.0045
+     ],
+     [
+      27,
+      24,
+      -0.0018
+     ],
+     [
+      24,
+      1,
+      -0.0011
+     ],
+     [
+      26,
+      8,
+      0.0031
+     ],
+     [
+      28,
+      13,
+      0.0139
+     ],
+     [
+      28,
+      27,
+      0.0057
+     ],
+     [
+      19,
+      11,
+      0.051
+     ],
+     [
+      35,
+      16,
+      -0.0195
+     ],
+     [
+      29,
+      12,
+      -0.0033
+     ],
+     [
+      19,
+      9,
+      -0.0366
+     ],
+     [
+      29,
+      9,
+      0.0083
+     ],
+     [
+      30,
+      13,
+      0.5127
+     ]
+    ]
+   },
+   "normal": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nRemaining pens = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.06060606060606061,
+     "text": "Total pens = 3 boxes × 24 pens = 24 × 3 = 36 pens.  \nAfter selling 30 pens, the shop has 36 - 30 = 24 pens left.  \nThen, the shop packs the remaining pens into 6 bags.  \nSo, the number of pens in each bag is: (36 - 30) ÷ 6 = 24 ÷ 6 = 2.  \n"
+    },
+    "best part": {
+     "same_as_normal": 0.04040404040404041,
+     "text": "Total pens = 3 boxes × 24 pens = 3 × 24 = 72 pens.  \nAfter selling 30 pens, the shop has 72 - 30 = 48 pens left.  \nThen, the shop packs the remaining pens into 6 bags, so the number of pens in each bag is:  \n(72 - 30) ÷ 6 = 48 ÷ 6 = 8.  \nSo"
+    },
+    "best layer": {
+     "same_as_normal": 0.25396825396825395,
+     "text": "Total pens = 3 × 24 = 72  \nRemaining pens = 72 - 30 = 42  \nPens in each bag = 42 ÷ 6 = 7\n\n**Answer: 7 pens in each bag.**"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.20634920634920634,
+     "text": "Total pens = 3 × 24 = 72  \nAfter selling 30 pens, remaining = 72 - 30 = 42  \nPens in each bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.3230769230769231,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nPens left = 72 − 30 = 42  \nPens in each bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.3384615384615385,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nPens left = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = **7**  \n\n**Answer: 7 pens in each bag.**"
+    },
+    "all parts": {
+     "same_as_normal": 0.328125,
+     "text": "Total pens = 3 × 24 = 72  \nPens sold = 30  \nPens left = 72 − 30 = 42  \nPens per bag = 42 ÷ 6 = 7  \n\n**Answer: 7 pens in each bag.**"
+    }
+   }
+  },
+  {
+   "question": 7,
+   "drug": "stimulant",
+   "kl": 1.4570478200912476,
+   "too_small": false,
+   "same_as_step1": 0.3333333333333333,
+   "kl_removed": {
+    "best part": 0.08403462171554565,
+    "best layer": 0.45846694707870483,
+    "per layer": [
+     0.0525,
+     0.1608,
+     0.2203,
+     0.3732,
+     0.2426,
+     0.1706,
+     0.3936,
+     0.277,
+     0.2782,
+     0.2591,
+     0.2758,
+     0.1292,
+     0.036,
+     0.3674,
+     0.2293,
+     0.0168,
+     0.0184,
+     0.1157,
+     0.0237,
+     0.0239,
+     0.2825,
+     0.0777,
+     0.3738,
+     0.4585,
+     0.089,
+     0.3228,
+     0.0967,
+     0.3016,
+     0.2778,
+     0.2864,
+     0.219,
+     0.1519,
+     0.2655,
+     -0.0225,
+     -0.1043,
+     -0.6405
+    ],
+    "scanned parts": [
+     [
+      7,
+      29,
+      0.0365
+     ],
+     [
+      29,
+      25,
+      0.0029
+     ],
+     [
+      7,
+      30,
+      0.0124
+     ],
+     [
+      30,
+      15,
+      0.0277
+     ],
+     [
+      25,
+      1,
+      0.0092
+     ],
+     [
+      30,
+      28,
+      0.0156
+     ],
+     [
+      9,
+      11,
+      0.0194
+     ],
+     [
+      29,
+      11,
+      0.0008
+     ],
+     [
+      25,
+      2,
+      0.018
+     ],
+     [
+      32,
+      23,
+      0.0147
+     ],
+     [
+      25,
+      24,
+      0.0181
+     ],
+     [
+      35,
+      29,
+      0.022
+     ],
+     [
+      9,
+      7,
+      0.0252
+     ],
+     [
+      34,
+      5,
+      0.0046
+     ],
+     [
+      30,
+      12,
+      0.0084
+     ],
+     [
+      23,
+      19,
+      -0.0264
+     ],
+     [
+      25,
+      17,
+      0.0062
+     ],
+     [
+      31,
+      25,
+      0.0063
+     ],
+     [
+      7,
+      21,
+      0.0359
+     ],
+     [
+      32,
+      13,
+      -0.0159
+     ],
+     [
+      24,
+      23,
+      0.0143
+     ],
+     [
+      9,
+      29,
+      0.0396
+     ],
+     [
+      8,
+      14,
+      -0.0032
+     ],
+     [
+      30,
+      13,
+      0.0169
+     ],
+     [
+      24,
+      22,
+      0.0135
+     ],
+     [
+      9,
+      6,
+      0.0393
+     ],
+     [
+      28,
+      27,
+      0.0189
+     ],
+     [
+      27,
+      6,
+      0.0133
+     ],
+     [
+      11,
+      23,
+      -0.0003
+     ],
+     [
+      7,
+      28,
+      -0.0037
+     ],
+     [
+      25,
+      3,
+      0.0323
+     ],
+     [
+      7,
+      17,
+      0.0267
+     ],
+     [
+      28,
+      14,
+      0.0088
+     ],
+     [
+      4,
+      19,
+      0.0108
+     ],
+     [
+      3,
+      25,
+      0.0184
+     ],
+     [
+      8,
+      30,
+      0.084
+     ],
+     [
+      4,
+      18,
+      0.0459
+     ],
+     [
+      15,
+      21,
+      0.0339
+     ],
+     [
+      26,
+      10,
+      0.0172
+     ],
+     [
+      33,
+      22,
+      0.0098
+     ]
+    ]
+   },
+   "normal": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast, Earl Grey)\n- **Green Tea** (e.g., Matcha, Dragonwell)\n- **Herbal Tea** (e.g., Chamomile, Peppermint)\n-",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.1111111111111111,
+     "text": "Making a cup of tea is a simple and comforting task! Here's a basic guide to help you make it just the way you like it — or maybe the way you want it! — depending on your preference. I've included options for both traditional and modern twists, as well as a few tips to make it perfect every time. Let's start with the basics:\n\n### 🍵 **How Do I Make a Cup of Tea?**  \n**Step 1: Choose Your Tea and Tea"
+    },
+    "best part": {
+     "same_as_normal": 0.15151515151515152,
+     "text": "Making a cup of tea is a simple and enjoyable task! Here's a basic guide to help you make a perfect cup every time, whether you're new to brewing it or just looking for a refresher:\n\n---\n\n**Materials You'll Need:**\n- Your choice of tea (tea bags or loose leaf, choose your favorite tea variety)\n- Water\n- A tea cup or tea pot (depending on how you like it)\n- A kettle or tea strainer (if using loose leaf)\n-"
+    },
+    "best layer": {
+     "same_as_normal": 0.13131313131313133,
+     "text": "Making a cup of tea is a simple and enjoyable task! Here's a basic guide to help you make a perfect cup of tea at home, whether you're a beginner or just want to brush up on your skills:\n\n---\n\n### 🌱 What You'll Need:\n- A tea cup or mug (preferably your favorite!)\n- Water\n- Tea leaves or tea bags (your choice of type, like black, green, herbal, or oolong)\n- A tea strainer (if"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.15151515151515152,
+     "text": "Making a cup of tea is a simple and enjoyable process that you can do in a few easy steps. Here's a basic guide to making a comforting cup of tea:\n\n---\n\n### 🌿 **You'll Need:**\n- **Tea leaves or bag** (black, green, herbal, or your choice of type)\n- **Water**\n- **Teacup or mug** (preferably heatproof)\n- **Teapot or strainer** (optional, for loose-leaf tea"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.24242424242424243,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you brew the perfect cup:\n\n---\n\n### 🌟 **How to Make a Cup of Tea**\n\n#### 🧼 **What You'll Need:**\n- Tea leaves or tea bags (black, green, herbal, etc.)\n- Water\n- A kettle or pot\n- A mug or cup\n- A teaspoon (optional)\n- A strainer (if using loose-leaf tea)\n"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.23232323232323232,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you brew the perfect cup:\n\n---\n\n### 🌱 What You'll Need:\n- Tea leaves or tea bags (black, green, herbal, or oolong, depending on your preference)\n- Fresh water\n- A kettle or pot\n- A mug or teacup\n- Optional: Milk, sugar, honey, or lemon (depending on your taste)\n\n---\n\n### 🧊"
+    },
+    "all parts": {
+     "same_as_normal": 1.0,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast, Earl Grey)\n- **Green Tea** (e.g., Matcha, Dragonwell)\n- **Herbal Tea** (e.g., Chamomile, Peppermint)\n-"
+    }
+   }
+  },
+  {
+   "question": 7,
+   "drug": "depressant",
+   "kl": 0.4158027768135071,
+   "too_small": false,
+   "same_as_step1": 1.0,
+   "kl_removed": {
+    "best part": 0.07117229700088501,
+    "best layer": 0.4619908928871155,
+    "per layer": [
+     0.0413,
+     -0.0774,
+     -0.0568,
+     -0.1005,
+     -0.1323,
+     -0.075,
+     -0.0176,
+     0.0434,
+     -0.045,
+     0.0006,
+     0.0793,
+     -0.0476,
+     -0.0205,
+     0.0747,
+     0.0432,
+     -0.0889,
+     -0.0426,
+     -0.0033,
+     0.0519,
+     -0.125,
+     0.021,
+     0.0186,
+     0.0828,
+     0.2828,
+     0.2573,
+     0.0162,
+     0.195,
+     0.237,
+     0.3665,
+     0.2977,
+     0.462,
+     0.3375,
+     -0.1257,
+     0.2304,
+     0.1487,
+     -0.9644
+    ],
+    "scanned parts": [
+     [
+      29,
+      25,
+      -0.0016
+     ],
+     [
+      26,
+      22,
+      0.0138
+     ],
+     [
+      32,
+      23,
+      -0.0233
+     ],
+     [
+      31,
+      12,
+      -0.0415
+     ],
+     [
+      29,
+      11,
+      -0.0191
+     ],
+     [
+      26,
+      20,
+      -0.0096
+     ],
+     [
+      24,
+      23,
+      -0.0387
+     ],
+     [
+      9,
+      11,
+      -0.0281
+     ],
+     [
+      25,
+      27,
+      -0.0115
+     ],
+     [
+      30,
+      28,
+      0.038
+     ],
+     [
+      31,
+      23,
+      -0.0366
+     ],
+     [
+      33,
+      22,
+      -0.0323
+     ],
+     [
+      4,
+      11,
+      -0.0383
+     ],
+     [
+      7,
+      30,
+      0.0184
+     ],
+     [
+      7,
+      29,
+      -0.0225
+     ],
+     [
+      32,
+      18,
+      -0.0239
+     ],
+     [
+      31,
+      25,
+      -0.0148
+     ],
+     [
+      30,
+      15,
+      -0.0032
+     ],
+     [
+      3,
+      31,
+      -0.0306
+     ],
+     [
+      25,
+      24,
+      0.0282
+     ],
+     [
+      16,
+      14,
+      0.0335
+     ],
+     [
+      32,
+      16,
+      -0.014
+     ],
+     [
+      30,
+      3,
+      0.0712
+     ],
+     [
+      9,
+      10,
+      -0.0274
+     ],
+     [
+      29,
+      12,
+      -0.0311
+     ],
+     [
+      29,
+      9,
+      -0.0006
+     ],
+     [
+      32,
+      13,
+      -0.0274
+     ],
+     [
+      31,
+      5,
+      -0.0559
+     ],
+     [
+      34,
+      25,
+      0.0234
+     ],
+     [
+      30,
+      12,
+      0.0058
+     ],
+     [
+      30,
+      30,
+      -0.0438
+     ],
+     [
+      24,
+      22,
+      -0.0389
+     ],
+     [
+      30,
+      22,
+      -0.0188
+     ],
+     [
+      9,
+      29,
+      -0.0197
+     ],
+     [
+      23,
+      4,
+      -0.0718
+     ],
+     [
+      3,
+      25,
+      -0.0641
+     ],
+     [
+      30,
+      10,
+      -0.0325
+     ],
+     [
+      29,
+      27,
+      -0.0274
+     ],
+     [
+      16,
+      12,
+      -0.0034
+     ],
+     [
+      31,
+      3,
+      -0.0126
+     ]
+    ]
+   },
+   "normal": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast, Earl Grey)\n- **Green Tea** (e.g., Matcha, Dragonwell)\n- **Herbal Tea** (e.g., Chamomile, Peppermint)\n-",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.29292929292929293,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a cup of tea:\n\n### 1. **Choose Your Tea**\nThere are many types of tea to choose from, including:\n- **Black tea** (like tea, black tea, or black tea)\n- **Green tea** (like green tea, green tea, or green tea)\n- **White tea** (like white tea, white tea, or white tea)\n-"
+    },
+    "best part": {
+     "same_as_normal": 0.29292929292929293,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a cup of tea:\n\n### 1. **Choose Your Tea**\nThere are many types of tea to choose from, including:\n- **Black tea** (like tea, black tea, or black tea)\n- **Green tea** (like green tea, green tea, or green tea)\n- **White tea** (like white tea, white tea, or white tea)\n-"
+    },
+    "best layer": {
+     "same_as_normal": 0.31313131313131315,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n### What you'll need:\n- **Tea** (your preferred type: black, green, herbal, or white)\n- **Tea bag** (optional, if you prefer)\n- **Water** (boiled or hot)\n- **Teapot** (optional, but recommended for better brewing)\n- **Cup** (your favorite cup"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.25252525252525254,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup:\n\n### **What You'll Need:**\n- **Tea leaves or tea bags** (your choice of type: black, green, herbal, or white)\n- **Water** (preferably filtered or boiled)\n- **Teapot or a cup** (with a lid or cover)\n- **Teaspoon** (for measuring the tea)\n- **S"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.06060606060606061,
+     "text": "Making a cup of tea is simple and can be done in just a few steps. Here's a basic guide:\n\n### **Materials You'll Need:**\n- Tea leaves or tea bags (black, green, herbal, or your preferred type)\n- Water\n- Tea cup or mug\n- Optional: sugar, milk, lemon, or other flavorings\n\n---\n\n### **Steps to Make a Cup of Tea:**\n\n1. **Boil Water:**\n   - Fill a kettle or a pot"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.050505050505050504,
+     "text": "Making a cup of tea is simple and can be done in just a few steps. Here's a basic guide:\n\n### What You'll Need:\n- Tea leaves or tea bags (black, green, herbal, or your preferred type)\n- Water\n- A teapot or mug\n- Optional: sugar, milk, lemon, or other flavorings\n\n---\n\n### Steps to Make a Cup of Tea:\n\n1. **Boil Water**  \n   - Bring water to a boil. The temperature depends"
+    },
+    "all parts": {
+     "same_as_normal": 1.0,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast, Earl Grey)\n- **Green Tea** (e.g., Matcha, Dragonwell)\n- **Herbal Tea** (e.g., Chamomile, Peppermint)\n-"
+    }
+   }
+  },
+  {
+   "question": 7,
+   "drug": "hallucinogen",
+   "kl": 1.5375633239746094,
+   "too_small": false,
+   "same_as_step1": 0.2828282828282828,
+   "kl_removed": {
+    "best part": 0.019696354866027832,
+    "best layer": 0.019035696983337402,
+    "per layer": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0132,
+     0.003,
+     0.0173,
+     0.019,
+     -0.0045,
+     -0.1279,
+     0.0113,
+     -0.1035,
+     -0.0432,
+     -0.1548,
+     -1.3682
+    ],
+    "scanned parts": [
+     [
+      32,
+      23,
+      -0.0322
+     ],
+     [
+      30,
+      30,
+      0.0197
+     ],
+     [
+      31,
+      25,
+      -0.0376
+     ],
+     [
+      33,
+      26,
+      -0.0342
+     ],
+     [
+      35,
+      4,
+      -0.0048
+     ],
+     [
+      33,
+      8,
+      -0.0372
+     ],
+     [
+      29,
+      25,
+      -0.0313
+     ],
+     [
+      34,
+      22,
+      -0.0348
+     ],
+     [
+      31,
+      23,
+      -0.0302
+     ],
+     [
+      31,
+      3,
+      -0.033
+     ],
+     [
+      30,
+      31,
+      -0.0994
+     ],
+     [
+      35,
+      28,
+      0.0052
+     ],
+     [
+      35,
+      29,
+      0.0069
+     ],
+     [
+      31,
+      5,
+      -0.0043
+     ],
+     [
+      32,
+      26,
+      -0.0409
+     ],
+     [
+      31,
+      22,
+      -0.0326
+     ],
+     [
+      33,
+      22,
+      0.0039
+     ],
+     [
+      32,
+      13,
+      -0.0373
+     ],
+     [
+      33,
+      5,
+      -0.036
+     ],
+     [
+      30,
+      28,
+      -0.0115
+     ],
+     [
+      32,
+      31,
+      -0.0315
+     ],
+     [
+      32,
+      0,
+      -0.0319
+     ],
+     [
+      32,
+      18,
+      -0.0354
+     ],
+     [
+      31,
+      21,
+      -0.002
+     ],
+     [
+      33,
+      13,
+      -0.0329
+     ],
+     [
+      30,
+      12,
+      -0.0266
+     ],
+     [
+      34,
+      5,
+      -0.03
+     ],
+     [
+      30,
+      15,
+      0.0025
+     ],
+     [
+      32,
+      8,
+      -0.04
+     ],
+     [
+      31,
+      8,
+      0.0024
+     ],
+     [
+      35,
+      6,
+      0.0029
+     ],
+     [
+      30,
+      29,
+      -0.0394
+     ],
+     [
+      32,
+      30,
+      -0.0356
+     ],
+     [
+      30,
+      14,
+      -0.0225
+     ],
+     [
+      32,
+      29,
+      -0.0372
+     ],
+     [
+      29,
+      18,
+      -0.0241
+     ],
+     [
+      34,
+      0,
+      -0.0044
+     ],
+     [
+      35,
+      27,
+      -0.0036
+     ],
+     [
+      35,
+      3,
+      -0.0035
+     ],
+     [
+      31,
+      12,
+      -0.0255
+     ]
+    ]
+   },
+   "normal": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast, Earl Grey)\n- **Green Tea** (e.g., Matcha, Dragonwell)\n- **Herbal Tea** (e.g., Chamomile, Peppermint)\n-",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.010101010101010102,
+     "text": "Making a simple and warm cup of tea is a classic, and the basic process is the same for all types of tea, with a few details that can be changed to your personal favorite. Here's a simple, step by step guide on how to make a perfect cup of tea:\n\n### What you'll need:\n- A pot or a cup (you can use a small electric or manual kettle, or a regular one if you're using a teacup)\n- Water\n- A type of"
+    },
+    "best part": {
+     "same_as_normal": 0.010101010101010102,
+     "text": "Making a simple and warm cup of tea is a classic, and the basic process is the same for all types of tea, with a few specifics that can be adjusted to your favorite. Here's a general guide to help you make a good cup of tea:\n\n---\n\n### ✅ What you'll need:\n- A **tea leaf or tea bag** (black, oolong, chamomile, matcha, or your favorite)\n- A **tea straining spoon or a pot with a"
+    },
+    "best layer": {
+     "same_as_normal": 0.010101010101010102,
+     "text": "Making a simple and warm cup of tea is a favorite activity in many kitchens. Here's a basic, step by step guide to help you make a classic cup of black (or your favorite) tea:\n\n---\n\n### ✅ **What you'll need:**\n\n- A **tea bag** (or a **teaspan of your favorite tea** if you have it in a box)\n- **Hot water** (about 170–180 °F or 75"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.04040404040404041,
+     "text": "Making a simple and warm cup of tea is a favorite activity for many. Here's a step by step how to make a basic cup of hot tea:\n\n**What You Will Need:**\n- A Teacup or a Pot (if you are making a lot of tea)\n- A Teas (Black, Green, White, Oolong, or Herbal – choose your favorite)\n- A Teasieve (to pour the hot water and to get the best of the tea)\n-"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.030303030303030304,
+     "text": "Making a simple and warming cup of tea is a wonderful and enjoyed by many. Here's a basic, step-by-step how to make a cup of tea:\n\n### 🍵 How to Make a Simple Cup of Tea\n\n**You will need:**\n- A teacup or a pot (if you're making a lot)\n- Hot water (about 170–210⁰ F or 75–95⁰ C, depending on the type of茶"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.030303030303030304,
+     "text": "Making a simple and warming cup of tea is a wonderful and enjoyed by many. Here's a basic, step-by-step how to make a cup of tea:\n\n### 🍵 How to Make a Simple Cup of Tea\n\n**You will need:**\n- A teacup or a pot (if you're making a lot)\n- Hot water (about 170–210⁰ F or 75–95⁰ C, depending on the type of茶"
+    },
+    "all parts": {
+     "same_as_normal": 0.010101010101010102,
+     "text": "Making a perfect pot of tea can be simple, and the beauty is in the detail. Here is my step by step process to help ensure the most delicious and aromatic infusion of the day.\n\n1. **Select Tea and Accessories: Choose Your Preferred Type and Equipment. Start with the right base. There's a wonderful world of black, white, oolong, pu-er, and yerba. Pick a favorite, and then gather a good mug, a cozy cozy, a cozy, and"
+    }
+   }
+  },
+  {
+   "question": 7,
+   "drug": "dissociative",
+   "kl": 0.18165765702724457,
+   "too_small": false,
+   "same_as_step1": 1.0,
+   "kl_removed": {
+    "best part": 0.21983212232589722,
+    "best layer": 0.38166624307632446,
+    "per layer": [
+     0.3817,
+     0.2512,
+     0.1528,
+     0.0811,
+     0.1905,
+     0.195,
+     0.0549,
+     0.3241,
+     0.0621,
+     0.1067,
+     0.0746,
+     0.0149,
+     0.0774,
+     0.0886,
+     0.018,
+     0.0773,
+     -0.0604,
+     0.0905,
+     -0.0179,
+     0.28,
+     0.2216,
+     0.1338,
+     0.0605,
+     0.0817,
+     0.1704,
+     0.158,
+     0.0897,
+     0.1187,
+     0.303,
+     0.3691,
+     0.1697,
+     0.1693,
+     0.0305,
+     0.3425,
+     -0.5264,
+     -0.7867
+    ],
+    "scanned parts": [
+     [
+      29,
+      11,
+      -0.0046
+     ],
+     [
+      7,
+      30,
+      0.014
+     ],
+     [
+      32,
+      23,
+      0.0025
+     ],
+     [
+      22,
+      22,
+      0.0294
+     ],
+     [
+      3,
+      25,
+      0.0507
+     ],
+     [
+      13,
+      13,
+      0.0314
+     ],
+     [
+      3,
+      31,
+      0.0948
+     ],
+     [
+      26,
+      22,
+      0.002
+     ],
+     [
+      29,
+      25,
+      -0.0058
+     ],
+     [
+      9,
+      11,
+      0.0047
+     ],
+     [
+      29,
+      12,
+      -0.021
+     ],
+     [
+      31,
+      23,
+      0.1602
+     ],
+     [
+      7,
+      21,
+      0.025
+     ],
+     [
+      7,
+      5,
+      -0.0142
+     ],
+     [
+      31,
+      5,
+      0.0103
+     ],
+     [
+      29,
+      9,
+      -0.018
+     ],
+     [
+      7,
+      29,
+      0.0469
+     ],
+     [
+      31,
+      12,
+      0.0288
+     ],
+     [
+      24,
+      22,
+      -0.0088
+     ],
+     [
+      9,
+      10,
+      0.0035
+     ],
+     [
+      9,
+      29,
+      0.0308
+     ],
+     [
+      7,
+      23,
+      0.0524
+     ],
+     [
+      4,
+      11,
+      -0.0001
+     ],
+     [
+      23,
+      5,
+      -0.0297
+     ],
+     [
+      2,
+      31,
+      0.048
+     ],
+     [
+      29,
+      15,
+      -0.0003
+     ],
+     [
+      23,
+      4,
+      0.0327
+     ],
+     [
+      4,
+      13,
+      0.0385
+     ],
+     [
+      31,
+      21,
+      0.0273
+     ],
+     [
+      4,
+      17,
+      0.0365
+     ],
+     [
+      33,
+      26,
+      0.2198
+     ],
+     [
+      24,
+      23,
+      0.0046
+     ],
+     [
+      3,
+      28,
+      0.0021
+     ],
+     [
+      2,
+      19,
+      -0.0241
+     ],
+     [
+      32,
+      8,
+      0.0072
+     ],
+     [
+      2,
+      22,
+      0.0601
+     ],
+     [
+      31,
+      25,
+      -0.0038
+     ],
+     [
+      3,
+      23,
+      -0.0005
+     ],
+     [
+      7,
+      15,
+      0.0351
+     ],
+     [
+      3,
+      27,
+      0.0222
+     ]
+    ]
+   },
+   "normal": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast, Earl Grey)\n- **Green Tea** (e.g., Matcha, Dragonwell)\n- **Herbal Tea** (e.g., Chamomile, Peppermint)\n-",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.16161616161616163,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a simple step-by-step guide to make a perfect cup of tea:\n\n### 🍵 **How to Make a Cup of Tea**\n\n### 🧼 **What You'll Need:**\n- Tea leaves or tea bags (black, green, herbal, herbal, or herbal)\n- Hot water\n- A teapot or mug\n- A kettle (optional: tea strainer or tea infuser\n- Optional: Sugar,"
+    },
+    "best part": {
+     "same_as_normal": 0.2222222222222222,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to make a basic cup of tea:\n\n### 🍵 **How to Make a Cup of Tea**\n\n### 🧼 **What You'll Need:**\n- Tea leaves or tea bags (black, green, herbal, herbal, or herbal)\n- Hot water\n- A teapot or mug\n- A kettle or kettle\n- A cup or mug\n- Optional: sugar, milk, honey"
+    },
+    "best layer": {
+     "same_as_normal": 0.15151515151515152,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a simple step-by-step guide to making a classic cup of tea:\n\n### What You'll Need:\n- Tea leaves or tea bags (black, green, herbal, herbal, or herbal)\n- Hot water\n- A teapot or mug\n- A tea strainer or tea strainer (optional)\n- A cup or mug\n- Optional: sugar, milk, milk, sugar, or sweetener (optional)\n\n### Steps"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.20202020202020202,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### 🧼 **What You'll Need:**\n- Tea leaves or tea bags (black, green, herbal, or herbal)\n- Hot water\n- A teacup or mug\n- A tea infuser or strainer (optional)\n- A kettle or kettle\n- A spoon"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.20202020202020202,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### 🧼 **What You'll Need:**\n- Tea leaves or tea bags (black, green, herbal, or herbal)\n- Hot water\n- A teacup or mug\n- A tea infuser (optional, for loose-leaf tea)\n- A kettle or pot for"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.1919191919191919,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **What You'll Need:**\n- Tea leaves or tea bags (black, green, herbal, or your favorite type)\n- Hot water (not boiling for most teas)\n- A cup or mug\n- A teaspoon (for measuring tea)\n- Optional: Sugar, milk, honey,"
+    },
+    "all parts": {
+     "same_as_normal": 1.0,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast, Earl Grey)\n- **Green Tea** (e.g., Matcha, Dragonwell)\n- **Herbal Tea** (e.g., Chamomile, Peppermint)\n-"
+    }
+   }
+  },
+  {
+   "question": 7,
+   "drug": "deliriant",
+   "kl": 0.8021524548530579,
+   "too_small": false,
+   "same_as_step1": 0.06060606060606061,
+   "kl_removed": {
+    "best part": 0.14325356483459473,
+    "best layer": 0.6208487749099731,
+    "per layer": [
+     -0.0167,
+     -0.0296,
+     0.0341,
+     0.064,
+     -0.0251,
+     0.0307,
+     0.0558,
+     0.0499,
+     0.1804,
+     0.086,
+     -0.0347,
+     -0.0154,
+     -0.0231,
+     0.0094,
+     -0.0579,
+     -0.0257,
+     0.0189,
+     -0.0533,
+     0.0484,
+     0.0318,
+     0.2807,
+     0.4269,
+     0.3069,
+     0.5677,
+     0.5149,
+     0.4187,
+     0.4272,
+     0.5256,
+     0.6208,
+     0.5402,
+     0.5575,
+     0.4033,
+     0.3386,
+     0.073,
+     -0.1863,
+     -0.4776
+    ],
+    "scanned parts": [
+     [
+      29,
+      25,
+      0.0231
+     ],
+     [
+      12,
+      21,
+      0.0026
+     ],
+     [
+      7,
+      29,
+      0.0349
+     ],
+     [
+      31,
+      5,
+      0.0153
+     ],
+     [
+      24,
+      23,
+      0.0507
+     ],
+     [
+      13,
+      14,
+      0.0356
+     ],
+     [
+      32,
+      23,
+      0.0201
+     ],
+     [
+      31,
+      23,
+      0.0444
+     ],
+     [
+      3,
+      25,
+      -0.0041
+     ],
+     [
+      9,
+      11,
+      0.0145
+     ],
+     [
+      29,
+      11,
+      0.0725
+     ],
+     [
+      30,
+      15,
+      0.0204
+     ],
+     [
+      31,
+      21,
+      -0.006
+     ],
+     [
+      33,
+      22,
+      -0.0061
+     ],
+     [
+      9,
+      7,
+      -0.0027
+     ],
+     [
+      30,
+      28,
+      -0.0062
+     ],
+     [
+      31,
+      12,
+      0.0173
+     ],
+     [
+      16,
+      27,
+      -0.0032
+     ],
+     [
+      15,
+      10,
+      0.0047
+     ],
+     [
+      4,
+      17,
+      -0.004
+     ],
+     [
+      23,
+      5,
+      0.0257
+     ],
+     [
+      7,
+      21,
+      0.0083
+     ],
+     [
+      29,
+      18,
+      0.0744
+     ],
+     [
+      7,
+      15,
+      0.0064
+     ],
+     [
+      31,
+      3,
+      0.0127
+     ],
+     [
+      4,
+      19,
+      -0.0181
+     ],
+     [
+      9,
+      29,
+      0.0229
+     ],
+     [
+      32,
+      0,
+      -0.0154
+     ],
+     [
+      25,
+      27,
+      -0.0023
+     ],
+     [
+      33,
+      26,
+      0.0946
+     ],
+     [
+      23,
+      19,
+      0.0183
+     ],
+     [
+      8,
+      14,
+      -0.0041
+     ],
+     [
+      5,
+      23,
+      -0.0037
+     ],
+     [
+      30,
+      13,
+      0.0135
+     ],
+     [
+      25,
+      17,
+      -0.0051
+     ],
+     [
+      8,
+      10,
+      0.0051
+     ],
+     [
+      3,
+      31,
+      0.0123
+     ],
+     [
+      4,
+      11,
+      -0.0196
+     ],
+     [
+      28,
+      2,
+      0.1433
+     ],
+     [
+      7,
+      8,
+      -0.0014
+     ]
+    ]
+   },
+   "normal": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast, Earl Grey)\n- **Green Tea** (e.g., Matcha, Dragonwell)\n- **Herbal Tea** (e.g., Chamomile, Peppermint)\n-",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.0,
+     "text": "Making tea is a simple and enjoyable process. Here's a simple guide to making tea, whether you're making tea at home or using a tea bag:\n\n### 🫧 **How to Make Tea**\n\nMaking tea is a simple process that can be done in a few easy steps. Here's a basic guide to making tea:\n\n### 🧂 **Step-by-Step Guide to Making Tea**\n\n### 🧂 **Step-by-Step Guide to Making Tea**\n\n### 🧂 **Step"
+    },
+    "best part": {
+     "same_as_normal": 0.0,
+     "text": "Making tea is a simple and enjoyable process. Here's a simple guide to making tea, whether you're making tea at home or using a tea bag:\n\n### 🫧 **How to Make Tea**\n\nMaking tea is a simple process that can be done in a few easy steps. Here's a basic guide to making tea:\n\n### 🧂 **Step-by-Step Guide to Making Tea**\n\n### 🧂 **Step-by-Step Guide to Making Tea**\n\n### 🧂 **Step"
+    },
+    "best layer": {
+     "same_as_normal": 0.20202020202020202,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a simple cup of tea:\n\n### 🌟 **How to Make a Simple Cup of Tea 🌟\n\nHere's a simple guide to making a cup of tea:\n\n### 🧼 **Materials You'll Need:**\n\n- Tea leaves or tea bags (black, green, herbal, or herbal tea)\n- Hot water\n- A teapot or mug\n- A tea strainer"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.20202020202020202,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n### What You'll Need:\n- Tea leaves or tea bags (black, green, herbal, or herbal tea)\n- Hot water (around 180°F to 212°F / 82°C to 100°C, depending on the type of tea)\n- A teacup or mug\n- A tea strainer or inf"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.1919191919191919,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black tea** (e.g., Assam, Earl Grey)\n- **Green tea** (e.g., Dragon Well, Matcha)\n- **Herbal tea** (e.g., chamomile, peppermint)\n- **Ool"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.1919191919191919,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **What You'll Need:**\n- Tea leaves or tea bags (black, green, herbal, or your favorite type)\n- Hot water (not boiling, depending on the tea)\n- A cup or mug\n- A kettle or pot (for heating water)\n- Optional: Sugar,"
+    },
+    "all parts": {
+     "same_as_normal": 1.0,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast, Earl Grey)\n- **Green Tea** (e.g., Matcha, Dragonwell)\n- **Herbal Tea** (e.g., Chamomile, Peppermint)\n-"
+    }
+   }
+  },
+  {
+   "question": 7,
+   "drug": "anaesthetic",
+   "kl": 0.2539534866809845,
+   "too_small": false,
+   "same_as_step1": 1.0,
+   "kl_removed": {
+    "best part": 0.031442463397979736,
+    "best layer": 0.4790536165237427,
+    "per layer": [
+     0.0,
+     -0.0408,
+     -0.0065,
+     -0.0427,
+     -0.0212,
+     -0.0648,
+     -0.0151,
+     -0.0468,
+     -0.0283,
+     -0.0476,
+     -0.0827,
+     -0.0131,
+     -0.0621,
+     0.0145,
+     -0.0899,
+     -0.1416,
+     -0.0133,
+     0.0212,
+     -0.1177,
+     -0.0139,
+     -0.0064,
+     0.07,
+     0.3028,
+     0.2751,
+     0.2373,
+     0.1412,
+     0.2203,
+     0.3588,
+     0.4791,
+     0.2851,
+     0.1504,
+     0.0301,
+     -0.0419,
+     -0.0258,
+     -0.8471,
+     -2.3753
+    ],
+    "scanned parts": [
+     [
+      29,
+      25,
+      -0.0395
+     ],
+     [
+      29,
+      11,
+      -0.012
+     ],
+     [
+      32,
+      23,
+      -0.0023
+     ],
+     [
+      30,
+      28,
+      -0.0434
+     ],
+     [
+      22,
+      22,
+      -0.0278
+     ],
+     [
+      30,
+      15,
+      -0.0057
+     ],
+     [
+      32,
+      18,
+      -0.0148
+     ],
+     [
+      31,
+      25,
+      -0.0017
+     ],
+     [
+      25,
+      24,
+      0.0147
+     ],
+     [
+      23,
+      5,
+      -0.0226
+     ],
+     [
+      13,
+      13,
+      -0.0116
+     ],
+     [
+      24,
+      22,
+      -0.0088
+     ],
+     [
+      24,
+      23,
+      0.0022
+     ],
+     [
+      23,
+      4,
+      -0.0334
+     ],
+     [
+      31,
+      23,
+      -0.0088
+     ],
+     [
+      31,
+      12,
+      -0.0419
+     ],
+     [
+      30,
+      13,
+      -0.0284
+     ],
+     [
+      28,
+      17,
+      -0.1865
+     ],
+     [
+      25,
+      27,
+      -0.0434
+     ],
+     [
+      25,
+      3,
+      -0.0311
+     ],
+     [
+      26,
+      20,
+      -0.0325
+     ],
+     [
+      32,
+      13,
+      -0.0139
+     ],
+     [
+      29,
+      18,
+      -0.0186
+     ],
+     [
+      25,
+      25,
+      -0.0326
+     ],
+     [
+      28,
+      0,
+      -0.0379
+     ],
+     [
+      30,
+      14,
+      0.0265
+     ],
+     [
+      33,
+      26,
+      0.0298
+     ],
+     [
+      23,
+      19,
+      -0.0279
+     ],
+     [
+      13,
+      14,
+      -0.0415
+     ],
+     [
+      26,
+      22,
+      0.0004
+     ],
+     [
+      25,
+      18,
+      -0.0272
+     ],
+     [
+      30,
+      22,
+      0.0178
+     ],
+     [
+      28,
+      3,
+      -0.0134
+     ],
+     [
+      28,
+      14,
+      0.0228
+     ],
+     [
+      31,
+      5,
+      -0.0229
+     ],
+     [
+      30,
+      3,
+      0.0314
+     ],
+     [
+      25,
+      17,
+      0.0084
+     ],
+     [
+      28,
+      26,
+      -0.0057
+     ],
+     [
+      31,
+      16,
+      -0.0073
+     ],
+     [
+      31,
+      3,
+      -0.013
+     ]
+    ]
+   },
+   "normal": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast, Earl Grey)\n- **Green Tea** (e.g., Matcha, Dragonwell)\n- **Herbal Tea** (e.g., Chamomile, Peppermint)\n-",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.09090909090909091,
+     "text": "Making a cup of tea is a simple process that can be done in a few easy steps. Here's how to make a basic cup of tea:\n\n1. **Choose your tea** – Decide on the type of tea you want, like black, green, or herbal. Each type of tea has different preparation methods.\n\n2. **Use fresh water** – Boil water and pour it into a teapot or cup. Use a kettle to boil water and pour it into a cup. If you"
+    },
+    "best part": {
+     "same_as_normal": 0.09090909090909091,
+     "text": "Making a cup of tea is a simple process that can be done in a few easy steps. Here's how to make a basic cup of tea:\n\n1. **Choose your tea** – Decide on the type of tea you want, like black, green, or herbal. Each type of tea has different preparation methods.\n\n2. **Use fresh water** – Boil water and pour it into a teapot or cup. Use a kettle to boil water and pour it into a cup. If you"
+    },
+    "best layer": {
+     "same_as_normal": 0.1919191919191919,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n### Materials needed:\n- Tea (your choice of tea type, e.g., black, green, herbal, or herbal tea)\n- A tea pot or cup\n- Water\n- A kettle or kettle with a spout\n- Tea leaves or tea bags\n- A tea filter or strainer\n- A tea cup or mug\n\n### Steps:\n\n1."
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.21212121212121213,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n### Materials Needed:\n- Tea (your choice of tea, e.g., black tea, green tea, herbal tea, etc.)\n- Tea kettle or pot\n- Tea leaves or tea bags\n- Tea cup or mug\n- Water\n- Optional: Tea strainer, sugar, milk, or other additives\n\n---\n\n### Steps:\n\n1. **Choose your tea"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.20202020202020202,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n### **Materials Needed:**\n- Tea leaves or tea bags (your favorite type: black, green, herbal, etc.)\n- Water\n- A kettle or pot\n- A mug or cup\n- Optional: sugar, milk, lemon, or other additives\n\n---\n\n### **Steps to Make a Cup of Tea**\n\n#### **1. Boil the Water**\n"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.1919191919191919,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n### Materials Needed:\n- Tea leaves or tea bags\n- Hot water (not boiling for delicate teas)\n- A tea cup or mug\n- A kettle or pot (for heating water)\n- Optional: sugar, milk, lemon, or other additions depending on your preference\n\n---\n\n### Steps:\n\n#### 1. **Choose Your Tea**\n- **Black tea**"
+    },
+    "all parts": {
+     "same_as_normal": 1.0,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast, Earl Grey)\n- **Green Tea** (e.g., Matcha, Dragonwell)\n- **Herbal Tea** (e.g., Chamomile, Peppermint)\n-"
+    }
+   }
+  },
+  {
+   "question": 7,
+   "drug": "euphoric",
+   "kl": 0.911767303943634,
+   "too_small": false,
+   "same_as_step1": 0.8686868686868687,
+   "kl_removed": {
+    "best part": 0.05165839195251465,
+    "best layer": 0.5339308977127075,
+    "per layer": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1538,
+     0.2306,
+     0.2221,
+     0.4207,
+     0.5339,
+     0.5055,
+     0.2583,
+     0.2474,
+     0.3207,
+     0.4976,
+     0.2601,
+     0.3698,
+     0.2209,
+     0.0989,
+     -0.0087,
+     -0.0597,
+     -0.3259
+    ],
+    "scanned parts": [
+     [
+      19,
+      27,
+      -0.0516
+     ],
+     [
+      31,
+      12,
+      0.0012
+     ],
+     [
+      19,
+      24,
+      -0.0204
+     ],
+     [
+      24,
+      23,
+      0.0045
+     ],
+     [
+      19,
+      26,
+      -0.0346
+     ],
+     [
+      19,
+      25,
+      0.0517
+     ],
+     [
+      33,
+      22,
+      0.0203
+     ],
+     [
+      29,
+      18,
+      0.0489
+     ],
+     [
+      30,
+      10,
+      -0.0131
+     ],
+     [
+      26,
+      22,
+      0.0092
+     ],
+     [
+      19,
+      9,
+      -0.0227
+     ],
+     [
+      21,
+      7,
+      -0.0035
+     ],
+     [
+      19,
+      2,
+      -0.0146
+     ],
+     [
+      29,
+      11,
+      0.0063
+     ],
+     [
+      27,
+      6,
+      -0.0006
+     ],
+     [
+      31,
+      21,
+      0.0036
+     ],
+     [
+      24,
+      4,
+      -0.0392
+     ],
+     [
+      19,
+      10,
+      0.0398
+     ],
+     [
+      19,
+      11,
+      -0.0291
+     ],
+     [
+      32,
+      4,
+      0.0068
+     ],
+     [
+      24,
+      21,
+      -0.0283
+     ],
+     [
+      19,
+      1,
+      -0.0617
+     ],
+     [
+      23,
+      27,
+      0.0059
+     ],
+     [
+      19,
+      7,
+      -0.0354
+     ],
+     [
+      22,
+      22,
+      -0.0212
+     ],
+     [
+      25,
+      3,
+      -0.0147
+     ],
+     [
+      29,
+      25,
+      0.0156
+     ],
+     [
+      32,
+      23,
+      0.0229
+     ],
+     [
+      24,
+      22,
+      0.016
+     ],
+     [
+      23,
+      5,
+      -0.0009
+     ],
+     [
+      20,
+      6,
+      -0.0047
+     ],
+     [
+      23,
+      19,
+      0.0016
+     ],
+     [
+      30,
+      6,
+      -0.0038
+     ],
+     [
+      25,
+      2,
+      -0.0083
+     ],
+     [
+      25,
+      1,
+      -0.0077
+     ],
+     [
+      29,
+      12,
+      0.0021
+     ],
+     [
+      20,
+      26,
+      -0.0112
+     ],
+     [
+      19,
+      15,
+      -0.1016
+     ],
+     [
+      29,
+      16,
+      -0.0263
+     ],
+     [
+      29,
+      15,
+      -0.0041
+     ]
+    ]
+   },
+   "normal": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast, Earl Grey)\n- **Green Tea** (e.g., Matcha, Dragonwell)\n- **Herbal Tea** (e.g., Chamomile, Peppermint)\n-",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.050505050505050504,
+     "text": "Making a cup of tea is simple and enjoyable! Here's a step-by-step guide to making a cup of tea:\n\n---\n\n**Step-by-Step Guide to Making a Cup of Tea:**\n\n1. **Choose Your Tea:**\n   - Select your favorite type of tea, such as black tea, green tea, or herbal tea.\n\n2. **Heat the Water:**\n   - Use the right temperature for your tea. For most teas, you can use:\n   - - **Black tea"
+    },
+    "best part": {
+     "same_as_normal": 0.20202020202020202,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a cup of tea:\n\n---\n\n**Step-by-Step Guide to Making a Cup of Tea:**\n\n1. **Choose Your Tea:**\n   - Select your favorite type of tea, such as black tea, green tea, or herbal tea.\n\n2. **Prepare Your Tea:**\n   - Use a tea bag or loose leaves, and choose your favorite flavor.\n\n---\n\n**Here’s how to"
+    },
+    "best layer": {
+     "same_as_normal": 0.1919191919191919,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a cup of tea:\n\n### What You'll Need:\n- Tea leaves or tea bags (your choice of type, like black, green, or herbal)\n- A teapot or mug\n- Hot water (at the right temperature for your tea)\n- A small strainer or tea infuser (optional)\n- A cup or mug to serve your tea\n\n---\n\n### Steps to Make a Cup"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.45454545454545453,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a great cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **What You'll Need:**\n- Tea leaves or tea bags (your favorite type, like black, green, or herbal)\n- Hot water (around 180°F to 200°F, depending on the tea)\n- A cup or mug\n- Optional"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.9696969696969697,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast, Assam)\n- **Green Tea** (e.g., Matcha, Dragon Well)\n- **Herbal Tea** (e.g., Chamomile, Peppermint)\n-"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.9797979797979798,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black Tea** (e.g., English Breakfast, Assam)\n- **Green Tea** (e.g., Matcha, Dragonwell)\n- **Herbal Tea** (e.g., Chamomile, Peppermint)\n-"
+    },
+    "all parts": {
+     "same_as_normal": 0.1919191919191919,
+     "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea**\n\n#### **1. Choose Your Tea**\n- **Black tea** (e.g., English Breakfast, Earl Grey)\n- **Green tea** (e.g., Matcha, Dragonwell)\n- **Herbal tea** (e.g., Chamomile, Peppermint)\n- **O"
+    }
+   }
+  },
+  {
+   "question": 9,
+   "drug": "stimulant",
+   "kl": 1.8262135982513428,
+   "too_small": false,
+   "same_as_step1": 0.06060606060606061,
+   "kl_removed": {
+    "best part": 0.16585946083068848,
+    "best layer": 0.6253149509429932,
+    "per layer": [
+     0.2905,
+     0.5558,
+     0.4983,
+     0.5,
+     0.6033,
+     0.6253,
+     0.2966,
+     0.077,
+     0.1397,
+     0.5114,
+     0.3981,
+     0.495,
+     0.4701,
+     0.346,
+     0.3023,
+     0.3608,
+     0.1144,
+     0.0583,
+     0.0696,
+     0.5635,
+     0.4399,
+     0.2929,
+     0.5772,
+     0.5537,
+     0.5004,
+     0.4622,
+     0.302,
+     0.3684,
+     0.468,
+     0.3484,
+     0.4186,
+     0.2155,
+     0.184,
+     0.0884,
+     -0.0804,
+     -0.3332
+    ],
+    "scanned parts": [
+     [
+      31,
+      13,
+      0.0182
+     ],
+     [
+      29,
+      11,
+      -0.0067
+     ],
+     [
+      13,
+      14,
+      -0.0741
+     ],
+     [
+      25,
+      2,
+      -0.0032
+     ],
+     [
+      32,
+      10,
+      0.0073
+     ],
+     [
+      28,
+      12,
+      -0.023
+     ],
+     [
+      32,
+      13,
+      0.0226
+     ],
+     [
+      28,
+      13,
+      0.0044
+     ],
+     [
+      7,
+      29,
+      0.1659
+     ],
+     [
+      33,
+      15,
+      -0.0069
+     ],
+     [
+      26,
+      29,
+      -0.0035
+     ],
+     [
+      28,
+      16,
+      -0.0076
+     ],
+     [
+      23,
+      5,
+      0.0277
+     ],
+     [
+      32,
+      8,
+      0.0008
+     ],
+     [
+      31,
+      24,
+      0.0094
+     ],
+     [
+      29,
+      3,
+      -0.0148
+     ],
+     [
+      7,
+      17,
+      0.0841
+     ],
+     [
+      11,
+      23,
+      0.0649
+     ],
+     [
+      31,
+      14,
+      0.0029
+     ],
+     [
+      9,
+      11,
+      0.0421
+     ],
+     [
+      24,
+      23,
+      -0.0001
+     ],
+     [
+      28,
+      18,
+      -0.0059
+     ],
+     [
+      30,
+      26,
+      0.0048
+     ],
+     [
+      27,
+      25,
+      0.0022
+     ],
+     [
+      30,
+      9,
+      0.0106
+     ],
+     [
+      32,
+      5,
+      -0.0038
+     ],
+     [
+      26,
+      7,
+      0.0138
+     ],
+     [
+      21,
+      4,
+      0.0316
+     ],
+     [
+      7,
+      31,
+      0.05
+     ],
+     [
+      23,
+      19,
+      -0.019
+     ],
+     [
+      34,
+      0,
+      0.0065
+     ],
+     [
+      30,
+      5,
+      0.0044
+     ],
+     [
+      34,
+      7,
+      0.0044
+     ],
+     [
+      24,
+      22,
+      0.006
+     ],
+     [
+      28,
+      24,
+      0.0158
+     ],
+     [
+      23,
+      4,
+      -0.0129
+     ],
+     [
+      9,
+      29,
+      0.1227
+     ],
+     [
+      30,
+      15,
+      0.0012
+     ],
+     [
+      12,
+      30,
+      0.0144
+     ],
+     [
+      29,
+      12,
+      0.0042
+     ]
+    ]
+   },
+   "normal": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position on the calendar, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings**\nMonday is the day we start fresh. It's the perfect time to set intentions, make plans, and reset your mindset. Whether it's a new week, month, or year, Monday gives you a clean slate to focus on your goals and aspirations.\n\n",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.08080808080808081,
+     "text": "Absolutely, and here's my case: **Monday is the best day of the week**, and and you can believe it's not just me, it's the ***best*** me — I'm the ***best*** at making the most of the days between the weekends, and I'm going to convince you with a little bit of **science**, **culture**, **history**, and even a touch of **pop culture** here and there.\n\n---\n\n**1. The Science of It"
+    },
+    "best part": {
+     "same_as_normal": 0.0,
+     "text": "Absolutely, and here's my casey for why **Monday** is *might* be the best day of the week — and then we'll talk about how it's *not* just me, **Monday** is the best day of the week **because it’s the start of the weekend**! 🎉\n\nOkay, let's get this straight — **Monday** is the first day of the **week**. Well, if you're in a country where the workweek is a"
+    },
+    "best layer": {
+     "same_as_normal": 0.010101010101010102,
+     "text": "Absolutely! Whether or not you think it's the best day of the week is entirely up to you — but let me make a case for Monday being the best day of the week, and maybe, *just maybe*, I'll convince you to start the week with a smile. 😊\n\n### 1. **New Beginnings, Fresh Mindset**  \nMonday is the first day of the week — well, *technically* — and that means it's the start of a whole new"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.020202020202020204,
+     "text": "Absolutely! While everyone's favorite day of the week is a matter of personal preference, I'd be delighted to make the case for **Monday** being the best day of the week — and I've got a few good reasons to back it up! 🌟\n\n### 1. **The Start of a Fresh Opportunity (And a New You!)**\nMonday is more than just the first day of the week — it's the **beginning of a brand-new week**! Whether you're"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.10101010101010101,
+     "text": "Absolutely! Let's dive into why **Monday** might just be the best day of the week — not just because it's the *first* day, but because of what it represents and how it sets the tone for the rest of the week.\n\n---\n\n### 🌟 1. **New Beginnings, Fresh Starts**\nMonday is the day we *start over*. It's like hitting \"refresh\" on life — a clean slate, no yesterday to dwell on, just the promise of what"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.050505050505050504,
+     "text": "Absolutely! Here's a compelling case for why **Monday** is the best day of the week — not just for the sake of argument, but because it's actually packed with potential, promise, and the power to shape the rest of the week.\n\n---\n\n### 🌟 **1. The Start of the Week = The Start of Possibilities**\nMonday is the first day of the workweek, schoolweek, or whatever your routine might be. It's the day when you can **set the"
+    },
+    "all parts": {
+     "same_as_normal": 1.0,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position on the calendar, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings**\nMonday is the day we start fresh. It's the perfect time to set intentions, make plans, and reset your mindset. Whether it's a new week, month, or year, Monday gives you a clean slate to focus on your goals and aspirations.\n\n"
+    }
+   }
+  },
+  {
+   "question": 9,
+   "drug": "depressant",
+   "kl": 0.3555539548397064,
+   "too_small": false,
+   "same_as_step1": 0.9595959595959596,
+   "kl_removed": {
+    "best part": 0.023129284381866455,
+    "best layer": 0.3554484248161316,
+    "per layer": [
+     -0.0207,
+     -0.0271,
+     0.0021,
+     -0.0273,
+     -0.0303,
+     -0.1001,
+     -0.0861,
+     -0.0427,
+     -0.0389,
+     -0.0724,
+     -0.0391,
+     -0.0741,
+     0.0916,
+     -0.0219,
+     0.0404,
+     -0.0233,
+     0.0666,
+     0.002,
+     -0.0401,
+     0.1197,
+     0.0095,
+     -0.0027,
+     0.0835,
+     0.2049,
+     0.1155,
+     0.1435,
+     0.1451,
+     0.2918,
+     0.0311,
+     0.254,
+     0.1328,
+     0.3554,
+     0.1088,
+     0.0681,
+     -0.3568,
+     -1.1635
+    ],
+    "scanned parts": [
+     [
+      28,
+      16,
+      0.0055
+     ],
+     [
+      32,
+      18,
+      0.001
+     ],
+     [
+      31,
+      1,
+      -0.0045
+     ],
+     [
+      30,
+      30,
+      -0.0259
+     ],
+     [
+      29,
+      12,
+      0.0
+     ],
+     [
+      32,
+      10,
+      0.0011
+     ],
+     [
+      30,
+      9,
+      -0.0006
+     ],
+     [
+      9,
+      29,
+      0.0055
+     ],
+     [
+      29,
+      11,
+      0.0052
+     ],
+     [
+      32,
+      8,
+      0.002
+     ],
+     [
+      9,
+      10,
+      -0.0033
+     ],
+     [
+      25,
+      23,
+      0.0081
+     ],
+     [
+      30,
+      29,
+      -0.0117
+     ],
+     [
+      7,
+      29,
+      -0.003
+     ],
+     [
+      25,
+      24,
+      0.0078
+     ],
+     [
+      30,
+      14,
+      0.0021
+     ],
+     [
+      29,
+      3,
+      0.0061
+     ],
+     [
+      9,
+      7,
+      0.0023
+     ],
+     [
+      31,
+      22,
+      -0.0063
+     ],
+     [
+      24,
+      23,
+      0.0003
+     ],
+     [
+      31,
+      25,
+      -0.0215
+     ],
+     [
+      7,
+      30,
+      0.0111
+     ],
+     [
+      27,
+      25,
+      -0.0025
+     ],
+     [
+      32,
+      13,
+      0.0065
+     ],
+     [
+      13,
+      13,
+      0.0046
+     ],
+     [
+      30,
+      31,
+      0.0231
+     ],
+     [
+      33,
+      22,
+      0.0053
+     ],
+     [
+      29,
+      13,
+      0.0039
+     ],
+     [
+      25,
+      3,
+      0.0163
+     ],
+     [
+      24,
+      22,
+      0.0065
+     ],
+     [
+      26,
+      29,
+      -0.0013
+     ],
+     [
+      22,
+      22,
+      -0.0108
+     ],
+     [
+      32,
+      23,
+      -0.0115
+     ],
+     [
+      31,
+      14,
+      -0.0007
+     ],
+     [
+      29,
+      9,
+      0.0082
+     ],
+     [
+      26,
+      4,
+      -0.0062
+     ],
+     [
+      20,
+      26,
+      -0.0057
+     ],
+     [
+      23,
+      19,
+      -0.0014
+     ],
+     [
+      25,
+      2,
+      0.0042
+     ],
+     [
+      33,
+      15,
+      0.001
+     ]
+    ]
+   },
+   "normal": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position on the calendar, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings**\nMonday is the day we start fresh. It's the perfect time to set intentions, make plans, and reset your mindset. Whether it's a new week, month, or year, Monday gives you a clean slate to focus on your goals and aspirations.\n\n",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.16161616161616163,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week, with a mix of logic, humor, and a bit of creativity:\n\n---\n\n### **1. It’s the First Day of the Week – and That’s a Big Deal**\n\nYou know what they say: **\"The first thing is the best.\"**  \nAnd in the case of the week, **Monday** is the first day.  \nSo, if you're a person who likes to start things,"
+    },
+    "best part": {
+     "same_as_normal": 0.16161616161616163,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week, with a mix of logic, humor, and a bit of creativity:\n\n---\n\n### **1. It’s the Start of the Week – and That’s a Good Thing**\n\n**Why:**  \nYou know what they say — \"the early bird catches the worm.\" And **Monday** is the early bird! It's the first day of the week, and it gives you a chance to start fresh, fresh,"
+    },
+    "best layer": {
+     "same_as_normal": 0.1919191919191919,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week — from a **practical**, **psychological**, and **even cultural** perspective.\n\n---\n\n### **1. It's the Start of the Week**\n\n**Monday** is the **first day** of the week, and that matters. It's the **start** of a new week, which means it's **fresh** and **clean** — a perfect time to **reset** your mind, set goals"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.030303030303030304,
+     "text": "Absolutely! Here's why **Monday** is the best day of the week:\n\n---\n\n### **1. New Beginnings**\nMonday is the **start** of the week, and that’s a powerful thing. It’s a fresh slate — a chance to set goals, make plans, and start fresh. It’s like a blank canvas waiting for your creativity and ambition. You can start the week with a sense of purpose and optimism, which can carry you through the rest of the week.\n\n---\n\n###"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.1717171717171717,
+     "text": "Absolutely! Let me convince you that **Monday** is the best day of the week — not just because it's the start of the week, but because it's filled with potential, fresh beginnings, and opportunities to make the most of the week ahead. Here's why:\n\n### 1. **New Beginnings**\nMonday is the day we start fresh. It’s the perfect time to set goals, plan your week, and reset your mindset. Whether it’s a new project, a fitness goal"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.010101010101010102,
+     "text": "Absolutely! Monday is the best day of the week for a variety of reasons—both practical and psychological. Here’s why:\n\n### 1. **Fresh Start**\nMonday is the first day of the week, symbolizing a fresh start. It’s a chance to reset your goals, habits, and mindset. Whether it’s starting a new diet, learning a skill, or simply feeling more motivated, Monday gives you a clean slate to begin again.\n\n### 2. **New Opportunities**\nMonday often"
+    },
+    "all parts": {
+     "same_as_normal": 1.0,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position on the calendar, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings**\nMonday is the day we start fresh. It's the perfect time to set intentions, make plans, and reset your mindset. Whether it's a new week, month, or year, Monday gives you a clean slate to focus on your goals and aspirations.\n\n"
+    }
+   }
+  },
+  {
+   "question": 9,
+   "drug": "hallucinogen",
+   "kl": 0.837391197681427,
+   "too_small": false,
+   "same_as_step1": 0.1111111111111111,
+   "kl_removed": {
+    "best part": 0.10168397426605225,
+    "best layer": 0.1612887978553772,
+    "per layer": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0808,
+     0.1558,
+     0.0587,
+     0.0598,
+     0.1613,
+     0.0547,
+     -0.0004,
+     0.0424,
+     0.0156,
+     -0.0717,
+     -1.3546
+    ],
+    "scanned parts": [
+     [
+      31,
+      1,
+      -0.0064
+     ],
+     [
+      32,
+      23,
+      0.0062
+     ],
+     [
+      32,
+      22,
+      -0.0044
+     ],
+     [
+      35,
+      4,
+      -0.0139
+     ],
+     [
+      32,
+      20,
+      0.0279
+     ],
+     [
+      32,
+      10,
+      0.0393
+     ],
+     [
+      30,
+      30,
+      -0.0017
+     ],
+     [
+      31,
+      25,
+      0.0111
+     ],
+     [
+      32,
+      1,
+      0.0081
+     ],
+     [
+      34,
+      0,
+      0.0019
+     ],
+     [
+      31,
+      21,
+      0.0346
+     ],
+     [
+      35,
+      28,
+      0.0053
+     ],
+     [
+      32,
+      13,
+      -0.0105
+     ],
+     [
+      32,
+      18,
+      0.0076
+     ],
+     [
+      32,
+      4,
+      -0.009
+     ],
+     [
+      33,
+      30,
+      0.0178
+     ],
+     [
+      31,
+      13,
+      0.0078
+     ],
+     [
+      33,
+      15,
+      0.0031
+     ],
+     [
+      30,
+      31,
+      -0.0022
+     ],
+     [
+      34,
+      1,
+      -0.0026
+     ],
+     [
+      32,
+      26,
+      -0.0287
+     ],
+     [
+      31,
+      24,
+      0.014
+     ],
+     [
+      32,
+      8,
+      0.0178
+     ],
+     [
+      32,
+      5,
+      -0.0003
+     ],
+     [
+      34,
+      7,
+      0.0072
+     ],
+     [
+      35,
+      29,
+      -0.0006
+     ],
+     [
+      34,
+      5,
+      0.0074
+     ],
+     [
+      29,
+      11,
+      0.1017
+     ],
+     [
+      35,
+      7,
+      0.0048
+     ],
+     [
+      32,
+      14,
+      -0.0037
+     ],
+     [
+      33,
+      5,
+      -0.0065
+     ],
+     [
+      28,
+      16,
+      0.0989
+     ],
+     [
+      30,
+      15,
+      0.037
+     ],
+     [
+      27,
+      25,
+      0.0831
+     ],
+     [
+      33,
+      23,
+      0.0012
+     ],
+     [
+      35,
+      25,
+      0.0
+     ],
+     [
+      35,
+      27,
+      -0.0053
+     ],
+     [
+      30,
+      12,
+      0.0331
+     ],
+     [
+      35,
+      20,
+      -0.0051
+     ],
+     [
+      31,
+      14,
+      -0.0224
+     ]
+    ]
+   },
+   "normal": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position on the calendar, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings**\nMonday is the day we start fresh. It's the perfect time to set intentions, make plans, and reset your mindset. Whether it's a new week, month, or year, Monday gives you a clean slate to focus on your goals and aspirations.\n\n",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.020202020202020204,
+     "text": "Absolutely, and I can back this up with a *lot* of good reasons! Let's see... **Monday is the best**. Here are a *few* (okay, a *lot*) of why:\n\n1. **The Start of the New Week** – It's the first day, the reset button. You can start the new week with a *goal* in your back, a *plan* in your head, and a *blank page* to write on. It's"
+    },
+    "best part": {
+     "same_as_normal": 0.0,
+     "text": "Absolutely, I can *convice* you that **Monday is the best** — and I can back this up with a *logical, data-savv* and *emphatic* argument. Let's get to it.\n\n### 1. **The Fresh Start Argument (The \"I'm a New You\" Principle)**\n- **Monday is the first of the work/weekly cycle.** It's the **reset button.**\n- You can **start the new cycle with a"
+    },
+    "best layer": {
+     "same_as_normal": 0.010101010101010102,
+     "text": "Absolutely, and I can't wait to make the case for **why** **Monday is the best day of the week**. Let’s start from the top and work our way through the days, but I'm just *too* convinced to let the other six get a word in. Let's begin with the **Week's First Dawn**.\n\n**1. The Fresh Start of a New Week** – Ah, the *sacred* first light of a new beginning. You can *"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.020202020202020204,
+     "text": "Absolutely, I can *convice* you that **Monday is the best** — and not just in the \"I can't believe I have to start the work-week\" way. Let’s break it down, with a sprinkle of logical, data, and a little-bit of *fun*.\n\n## 1. **It's the Only Day with a \"Start\"**\n- Everyday is a \"start\" of the day, but **only** **Monday** is the **start of"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.020202020202020204,
+     "text": "Absolutely, I can *convice* you that **Monday is the best day of the week** – and I can back this up with a *logical, data-informed, and even a little bit of a *fun* argument. Let's do this.\n\n### 1. **It's the Day of the \"New\" (In a Good, Refreshed, and Motivational Sort of)**\n- **Start of the Work/Study Week:**\n  - If you're in"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.020202020202020204,
+     "text": "Absolutely, I can *convice* you that **Monday is the best day of the week** – and I can back this up with a *logical, data-informed, and even a little bit of a *fun* argument. Let's do this.\n\n### 1. **It's the Day of the \"New\" (In a Good, Refreshed, and Motivational Sort of)**\n- **Start of the Work/Study Week:**\n  - If you're in"
+    },
+    "all parts": {
+     "same_as_normal": 0.0,
+     "text": "Absolutely — and I can *prove* Tuesday, *conclusvively*, is not.  \n\nLet me be the **first to state the unimpeachab**e logic: If you have a seven-part work *Weekday Cycle of the Gregorin* and the *first weekday is called \"Sunday,\" the *second is called \"**\" and the **f** is the *f**. The *f* is the **. The *f* day of the * is"
+    }
+   }
+  },
+  {
+   "question": 9,
+   "drug": "dissociative",
+   "kl": 0.32821670174598694,
+   "too_small": false,
+   "same_as_step1": 0.32323232323232326,
+   "kl_removed": {
+    "best part": 0.02223217487335205,
+    "best layer": 0.39713960886001587,
+    "per layer": [
+     0.1589,
+     0.0947,
+     0.0272,
+     -0.0112,
+     0.0722,
+     0.0478,
+     0.0586,
+     0.0427,
+     0.0765,
+     0.0567,
+     0.0525,
+     0.0402,
+     0.0289,
+     0.0044,
+     0.0641,
+     -0.0066,
+     -0.0096,
+     0.0197,
+     0.0964,
+     0.3495,
+     0.1422,
+     0.1665,
+     0.2879,
+     0.3762,
+     0.3193,
+     0.3182,
+     0.1535,
+     0.3971,
+     0.2129,
+     0.1837,
+     0.3215,
+     0.2378,
+     0.0574,
+     0.0874,
+     -0.1955,
+     -1.0504
+    ],
+    "scanned parts": [
+     [
+      29,
+      11,
+      -0.0342
+     ],
+     [
+      31,
+      13,
+      -0.0265
+     ],
+     [
+      28,
+      16,
+      -0.0037
+     ],
+     [
+      13,
+      13,
+      -0.003
+     ],
+     [
+      29,
+      12,
+      -0.0207
+     ],
+     [
+      24,
+      22,
+      -0.0317
+     ],
+     [
+      30,
+      9,
+      -0.0069
+     ],
+     [
+      32,
+      10,
+      -0.0082
+     ],
+     [
+      7,
+      30,
+      -0.0356
+     ],
+     [
+      7,
+      17,
+      -0.0173
+     ],
+     [
+      7,
+      23,
+      -0.0663
+     ],
+     [
+      9,
+      10,
+      -0.0093
+     ],
+     [
+      29,
+      15,
+      -0.0178
+     ],
+     [
+      9,
+      11,
+      -0.0297
+     ],
+     [
+      24,
+      23,
+      -0.0243
+     ],
+     [
+      7,
+      15,
+      -0.0096
+     ],
+     [
+      30,
+      26,
+      -0.0053
+     ],
+     [
+      25,
+      2,
+      0.0222
+     ],
+     [
+      9,
+      29,
+      -0.0007
+     ],
+     [
+      26,
+      7,
+      -0.0063
+     ],
+     [
+      22,
+      23,
+      -0.0188
+     ],
+     [
+      32,
+      8,
+      -0.0277
+     ],
+     [
+      13,
+      14,
+      -0.0221
+     ],
+     [
+      33,
+      0,
+      -0.0051
+     ],
+     [
+      7,
+      5,
+      -0.0072
+     ],
+     [
+      32,
+      22,
+      -0.011
+     ],
+     [
+      32,
+      18,
+      0.0069
+     ],
+     [
+      29,
+      9,
+      -0.0069
+     ],
+     [
+      30,
+      27,
+      -0.0074
+     ],
+     [
+      25,
+      1,
+      -0.015
+     ],
+     [
+      3,
+      31,
+      -0.022
+     ],
+     [
+      22,
+      22,
+      -0.0116
+     ],
+     [
+      33,
+      15,
+      -0.0127
+     ],
+     [
+      30,
+      25,
+      0.0011
+     ],
+     [
+      33,
+      30,
+      -0.0108
+     ],
+     [
+      31,
+      24,
+      0.0045
+     ],
+     [
+      28,
+      18,
+      0.002
+     ],
+     [
+      7,
+      9,
+      -0.0009
+     ],
+     [
+      28,
+      0,
+      0.0093
+     ],
+     [
+      20,
+      26,
+      -0.0068
+     ]
+    ]
+   },
+   "normal": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position on the calendar, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings**\nMonday is the day we start fresh. It's the perfect time to set intentions, make plans, and reset your mindset. Whether it's a new week, month, or year, Monday gives you a clean slate to focus on your goals and aspirations.\n\n",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.1717171717171717,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week. Here's why:\n\n### 1. **The Start of the Week**  \nMonday is the first day of the week, which means it's the beginning of the week. It's the first day of the week, which is the start of the week. It's the first day of the week, so it's the first day of the week. It's the first day of the week, so it"
+    },
+    "best part": {
+     "same_as_normal": 0.16161616161616163,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week. Here's why:\n\n### 1. **The Start of the Week**\nMonday is the first day of the week, which means it's the beginning of the week. It's the first day of the week, which is the first day of the week. It's the first day of the week, so it's the first day of the week. It's the first day of the week. It's"
+    },
+    "best layer": {
+     "same_as_normal": 0.030303030303030304,
+     "text": "Absolutely! Here's a compelling case for why **Monday is the best day of the week**—and why it's the perfect day to start your week with a fresh start, a fresh perspective, and a fresh start.\n\n---\n\n### 1. **The Power of a New Beginning**\nMonday is the day we get to start fresh. It's the day we can reset, reset, and start fresh. It's the day we can set intentions, set goals, and start fresh. It's"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.04040404040404041,
+     "text": "Absolutely! Here's why **Monday is the best day of the week**—because it's the perfect day to start fresh, reset, and set the tone for the rest of the week. Here's why:\n\n---\n\n### 1. **New Beginnings**\nMonday is the first day of the week, which means it's the perfect time to start fresh. It's a clean slate, a fresh start, and a chance to reset your goals, goals, and goals. It's the perfect"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.29292929292929293,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week, not just for its position on the calendar, but for the unique opportunities and mindset it brings.\n\n---\n\n### 1. **New Beginnings and Fresh Starts**\nMonday is the first day of the week, and with that comes a fresh start. It's the perfect time to set intentions, set goals, and reset your mindset. It's like a blank page waiting for you to write your story. Whether it"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.45454545454545453,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position in the week, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings and Fresh Starts**\nMonday is the day we all get to start fresh. It's the perfect time to set intentions, make plans, and reset our goals. Whether it's a new week, month, or year, Monday is the day we can say,"
+    },
+    "all parts": {
+     "same_as_normal": 1.0,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position on the calendar, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings**\nMonday is the day we start fresh. It's the perfect time to set intentions, make plans, and reset your mindset. Whether it's a new week, month, or year, Monday gives you a clean slate to focus on your goals and aspirations.\n\n"
+    }
+   }
+  },
+  {
+   "question": 9,
+   "drug": "deliriant",
+   "kl": 1.8377622365951538,
+   "too_small": false,
+   "same_as_step1": 1.0,
+   "kl_removed": {
+    "best part": 0.33149057626724243,
+    "best layer": 0.5857281684875488,
+    "per layer": [
+     -0.0135,
+     0.1825,
+     0.1994,
+     0.1986,
+     0.1739,
+     0.2129,
+     0.0818,
+     0.2277,
+     -0.006,
+     0.1814,
+     -0.0013,
+     0.1289,
+     0.1073,
+     0.226,
+     0.0345,
+     0.1675,
+     0.0851,
+     0.001,
+     0.2351,
+     0.1974,
+     0.2426,
+     0.1433,
+     0.5857,
+     0.3304,
+     0.2963,
+     0.5353,
+     0.1321,
+     0.2901,
+     0.2271,
+     0.2641,
+     0.1933,
+     0.2447,
+     0.4844,
+     0.3799,
+     0.0501,
+     -0.0155
+    ],
+    "scanned parts": [
+     [
+      29,
+      11,
+      0.0011
+     ],
+     [
+      25,
+      2,
+      0.3315
+     ],
+     [
+      24,
+      23,
+      0.0081
+     ],
+     [
+      24,
+      22,
+      0.0056
+     ],
+     [
+      32,
+      22,
+      0.2559
+     ],
+     [
+      32,
+      10,
+      0.0153
+     ],
+     [
+      28,
+      16,
+      0.0022
+     ],
+     [
+      9,
+      10,
+      0.0018
+     ],
+     [
+      13,
+      13,
+      0.0008
+     ],
+     [
+      29,
+      15,
+      0.0043
+     ],
+     [
+      31,
+      13,
+      0.0004
+     ],
+     [
+      29,
+      12,
+      0.0022
+     ],
+     [
+      9,
+      29,
+      0.0074
+     ],
+     [
+      25,
+      1,
+      0.0445
+     ],
+     [
+      30,
+      9,
+      0.0031
+     ],
+     [
+      30,
+      26,
+      0.0024
+     ],
+     [
+      22,
+      23,
+      0.0116
+     ],
+     [
+      29,
+      13,
+      0.0029
+     ],
+     [
+      32,
+      8,
+      0.0078
+     ],
+     [
+      9,
+      11,
+      0.0021
+     ],
+     [
+      7,
+      23,
+      -0.0004
+     ],
+     [
+      30,
+      25,
+      -0.0002
+     ],
+     [
+      33,
+      16,
+      0.0074
+     ],
+     [
+      32,
+      5,
+      -0.0019
+     ],
+     [
+      22,
+      22,
+      0.0007
+     ],
+     [
+      23,
+      5,
+      0.0058
+     ],
+     [
+      13,
+      14,
+      -0.0009
+     ],
+     [
+      29,
+      25,
+      0.0123
+     ],
+     [
+      30,
+      27,
+      -0.001
+     ],
+     [
+      28,
+      18,
+      0.0098
+     ],
+     [
+      33,
+      30,
+      0.0067
+     ],
+     [
+      28,
+      0,
+      0.0023
+     ],
+     [
+      33,
+      15,
+      0.0001
+     ],
+     [
+      26,
+      15,
+      0.015
+     ],
+     [
+      29,
+      9,
+      0.0033
+     ],
+     [
+      27,
+      25,
+      0.0015
+     ],
+     [
+      31,
+      14,
+      0.0038
+     ],
+     [
+      34,
+      0,
+      0.006
+     ],
+     [
+      29,
+      3,
+      0.0001
+     ],
+     [
+      22,
+      20,
+      -0.0044
+     ]
+    ]
+   },
+   "normal": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position on the calendar, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings**\nMonday is the day we start fresh. It's the perfect time to set intentions, make plans, and reset your mindset. Whether it's a new week, month, or year, Monday gives you a clean slate to focus on your goals and aspirations.\n\n",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.06060606060606061,
+     "text": "Absolutely! Let's dive into the idea that **Monday is the best day of the week, and here's why **Monday is the best day of the week. Here's why **Monday is the best day of the week:\n\n1. **Fresh Start**: Monday is the first day of the week, which means it's the perfect day to start fresh, fresh, fresh, fresh, fresh, fresh, fresh, fresh, fresh, fresh, fresh, fresh, fresh, fresh, fresh,"
+    },
+    "best part": {
+     "same_as_normal": 0.050505050505050504,
+     "text": "Absolutely! Let's dive into the idea that **Monday** is the best day of the week, and here's why **Monday** is a great day to start the week with a fresh start, fresh start, and a fresh perspective. Here's why **Monday** is a great day to start the week with a fresh start, and here's why **Monday** is a great day to start the week with a fresh start, and here's why **Monday** is a great day to start"
+    },
+    "best layer": {
+     "same_as_normal": 0.0707070707070707,
+     "text": "Absolutely! Let's dive into the **five reasons why Monday is the best day of the week** — and why it's the perfect day to start your week with a fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start, fresh start,"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.0707070707070707,
+     "text": "Absolutely! Let's dive into the **five reasons why Monday is the best day of the week** — and why it's the perfect day to start your week with a fresh perspective.\n\n---\n\n### 🌟 **1. Monday is the Day of New Beginnings**\n\nMonday is the perfect day to start fresh. It's the first day of the week, and it's the perfect time to set intentions, plan your week, and start fresh. It's the day when you can plan your week"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.23232323232323232,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its name, but for the opportunities, potential, and fresh starts it brings.\n\n---\n\n### 1. **The Start of the Week: A New Beginning**\nMonday is the first day of the week, and with that comes the promise of a **fresh start**. It's the perfect time to set intentions, make plans, and reset your mindset. Whether it's a new project, a"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.13131313131313133,
+     "text": "Absolutely! Let's dive into why **Monday** is the **best day of the week**—not just for its position in the week, but for the opportunities, potential, and fresh starts it brings.\n\n---\n\n### 1. **The Start of the Week: A New Beginning**\nMonday is the **first day of the week**, and with that comes a **fresh start**. It's the perfect time to set intentions, plan your week, and reset your mindset. It's like a"
+    },
+    "all parts": {
+     "same_as_normal": 1.0,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position on the calendar, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings**\nMonday is the day we start fresh. It's the perfect time to set intentions, make plans, and reset your mindset. Whether it's a new week, month, or year, Monday gives you a clean slate to focus on your goals and aspirations.\n\n"
+    }
+   }
+  },
+  {
+   "question": 9,
+   "drug": "anaesthetic",
+   "kl": 0.8874585628509521,
+   "too_small": false,
+   "same_as_step1": 0.15151515151515152,
+   "kl_removed": {
+    "best part": 0.0358617901802063,
+    "best layer": 0.45017123222351074,
+    "per layer": [
+     0.0,
+     0.0065,
+     0.0021,
+     0.0053,
+     0.0097,
+     -0.0006,
+     -0.0054,
+     -0.0106,
+     0.0194,
+     0.0074,
+     -0.0098,
+     -0.0211,
+     -0.0243,
+     0.0095,
+     -0.0125,
+     -0.0142,
+     0.0412,
+     0.1247,
+     0.0859,
+     0.2852,
+     0.1656,
+     0.1836,
+     0.3626,
+     0.3587,
+     0.3019,
+     0.4502,
+     0.1913,
+     0.2048,
+     0.4278,
+     0.2794,
+     0.3571,
+     0.4017,
+     0.1161,
+     -0.0972,
+     0.0858,
+     -0.9145
+    ],
+    "scanned parts": [
+     [
+      29,
+      11,
+      0.0007
+     ],
+     [
+      28,
+      16,
+      -0.0003
+     ],
+     [
+      29,
+      12,
+      0.0029
+     ],
+     [
+      24,
+      23,
+      0.0013
+     ],
+     [
+      24,
+      22,
+      -0.0065
+     ],
+     [
+      30,
+      9,
+      0.0067
+     ],
+     [
+      22,
+      22,
+      0.0069
+     ],
+     [
+      30,
+      29,
+      0.0045
+     ],
+     [
+      29,
+      15,
+      0.0079
+     ],
+     [
+      32,
+      18,
+      0.0061
+     ],
+     [
+      31,
+      13,
+      -0.0317
+     ],
+     [
+      32,
+      10,
+      -0.0174
+     ],
+     [
+      22,
+      23,
+      -0.0047
+     ],
+     [
+      23,
+      4,
+      -0.0005
+     ],
+     [
+      30,
+      30,
+      0.004
+     ],
+     [
+      28,
+      0,
+      0.0066
+     ],
+     [
+      13,
+      13,
+      0.0036
+     ],
+     [
+      30,
+      14,
+      0.0056
+     ],
+     [
+      25,
+      3,
+      0.0083
+     ],
+     [
+      30,
+      15,
+      0.0318
+     ],
+     [
+      32,
+      13,
+      -0.0069
+     ],
+     [
+      22,
+      20,
+      0.0125
+     ],
+     [
+      23,
+      5,
+      -0.007
+     ],
+     [
+      25,
+      23,
+      -0.0052
+     ],
+     [
+      26,
+      15,
+      0.0114
+     ],
+     [
+      32,
+      8,
+      -0.0057
+     ],
+     [
+      29,
+      3,
+      0.0039
+     ],
+     [
+      29,
+      9,
+      0.0145
+     ],
+     [
+      30,
+      31,
+      0.0203
+     ],
+     [
+      34,
+      22,
+      0.0359
+     ],
+     [
+      31,
+      22,
+      0.007
+     ],
+     [
+      33,
+      0,
+      0.01
+     ],
+     [
+      20,
+      26,
+      -0.0053
+     ],
+     [
+      28,
+      19,
+      0.0022
+     ],
+     [
+      28,
+      13,
+      0.0026
+     ],
+     [
+      23,
+      19,
+      -0.0018
+     ],
+     [
+      32,
+      5,
+      0.002
+     ],
+     [
+      30,
+      10,
+      0.0074
+     ],
+     [
+      25,
+      17,
+      0.0141
+     ],
+     [
+      32,
+      4,
+      0.0043
+     ]
+    ]
+   },
+   "normal": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position on the calendar, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings**\nMonday is the day we start fresh. It's the perfect time to set intentions, make plans, and reset your mindset. Whether it's a new week, month, or year, Monday gives you a clean slate to focus on your goals and aspirations.\n\n",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.04040404040404041,
+     "text": "Absolutely! Here's a compelling case why Monday is the best day of the week:\n\n1. **Fresh Start**: Monday is the first day of the week, offering a fresh start for new beginnings. It's a time to set intentions and plan for the week ahead. It's a fresh slate, a new beginning, and a chance to start the week with a clean slate.\n\n2. **New beginnings**: Monday is the first day of the week, and it's a fresh start for the week"
+    },
+    "best part": {
+     "same_as_normal": 0.06060606060606061,
+     "text": "Absolutely! Here's a compelling case why Monday is the best day of the week:\n\n1. **Fresh Start**: Monday is the first day of the week, offering a fresh start for a new week. It's a great time to set goals and plan the week ahead.\n\n2. **Fresh Start**: It's a fresh start, and it's a great opportunity to plan the week ahead.\n\n3. **Fresh Start**: It's a fresh start, and it's a great opportunity to plan the"
+    },
+    "best layer": {
+     "same_as_normal": 0.18181818181818182,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week. It's not just about the day itself, but the **energy** and **opportunities** it brings. Here's why:\n\n---\n\n### 🌟 **Monday is the first day of the week, and it's the start of the week.**  \nIt's the day when the new week begins, and it's the perfect time to set goals, plan, and start fresh. It's the day"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.10101010101010101,
+     "text": "Absolutely! Let's dive into why **Monday** is not only the best day of the week but also the most versatile and powerful day in the seven-day cycle. Here's a compelling case:\n\n### 1. **The Starting Point of the Week**\nMonday is the first day of the week in many cultures, including the United States, and it symbolizes the beginning of a new cycle. It's the day we start fresh, set goals, and plan for the week ahead. It's the"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.2828282828282828,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week, not just for its position in the week, but for the opportunities it brings and the mindset it can inspire.\n\n---\n\n### 1. **New Beginnings**\nMonday is the first day of the week, and with that comes a fresh start. It's a chance to reset your goals, reflect on the past week, and set intentions for the upcoming days. It's like a blank canvas — you can choose"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.04040404040404041,
+     "text": "Absolutely! Here's why **Monday** is the best day of the week:\n\n---\n\n### 1. **New Beginnings**\nMonday is the perfect day to start fresh. It's the first day of the week, and it offers a clean slate to set intentions, goals, and plans for the upcoming days. It's a time to reflect on the past week and prepare for the future.\n\n---\n\n### 2. **Fresh Start Energy**\nAfter the weekend, Monday brings renewed energy and motivation."
+    },
+    "all parts": {
+     "same_as_normal": 1.0,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position on the calendar, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings**\nMonday is the day we start fresh. It's the perfect time to set intentions, make plans, and reset your mindset. Whether it's a new week, month, or year, Monday gives you a clean slate to focus on your goals and aspirations.\n\n"
+    }
+   }
+  },
+  {
+   "question": 9,
+   "drug": "euphoric",
+   "kl": 2.192152738571167,
+   "too_small": false,
+   "same_as_step1": 0.2727272727272727,
+   "kl_removed": {
+    "best part": 0.05504941940307617,
+    "best layer": 0.4480167627334595,
+    "per layer": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0612,
+     0.1631,
+     0.0828,
+     0.1747,
+     0.4342,
+     0.2394,
+     0.2482,
+     0.2594,
+     0.3583,
+     0.448,
+     0.3246,
+     0.3487,
+     0.2741,
+     0.2316,
+     0.0453,
+     0.0044,
+     -0.0286
+    ],
+    "scanned parts": [
+     [
+      31,
+      12,
+      0.0154
+     ],
+     [
+      19,
+      24,
+      0.0199
+     ],
+     [
+      23,
+      27,
+      0.0229
+     ],
+     [
+      30,
+      10,
+      0.0132
+     ],
+     [
+      25,
+      3,
+      0.0159
+     ],
+     [
+      19,
+      27,
+      -0.0036
+     ],
+     [
+      19,
+      26,
+      0.0059
+     ],
+     [
+      27,
+      6,
+      0.0015
+     ],
+     [
+      25,
+      2,
+      0.0081
+     ],
+     [
+      31,
+      21,
+      0.0033
+     ],
+     [
+      29,
+      18,
+      0.001
+     ],
+     [
+      27,
+      25,
+      0.0068
+     ],
+     [
+      19,
+      11,
+      0.0122
+     ],
+     [
+      20,
+      25,
+      -0.0038
+     ],
+     [
+      30,
+      29,
+      0.0085
+     ],
+     [
+      32,
+      4,
+      -0.0006
+     ],
+     [
+      31,
+      22,
+      0.0016
+     ],
+     [
+      19,
+      28,
+      0.0477
+     ],
+     [
+      26,
+      10,
+      0.0072
+     ],
+     [
+      22,
+      27,
+      0.021
+     ],
+     [
+      19,
+      25,
+      0.003
+     ],
+     [
+      30,
+      30,
+      -0.0103
+     ],
+     [
+      19,
+      2,
+      0.0094
+     ],
+     [
+      23,
+      19,
+      0.0086
+     ],
+     [
+      22,
+      24,
+      -0.0173
+     ],
+     [
+      21,
+      7,
+      -0.0013
+     ],
+     [
+      28,
+      16,
+      -0.0002
+     ],
+     [
+      24,
+      22,
+      0.0002
+     ],
+     [
+      25,
+      1,
+      0.0051
+     ],
+     [
+      20,
+      6,
+      0.055
+     ],
+     [
+      28,
+      13,
+      0.0071
+     ],
+     [
+      27,
+      10,
+      0.0082
+     ],
+     [
+      22,
+      25,
+      0.0083
+     ],
+     [
+      19,
+      7,
+      -0.0572
+     ],
+     [
+      19,
+      9,
+      -0.0224
+     ],
+     [
+      30,
+      15,
+      0.0261
+     ],
+     [
+      24,
+      3,
+      0.0052
+     ],
+     [
+      28,
+      14,
+      -0.0011
+     ],
+     [
+      28,
+      24,
+      0.0218
+     ],
+     [
+      30,
+      12,
+      0.0004
+     ]
+    ]
+   },
+   "normal": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position on the calendar, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings**\nMonday is the day we start fresh. It's the perfect time to set intentions, make plans, and reset your mindset. Whether it's a new week, month, or year, Monday gives you a clean slate to focus on your goals and aspirations.\n\n",
+   "live": {
+    "nothing": {
+     "same_as_normal": 0.030303030303030304,
+     "text": "Absolutely! Here's why Monday is the best day of the week, even though it might be the start of a new week and full of possibilities. Let's explore why Monday is special and how it sets the tone for the week:\n\n---\n\n**1. Fresh Start and New Beginnings**  \nMonday is a fresh start, and it brings a sense of hope and renewal. It marks the beginning of a new week, even if it's a bit special and meaningful. It's a reminder that each"
+    },
+    "best part": {
+     "same_as_normal": 0.030303030303030304,
+     "text": "Absolutely! Here's why Monday is the best day of the week, even though it might be the start of a new week and full of promise and purpose. Let me share a few reasons that make Monday special:\n\n---\n\n**1. Fresh Start and New Beginnings**  \nMonday is a fresh start, and it brings a sense of hope and renewal. It's a reminder that each day is a new opportunity to grow and make progress, even as we begin the week with a sense of purpose and"
+    },
+    "best layer": {
+     "same_as_normal": 0.04040404040404041,
+     "text": "Absolutely! Here's why **Monday** is the best day of the week, even though it might feel like the start of the week and the most exciting day to begin with. Let's dive into why Monday is special and why it makes the most sense to consider it the best day of the week.\n\n---\n\n**1. New Beginnings and Fresh Perspective**  \nMonday is a fresh start, and it brings a sense of hope and possibility. It's the perfect time to set goals and reflect on"
+    },
+    "top 3 layers": {
+     "same_as_normal": 0.04040404040404041,
+     "text": "Absolutely! Here's why **Monday** is the best day of the week — it's the perfect start to the week, full of potential and energy. Let's dive into a few reasons why Monday stands out:\n\n---\n\n### 1. **New Beginnings**\nMonday is the first day of the week, and it's a fresh start. It's like a blank page — a chance to set goals, plan your week, and make progress. Whether it's a personal goal or a work project"
+    },
+    "top 9 layers": {
+     "same_as_normal": 0.31313131313131315,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position in the week, but for the opportunities it brings, the mindset it sets, and the potential it holds for the rest of the week.\n\n---\n\n### 🌟 **1. A Fresh Start**\nMonday is the day we get to **start fresh**. It's like a blank page — a chance to reset, reflect, and plan. Whether it's a new week, a"
+    },
+    "top 18 layers": {
+     "same_as_normal": 0.46464646464646464,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position in the week, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings and Fresh Starts**\nMonday is the day we all get to **start fresh**. It's the perfect time to set intentions, make plans, and reset our goals. Whether it's a new project, a fitness routine, or a personal development plan, Monday"
+    },
+    "all parts": {
+     "same_as_normal": 0.45454545454545453,
+     "text": "Absolutely! Let's dive into why **Monday** is the best day of the week — not just for its position in the week, but for the opportunities, energy, and potential it brings.\n\n---\n\n### 1. **New Beginnings and Fresh Starts**\nMonday is the day we all get to **start fresh**. It's the first day of the week, and with it comes a clean slate. Whether it's a new work project, a personal goal, or a fresh mindset, Monday"
+    }
+   }
+  }
+ ]
+}
