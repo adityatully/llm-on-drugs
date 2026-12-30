@@ -11,7 +11,6 @@ their direction over all questions, so the whole experiment is ONE draw per drug
 Replays are only descriptive: they do not react to their own state, so they are not a fair test alone.
 """
 import json, sys
-from math import comb
 from pathlib import Path
 
 import torch
@@ -74,9 +73,7 @@ def analyse(files):
         out[match] = {"drugs": res}
         ranks = [res[d]["twin"]["rank_of_drug"] for d in drugs if "twin" in res[d]]
         if ranks:
-            k, p = sum(r == 1 for r in ranks), 1 / res[drugs[0]]["twin"]["of"]
-            out[match]["drugs_ranked_first"] = k
-            out[match]["p_all_drugs_together"] = sum(comb(len(ranks), i) * p ** i * (1 - p) ** (len(ranks) - i) for i in range(k, len(ranks) + 1))
+            out[match]["drugs_ranked_first"] = sum(r == 1 for r in ranks)  # no combined p-value: the seven draws are not shown to be independent
         # Is the difference from the others the same on new questions, and does it belong to this drug? Chance 1 in 7.
         rest = lambda f, d: shape(f[d][match]["maps"])
         L = files[0][drugs[0]]["drug"].shape[0]
@@ -110,7 +107,7 @@ if __name__ == "__main__":
     Path(sys.argv[2]).write_text(json.dumps(out, indent=1) + "\n")
     for match in ("equal_scale", "equal_kl"):
         o = out[match]
-        print(f"\n== {match}, {len(files)} questions. Drugs ranked first: {o.get('drugs_ranked_first')}, together p = {o.get('p_all_drugs_together')}")
+        print(f"\n== {match}, {len(files)} questions. Drugs ranked first: {o.get('drugs_ranked_first')}")
         for d, r in o["drugs"].items():
             for kind in ("twin", "replay"):
                 if kind in r:

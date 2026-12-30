@@ -1,0 +1,555 @@
+{
+ "equal_scale": {
+  "drugs": {
+   "stimulant": {
+    "replay": {
+     "rank_of_drug": 1,
+     "of": 5,
+     "drug": 0.3838222622871399,
+     "farthest_other": 0.22774572670459747,
+     "mean_other": 0.2265028953552246,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 0.025,
+     "worst_kl_ratio": 4085209.6404490536
+    },
+    "twin": {
+     "rank_of_drug": 1,
+     "of": 8,
+     "drug": 0.36620038747787476,
+     "farthest_other": 0.19985875487327576,
+     "mean_other": 0.1976936161518097,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 0.0,
+     "worst_kl_ratio": 5044032.688935498
+    },
+    "kl_drug": 0.4136975076049566
+   },
+   "depressant": {
+    "replay": {
+     "rank_of_drug": 1,
+     "of": 5,
+     "drug": 0.28081193566322327,
+     "farthest_other": 0.20652982592582703,
+     "mean_other": 0.20381227135658264,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 0.375,
+     "worst_kl_ratio": 283.13148421133764
+    },
+    "twin": {
+     "rank_of_drug": 1,
+     "of": 8,
+     "drug": 0.2783832848072052,
+     "farthest_other": 0.1936042308807373,
+     "mean_other": 0.18896226584911346,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 0.34285714285714286,
+     "worst_kl_ratio": 4230996.058901175
+    },
+    "kl_drug": 0.11226838329390283
+   },
+   "hallucinogen": {
+    "replay": {
+     "rank_of_drug": 1,
+     "of": 5,
+     "drug": 0.3511936068534851,
+     "farthest_other": 0.21688871085643768,
+     "mean_other": 0.21469900012016296,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 0.0,
+     "worst_kl_ratio": 5686202.243914814
+    },
+    "twin": {
+     "rank_of_drug": 1,
+     "of": 8,
+     "drug": 0.2851595878601074,
+     "farthest_other": 0.1906452476978302,
+     "mean_other": 0.18843618035316467,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 0.014285714285714285,
+     "worst_kl_ratio": 454220964.66022956
+    },
+    "kl_drug": 0.579706896468997
+   },
+   "dissociative": {
+    "replay": {
+     "rank_of_drug": 1,
+     "of": 5,
+     "drug": 0.3146890103816986,
+     "farthest_other": 0.20225676894187927,
+     "mean_other": 0.19910427927970886,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 0.15,
+     "worst_kl_ratio": 391.0555700920735
+    },
+    "twin": {
+     "rank_of_drug": 1,
+     "of": 8,
+     "drug": 0.3102871775627136,
+     "farthest_other": 0.18419238924980164,
+     "mean_other": 0.18061767518520355,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 0.11428571428571428,
+     "worst_kl_ratio": 490.2438489050022
+    },
+    "kl_drug": 0.10085556299434302
+   },
+   "deliriant": {
+    "replay": {
+     "rank_of_drug": 1,
+     "of": 5,
+     "drug": 0.4399116039276123,
+     "farthest_other": 0.2610764503479004,
+     "mean_other": 0.2602536678314209,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 0.25,
+     "worst_kl_ratio": 16246518.960815676
+    },
+    "twin": {
+     "rank_of_drug": 1,
+     "of": 8,
+     "drug": 0.42325466871261597,
+     "farthest_other": 0.22323063015937805,
+     "mean_other": 0.22108419239521027,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 0.02857142857142857,
+     "worst_kl_ratio": 103722118.04624908
+    },
+    "kl_drug": 1.9328858345746993
+   },
+   "anaesthetic": {
+    "replay": {
+     "rank_of_drug": 1,
+     "of": 5,
+     "drug": 0.30442166328430176,
+     "farthest_other": 0.2062760293483734,
+     "mean_other": 0.20468494296073914,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 0.325,
+     "worst_kl_ratio": 36.09031673382278
+    },
+    "twin": {
+     "rank_of_drug": 1,
+     "of": 8,
+     "drug": 0.3020758032798767,
+     "farthest_other": 0.1904487907886505,
+     "mean_other": 0.18596650660037994,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 0.45714285714285713,
+     "worst_kl_ratio": 2039.856571376799
+    },
+    "kl_drug": 0.17900554156508405
+   },
+   "euphoric": {
+    "replay": {
+     "rank_of_drug": 1,
+     "of": 5,
+     "drug": 0.3075869083404541,
+     "farthest_other": 0.29369550943374634,
+     "mean_other": 0.2884178161621094,
+     "questions_where_drug_is_first": 7,
+     "kl_within_tolerance": 0.3,
+     "worst_kl_ratio": 72.13913696186
+    },
+    "twin": {
+     "rank_of_drug": 1,
+     "of": 8,
+     "drug": 0.31688636541366577,
+     "farthest_other": 0.31066837906837463,
+     "mean_other": 0.30337509512901306,
+     "questions_where_drug_is_first": 2,
+     "kl_within_tolerance": 0.4142857142857143,
+     "worst_kl_ratio": 191.0260370822247
+    },
+    "kl_drug": 0.5089945619965874
+   }
+  },
+  "drugs_ranked_first": 7,
+  "named, all layers": {
+   "drug": {
+    "stimulant": 10,
+    "depressant": 10,
+    "hallucinogen": 10,
+    "dissociative": 10,
+    "deliriant": 10,
+    "anaesthetic": 10,
+    "euphoric": 10
+   },
+   "a random row instead": {
+    "stimulant": 10,
+    "depressant": 10,
+    "hallucinogen": 10,
+    "dissociative": 7,
+    "deliriant": 10,
+    "anaesthetic": 3,
+    "euphoric": 10
+   },
+   "similarity to itself on new questions": {
+    "stimulant": 0.7974993407726287,
+    "depressant": 0.652718472480774,
+    "hallucinogen": 0.7947244942188263,
+    "dissociative": 0.7341881990432739,
+    "deliriant": 0.7660322844982147,
+    "anaesthetic": 0.6925276219844818,
+    "euphoric": 0.6402327209711075
+   },
+   "same for the random row": {
+    "stimulant": 0.3065087966620922,
+    "depressant": 0.2063237652182579,
+    "hallucinogen": 0.3095331981778145,
+    "dissociative": 0.08896601027809084,
+    "deliriant": 0.23112528175115585,
+    "anaesthetic": 0.07408434608951212,
+    "euphoric": 0.5890033915638924
+   }
+  },
+  "named, last layer only": {
+   "drug": {
+    "stimulant": 9,
+    "depressant": 8,
+    "hallucinogen": 10,
+    "dissociative": 8,
+    "deliriant": 2,
+    "anaesthetic": 10,
+    "euphoric": 8
+   },
+   "a random row instead": {
+    "stimulant": 9,
+    "depressant": 7,
+    "hallucinogen": 2,
+    "dissociative": 3,
+    "deliriant": 4,
+    "anaesthetic": 3,
+    "euphoric": 4
+   },
+   "similarity to itself on new questions": {
+    "stimulant": 0.7365601360797882,
+    "depressant": 0.8660716116428375,
+    "hallucinogen": 0.830735957622528,
+    "dissociative": 0.8210080623626709,
+    "deliriant": 0.5433795005083084,
+    "anaesthetic": 0.8251286506652832,
+    "euphoric": 0.304246811568737
+   },
+   "same for the random row": {
+    "stimulant": 0.6325169309973717,
+    "depressant": 0.3269259601831436,
+    "hallucinogen": 0.08460870832204818,
+    "dissociative": 0.09112995564937591,
+    "deliriant": 0.1701327871531248,
+    "anaesthetic": 0.20611571739427745,
+    "euphoric": 0.24924172163009645
+   }
+  }
+ },
+ "equal_kl": {
+  "drugs": {
+   "stimulant": {
+    "replay": {
+     "rank_of_drug": 1,
+     "of": 5,
+     "drug": 0.36171072721481323,
+     "farthest_other": 0.2607765793800354,
+     "mean_other": 0.25640517473220825,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 1.0,
+     "worst_kl_ratio": 1.244527341413665
+    },
+    "twin": {
+     "rank_of_drug": 1,
+     "of": 8,
+     "drug": 0.35410773754119873,
+     "farthest_other": 0.24001440405845642,
+     "mean_other": 0.23698897659778595,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 1.0,
+     "worst_kl_ratio": 1.4853739545488398
+    },
+    "kl_drug": 0.4136975076049566
+   },
+   "depressant": {
+    "replay": {
+     "rank_of_drug": 1,
+     "of": 5,
+     "drug": 0.2779805660247803,
+     "farthest_other": 0.20049302279949188,
+     "mean_other": 0.19789765775203705,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 1.0,
+     "worst_kl_ratio": 1.2078954739527366
+    },
+    "twin": {
+     "rank_of_drug": 1,
+     "of": 8,
+     "drug": 0.2807929515838623,
+     "farthest_other": 0.20104677975177765,
+     "mean_other": 0.19533157348632812,
+     "questions_where_drug_is_first": 9,
+     "kl_within_tolerance": 1.0,
+     "worst_kl_ratio": 1.3367946645764754
+    },
+    "kl_drug": 0.11226838329390283
+   },
+   "hallucinogen": {
+    "replay": {
+     "rank_of_drug": 1,
+     "of": 5,
+     "drug": 0.350563108921051,
+     "farthest_other": 0.2834070026874542,
+     "mean_other": 0.27999579906463623,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 1.0,
+     "worst_kl_ratio": 1.1157054720598811
+    },
+    "twin": {
+     "rank_of_drug": 1,
+     "of": 8,
+     "drug": 0.3399394154548645,
+     "farthest_other": 0.2854958772659302,
+     "mean_other": 0.2778509557247162,
+     "questions_where_drug_is_first": 9,
+     "kl_within_tolerance": 0.9857142857142858,
+     "worst_kl_ratio": 1.7868062891191285
+    },
+    "kl_drug": 0.579706896468997
+   },
+   "dissociative": {
+    "replay": {
+     "rank_of_drug": 1,
+     "of": 5,
+     "drug": 0.31243568658828735,
+     "farthest_other": 0.20901842415332794,
+     "mean_other": 0.20630788803100586,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 0.975,
+     "worst_kl_ratio": 2.1838899698570513
+    },
+    "twin": {
+     "rank_of_drug": 1,
+     "of": 8,
+     "drug": 0.30690687894821167,
+     "farthest_other": 0.1942760944366455,
+     "mean_other": 0.19151067733764648,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 1.0,
+     "worst_kl_ratio": 1.1599335271246092
+    },
+    "kl_drug": 0.10085556299434302
+   },
+   "deliriant": {
+    "replay": {
+     "rank_of_drug": 1,
+     "of": 5,
+     "drug": 0.4412689208984375,
+     "farthest_other": 0.28599491715431213,
+     "mean_other": 0.28504011034965515,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 1.0,
+     "worst_kl_ratio": 1.0653970872767307
+    },
+    "twin": {
+     "rank_of_drug": 1,
+     "of": 8,
+     "drug": 0.4119063913822174,
+     "farthest_other": 0.2549610733985901,
+     "mean_other": 0.25166210532188416,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 1.0,
+     "worst_kl_ratio": 1.1867803861750303
+    },
+    "kl_drug": 1.9328858345746993
+   },
+   "anaesthetic": {
+    "replay": {
+     "rank_of_drug": 1,
+     "of": 5,
+     "drug": 0.3060345947742462,
+     "farthest_other": 0.21437402069568634,
+     "mean_other": 0.21232867240905762,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 1.0,
+     "worst_kl_ratio": 1.1847065070334089
+    },
+    "twin": {
+     "rank_of_drug": 1,
+     "of": 8,
+     "drug": 0.3036642074584961,
+     "farthest_other": 0.20100001990795135,
+     "mean_other": 0.1952495276927948,
+     "questions_where_drug_is_first": 10,
+     "kl_within_tolerance": 1.0,
+     "worst_kl_ratio": 1.4127295670123445
+    },
+    "kl_drug": 0.17900554156508405
+   },
+   "euphoric": {
+    "replay": {
+     "rank_of_drug": 1,
+     "of": 5,
+     "drug": 0.32890281081199646,
+     "farthest_other": 0.32181888818740845,
+     "mean_other": 0.3100854754447937,
+     "questions_where_drug_is_first": 5,
+     "kl_within_tolerance": 1.0,
+     "worst_kl_ratio": 1.3976081515701764
+    },
+    "twin": {
+     "rank_of_drug": 2,
+     "of": 8,
+     "drug": 0.3239568769931793,
+     "farthest_other": 0.32622766494750977,
+     "mean_other": 0.31029781699180603,
+     "questions_where_drug_is_first": 3,
+     "kl_within_tolerance": 0.9857142857142858,
+     "worst_kl_ratio": 1.7867880007926507
+    },
+    "kl_drug": 0.5089945619965874
+   }
+  },
+  "drugs_ranked_first": 6,
+  "named, all layers": {
+   "drug": {
+    "stimulant": 10,
+    "depressant": 10,
+    "hallucinogen": 10,
+    "dissociative": 10,
+    "deliriant": 10,
+    "anaesthetic": 10,
+    "euphoric": 10
+   },
+   "a random row instead": {
+    "stimulant": 10,
+    "depressant": 9,
+    "hallucinogen": 9,
+    "dissociative": 8,
+    "deliriant": 10,
+    "anaesthetic": 4,
+    "euphoric": 10
+   },
+   "similarity to itself on new questions": {
+    "stimulant": 0.7613145887851716,
+    "depressant": 0.6442698627710343,
+    "hallucinogen": 0.6425147920846939,
+    "dissociative": 0.7477266728878021,
+    "deliriant": 0.773656678199768,
+    "anaesthetic": 0.6967417240142822,
+    "euphoric": 0.6073268353939056
+   },
+   "same for the random row": {
+    "stimulant": 0.29526804834604264,
+    "depressant": 0.1861154779791832,
+    "hallucinogen": 0.27127230241894723,
+    "dissociative": 0.11936301430687309,
+    "deliriant": 0.2680579170584679,
+    "anaesthetic": 0.07810206012800336,
+    "euphoric": 0.5692048341035842
+   }
+  },
+  "named, last layer only": {
+   "drug": {
+    "stimulant": 9,
+    "depressant": 8,
+    "hallucinogen": 7,
+    "dissociative": 9,
+    "deliriant": 6,
+    "anaesthetic": 10,
+    "euphoric": 8
+   },
+   "a random row instead": {
+    "stimulant": 9,
+    "depressant": 3,
+    "hallucinogen": 7,
+    "dissociative": 2,
+    "deliriant": 5,
+    "anaesthetic": 4,
+    "euphoric": 3
+   },
+   "similarity to itself on new questions": {
+    "stimulant": 0.7346781194210052,
+    "depressant": 0.8521571159362793,
+    "hallucinogen": 0.6291883617639542,
+    "dissociative": 0.8081683039665222,
+    "deliriant": 0.4760121628642082,
+    "anaesthetic": 0.8242320060729981,
+    "euphoric": 0.29481484964489935
+   },
+   "same for the random row": {
+    "stimulant": 0.5713774591684342,
+    "depressant": 0.27360965199768544,
+    "hallucinogen": 0.4215425103902817,
+    "dissociative": 0.15530261248350144,
+    "deliriant": 0.2420542135834694,
+    "anaesthetic": 0.2505292886868119,
+    "euphoric": 0.18803314939141275
+   }
+  }
+ },
+ "twin_push_length_vs_drug": {
+  "stimulant": [
+   0.86,
+   1.0
+  ],
+  "depressant": [
+   0.73,
+   1.0
+  ],
+  "hallucinogen": [
+   1.0,
+   1.9
+  ],
+  "dissociative": [
+   0.78,
+   1.0
+  ],
+  "deliriant": [
+   0.56,
+   1.0
+  ],
+  "anaesthetic": [
+   0.86,
+   1.0
+  ],
+  "euphoric": [
+   1.0,
+   1.0
+  ]
+ },
+ "length_mismatch": {
+  "stimulant": 0.011716189794242382,
+  "depressant": 0.002910404931753874,
+  "hallucinogen": 0.02908511832356453,
+  "dissociative": 0.04556429386138916,
+  "deliriant": 0.044993963092565536,
+  "anaesthetic": 0.005350617691874504,
+  "euphoric": 0.0005408898578025401
+ },
+ "controls": {
+  "depressant vs even": {
+   "drug_to_control": 0.030188455432653426,
+   "drug_to_others": 0.27926205694675443,
+   "control_to_others": 0.2786239057779312,
+   "kl_drug": 0.11226838329390283,
+   "kl_control": 0.11719663993493032
+  },
+  "hallucinogen vs k0": {
+   "drug_to_control": 0.12884005755186081,
+   "drug_to_others": 0.30917197465896606,
+   "control_to_others": 0.31931626200675967,
+   "kl_drug": 0.579706896468997,
+   "kl_control": 0.6579084265977144
+  },
+  "hallucinogen vs shuffled": {
+   "drug_to_control": 0.12842679917812347,
+   "drug_to_others": 0.30917197465896606,
+   "control_to_others": 0.31345229148864745,
+   "kl_drug": 0.579706896468997,
+   "kl_control": 0.7530052855610847
+  },
+  "anaesthetic vs shuffled": {
+   "drug_to_control": 0.10497021675109863,
+   "drug_to_others": 0.3029091566801071,
+   "control_to_others": 0.3015237212181091,
+   "kl_drug": 0.17900554156508405,
+   "kl_control": 0.1539941303255546
+  }
+ }
+}
