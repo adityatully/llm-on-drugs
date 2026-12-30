@@ -2,6 +2,7 @@
 
 Usage: python scripts/step1_answers.py FIRST_TEST_FOLDER OUTPUT_FOLDER [STRENGTHS.json]
 FIRST_TEST_FOLDER: output of first_test.py. Its checks must all have passed. Its calibration is used here.
+Other questions: python scripts/step1_answers.py FIRST_TEST_FOLDER OUTPUT_FOLDER drugs/strengths.json QUESTIONS.md 0.4,0.6,0.8
 STRENGTHS.json (optional): {"stimulant": {"strength": 0.3}, ...}. Without it, drugs/strengths.json is used (tuned 2026-12-30).
 
 One batch = one question at one dose, with all 8 drugs: 1 normal row + 8 x (drugged, shadow) = 17 rows.
@@ -27,14 +28,14 @@ def digest(*paths):
     return h.hexdigest()[:16]
 
 
-def settings(first, strengths):
+def settings(first, strengths, questions, doses):
     """Everything that decides the answers. A run may only be continued with exactly the same settings."""
-    return {"model": json.loads((first / "setup.json").read_text()), "doses": list(DOSES), "max_new_tokens": NEW, "seed": SEED, "strengths": strengths,
-            "calibration": digest(first / "calibration.pt"), "questions": digest(ROOT / "docs/questions.md"),
+    return {"model": json.loads((first / "setup.json").read_text()), "doses": list(doses), "max_new_tokens": NEW, "seed": SEED, "strengths": strengths,
+            "calibration": digest(first / "calibration.pt"), "questions": digest(questions),
             "code": digest(*sorted((ROOT / "drugs").glob("*.py")), *sorted((ROOT / "scripts").glob("*.py")))}
 
 
-def answers(model, tok, cal, out, strengths, new=NEW):
+def answers(model, tok, cal, out, strengths, questions, doses, new=NEW):
     import torch
     from drugs import DRUGS, Engine, make_drug, multi_run, token_kinds
     assert set(strengths) <= set(DRUGS), f"unknown drug in the strengths: {set(strengths) - set(DRUGS)}"
@@ -44,9 +45,9 @@ def answers(model, tok, cal, out, strengths, new=NEW):
     drugs = {n: make_drug(n, model, cal, SEED, **strengths.get(n, {})) for n in DRUGS}
     text = lambda ids: tok.decode(ids, skip_special_tokens=True)
     all_answers = []
-    for q in load_questions(ROOT / "docs/questions.md"):
+    for q in questions:
         ids, kinds = (x.to(model.device) for x in token_kinds(tok, q["question"]))
-        for dose in DOSES:
+        for dose in doses:
             name = f"q{q['id']:02d}_dose{round(dose * 100):03d}"
             if not all((out / f"{name}{end}").exists() for end in (".json", ".pt")):  # both, or do it again
                 t0 = time.time()
@@ -84,15 +85,18 @@ def collect(batches, used):
             "seconds": round(sum(b["seconds"] for b in batches), 1)}
 
 
-def main(first, out, strengths=None):
+def main(first, out, strengths=None, questions=None, doses=None):
     first, out = Path(first), Path(out)
+    file = Path(questions or ROOT / "docs/questions.md")
+    questions, doses = load_questions(file, locked=questions is None), tuple(float(x) for x in doses.split(",")) if doses else DOSES
+    assert all(0 < x <= 1 for x in doses) and len({round(x * 100) for x in doses}) == len(doses), "doses must differ and be in (0, 1]"
     failed = [k for k, ok in json.loads((first / "report.json").read_text())["checks"].items() if not ok]
     if failed:
         sys.exit(f"STOP: the first test failed: {failed}. Nothing was loaded.")
     strengths = json.loads(Path(strengths or ROOT / "drugs/strengths.json").read_text())
     if strengths.get("euphoric") != strengths.get("placebo"):
         sys.exit("STOP: the placebo must have the same settings as the euphoric, or it is not its placebo.")
-    want = settings(first, strengths)
+    want = settings(first, strengths, file, doses)
     out.mkdir(parents=True, exist_ok=True)
     if (out / "settings.json").exists():
         if json.loads((out / "settings.json").read_text()) != want:
@@ -106,11 +110,12 @@ def main(first, out, strengths=None):
         sys.exit(f"STOP: the model or a library changed since the first test. Then: {want['model']}. Now: {setup}.")
     import torch
     cal = torch.load(first / "calibration.pt", map_location=model.device, weights_only=True)
-    result = collect(answers(model, tok, cal, out, strengths), want)
-    assert len(result["answers"]) == 400
+    result = collect(answers(model, tok, cal, out, strengths, questions, doses), want)
+    from drugs import DRUGS
+    assert len(result["answers"]) == len(questions) * len(doses) * len(DRUGS)
     write(out / "answers.json", result)
     print("ALL DONE", len(result["answers"]), "answers,", result["seconds"], "s", flush=True)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:6])

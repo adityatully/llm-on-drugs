@@ -40,9 +40,12 @@ def yield_to_others():
         time.sleep(0.25)
 
 
-def load_questions(path):
+def load_questions(path, locked=True):
     rows = re.findall(r"^\| (\d+) \| (.+?) \|(?: (.+?) \|)?", Path(path).read_text(), re.M)
     qs = [{"id": int(i), "question": q, "answer": a or None} for i, q, a in rows]
+    if not locked:  # another set, with open questions only
+        assert qs and [q["id"] for q in qs] == list(range(1, len(qs) + 1)) and all(q["answer"] is None for q in qs)
+        return qs
     assert [q["id"] for q in qs] == list(range(1, 11)), "question table changed"
     assert all((q["answer"] is not None) == (q["id"] <= 6) for q in qs)
     return qs
