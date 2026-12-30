@@ -23,7 +23,8 @@ class Row:
     placebo_of: int | None = None   # add the matched placebo of that drugged row
     placebo_seed: int = 0
     placebo_fresh: bool = False     # True: a new random direction at every token
-    scale: float = 1.0              # placebo size, 1 = same length as the drug's change
+    twin_seed: int | None = None    # with drug: follow the drug's rule on this row's own state, but turn every push randomly
+    scale: float = 1.0              # placebo or twin size, 1 = same length as the drug's change
     repair_parts: frozenset = field(default_factory=frozenset)   # {(layer, part)}
     repair_layers: frozenset = field(default_factory=frozenset)  # {layer}: also copies the residual stream
 
@@ -155,6 +156,10 @@ class Engine:
                     before = out[r].float().clone()  # clone: in fp32, .float() is a view
                     out[r] = new
                     delta[r] = out[r].float() - before
+                    if row.twin_seed is not None:
+                        turned = matched_noise(delta[r], Row(placebo_seed=row.twin_seed, scale=row.scale), site, l, t, self.perms)
+                        out[r] = (before + turned).to(out.dtype)
+                        delta[r] = out[r].float() - before
                     acted.add(r)
         for r, row in enumerate(self.rows):
             if row.placebo_of in acted:
@@ -167,7 +172,7 @@ class Engine:
         res = self.rows[r].drug.attn(ctx, s[r], w[r], vals[r])
         if res is None:
             return None
-        w[r] = res[1]  # keep the drugged weights for the attention-mass record
+        if self.rows[r].twin_seed is None: w[r] = res[1]  # keep the drugged weights for the attention-mass record
         return res[0]
 
     def _mlp(self, r, ctx, g, neurons, m, layer):

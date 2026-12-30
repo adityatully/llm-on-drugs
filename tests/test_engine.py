@@ -295,3 +295,27 @@ def test_many_drugs_in_one_batch_equal_separate_runs(prompt, cal):
         assert a["normal"] == b["normal"] and a["drugged"] == b["drugged"]
         for k in ("change", "arrived", "mass", "entropy", "kl"):
             assert len(b[k]) == len(b["drugged"]) and torch.allclose(a[k].float(), b[k].float(), atol=1e-4), k
+
+
+@BOTH
+@pytest.mark.parametrize("name", DRUGS)
+def test_twin_follows_the_rule_but_turns_the_push(prompt, cal, name, dtype):
+    m = tiny(dtype)
+    d = make_drug(name, m, cal)
+    rows = [Row(drug=d, shadow=4), Row(drug=d, shadow=4, twin_seed=3), Row(drug=d, shadow=4, twin_seed=4),
+            Row(drug=d, shadow=4, twin_seed=3, scale=2.0), Row()]
+    r = run(m, prompt, rows)
+    inj = r["injected"][0]  # first step: [R, L, H + 2]
+    place = (inj[0] > 0.01 * inj[0].max()).flatten().nonzero()[0, 0]  # first place where the drug acts: same input for all
+    first = inj.flatten(1)[:, place]
+    assert torch.allclose(first[1:3], first[0].expand(2), rtol=0.1) and torch.isclose(first[3], 2 * first[0], rtol=0.1)
+    assert not torch.equal(r["scores"][:, 0], r["scores"][:, 1]) and not torch.equal(r["scores"][:, 1], r["scores"][:, 2])
+    assert r["kl"][:, 4].max() == 0
+
+
+def test_twin_reacts_to_its_own_state(model, prompt, cal):
+    d = make_drug("depressant", model, cal)
+    r = run(model, prompt, [Row(drug=d, shadow=3), Row(drug=d, shadow=3, twin_seed=1), Row(placebo_of=0, shadow=3, placebo_seed=1), Row()])
+    replay = (r["injected"][:, 2] - r["injected"][:, 0]).abs().max()
+    twin = (r["injected"][:, 1] - r["injected"][:, 0]).abs().max()
+    assert replay < 1e-4 < twin  # the replay copies the drug's lengths, the twin computes its own

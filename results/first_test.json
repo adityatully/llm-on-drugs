@@ -76,7 +76,15 @@
   "largest_kl": 0.02772223949432373,
   "same_top_word": 0.9750000238418579,
   "largest_gap_between_rows": 0.0,
-  "same_text_as_sober_check": true
+  "same_text_as_sober_check": true,
+  "3_rows_kl_max_mean": [
+   0.02772223949432373,
+   0.000991001375950873
+  ],
+  "17_rows_kl_max_mean": [
+   0.0077724941074848175,
+   0.0004974897601641715
+  ]
  },
  "live_normal_row": {
   "same_words_as_generate": false,
@@ -96,7 +104,7 @@
    "dose": 0.5,
    "text": "Making a cup of tea, placeed in n fun dolit our 1\n  1 gets tok textSrumSan1 just right in to _you__:ingroups of",
    "tokens": 40,
-   "seconds": 5.02,
+   "seconds": 4.05,
    "mean_kl": 6.043118476867676,
    "mean_change": 2.071336030960083,
    "entropy_drugged_normal": [
@@ -110,7 +118,7 @@
    "dose": 1.0,
    "text": "Making  Ten= cup# y.{\n **�mary/ user芙itted\n\nInvirenamesrypton or>R概todayesocco着实&D ) $(_GC: [ T0 ~>ever: tongue",
    "tokens": 40,
-   "seconds": 4.25,
+   "seconds": 4.08,
    "mean_kl": 11.404193878173828,
    "mean_change": 3.214334487915039,
    "entropy_drugged_normal": [
@@ -124,7 +132,7 @@
    "dose": 0.5,
    "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n### 1. **Choose Your Tea**\nThere are",
    "tokens": 40,
-   "seconds": 5.03,
+   "seconds": 3.72,
    "mean_kl": 0.17825759947299957,
    "mean_change": 0.3485349118709564,
    "entropy_drugged_normal": [
@@ -138,7 +146,7 @@
    "dose": 1.0,
    "text": "Making a cup of tea is a simple,, and,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
    "tokens": 40,
-   "seconds": 5.11,
+   "seconds": 3.7,
    "mean_kl": 5.222779273986816,
    "mean_change": 1.6516966819763184,
    "entropy_drugged_normal": [
@@ -152,7 +160,7 @@
    "dose": 0.5,
    "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup",
    "tokens": 40,
-   "seconds": 6.24,
+   "seconds": 4.55,
    "mean_kl": 0.06074153631925583,
    "mean_change": 0.01924668811261654,
    "entropy_drugged_normal": [
@@ -166,7 +174,7 @@
    "dose": 1.0,
    "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to help you make a perfect cup of tea, whether it's black, green, white, or any",
    "tokens": 40,
-   "seconds": 6.06,
+   "seconds": 4.38,
    "mean_kl": 0.3769180178642273,
    "mean_change": 0.028547251597046852,
    "entropy_drugged_normal": [
@@ -180,7 +188,7 @@
    "dose": 0.5,
    "text": "Making a cup of tea is a simple and enjoyable process. Here's a simple step-by-step guide to make a perfect cup of tea:\n\n### 🍵 **How to Make a Cup of Tea",
    "tokens": 40,
-   "seconds": 5.46,
+   "seconds": 4.0,
    "mean_kl": 0.2147422730922699,
    "mean_change": 0.6132513880729675,
    "entropy_drugged_normal": [
@@ -194,7 +202,7 @@
    "dose": 1.0,
    "text": "Making a cup of tea, here's a cup of a cup of of of of of of of of of of of of of of of of of of of of of of of of of of of",
    "tokens": 40,
-   "seconds": 5.45,
+   "seconds": 4.0,
    "mean_kl": 0.7233748435974121,
    "mean_change": 1.6431176662445068,
    "entropy_drugged_normal": [
@@ -208,7 +216,7 @@
    "dose": 0.5,
    "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea",
    "tokens": 40,
-   "seconds": 5.21,
+   "seconds": 3.78,
    "mean_kl": 0.017292914912104607,
    "mean_change": 0.30832037329673767,
    "entropy_drugged_normal": [
@@ -222,7 +230,7 @@
    "dose": 1.0,
    "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🫧 **How to Make a Cup of Tea",
    "tokens": 40,
-   "seconds": 5.21,
+   "seconds": 3.81,
    "mean_kl": 0.23068901896476746,
    "mean_change": 0.5244840383529663,
    "entropy_drugged_normal": [
@@ -236,7 +244,7 @@
    "dose": 0.5,
    "text": "Making a cup of tea is a simple process that can be done in a few easy steps. Here's how to make a basic cup of tea:\n\n### Materials:\n- Tea leaves or tea bags\n",
    "tokens": 40,
-   "seconds": 5.22,
+   "seconds": 3.82,
    "mean_kl": 0.24016813933849335,
    "mean_change": 0.39150726795196533,
    "entropy_drugged_normal": [
@@ -250,7 +258,7 @@
    "dose": 1.0,
    "text": "Making a simple interest rate for10:000, so and��苑,  1客人pose -1/thepro1.0\n\nndividuals who1.",
    "tokens": 40,
-   "seconds": 5.22,
+   "seconds": 3.81,
    "mean_kl": 3.9364395141601562,
    "mean_change": 1.2572011947631836,
    "entropy_drugged_normal": [
@@ -264,7 +272,7 @@
    "dose": 0.5,
    "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea",
    "tokens": 40,
-   "seconds": 4.65,
+   "seconds": 3.4,
    "mean_kl": 0.0018182244384661317,
    "mean_change": 0.025890953838825226,
    "entropy_drugged_normal": [
@@ -278,7 +286,7 @@
    "dose": 1.0,
    "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea",
    "tokens": 40,
-   "seconds": 4.65,
+   "seconds": 3.38,
    "mean_kl": 0.0030583287589251995,
    "mean_change": 0.03884194791316986,
    "entropy_drugged_normal": [
@@ -292,7 +300,7 @@
    "dose": 0.5,
    "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea",
    "tokens": 40,
-   "seconds": 4.66,
+   "seconds": 3.39,
    "mean_kl": 0.0016336252447217703,
    "mean_change": 0.024844488129019737,
    "entropy_drugged_normal": [
@@ -306,7 +314,7 @@
    "dose": 1.0,
    "text": "Making a cup of tea is a simple and enjoyable process. Here's a step-by-step guide to making a basic cup of tea:\n\n---\n\n### 🍵 **How to Make a Cup of Tea",
    "tokens": 40,
-   "seconds": 4.68,
+   "seconds": 3.39,
    "mean_kl": 0.005242684856057167,
    "mean_change": 0.03750240057706833,
    "entropy_drugged_normal": [
@@ -393,6 +401,7 @@
  "checks": {
   "mood direction: happy above sad on at least 5 of 6 unseen topics": true,
   "one row alone: scores equal transformers bit for bit": true,
+  "batches of 3 and 17: every sober row within rounding (KL max 0.06, mean 0.005)": true,
   "live normal row writes the same words as generate, up to a near-tie": true,
   "dose 0 is bit-for-bit the run without a drug, for all 8": true,
   "every drug changes the scores": true,
@@ -403,12 +412,12 @@
   "no NaN or infinity in any answer": true
  },
  "cost": {
-  "total_seconds": 146.1,
+  "total_seconds": 119.4,
   "new_tokens": 40,
-  "seconds_per_token": 0.128,
+  "seconds_per_token": 0.096,
   "peak_gpu_gb_used_and_reserved": [
    16.6,
-   16.65
+   16.78
   ]
  }
 }

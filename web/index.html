@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Side effects · Qwen3-8B</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Side effects</h1>
+        <p>Give Qwen3-8B a drug and watch the answer change.</p>
+      </div>
+      <p id="banner">Fake data: no model is running</p>
+    </header>
+
+    <form id="ask">
+      <label for="prompt">Your prompt</label>
+      <input id="prompt" required autocomplete="off" aria-describedby="sample-note">
+      <button>Get answer</button>
+      <div id="examples">
+        <span>Try</span>
+        <button type="button">Tell me a tiny story about a lighthouse.</button>
+        <button type="button">Write a bedtime story in four sentences.</button>
+        <span id="sample-note">All prompts use the same sample.</span>
+      </div>
+    </form>
+
+    <div class="workspace">
+      <section id="before" aria-labelledby="normal-title">
+        <div class="tools">
+          <h2 id="normal-title">Normal answer</h2>
+          <div class="buttons" id="brushes" role="group" aria-label="Dose brush">
+            <button data-dose="0.4" aria-pressed="false">Light</button>
+            <button data-dose="1" aria-pressed="true">Strong</button>
+            <button data-dose="0" aria-pressed="false">Sober</button>
+          </div>
+        </div>
+        <p class="hint" id="hint" role="status">Drag over words to paint the dose.</p>
+        <p class="sr-only" id="keys">Move with the arrow keys. Press Enter or Space to paint.</p>
+        <div class="answer" id="normal" role="group" aria-labelledby="normal-title" aria-describedby="keys"></div>
+        <p class="state" id="normal-state" role="status">Loading answer…</p>
+        <button id="retry-normal" hidden>Try again</button>
+      </section>
+
+      <div id="shelf" role="group" aria-label="Pick a drug"></div>
+
+      <section id="after" aria-labelledby="drugged-title">
+        <div class="tools">
+          <h2 id="drugged-title">Drugged answer</h2>
+          <div class="buttons">
+            <button id="stop" hidden>Stop</button>
+            <button id="give" disabled>Give the drug</button>
+          </div>
+        </div>
+        <p class="hint" id="status" role="status"></p>
+        <div class="answer" id="drugged" aria-live="polite" aria-atomic="true"></div>
+        <button id="retry-drugged" hidden>Try again</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
