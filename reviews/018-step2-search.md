@@ -1,0 +1,5 @@
+DO NOT RUN
+
+- `scripts/step2_placebo.py:80,97` — Matching uses the current pass’s drug KL, while early stopping and saved results use pass 1’s KL. Removing controls changes batch shape and can shift numerical results. Freeze the target at `max(out[n]["kl_drug"], 1e-9)` for both comparisons and search.
+- `scripts/step2_placebo.py:98` — Zero drug KL raises `ZeroDivisionError`. Negative KL from floating-point error can falsely satisfy early stopping. Floor both KL values at `1e-9` before computing either ratio.
+- `scripts/step2_placebo.py:46–47` — Unbracketed search can repeat the same scale indefinitely within the eight passes. If doubling scale worsens an undershoot, the original best point proposes doubling again. Expand from the outermost tested scale in the required direction until bracketed.

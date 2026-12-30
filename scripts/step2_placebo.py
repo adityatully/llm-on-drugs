@@ -9,11 +9,11 @@ For every question: 1 sober row, and for each of 7 drugs the drug + 4 replays + 
   replay = the drug's own pushes, same length, turned in a random direction. New seeds for every question.
   twin   = the drug's rule on the row's own state, every push turned. Its seeds stay the same for all questions, like a
            real drug. So under "the direction does not matter", the drug is just one of 8 exchangeable rows.
-Pass 1: equal scale: replays have exactly the drug's push lengths, twins use the same rule, so nearly the same lengths. Passes 2-4: size changed until the KL equals the drug's. The best pass is kept.
+Pass 1: equal scale: replays have exactly the drug's push lengths, twins use the same rule, so nearly the same lengths. Passes 2-8: size changed until the KL equals the drug's. The best pass is kept.
 Extra controls (main, own): Depressant 'even', Anaesthetic with shuffled silence, Hallucinogen k=0 and shuffled cosines.
 Saves one file per question, and continues after a stop.
 """
-import json, os, sys, time
+import json, math, os, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,6 +23,7 @@ from sober_check import load_questions
 
 TESTED = ["stimulant", "depressant", "hallucinogen", "dissociative", "deliriant", "anaesthetic", "euphoric"]
 OTHERS, WORDS = [("replay", s) for s in range(4)] + [("twin", s) for s in range(7)], 32
+PASSES = 8
 
 
 def controls(name, kw, start, dose):
@@ -30,6 +31,21 @@ def controls(name, kw, start, dose):
     if name == "anaesthetic": return {"shuffled": dict(kw, shuffle_plan=(start, dose))}
     if name == "hallucinogen": return {"k0": dict(kw, k=0.0), "shuffled": dict(kw, shuffle=True)}
     return {}
+
+
+def next_scale(history, target):
+    """history: [(scale, KL)] of the passes so far. Returns the scale to try next, so that KL comes closer to target.
+    KL can jump on a single word, so: once one try is under and one is over the target, stay between the closest such pair."""
+    pts = sorted((math.log(a), math.log(max(k, 1e-9) / target)) for a, k in history)
+    pairs = [(a, b) for a, b in zip(pts, pts[1:]) if (a[1] < 0) != (b[1] < 0)]
+    if pairs:
+        (x0, y0), (x1, y1) = min(pairs, key=lambda p: abs(p[0][1]) + abs(p[1][1]))
+        part = -y0 / (y1 - y0) if len(history) % 2 == 0 else 0.5  # straight line and halving, in turn
+        x = x0 + min(max(part, 0.1), 0.9) * (x1 - x0)
+    else:  # all on one side: KL grows roughly with scale squared, but never step by more than a factor of 4
+        x, y = pts[-1] if pts[0][1] < 0 else pts[0]  # go on from the outermost try, so that no scale is repeated
+        x += min(max(-y / 2, -math.log(4)), math.log(4)) if abs(y) > 0.1 else math.copysign(0.05, -y)
+    return min(max(math.exp(x), 0.005), 100.0)
 
 
 def one_group(engine, model, cal, strengths, names, ids, kinds, tokens, dose, qid, others, fresh, extra):
@@ -46,7 +62,7 @@ def one_group(engine, model, cal, strengths, names, ids, kinds, tokens, dose, qi
             return Row(placebo_of=d, shadow=0, placebo_seed=1000 * qid + s, placebo_fresh=fresh, scale=scale[n, i])
         return Row(drug=drugs[n], shadow=0, twin_seed=500_000 + 100 * TESTED.index(n) + s, scale=scale[n, i])
 
-    for step in range(1, 5):
+    for step in range(1, PASSES + 1):
         rows, where = [Row()], {}
         for n in names:
             where[n] = d = len(rows)
@@ -61,7 +77,8 @@ def one_group(engine, model, cal, strengths, names, ids, kinds, tokens, dose, qi
         arrived, change, kl = r["arrived"].mean(0), r["change"].mean(0), r["kl"].mean(0).tolist()
         for n in names:
             d = where[n]; rest = slice(d + 1, d + 1 + N)
-            off = lambda k: abs(torch.log(torch.tensor(max(k, 1e-9) / max(kl[d], 1e-9)))).item()
+            target = max(kl[d] if step == 1 else out[n]["kl_drug"], 1e-9)  # the drug's KL in pass 1, for all passes
+            off = lambda k: abs(math.log(max(k, 1e-9) / target))
             if step == 1:
                 replays = [i for i in range(N) if others[i][0] == "replay"]
                 out[n] = {"others": [k for k, _ in others], "kl_drug": kl[d], "kl_drug_per_token": r["kl"][:, d].clone(),
@@ -78,11 +95,9 @@ def one_group(engine, model, cal, strengths, names, ids, kinds, tokens, dose, qi
                 if off(got) < off(best["kl"][i]):  # keep the closest pass for each row, not the last one
                     best["maps"][i], best["kl"][i], best["scale"][i] = arrived[d + 1 + i], got, scale[n, i]
                 h = history[n, i]; h.append((scale[n, i], max(got, 1e-9)))
-                near, slope = sorted(h, key=lambda p: off(p[1]))[:2], 2.0
-                if len(near) == 2 and abs(near[0][0] / near[1][0] - 1) > 1e-3:  # straight line in log(size), log(KL)
-                    slope = float(torch.log(torch.tensor(near[0][1] / near[1][1])) / torch.log(torch.tensor(near[0][0] / near[1][0])))
-                    slope = min(max(slope, 0.7), 4.0)
-                scale[n, i] = min(max(near[0][0] * (max(kl[d], 1e-9) / near[0][1]) ** (1 / slope), 0.02), 30.0)
+                scale[n, i] = next_scale(h, target)
+        worst = max(abs(math.log(max(k, 1e-9) / max(o["kl_drug"], 1e-9))) for o in out.values() for k in o["equal_kl"]["kl"])
+        if worst < math.log(1.15): break  # every row is close enough
     return out
 
 
