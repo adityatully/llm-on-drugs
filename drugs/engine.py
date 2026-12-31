@@ -6,6 +6,7 @@ tests/ check that it gives the same scores as transformers.
 A "part" is one head (index 0..H-1) or the MLP (index H). Layers are 0-based.
 Timing: the prompt is read sober. Its last token gives new token 0, which is therefore always sober.
 Step i reads new token i with dose[i], and its scores choose new token i+1.
+Exception: with read_dose, the drug also acts while the prompt is read. Then new token 0 is chosen on the drug too.
 """
 from dataclasses import dataclass, field
 
@@ -54,10 +55,19 @@ class Engine:
         self.perms = {}
 
     @torch.inference_mode()
-    def start(self, prompt_ids, kinds, rows, max_new):
-        """Read the prompt sober, once, and give every row its own copy of the cache. Returns scores [vocab]."""
+    def start(self, prompt_ids, kinds, rows, max_new, read_dose=None):
+        """Read the prompt and give every row its own copy of the cache. Returns the scores after the last prompt token.
+        Without read_dose: one sober reading for all rows, scores [vocab].
+        read_dose: one dose per prompt token. The part before the visitor's words (or the first dose) is read sober, once.
+        From there on, every row reads the prompt itself, token by token, and only drugged rows are changed.
+        Scores [R, vocab]. All zeros gives the sober model on this same path, a control without other bf16 rounding."""
         n = prompt_ids.shape[-1]
         assert len(kinds) == n and kinds[0] == FIRST
+        sober = n  # how many prompt tokens are read sober, once
+        if read_dose is not None:
+            assert len(read_dose) == n and all(0 <= a <= 1 for a in read_dose), "one dose from 0 to 1 per prompt token"
+            sober = next(i for i, a in enumerate(read_dose) if a or kinds[i] == USER)
+            assert sober > 0, "the first token must be read sober"
         for i, r in enumerate(rows):
             if r.shadow is not None:
                 s = rows[r.shadow]
@@ -71,17 +81,21 @@ class Engine:
         assert len(set(memory)) == len(memory), "a drug with a memory cannot be shared by two rows"
         for r in rows:
             if r.drug is not None: r.drug.reset()
-        out = self.m(prompt_ids.view(1, -1), use_cache=True, logits_to_keep=1)
+        prompt_ids = prompt_ids.view(-1)
+        out = self.m(prompt_ids[None, :sober], use_cache=True, logits_to_keep=1)
         R, dev, dt = len(rows), prompt_ids.device, self.m.dtype
         G = self.cfg.num_key_value_heads
         self.K = torch.zeros(self.L, R, G, n + max_new, self.D, device=dev, dtype=dt)
         self.V = torch.zeros_like(self.K)
         for l, layer in enumerate(out.past_key_values.layers):
-            self.K[l, :, :, :n], self.V[l, :, :, :n] = layer.keys, layer.values
-        self.rows, self.pos = rows, n
+            self.K[l, :, :, :sober], self.V[l, :, :, :sober] = layer.keys, layer.values
+        self.rows, self.pos = rows, sober
         if len(self.perms) > 1000: self.perms.clear()  # keeps placebo memory below about 50 MB
         self.kinds = torch.cat([kinds.to(dev), torch.full((max_new,), OWN, device=dev)])
-        return out.logits[0, -1]
+        scores = out.logits[0, -1]
+        for i in range(sober, n):
+            scores, _ = self.step(prompt_ids[i].repeat(R), read_dose[i])
+        return scores
 
     @torch.inference_mode()
     def step(self, tokens, a):
@@ -227,6 +241,12 @@ def token_kinds(tokenizer, message):
     return torch.tensor(enc["input_ids"]), torch.tensor(kinds)
 
 
+def reading_dose(kinds, level):
+    """The drug starts at the first word of the visitor's question and stays on to the end of the prompt. -> n doses"""
+    first = kinds.tolist().index(USER)
+    return [0.0] * first + [float(level)] * (len(kinds) - first)
+
+
 def entropy_and_kl(scores, rows):
     logp = torch.log_softmax(scores.float(), -1)
     ent = -(logp.exp() * logp).sum(-1)
@@ -238,10 +258,12 @@ def entropy_and_kl(scores, rows):
     return ent, kl
 
 
-def multi_run(engine, prompt_ids, kinds, drug_rows, dose, eos):
+def multi_run(engine, prompt_ids, kinds, drug_rows, dose, eos, read_dose=None):
     """Several drugs in one batch, all with the same dose list. Row 0 is normal. Each drug adds two rows:
     the drugged one, and its shadow (normal model, drugged words). Greedy. dose: one number per possible new token.
     drug_rows: list of (drug, repair_parts, repair_layers), and optionally a twin_seed. Returns one result per drug.
+    read_dose: one dose per prompt token, see Engine.start. Shadow rows always read the prompt sober.
+    kl_choice: how far the drugged scores that chose word i were from sober (kl: the scores after reading word i).
     push: length of everything the drug added at that token, over all places together.
     The end-of-answer token is neither in the words nor in the measurements. `finished` says if the model wrote it."""
     rows, D = [Row()], len(drug_rows)
@@ -249,9 +271,11 @@ def multi_run(engine, prompt_ids, kinds, drug_rows, dose, eos):
         rows += [Row(drug=drug, twin_seed=twin[0] if twin else None, shadow=2 * i + 2, repair_parts=frozenset(parts), repair_layers=frozenset(layers)),
                  Row(reads=2 * i + 1)]
     writers = [0] + [2 * i + 1 for i in range(D)]
-    first = engine.start(prompt_ids, kinds, rows, len(dose))
-    sober = torch.log_softmax(first.float().reshape(-1), -1).repeat(len(rows), 1)  # [R, vocab], what each row expects next
-    tokens = first.argmax().repeat(len(rows))
+    first = engine.start(prompt_ids, kinds, rows, len(dose), read_dose)
+    first = first.expand(len(rows), -1)                 # [R, vocab], also when all rows shared one reading
+    sober = torch.log_softmax(first.float(), -1)        # what each row expects next
+    tokens = first.argmax(-1)
+    for r in writers[1:]: tokens[r + 1] = tokens[r]     # a shadow reads the drugged words
     texts, done, recs = {r: [] for r in writers}, {r: False for r in writers}, {r: [] for r in writers[1:]}
     for a in dose:
         now = tokens.tolist()
@@ -262,20 +286,21 @@ def multi_run(engine, prompt_ids, kinds, drug_rows, dose, eos):
         active = [r for r in recs if not done[r]]  # drugged rows that wrote a word at this step
         if all(done.values()):
             break
+        chosen = {r: (sober[r + 1].exp() * (sober[r + 1] - sober[r])).sum() for r in active}  # KL(shadow || drugged)
         scores, info = engine.step(tokens, a)
         if active:
             ent, kl = entropy_and_kl(scores, rows)
             for r in active:
                 # surprise[i]: how unlikely the sober model (shadow row) found word i, after reading the words before it
                 recs[r].append({"surprise": -sober[r + 1, now[r]], "dose": a, "change": info["change"][r], "arrived": info["arrived"][r],
-                                "mass": info["mass"][r:r + 2], "entropy": ent[r:r + 2], "kl": kl[r],
+                                "mass": info["mass"][r:r + 2], "entropy": ent[r:r + 2], "kl": kl[r], "kl_choice": chosen[r],
                                 "push": info["injected"][r].norm()})
         sober = torch.log_softmax(scores.float(), -1)
         tokens = scores.argmax(-1)
         for r in recs:
             tokens[r + 1] = tokens[r]
     out, L, P = [], engine.L, engine.H + 1
-    empty = {"dose": (0,), "change": (0, L, P), "arrived": (0, L, P), "mass": (0, 2, L, 5), "entropy": (0, 2), "kl": (0,), "surprise": (0,), "push": (0,)}
+    empty = {"dose": (0,), "change": (0, L, P), "arrived": (0, L, P), "mass": (0, 2, L, 5), "entropy": (0, 2), "kl": (0,), "kl_choice": (0,), "surprise": (0,), "push": (0,)}
     for r, rec in recs.items():
         nums = {k: torch.stack([torch.as_tensor(x[k]) for x in rec]).cpu() if rec else torch.zeros(shape)
                 for k, shape in empty.items()}

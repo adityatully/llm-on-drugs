@@ -188,7 +188,7 @@ if (typeof process !== "undefined") {
     equal(found.length, 5);
     for (const [, drug, id, dose, quote] of found) {
       const item = index.questions.find(q => q.id === id);
-      const text = item.runs[drug][item.doses.indexOf(+dose)].tokens.join("").replace(/\s+/g, " ");
+      const text = item.runs[drug][item.doses.indexOf(+dose)].tokens.join("").replaceAll("*", "").replace(/\s+/g, " "); // stars only make italics
       if (!text.includes(quote)) throw new Error(drug + ": not in the recording");
     }
   });

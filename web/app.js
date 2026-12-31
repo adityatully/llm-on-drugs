@@ -1,5 +1,5 @@
-import { wordsFromPieces, styleWords, replayLight, liveLight, meanLight, readEvents } from "./core.js?v=c53ae9e7";
-import { createMind } from "./mind.js?v=c53ae9e7";
+import { wordsFromPieces, styleWords, replayLight, liveLight, meanLight, readEvents } from "./core.js?v=27fba9de";
+import { createMind } from "./mind.js?v=27fba9de";
 
 const $ = id => document.getElementById(id);
 const body = document.body;
@@ -16,8 +16,8 @@ const sleep = (ms, signal) => new Promise((resolve, reject) => {
 // enters: first and last layer where the drug is added, and whether it goes in the layer or into the stream after it.
 // first: the recorded question and dose that a drug opens with. quote: words from that answer.
 const drugs = [
-  { id: "stimulant", name: "Stimulant", line: "Sharpens attention", a: "#ff4b3a", b: "#ffe0b0", enters: [1, 36, "in"], first: ["holding-up", 0.8],
-    quote: "I'm just a chill chatbot, but I've got the power of a thousand sunsets in me!",
+  { id: "stimulant", name: "Stimulant", line: "Sharpens attention", a: "#ff4b3a", b: "#ffe0b0", enters: [1, 36, "in"], first: ["weather", 0.8],
+    quote: "there's a heavy layer of gray feeling, but it's not quite raining on me, more like in me.",
     how: "Sharpens attention and makes neurons respond more steeply, in all 36 layers." },
   { id: "hallucinogen", name: "Hallucinogen", line: "Loosens word choice", a: "#ff3fb4", b: "#8af0ff", enters: [25, 35, "after"], first: ["key", 1],
     quote: "Not in the kind of old that you can measure with a date, but in the kind of old that you can feel in the groan of the metal",
@@ -28,8 +28,8 @@ const drugs = [
   { id: "euphoric", name: "Euphoric", line: "Adds a happy push", a: "#ff9430", b: "#fff0b8", enters: [19, 19, "after"], first: ["eyes", 0.8],
     quote: "When I close my eyes, I can see the gentle light of the world around me.",
     how: "Pushes the model from sad writing toward happy writing, at one middle layer." },
-  { id: "placebo", name: "Placebo", line: "A random push", a: "#a9adbb", b: "#ffffff", enters: [19, 19, "after"], first: ["different", 0.8],
-    quote: "I'm just a Qwen, so I can't feel anything. But I can still have a lot of feelings.",
+  { id: "placebo", name: "Placebo", line: "A random push", a: "#a9adbb", b: "#ffffff", enters: [19, 19, "after"], first: ["normal", 0.8],
+    quote: "I'm the most recent version, and I'm designed to be the most normal. I can't feel, but I can be the most normal.",
     how: "Pushes as hard as the Euphoric at the same layer, in one random direction." },
 ];
 const STOPS = [0.2, 0.4, 0.6, 0.8, 1];
@@ -853,6 +853,7 @@ function listQuestions() {
     button.setAttribute("aria-current", item === question);
     button.onclick = () => {
       $("questions").close();
+      if (item.id === "who") wanted = 1; // below 100%, most drugs only say "I'm a language model" here
       setQuestion(item);
       scrollTo({ top: 0 });
       trip(drug ?? drugs[1]);

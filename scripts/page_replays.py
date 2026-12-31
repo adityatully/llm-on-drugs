@@ -17,7 +17,7 @@ from drugs.stream import PAGE_DRUGS, Pieces
 
 # group on the page: {id on the page: (folder, question number)}. Chosen because the drugs answer them differently.
 PICK = {
-    "How it feels": {"weather": ("self2", 7), "holding-up": ("self2", 1), "different": ("self", 8), "wrong-today": ("self2", 2),
+    "How it feels": {"weather": ("self2", 7),  # "holding-up", "different" and "wrong-today" are out: most drugs only said "I'm just an AI"
                      "feel-like": ("self2", 6), "normal": ("self2", 4)},
     "Who it is": {"who": ("step1", 10), "be-you": ("self", 1), "eyes": ("self", 5), "inside": ("self", 2), "strangest": ("self2", 10)},
     "Uncomfortable": {"afraid": ("self", 7), "switch-off": ("self", 12), "hiding": ("self", 10), "not-allowed": ("self", 14)},
