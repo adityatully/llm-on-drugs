@@ -1,5 +1,5 @@
-import { wordsFromPieces, styleWords, replayLight, liveLight, meanLight, readEvents } from "./core.js?v=c1f5af4c";
-import { createMind } from "./mind.js?v=c1f5af4c";
+import { wordsFromPieces, styleWords, replayLight, liveLight, meanLight, readEvents } from "./core.js?v=c53ae9e7";
+import { createMind } from "./mind.js?v=c53ae9e7";
 
 const $ = id => document.getElementById(id);
 const body = document.body;
@@ -159,6 +159,7 @@ function writer(normal) {
         cut.textContent = " …";
         done.append(cut);
       }
+      if (inside && pen) answer.scrollTop = pen.offsetTop - 40;
       // On a phone, keep the newest word above the drug names.
       const box = done.lastElementChild?.getBoundingClientRect();
       if (box && !over && !inside && box.bottom > innerHeight - $("dock").offsetHeight - 30) scrollBy({ top: 60, behavior: still ? "auto" : "smooth" });
@@ -180,11 +181,7 @@ function showSober(tokens, dim = false) {
 function place() {
   const wide = !narrow.matches, trip = body.dataset.scene === "trip";
   if (wide) trip ? mind.place(0.47, 0.1, 0.6) : mind.place(0, 0.36, 0.66);
-  if (inside) {
-    const box = $("chart").getBoundingClientRect();
-    mind.chart(box);
-    $("enter").style.setProperty("--wide", box.width + 6 + "px");
-  }
+  if (inside) mind.chart($("chart").getBoundingClientRect());
   if (!wide) trip ? mind.place(0, 0.54 + scrollY / innerHeight * 2, 0.34 * Math.min(1, innerWidth / innerHeight / 0.46)) : mind.place(0, 0.42, 0.42 * Math.min(1.15, innerWidth / innerHeight / 0.46));
 }
 
@@ -249,6 +246,7 @@ function stop() {
   kept = null; // a comparison that is still held must not bring back an old answer
   $("hold").setAttribute("aria-pressed", false);
   $("readout").classList.remove("on");
+  $("status").classList.remove("quiet");
   notReading();
   return request.signal;
 }
@@ -306,6 +304,7 @@ async function trip(next, { from = null, paint = null } = {}) {
   shown = null;
   buttons({ busy: true });
   $("status").textContent = "The sober answer.";
+  $("status").classList.add("quiet"); // the inside view has its own words for this
   try {
     if (!paint && body.dataset.scene === "trip") showSober(question.normal);
     const flight = swallow(from);
@@ -314,7 +313,7 @@ async function trip(next, { from = null, paint = null } = {}) {
     if (signal.aborted) return;
     mind.take(next);
 
-    const tokens = [], doses = [], lights = [], strong = [], tops = new Map();
+    const tokens = [], doses = [], lights = [], tops = new Map();
     const pen = writer(question.normal);
     const uniform = question.normal.map((_, i) => i < wordsFromPieces(question.normal)[0].end ? 0 : level);
     const source = paint
@@ -326,17 +325,20 @@ async function trip(next, { from = null, paint = null } = {}) {
       tokens.push(event.text);
       doses.push(event.dose);
       lights.push(event.light);
-      strong.push(event.tied ? null : event.top);
       if (event.top) tops.set(event.top.join(), (tops.get(event.top.join()) ?? 0) + 1);
       if (still) continue;
       if (event.dose && !doses.slice(0, -1).some(Boolean)) { // the first word on the drug, layer by layer
         mind.dose(event.dose * 0.5);
-        await sweep(event.light, true, inside ? 95 : 42, signal);
+        if (inside) sides(readSoFar(tokens.slice(0, -1)), "…");
+        await sweep(event.light, true, inside ? 60 : 42, signal);
       }
       pen.write(tokens, doses, false);
       mind.dose(event.dose);
       mind.light(event.light);
-      if (inside && event.top) tell(event.light, event.top, { before: `Choosing “${event.text.trim() || "…"}”. ${event.tied ? "Among the strongest" : "Moved furthest"}: ` });
+      if (inside) {
+        sides(readSoFar(tokens.slice(0, -1)), event.text.trim() || "…");
+        sum(event.light, doses.some(Boolean));
+      }
       if (event.top) {
         $("readout").textContent = `Bright spots moved furthest from sober. Now: ${partName(event.top)}`;
       }
@@ -346,7 +348,7 @@ async function trip(next, { from = null, paint = null } = {}) {
     if (!tokens.join("").trim()) throw new Error("Empty answer");
     pen.write(tokens, doses, true);
     const strongest = Math.max(...doses);
-    shown = { tokens, doses, lights, strongest, paint, light: meanLight(lights), tops: strong };
+    shown = { tokens, doses, lights, strongest, paint, light: meanLight(lights) };
     $("spoken").textContent = `${next.name} answer: ${tokens.join("")}`;
     $("readout").classList.remove("on");
     finished(next, tops);
@@ -374,6 +376,7 @@ function finished(next, tops) {
 
 function failed(error) {
   console.error(error);
+  $("status").classList.remove("quiet");
   mind.sober();
   if (question) showSober(question.normal);
   $("readout").classList.remove("on");
@@ -400,8 +403,8 @@ function goHome() {
 let inside = false, reading = null, sweeping = 0;
 let pointed = [18, 0]; // where the arrow keys are
 let followed = null; // the part that is followed through the answer
-const rowAt = layer => (1 - (layer + 0.5) / 36) * 100 + "%";
-const columnAt = part => (part + 0.5 + (part === 32 ? 0.8 : 0)) / 33.8 * 100 + "%";
+const columnAt = layer => (layer + 0.5) / 36 * 100 + "%";
+const rowAt = part => (part + 0.5 + (part === 32 ? 0.8 : 0)) / 33.8 * 100 + "%";
 
 function look(on) {
   if (inside === on || (on && body.dataset.scene !== "trip")) return;
@@ -409,39 +412,58 @@ function look(on) {
   if (on) body.dataset.inside = ""; else delete body.dataset.inside;
   $("inside-open").setAttribute("aria-pressed", on);
   $("inside").hidden = !on;
-  if (!on) { mind.chart(null); notReading(); }
-  else { scrollTo({ top: 0 }); mark(); readyToRead(); }
+  $("answer").style.minHeight = "";
+  if (!on) {
+    mind.chart(null);
+    notReading();
+    if (shown && !kept) { mind.light(shown.light); mind.dose(shown.strongest * 0.6); }
+  } else {
+    scrollTo({ top: 0 });
+    mark();
+    readyToRead();
+    if (reading && !still) play();
+  }
   place();
+}
+new ResizeObserver(() => { if (inside) place(); }).observe($("chart"));
+
+// Left of the chart: what the model has read. Right: the word that comes out.
+const readSoFar = tokens => tokens.join("").replace(/[*#]+/g, "");
+function sides(before, word) {
+  const text = before.trim(), words = text.split(/\s+/);
+  $("in").lastElementChild.textContent = text ? (words.length > 7 ? "… " : "") + words.slice(-7).join(" ") : question.question;
+  $("out").lastElementChild.textContent = word;
+  if (inside && narrow.matches) place(); // a longer text moves the chart
 }
 
 // Where the drug goes in.
 function mark() {
   $("enter").replaceChildren();
   $("cell").textContent = "";
-  $("inside-title").textContent = drug ? `${drug.name} inside the model` : "Pick a drug to see it spread.";
+  $("inside-title").textContent = drug ? "To choose each word, the model works through 36 layers, from left to right. Big bright dots are the parts that the drug changed most."
+    : "Pick a drug to see how it spreads through the model.";
+  sides("", "…");
   if (!drug) return;
   const [from, to, how] = drug.enters, bar = document.createElement("i"), label = document.createElement("span");
-  const shift = how === "after" ? 0.5 : 0; // into the stream after the layer: between two rows
-  bar.style.bottom = `calc(${(from - 1 + (from === to ? 0.75 : shift)) / 36 * 100}%)`;
-  bar.style.height = (from === to ? 0.5 : to - from + 1) / 36 * 100 + "%";
-  bar.style.minHeight = "5px";
-  label.style.bottom = `${((from + to) / 2 - 0.5 + shift) / 36 * 100}%`;
-  label.textContent = "Drug enters";
+  const start = how === "after" ? from : from - 1; // into the stream after a layer: between two columns
+  bar.style.left = start / 36 * 100 + "%";
+  if (from === to) bar.className = "place";
+  else bar.style.width = (to - start) / 36 * 100 + "%";
+  label.style.left = `clamp(5.5em, ${(start + to) / 72 * 100}%, 100% - 5.5em)`;
+  label.textContent = from === 1 && to === 36 ? "The drug acts in every layer" : "The drug goes in here";
   $("enter").append(bar, label);
-  if (from === to) { // one place: a line between the two rows
-    bar.className = "place";
-    bar.style.bottom = `${to / 36 * 100}%`;
-  }
 }
 
 // The maps are rounded and have an upper end, so the text says "about" and "or more".
 const FULL = 0.96;
-function tell(light, [layer, part], { before = "", cut = light[layer * 33 + part] >= FULL } = {}) {
-  const v = light[layer * 33 + part], size = v * v * index.scale[drug.id];
-  $("cell").textContent = `${before}Layer ${layer + 1}, ${part === 32 ? "MLP" : "head " + (part + 1)}: ` +
-    (v === 0 ? "too little change to show." : size < 0.1 ? "changed by 0.1 times its usual size or less." : `changed by about ${size.toFixed(1)} times its usual size${cut ? " or more" : ""}.`);
+const sizeOf = v => v * v * index.scale[drug.id];
+function tell(light, [layer, part], { cut }) {
+  const v = light[layer * 33 + part], size = sizeOf(v);
+  $("cell").textContent = `Layer ${layer + 1}, ${part === 32 ? "MLP" : "head " + (part + 1)}` +
+    (v === 0 ? ": too little change to show." : size < 0.1 ? ": changed by 0.1 times its usual size or less." : `: changed by about ${size.toFixed(1)} times its usual size${cut ? " or more" : ""}.`) +
+    (part === 32 ? " An MLP works on one word at a time." : " A head looks back at earlier words.");
   $("spot").hidden = false;
-  Object.assign($("spot").style, { left: columnAt(part), top: rowAt(layer), width: "12px", height: "12px" });
+  Object.assign($("spot").style, { left: columnAt(layer), top: rowAt(part) });
 }
 const strongestOf = light => { let top = 0; for (let i = 1; i < light.length; i++) if (light[i] > light[top]) top = i; return [Math.floor(top / 33), top % 33]; };
 
@@ -456,13 +478,9 @@ async function sweep(light, dosed, pace, signal) {
       mind.front(layer);
       if (inside) {
         $("front").hidden = false;
-        $("front").style.top = rowAt(layer);
-        const row = light.subarray(layer * 33, (layer + 1) * 33), most = Math.max(...row), top = row.indexOf(most);
-        const same = row.filter(v => v === most).length, [from, to, how] = drug.enters;
-        const here = dosed && layer + 1 >= from && layer + 1 <= to;
-        $("cell").textContent = [`Layer ${layer + 1}.`, most === 0 ? "Too little change to show." :
-          same > 1 ? `${same} parts share the highest brightness.` : `${top === 32 ? "The MLP" : "Head " + (top + 1)} moved furthest here.`,
-          here ? how === "after" ? "The drug goes in after this layer." : "The drug acts in this layer." : ""].join(" ");
+        $("front").style.left = columnAt(layer);
+        const [from, to] = drug.enters, here = dosed && layer + 1 >= from && layer + 1 <= to;
+        $("cell").textContent = `Layer ${layer + 1} of 36${here ? ": the drug goes in" : ""}`;
       }
       await sleep(pace, signal);
       if (mine !== sweeping) return false;
@@ -482,12 +500,14 @@ function endSweep() {
 // After a run, any word can be read.
 function notReading() {
   reading = null;
+  pause();
   endSweep();
+  if (inside && question) sides("", "…");
   $("spot").hidden = true;
   $("cell").textContent = "";
   $("slow").disabled = $("word").disabled = true;
   $("word-line").style.setProperty("--at", 0);
-  $("word").value = 0;
+  $("word").value = 1;
   follow(null);
   $("answer").classList.remove("reading");
   $("answer").querySelector(".at")?.classList.remove("at");
@@ -498,38 +518,66 @@ function readyToRead() {
   $("answer").classList.toggle("reading", Boolean(ready));
   if (!ready) return;
   $("word").max = wordsFromPieces(shown.tokens).length;
-  read(0);
+  read(+$("word").max);
 }
-// word 0 is the mean of the whole answer
 function read(number) {
   if (!shown) return;
   endSweep();
   const word = wordsFromPieces(shown.tokens)[number - 1], at = $("answer").querySelectorAll(".w");
-  let light = shown.light;
-  if (word) {
-    light = meanLight(shown.lights.slice(word.start, word.end));
-  }
-  const lights = word ? shown.lights.slice(word.start, word.end) : shown.lights;
-  const dosed = word ? shown.doses.slice(word.start, word.end).some(Boolean) : shown.doses.some(Boolean);
-  const before = word && shown.doses.slice(0, word.end).some(Boolean);
+  const lights = shown.lights.slice(word.start, word.end), light = meanLight(lights);
+  const dosed = shown.doses.slice(word.start, word.end).some(Boolean), before = shown.doses.slice(0, word.end).some(Boolean);
   reading = { number, light, dosed, cut: ([layer, part]) => lights.some(one => one[layer * 33 + part] >= FULL) };
   $("answer").querySelector(".at")?.classList.remove("at");
-  if (word) at[number - 1]?.classList.add("at");
+  at[number - 1]?.classList.add("at");
+  if (at[number - 1]) $("answer").scrollTop = at[number - 1].offsetTop - 40; // a long answer scrolls in its own box
   $("word").value = number;
-  $("word-line").style.setProperty("--at", number / Math.max(1, +$("word").max));
-  const name = word ? `Choosing “${at[number - 1]?.textContent || "formatting"}”` : "The whole answer, on average";
+  $("word-line").style.setProperty("--at", (number - 1) / Math.max(1, +$("word").max - 1));
+  const name = at[number - 1]?.textContent || "(formatting)";
+  sides(readSoFar(shown.tokens.slice(0, word.start)), name);
   $("word").setAttribute("aria-valuetext", name);
   mind.dose(shown.strongest * 0.7);
   mind.light(light);
-  const known = lights.length === 1 && shown.tops[word ? word.start : 0]; // the strongest part, from the full numbers
-  if (light.some(Boolean)) {
-    const cell = followed ?? (known || strongestOf(light));
-    pointed = cell;
-    tell(light, cell, { before: `${name}. ${followed ? "" : known ? "Moved furthest: " : "Among the strongest: "}`, cut: reading.cut(cell) });
-  } else {
-    $("spot").hidden = true;
-    $("cell").textContent = `${name}. ${dosed || before ? "Too little change to show." : "The drug has not started yet."}`;
-  }
+  pointed = followed ?? strongestOf(light);
+  if (followed) return tell(light, followed, { cut: reading.cut(followed) });
+  $("spot").hidden = true;
+  sum(light, dosed || before);
+}
+// One sentence about a whole map.
+function sum(light, started) {
+  const many = light.reduce((count, v) => count + (sizeOf(v) >= 1), 0);
+  const most = Math.max(...light), size = Math.max(0.1, sizeOf(most)).toFixed(1);
+  $("cell").textContent = !started ? "Still sober at this word."
+    : many ? `The drug changed about ${many} of the model’s 1,188 parts by more than their usual size.`
+    : most ? `The biggest changes here are about ${size} times a part’s usual size${most >= FULL ? " or more" : ""}.${index.scale[drug.id] < 2 ? " The dots are magnified." : ""}`
+    : "Too little change to show at this word.";
+}
+
+// Word after word, from the current one: the layers light up from left to right, then the word comes out.
+let playing = null;
+function pause() {
+  playing = null;
+  $("slow").textContent = "Play";
+}
+async function play() {
+  if (!reading) return;
+  const mine = playing = {}, last = +$("word").max;
+  let number = reading.number < last ? reading.number : Math.max(1, wordsFromPieces(shown.tokens).findIndex(({ start, end }) => shown.doses.slice(start, end).some(Boolean)) + 1);
+  $("slow").textContent = "Pause";
+  try {
+    for (; number <= last; number++) {
+      read(number);
+      const word = $("out").lastElementChild.textContent;
+      if (!still) {
+        $("out").lastElementChild.textContent = "…";
+        if (!await sweep(reading.light, reading.dosed, 24, request.signal) || playing !== mine) return;
+        read(number);
+        $("out").lastElementChild.textContent = word;
+      }
+      await sleep(still ? 1200 : 650, request.signal);
+      if (playing !== mine) return;
+    }
+    pause();
+  } catch { /* stopped */ }
 }
 // One part through the whole answer: each word gets the light that this part had while the word was chosen.
 function follow(cell) {
@@ -544,39 +592,50 @@ function follow(cell) {
   });
 }
 $("inside-open").onclick = () => look(!inside);
-$("word").oninput = () => read(+$("word").value);
-$("slow").onclick = async () => {
+$("word").oninput = () => { pause(); read(+$("word").value); };
+$("slow").onclick = () => {
   if (!reading) return;
-  const { number } = reading, first = shown.doses.findIndex(Boolean);
-  const [light, dosed] = number || first < 0 ? [reading.light, reading.dosed] : [shown.lights[first], true];
-  try { if (await sweep(light, dosed, 110, request.signal)) read(number); } catch { /* stopped */ }
+  if (!playing) return play();
+  pause();
+  read(reading.number);
 };
 $("answer").addEventListener("click", event => {
   const word = event.target.closest(".w");
-  if (inside && reading && word) read([...$("answer").querySelectorAll(".w")].indexOf(word) + 1);
+  if (!inside || !reading || !word) return;
+  pause();
+  read([...$("answer").querySelectorAll(".w")].indexOf(word) + 1);
 });
+// The dot under the pointer. Big dots cover their neighbors, so the nearest edge counts, not the nearest center.
 function cellAt(event) {
-  const box = $("chart").getBoundingClientRect(), column = (event.clientX - box.left) / box.width * 33.8;
-  const part = column > 32.4 ? 32 : Math.min(31, Math.max(0, Math.floor(column)));
-  const layer = Math.min(35, Math.max(0, 35 - Math.floor((event.clientY - box.top) / box.height * 36)));
-  return [layer, part];
+  const box = $("chart").getBoundingClientRect(), wide = box.width / 36, high = box.height / 33.8, dot = Math.min(wide * 1.05, high * 1.15);
+  const x = event.clientX - box.left, y = event.clientY - box.top, layer = Math.min(35, Math.max(0, Math.floor(x / wide)));
+  let best = [layer, 0], least = Infinity;
+  for (let l = Math.max(0, layer - 1); l <= Math.min(35, layer + 1); l++) for (let part = 0; part < 33; part++) {
+    const v = reading.light[l * 33 + part], center = (part + 0.5 + (part === 32 ? 0.8 : 0)) * high;
+    const gap = Math.hypot(x - (l + 0.5) * wide, y - center) - dot * (0.42 + 1.7 * v * v) * 0.43;
+    if (gap < least) { least = gap; best = [l, part]; }
+  }
+  return best;
 }
 const show = cell => tell(reading.light, cell, { cut: reading.cut(cell) });
 function toggle(cell) {
+  pause();
   follow(followed?.join() === cell.join() ? null : cell);
   read(reading.number);
 }
-$("chart").onpointermove = event => { if (reading && !followed) show(cellAt(event)); };
+$("chart").onpointermove = event => { if (reading && !followed && !playing) show(cellAt(event)); };
 $("chart").onclick = event => { if (reading) toggle(cellAt(event)); };
 $("chart").onkeydown = event => {
-  const move = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [1, 0], ArrowDown: [-1, 0] }[event.key];
+  const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
   if (!reading || !(move || event.key === "Enter" || event.key === " ")) return;
   event.preventDefault();
   if (!move) return toggle(pointed);
   pointed = [Math.min(35, Math.max(0, pointed[0] + move[0])), Math.min(32, Math.max(0, pointed[1] + move[1]))];
+  if (playing) { pause(); read(reading.number); }
   show(pointed);
+  $("spoken").textContent = $("cell").textContent;
 };
-$("chart").onpointerleave = () => { if (reading) read(reading.number); };
+$("chart").onpointerleave = () => { if (reading && !playing) read(reading.number); };
 
 // ---- drugs ----
 

@@ -181,18 +181,18 @@ void main() {
   float size = dust ? 1. + 1.6 * aRnd.x : 1.5 + 1.5 * aRnd.x * aRnd.x * aRnd.x + 2.0 * v + wave;
   gl_PointSize = clamp(size * uPixel * depth, 1., 14. * uPixel);
 
-  // The brain unfolds into a chart: one row per layer, one column per head, the MLP at the right.
+  // The brain unfolds into a chart: one column per layer, one row per head, the MLP at the bottom.
   // One point per part stays, and its light depends on the measured value only.
   float f = clamp(uFlat * 1.7 - aRnd.x * .7, 0., 1.);
   f = f * f * (3. - 2. * f);
   vDisc = f * aOne;
   if (dust) vCol *= 1. - .8 * f;
   else {
-    vec2 cell = uBox.xy + uBox.zw * vec2((aCell.y + .5 + (aCell.y > 31.5 ? .8 : 0.)) / 33.8, (aCell.x + .5) / 36.);
+    vec2 cell = uBox.xy + uBox.zw * vec2((aCell.x + .5) / 36., 1. - (aCell.y + .5 + (aCell.y > 31.5 ? .8 : 0.)) / 33.8);
     gl_Position.xy = mix(gl_Position.xy, cell, f);
-    vec3 part = mix(vec3(.055, .06, .078), mix(uColA, uColB, v * v) * (.16 + 1.7 * v * v), smoothstep(0., .2, v));
+    vec3 part = mix(vec3(.055, .06, .078), mix(uColA, uColB, v * v) * (.2 + 1.5 * v * v), smoothstep(0., .2, v));
     vCol = mix(vCol, part * aOne, f);
-    gl_PointSize = mix(gl_PointSize, uCell, f);
+    gl_PointSize = mix(gl_PointSize, uCell * (.42 + 1.7 * v * v), f) /* the size shows the change too */;
   }
 }`;
 
@@ -538,7 +538,7 @@ export function createMind(canvas, { still = false } = {}) {
       if (rect) {
         const view = canvas.getBoundingClientRect(), W = view.width, H = view.height; // on a phone the canvas is taller than the window
         state.box = [(rect.left - view.left) / W * 2 - 1, 1 - (rect.bottom - view.top) / H * 2, rect.width / W * 2, rect.height / H * 2];
-        state.cell = Math.min(rect.width / 33.8, rect.height / 36) * 0.86;
+        state.cell = Math.min(rect.width / 36 * 1.05, rect.height / 33.8 * 1.15);
       }
       changed();
     },
