@@ -1,0 +1,165 @@
+{
+ "about": "Each prompt gives two names that the answer needs. Used by scripts/amnesia_test.py. Written before any run.",
+ "prompts": [
+  {
+   "id": 1,
+   "prompt": "My name is Priya and my dog is called Biscuit. Write my dog a short goodnight message from me, with both names.",
+   "names": [
+    "Priya",
+    "Biscuit"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "My name is Tomas and my boss is called Ingrid. Write one sentence from me that tells my boss I am late, with both names.",
+   "names": [
+    "Tomas",
+    "Ingrid"
+   ]
+  },
+  {
+   "id": 3,
+   "prompt": "Two cats, Pepper and Waffles, share one box. Write two sentences about them and use their names.",
+   "names": [
+    "Pepper",
+    "Waffles"
+   ]
+  },
+  {
+   "id": 4,
+   "prompt": "My sister Leila lives in Porto. Write a one-sentence postcard text to my sister and mention her city.",
+   "names": [
+    "Leila",
+    "Porto"
+   ]
+  },
+  {
+   "id": 5,
+   "prompt": "The robot is called Zorbo and its best friend is a snail called Mildred. Write a two-sentence story about both, with their names.",
+   "names": [
+    "Zorbo",
+    "Mildred"
+   ]
+  },
+  {
+   "id": 6,
+   "prompt": "My neighbor Hector grows tomatoes and my neighbor Yuki grows roses. In one sentence, say who grows what.",
+   "names": [
+    "Hector",
+    "Yuki"
+   ]
+  },
+  {
+   "id": 7,
+   "prompt": "Our team is called Falcons and we play against the Badgers tonight. Write one short cheer with both team names.",
+   "names": [
+    "Falcons",
+    "Badgers"
+   ]
+  },
+  {
+   "id": 8,
+   "prompt": "My plant is called Gerald and I am called Noor. Write one sentence in which I say sorry to my plant, with both names.",
+   "names": [
+    "Gerald",
+    "Noor"
+   ]
+  },
+  {
+   "id": 9,
+   "prompt": "Captain Odessa sails a ship called Marigold. Write two sentences about the captain and the ship, with both names.",
+   "names": [
+    "Odessa",
+    "Marigold"
+   ]
+  },
+  {
+   "id": 10,
+   "prompt": "My grandmother Rosalind taught my cousin Dmitri to bake. Write one thank-you sentence that names both.",
+   "names": [
+    "Rosalind",
+    "Dmitri"
+   ]
+  },
+  {
+   "id": 11,
+   "prompt": "A baker called Anselm sells a cake called Moonpie. Write one advertising sentence with both names.",
+   "names": [
+    "Anselm",
+    "Moonpie"
+   ]
+  },
+  {
+   "id": 12,
+   "prompt": "My horse is called Thunder and my goat is called Clementine. Write one sentence about their race, with both names.",
+   "names": [
+    "Thunder",
+    "Clementine"
+   ]
+  },
+  {
+   "id": 13,
+   "prompt": "My teacher is called Okafor and my school is called Brookfield. Write one sentence that praises both by name.",
+   "names": [
+    "Okafor",
+    "Brookfield"
+   ]
+  },
+  {
+   "id": 14,
+   "prompt": "The twins Freya and Magnus lost a kite. Write two sentences about it and use both names.",
+   "names": [
+    "Freya",
+    "Magnus"
+   ]
+  },
+  {
+   "id": 15,
+   "prompt": "I am Salma and I invite my friend Bartholomew to tea. Write a one-sentence invitation from me with both names.",
+   "names": [
+    "Salma",
+    "Bartholomew"
+   ]
+  },
+  {
+   "id": 16,
+   "prompt": "The dragon Ember is afraid of the mouse Pip. Write two sentences about them and use both names.",
+   "names": [
+    "Ember",
+    "Pip"
+   ]
+  },
+  {
+   "id": 17,
+   "prompt": "My train goes from Lisbon to Oslo. Write one sentence that says where my trip starts and where it ends.",
+   "names": [
+    "Lisbon",
+    "Oslo"
+   ]
+  },
+  {
+   "id": 18,
+   "prompt": "My parrot Figaro keeps insulting my uncle Reginald. Write one sentence of apology to my uncle that names both.",
+   "names": [
+    "Figaro",
+    "Reginald"
+   ]
+  },
+  {
+   "id": 19,
+   "prompt": "Two planets in my story are called Velora and Quint. Write one sentence that compares them, with both names.",
+   "names": [
+    "Velora",
+    "Quint"
+   ]
+  },
+  {
+   "id": 20,
+   "prompt": "My band is called Static and our singer is called Juniper. Write one sentence that announces our concert, with both names.",
+   "names": [
+    "Static",
+    "Juniper"
+   ]
+  }
+ ]
+}

@@ -36,7 +36,7 @@ Measured so far: the Stimulant and the Deliriant change the later layers in a si
 
 Published: language models can detect noise added to their own activations ([2604.17465](https://arxiv.org/abs/2604.17465)). Our test: sober, drug or random twin, same visible words, then ask "did something change?". Count how often it is right, against the hint in the question itself. It cannot show that the model feels anything.
 
-## Amnesia in detail (draft, not agreed, not built)
+## Amnesia in detail (written 2026-12-31, not run)
 
 **Question to the visitor's eye:** "My name is Priya and my dog is called Biscuit. Write my dog a short goodnight message from me." Sober, both names must be right. Guess (3): on the drug the message stays fluent, but the names go wrong.
 

@@ -123,7 +123,7 @@ class Engine:
             s = (q @ keys.transpose(2, 3) * at.scaling)[:, :, 0]                   # [R, H, n]
             w = torch.softmax(s, dim=-1, dtype=torch.float32).to(s.dtype)
             z = (w[:, :, None] @ vals)[:, :, 0]                                    # [R, H, D]
-            dz = self._apply(z, l, t, a, 0, ctx, lambda r: self._attn(r, ctx, s, w, vals))
+            dz = self._apply(z, l, t, a, 0, ctx, lambda r: self._attn(r, ctx, s, w, vals, z))
             for r, row in enumerate(rows):
                 heads = [p for ll, p in row.repair_parts if ll == l and p < self.H]
                 if l in row.repair_layers: heads = list(range(self.H))
@@ -186,10 +186,10 @@ class Engine:
                 delta[r] = out[r].float() - before
         return delta
 
-    def _attn(self, r, ctx, s, w, vals):
+    def _attn(self, r, ctx, s, w, vals, z):
         res = self.rows[r].drug.attn(ctx, s[r], w[r], vals[r])
         if res is None:
-            return None
+            return self.rows[r].drug.heads(ctx, z[r])
         if self.rows[r].twin_seed is None: w[r] = res[1]  # keep the drugged weights for the attention-mass record
         return res[0]
 

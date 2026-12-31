@@ -10,6 +10,7 @@ Shapes for ONE row at ONE token, with n = tokens so far (current one included):
 
 A drug may define:
   attn(c, s, w, v)       -> (z [H, D], weights [H, n]) or None
+  heads(c, z)            -> z [H, D] with some heads changed, or None. Only asked if attn gave None
   mlp(c, g, h, sober)    -> (kind, tensor): ("neurons", [M]) goes through down_proj, ("out", [d]) is final. Or None
   resid(c, x)            -> push [d] added to x, or None
 None means "not touched here". At dose 0 the engine never calls the drug.
@@ -58,6 +59,7 @@ class Drug:
 
     def reset(self): pass  # called by the engine before every run
     def attn(self, c, s, w, v): return None
+    def heads(self, c, z): return None
     def mlp(self, c, g, h, sober): return None
     def resid(self, c, x): return None
 
