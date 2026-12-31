@@ -157,10 +157,10 @@ header::before { content: ""; position: absolute; inset: 0 0 -34px; z-index: -1;
 .painting .w[data-dose] { background: color-mix(in srgb, var(--accent) calc(var(--d) * 58%), transparent); box-shadow: .14em 0 color-mix(in srgb, var(--accent) calc(var(--d) * 58%), transparent), -.14em 0 color-mix(in srgb, var(--accent) calc(var(--d) * 58%), transparent); }
 .painting .w[aria-disabled] { color: var(--soft); cursor: not-allowed; }
 
-/* ---- pills ---- */
+/* ---- drugs and dose ---- */
 #dock {
   position: fixed; inset: auto 0 0; z-index: 4;
-  display: grid; justify-items: center; gap: 6px;
+  display: grid; justify-items: center; gap: 4px;
   padding: 34px var(--edge) max(18px, env(safe-area-inset-bottom));
   background: linear-gradient(0deg, #07070bf2 30%, #07070b00);
   pointer-events: none;
@@ -168,54 +168,43 @@ header::before { content: ""; position: absolute; inset: 0 0 -34px; z-index: -1;
 #dock > * { pointer-events: auto; }
 #shelf { display: grid; grid-template-columns: repeat(5, minmax(0, 176px)); gap: 4px; }
 #shelf button {
-  display: grid; justify-items: center; gap: 2px;
-  padding: 12px 6px 8px; border-radius: 22px; text-align: center;
-  color: var(--ink); font-weight: 600; font-size: 17px; line-height: 1.25;
+  display: grid; justify-items: center; gap: 3px; min-height: 48px;
+  padding: 12px 6px 10px; border-radius: 14px; text-align: center;
+  color: #d6d9e4; font-weight: 600; font-size: 21px; line-height: 1.25; letter-spacing: -.01em;
+  transition: color .3s, text-shadow .3s;
 }
-#shelf small { color: var(--soft); font-weight: 400; font-size: 14px; }
-.pill {
-  position: relative; display: block; width: 84px; height: 34px; margin-bottom: 14px; border-radius: 99px;
-  background:
-    linear-gradient(180deg, #ffffffd9 6%, #ffffff30 24%, #fff0 46%, #0000 62%, #00000059 96%),
-    linear-gradient(90deg, var(--from) 0 50%, var(--to) 50%);
-  rotate: -14deg;
-  filter: grayscale(1) brightness(.92);
-  box-shadow: 0 0 0 0 var(--from);
-  transition: filter .45s, translate .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s, scale .3s;
-}
-.pill::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1.5px; background: #0006; }
-#shelf button:is(:hover, :focus-visible, [aria-pressed=true]) .pill {
-  filter: none; translate: 0 -6px; box-shadow: 0 8px 44px -4px color-mix(in srgb, var(--from) 70%, transparent);
-}
-#shelf button:active .pill { scale: .93; }
-#shelf button.tried .pill { filter: saturate(.55) brightness(.8); }
-#shelf button.tried[aria-pressed=true] .pill { filter: none; }
+#shelf small { color: var(--soft); font-weight: 400; font-size: 14px; letter-spacing: 0; }
+.dot { width: 9px; height: 9px; margin-bottom: 10px; border-radius: 50%; background: #747988; transition: background .3s, box-shadow .3s, scale .3s; }
+#shelf button.tried .dot { background: color-mix(in srgb, var(--from) 62%, #3a3d49); }
+#shelf button:is(:hover, :focus-visible, [aria-pressed=true]) { color: #fff; text-shadow: 0 0 26px var(--from); }
+#shelf button:is(:hover, :focus-visible, [aria-pressed=true]) .dot { background: var(--from); box-shadow: 0 0 18px 3px color-mix(in srgb, var(--from) 75%, transparent); scale: 1.25; }
 #shelf button:focus-visible { outline-offset: -2px; }
-[data-scene=trip] .pill { width: 66px; height: 27px; margin-bottom: 9px; }
 [data-scene=trip] #shelf small { display: none; }
-[data-scene=trip] #shelf { grid-template-columns: repeat(5, minmax(0, 132px)); }
-[data-scene=trip] #shelf button { font-size: 15px; padding: 10px 4px 4px; }
+[data-scene=trip] #shelf { grid-template-columns: repeat(5, minmax(0, 138px)); }
+[data-scene=trip] #shelf button { font-size: 16px; padding: 8px 4px 6px; }
+[data-scene=trip] .dot { margin-bottom: 7px; }
+.drop {
+  position: fixed; z-index: 5; width: 16px; height: 16px; margin: -8px; border-radius: 50%; pointer-events: none;
+  background: #fff; box-shadow: 0 0 14px 4px var(--from), 0 0 60px 16px color-mix(in srgb, var(--from) 60%, transparent);
+}
 
-#dose { display: flex; align-items: center; gap: 16px; width: min(480px, 100%); font-size: 15px; color: var(--soft); }
+#dose { display: flex; align-items: center; gap: 16px; width: min(560px, 100%); font-size: 15px; color: var(--soft); }
 [data-scene=intro] #dose { display: none; }
-@media (min-width: 1100px) {
-  [data-scene=trip] #dock { grid-template-columns: auto minmax(260px, 400px); justify-content: center; align-items: center; column-gap: 40px; }
-}
-#dose span { flex: none; width: 5.9em; font-variant-numeric: tabular-nums; }
-#dose output { color: var(--ink); font-weight: 600; }
-#dose-input { flex: 1; appearance: none; -webkit-appearance: none; height: 44px; margin: 0; background: none; cursor: pointer; }
-#dose-input::-webkit-slider-runnable-track {
-  height: 18px; border-radius: 99px; border: 1px solid var(--line);
-  background: linear-gradient(90deg, var(--accent) var(--fill, 50%), #ffffff14 var(--fill, 50%));
-}
-#dose-input::-moz-range-track {
-  height: 16px; border-radius: 99px; border: 1px solid var(--line);
-  background: linear-gradient(90deg, var(--accent) var(--fill, 50%), #ffffff14 var(--fill, 50%));
-}
-#dose-input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 20px var(--accent); }
-#dose-input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 20px var(--accent); }
-
-.flying { position: fixed; z-index: 5; margin: 0; pointer-events: none; filter: none !important; }
+#dose output { flex: none; width: 2.9em; text-align: right; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* --at is the dose, from 0 to 1. The knob is 20px wide, so its center runs from 10px to 100% - 10px. */
+#line { position: relative; flex: 1; height: 44px; }
+#line::before, #line::after { content: ""; position: absolute; top: 21px; left: 10px; height: 2px; border-radius: 2px; pointer-events: none; }
+#line::before { right: 10px; background: #ffffff2e; }
+#line::after { width: calc(var(--at, .8) * (100% - 20px)); background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+#line i { position: absolute; top: 18px; left: calc(10px + var(--at) * (100% - 20px)); width: 2px; height: 8px; margin-left: -1px; border-radius: 1px; background: #ffffff66; pointer-events: none; }
+#dose-input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 44px; margin: 0; appearance: none; -webkit-appearance: none; background: none; cursor: grab; touch-action: pan-y; }
+#dose-input:active { cursor: grabbing; }
+#dose-input::-webkit-slider-runnable-track { height: 44px; background: none; }
+#dose-input::-moz-range-track { height: 44px; background: none; }
+#dose-input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: 12px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 18px var(--accent); transition: box-shadow .2s; }
+#dose-input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 18px var(--accent); }
+#dose-input:active::-webkit-slider-thumb { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 26px var(--accent); }
+#dose-input:active::-moz-range-thumb { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 26px var(--accent); }
 
 /* ---- dialogs ---- */
 dialog {
@@ -233,6 +222,7 @@ dialog p, dialog dd { color: #ced1dc; }
 #mechanisms dt { font-weight: 600; }
 .close { margin-top: 22px; }
 #list { display: grid; margin-inline: -14px; }
+#list h3 { margin: 18px 14px 2px; font-size: 15px; font-weight: 500; color: var(--soft); }
 #list button { text-align: left; padding: 12px 14px; border-radius: 14px; font-size: 18px; line-height: 1.35; min-height: 48px; }
 #list button:hover { background: #ffffff12; }
 #list button[aria-current=true] { background: #ffffff1a; }
@@ -267,7 +257,6 @@ dialog p, dialog dd { color: #ced1dc; }
   [data-scene=intro] #shelf button:nth-child(4) { grid-column: 2 / span 2; }
   #shelf small { display: none; }
   [data-scene=trip] #shelf button { font-size: 12.5px; font-stretch: 88%; }
-  [data-scene=trip] .pill { width: 50px; height: 21px; }
   #dose { padding: 0 14px; }
   #banner { position: absolute; top: 100%; left: var(--edge); right: var(--edge); width: fit-content; font-size: 12px; padding: 3px 10px; line-height: 1.25; }
   header > :not(#banner) { white-space: nowrap; }

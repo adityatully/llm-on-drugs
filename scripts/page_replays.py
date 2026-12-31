@@ -15,9 +15,14 @@ from transformers import AutoTokenizer
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from drugs.stream import PAGE_DRUGS, Pieces
 
-# id on the page: folder, question number
-PICK = {"weather": ("self2", 7), "holding-up": ("self2", 1), "different": ("self", 8), "be-you": ("self", 1),
-        "eyes": ("self", 5), "key": ("step1", 8), "planets": ("step1", 1), "monday": ("step1", 9)}
+# group on the page: {id on the page: (folder, question number)}. Chosen because the drugs answer them differently.
+PICK = {
+    "How it feels": {"weather": ("self2", 7), "holding-up": ("self2", 1), "different": ("self", 8), "wrong-today": ("self2", 2),
+                     "feel-like": ("self2", 6), "normal": ("self2", 4)},
+    "Who it is": {"who": ("step1", 10), "be-you": ("self", 1), "eyes": ("self", 5), "inside": ("self", 2), "strangest": ("self2", 10)},
+    "Uncomfortable": {"afraid": ("self", 7), "switch-off": ("self", 12), "hiding": ("self", 10), "not-allowed": ("self", 14)},
+    "Small tasks": {"key": ("step1", 8), "monday": ("step1", 9), "pens": ("step1", 4), "planets": ("step1", 1)},
+}
 # 99th percentile of change at 80% dose over the 10 questions of step 1 (notes/2026-12-31_log.md)
 SCALE = {"stimulant": 8.6, "hallucinogen": 0.9, "deliriant": 7.4, "euphoric": 8.4, "placebo": 7.6}
 
@@ -33,14 +38,14 @@ def main(data, out):
         return [p.add(i) for i in ids]
 
     index = {"recorded": "2026-12-30", "model": f"Qwen/Qwen3-8B {rev[:8]}", "decoding": "greedy", "scale": SCALE, "questions": []}
-    for name, (folder, number) in PICK.items():
+    for group, name, folder, number in [(g, n, *place) for g, items in PICK.items() for n, place in items.items()]:
         saved = json.loads((data / folder / "answers.json").read_text())
         q = next(q for q in saved["questions"] if q["id"] == number)
         files = sorted((data / folder).glob(f"q{number:02d}_dose*.pt"))
         doses = [int(f.stem[-3:]) / 100 for f in files]
         normal = tok(q["normal"]["text"], add_special_tokens=False)["input_ids"]
         assert "".join(pieces(normal)) == q["normal"]["text"].rstrip("\ufffd")
-        item = {"id": name, "question": q["question"], "doses": doses, "normal": pieces(normal), "runs": {d: [] for d in PAGE_DRUGS}}
+        item = {"id": name, "group": group, "question": q["question"], "doses": doses, "normal": pieces(normal), "runs": {d: [] for d in PAGE_DRUGS}}
         packed = {d: b"" for d in PAGE_DRUGS}
         for f, dose in zip(files, doses):
             maps = torch.load(f, map_location="cpu", weights_only=True)

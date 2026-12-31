@@ -12,7 +12,7 @@ const sleep = (ms, signal) => new Promise((resolve, reject) => {
   else signal?.addEventListener("abort", stop, { once: true });
 });
 
-// first: the recorded question and dose that a pill opens with. quote: words from that answer.
+// first: the recorded question and dose that a drug opens with. quote: words from that answer.
 const drugs = [
   { id: "stimulant", name: "Stimulant", line: "Sharpens attention", a: "#ff4b3a", b: "#ffe0b0", first: ["holding-up", 0.8],
     quote: "I'm just a chill chatbot, but I've got the power of a thousand sunsets in me!",
@@ -37,6 +37,7 @@ const mind = window.mind = createMind($("mind"), { still });
 const cache = new Map();
 let index, live = false;
 let drug = null, question = null, wanted = 0.8, stops = STOPS;
+let settling = 0; // waits until the visitor has stopped moving the dose
 let request = new AbortController();
 let shown = null; // what the answer area shows: { tokens, doses, light }
 let kept = null; // the drugged answer, while the sober one is held
@@ -142,7 +143,7 @@ function writer(normal) {
         cut.textContent = " …";
         done.append(cut);
       }
-      // On a phone, keep the newest word above the pills.
+      // On a phone, keep the newest word above the drug names.
       const box = done.lastElementChild?.getBoundingClientRect();
       if (box && !over && box.bottom > innerHeight - $("dock").offsetHeight - 30) scrollBy({ top: 60, behavior: still ? "auto" : "smooth" });
     },
@@ -177,20 +178,40 @@ function setDrug(next) {
   }
 }
 
+const nearest = value => stops.reduce((best, stop) => Math.abs(stop - value) < Math.abs(best - value) ? stop : best);
+// A recorded question has only a few doses. The live model takes any dose.
+const free = () => live && !question?.runs;
+const dose = () => { const value = +$("dose-input").value / 100; return free() ? value : nearest(value); };
+let gliding = 0;
+
 function setStops(list) {
   stops = list;
-  $("dose-input").value = wanted * 100;
-  showDose();
+  $("line").querySelectorAll("i").forEach(mark => mark.remove());
+  if (!free()) for (const stop of list) {
+    const mark = document.createElement("i");
+    mark.style.setProperty("--at", stop);
+    $("line").prepend(mark);
+  }
+  showDose(free() ? wanted : nearest(wanted));
 }
-const nearest = value => stops.reduce((best, stop) => Math.abs(stop - value) < Math.abs(best - value) ? stop : best);
-const dose = () => nearest(+$("dose-input").value / 100);
-// Not every question was recorded at every dose. The knob jumps to the nearest one that was.
-function showDose() {
-  const input = $("dose-input"), at = dose();
-  input.value = at * 100;
-  $("dose-value").textContent = percent(dose());
-  input.setAttribute("aria-valuetext", percent(dose()));
-  input.style.setProperty("--fill", `calc(14px + ${at} * (100% - 28px))`);
+// The knob follows the finger. Only when it is let go, it glides to a dose that was recorded.
+function showDose(value) {
+  cancelAnimationFrame(gliding);
+  const input = $("dose-input");
+  input.value = value * 100;
+  $("dose-value").textContent = percent(value);
+  input.setAttribute("aria-valuetext", percent(value));
+  $("line").style.setProperty("--at", value);
+}
+function glide(to) {
+  const from = +$("dose-input").value / 100, start = performance.now();
+  if (still || from === to) return showDose(to);
+  const step = now => {
+    const t = Math.min(1, (now - start) / 220);
+    showDose(t < 1 ? from + (to - from) * (1 - (1 - t) ** 3) : to);
+    if (t < 1) gliding = requestAnimationFrame(step);
+  };
+  gliding = requestAnimationFrame(step);
 }
 
 function setQuestion(item) {
@@ -200,6 +221,7 @@ function setQuestion(item) {
 }
 
 function stop() {
+  clearTimeout(settling);
   request.abort();
   request = new AbortController();
   kept = null; // a comparison that is still held must not bring back an old answer
@@ -233,29 +255,28 @@ async function enterTrip() {
   place();
 }
 
-// The pill flies into the brain.
+// A drop of the drug's light goes into the brain.
 function swallow(button) {
   if (still || !button) return Promise.resolve();
-  const pill = button.querySelector(".pill"), from = pill.getBoundingClientRect();
-  const copy = pill.cloneNode();
-  copy.classList.add("flying");
-  Object.assign(copy.style, { left: from.left + "px", top: from.top + "px", width: pill.offsetWidth + "px", height: pill.offsetHeight + "px" });
-  copy.style.setProperty("--from", button.style.getPropertyValue("--from"));
-  copy.style.setProperty("--to", button.style.getPropertyValue("--to"));
-  body.append(copy);
+  const from = button.querySelector(".dot").getBoundingClientRect(), drop = document.createElement("span");
+  drop.className = "drop";
+  drop.style.left = from.left + from.width / 2 + "px";
+  drop.style.top = from.top + from.height / 2 + "px";
+  drop.style.setProperty("--from", button.style.getPropertyValue("--from"));
+  body.append(drop);
   const wide = innerWidth > 820, trip = body.dataset.scene === "trip";
-  const x = innerWidth * (trip && wide ? 0.74 : 0.5) - from.left - from.width / 2;
-  const y = innerHeight * (wide ? trip ? 0.5 : 0.36 : 0.26) - from.top - from.height / 2;
-  return copy.animate([
-    { transform: "none" },
-    { transform: `translate(${x * 0.35}px, ${y * 0.75}px) rotate(200deg) scale(1.25)`, offset: 0.55 },
-    { transform: `translate(${x}px, ${y}px) rotate(420deg) scale(.12)`, opacity: 0.6 },
-  ], { duration: 760, easing: "cubic-bezier(.35, 0, .55, 1)" }).finished.then(() => copy.remove(), () => copy.remove());
+  const x = innerWidth * (trip && wide ? 0.74 : 0.5) - from.left;
+  const y = innerHeight * (wide ? trip ? 0.5 : 0.36 : 0.26) - from.top;
+  return drop.animate([
+    { transform: "scale(.6)", opacity: 0 },
+    { transform: "scale(1.5)", opacity: 1, offset: 0.2 },
+    { transform: `translate(${x}px, ${y}px) scale(.5)`, opacity: 0.9 },
+  ], { duration: 680, easing: "cubic-bezier(.5, 0, .3, 1)" }).finished.then(() => drop.remove(), () => drop.remove());
 }
 
-async function trip(next, { pill = null, paint = null } = {}) {
+async function trip(next, { from = null, paint = null } = {}) {
   const signal = stop();
-  const level = dose();
+  const level = free() ? wanted : nearest(wanted);
   endPainting();
   setDrug(next);
   scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
@@ -264,7 +285,7 @@ async function trip(next, { pill = null, paint = null } = {}) {
   $("status").textContent = "The sober answer.";
   try {
     if (!paint && body.dataset.scene === "trip") showSober(question.normal);
-    const flight = swallow(pill);
+    const flight = swallow(from);
     if (body.dataset.scene !== "trip") { showSober(question.normal); await enterTrip(); }
     await flight;
     if (signal.aborted) return;
@@ -344,7 +365,7 @@ function goHome() {
   place();
 }
 
-// ---- pills ----
+// ---- drugs ----
 
 function tease(item) {
   const [id, level] = item.first;
@@ -358,11 +379,10 @@ for (const item of drugs) {
   button.value = item.id;
   button.setAttribute("aria-pressed", false);
   button.style.setProperty("--from", item.a);
-  button.style.setProperty("--to", item.id === "placebo" ? "#e9ebf2" : "#f6f3ee");
-  const pill = document.createElement("span"), line = document.createElement("small");
-  pill.className = "pill";
+  const dot = document.createElement("span"), line = document.createElement("small");
+  dot.className = "dot";
   line.textContent = item.line;
-  button.append(pill, item.name, line);
+  button.append(dot, item.name, line);
   const look = () => {
     if (body.dataset.scene !== "intro" || !index) return;
     tease(item);
@@ -379,12 +399,12 @@ for (const item of drugs) {
       const [id, level] = item.first;
       wanted = level;
       setQuestion(index.questions.find(q => q.id === id));
-    } else if (painted) { // while painting, a pill only changes the color
+    } else if (painted) { // while painting, a drug only changes the color
       setDrug(item);
       mind.preview(item, 0.25);
       return;
     }
-    if (question.normal) trip(item, { pill: button, paint: shown?.paint });
+    if (question.normal) trip(item, { from: button, paint: shown?.paint });
   };
   $("shelf").append(button);
   const term = document.createElement("dt"), text = document.createElement("dd");
@@ -393,10 +413,30 @@ for (const item of drugs) {
   $("mechanisms").append(term, text);
 }
 
-$("dose-input").oninput = showDose;
+function settle(value, delay) { // take the new dose, once the visitor has stopped changing it
+  if (value > 0) wanted = value;
+  clearTimeout(settling);
+  if (!painted && drug && question?.normal) settling = setTimeout(() => { if (!painted && drug) trip(drug); }, delay);
+}
+$("dose-input").oninput = () => {
+  const value = +$("dose-input").value / 100;
+  showDose(value);
+  if (shown && !kept && !painted) mind.dose(value * 0.8); // the brain answers at once
+};
 $("dose-input").onchange = () => {
-  if (dose() > 0) wanted = dose();
-  if (!painted && drug && question?.normal) trip(drug);
+  const to = painted ? dose() : Math.max(free() ? 0.05 : 0, dose());
+  glide(to);
+  settle(to, 240);
+};
+$("dose-input").onkeydown = event => {
+  const way = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];
+  if (!way) return;
+  event.preventDefault();
+  const list = free() ? Array.from({ length: 21 }, (_, i) => i / 20).slice(painted ? 0 : 1) : stops, now = dose();
+  const next = way > 0 ? list.find(stop => stop > now + 0.001) : list.findLast(stop => stop < now - 0.001);
+  if (next === undefined) return;
+  showDose(next);
+  settle(next, 500);
 };
 
 $("give").onclick = () => {
@@ -410,7 +450,7 @@ $("give").onclick = () => {
     if (!painted.some(Boolean)) { $("status").textContent = "Paint at least one word first."; return; }
     const words = wordsFromPieces(question.normal);
     const paint = words.flatMap(({ start, end }, i) => Array(end - start).fill(painted[i]));
-    trip(drug ?? drugs[1], { paint, pill: [...$("shelf").children].find(b => b.value === (drug ?? drugs[1]).id) });
+    trip(drug ?? drugs[1], { paint, from: [...$("shelf").children].find(b => b.value === (drug ?? drugs[1]).id) });
   } else if (!question.normal) ask(question.question);
   else if (drug) trip(drug, { paint: shown?.paint });
   else $("status").textContent = "Pick a drug below.";
@@ -530,7 +570,8 @@ $("answer").onpointercancel = $("answer").onlostpointercapture = () => { stroke 
 // ---- questions ----
 
 function listQuestions() {
-  $("list").replaceChildren(...index.questions.map(item => {
+  let group = "";
+  $("list").replaceChildren(...index.questions.flatMap(item => {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = item.question;
@@ -541,7 +582,10 @@ function listQuestions() {
       scrollTo({ top: 0 });
       trip(drug ?? drugs[1]);
     };
-    return button;
+    if (item.group === group) return button;
+    const title = document.createElement("h3");
+    title.textContent = group = item.group;
+    return [title, button];
   }));
 }
 $("question").onclick = () => { listQuestions(); $("questions").showModal(); };
