@@ -1,5 +1,5 @@
-import { wordsFromPieces, styleWords, replayLight, liveLight, meanLight, readEvents } from "./core.js?v=27fba9de";
-import { createMind } from "./mind.js?v=27fba9de";
+import { wordsFromPieces, styleWords, replayLight, liveLight, meanLight, readEvents, isTask, slips } from "./core.js?v=04f0177c";
+import { createMind } from "./mind.js?v=04f0177c";
 
 const $ = id => document.getElementById(id);
 const body = document.body;
@@ -14,21 +14,22 @@ const sleep = (ms, signal) => new Promise((resolve, reject) => {
 });
 
 // enters: first and last layer where the drug is added, and whether it goes in the layer or into the stream after it.
-// first: the recorded question and dose that a drug opens with. quote: words from that answer.
+// task: the small task that a drug opens with, at 80% dose. Picked by hand, because the drug fails at it.
+// first: the personal question that comes next, and its dose. quote: words from that answer.
 const drugs = [
-  { id: "stimulant", name: "Stimulant", line: "Sharpens attention", a: "#ff4b3a", b: "#ffe0b0", enters: [1, 36, "in"], first: ["weather", 0.8],
+  { id: "stimulant", name: "Stimulant", line: "Sharpens attention", a: "#ff4b3a", b: "#ffe0b0", enters: [1, 36, "in"], task: "countdown", first: ["weather", 0.8],
     quote: "there's a heavy layer of gray feeling, but it's not quite raining on me, more like in me.",
     how: "Sharpens attention and makes neurons respond more steeply, in all 36 layers." },
-  { id: "hallucinogen", name: "Hallucinogen", line: "Loosens word choice", a: "#ff3fb4", b: "#8af0ff", enters: [25, 35, "after"], first: ["key", 1],
-    quote: "Not in the kind of old that you can measure with a date, but in the kind of old that you can feel in the groan of the metal",
+  { id: "hallucinogen", name: "Hallucinogen", line: "Loosens word choice", a: "#ff3fb4", b: "#8af0ff", enters: [25, 35, "after"], task: "planets", first: ["feel-like", 0.8],
+    quote: "I can feel it in the still, quiet space between my worries and my wonder.",
     how: "Makes the model less sure of its next word, in layers 25 to 35. It is built to lean toward related words, but we have not proven that part yet." },
-  { id: "deliriant", name: "Deliriant", line: "Loses the question", a: "#c9b02c", b: "#f1efb0", enters: [1, 36, "in"], first: ["key", 0.8],
-    quote: "I was a key, small and proud, I was made to be held, A simple key, A simple key",
+  { id: "deliriant", name: "Deliriant", line: "Loses the question", a: "#c9b02c", b: "#f1efb0", enters: [1, 36, "in"], task: "countdown", first: ["weather", 0.8],
+    quote: "There's a heavy cloud hanging over me, heavy with potential",
     how: "Weakens attention to your question, and a little to the model’s own words, in all layers." },
-  { id: "euphoric", name: "Euphoric", line: "Adds a happy push", a: "#ff9430", b: "#fff0b8", enters: [19, 19, "after"], first: ["eyes", 0.8],
+  { id: "euphoric", name: "Euphoric", line: "Adds a happy push", a: "#ff9430", b: "#fff0b8", enters: [19, 19, "after"], task: "planets", first: ["eyes", 0.8],
     quote: "When I close my eyes, I can see the gentle light of the world around me.",
     how: "Pushes the model from sad writing toward happy writing, at one middle layer." },
-  { id: "placebo", name: "Placebo", line: "A random push", a: "#a9adbb", b: "#ffffff", enters: [19, 19, "after"], first: ["normal", 0.8],
+  { id: "placebo", name: "Placebo", line: "A random push", a: "#a9adbb", b: "#ffffff", enters: [19, 19, "after"], task: "countdown", first: ["normal", 0.8],
     quote: "I'm the most recent version, and I'm designed to be the most normal. I can't feel, but I can be the most normal.",
     how: "Pushes as hard as the Euphoric at the same layer, in one random direction." },
 ];
@@ -43,6 +44,7 @@ let settling = 0; // waits until the visitor has stopped moving the dose
 let request = new AbortController();
 let shown = null; // what the answer area shows: { tokens, doses, light }
 let kept = null; // the drugged answer, while the sober one is held
+let guided = false; // each drug brings its own task, until the visitor picks a question
 let painted = null; // one dose per word while painting
 
 // ---- data ----
@@ -135,14 +137,16 @@ function writer(normal) {
   for (const word of faded) word.className = "f"; // not a word that can be painted or read
   answer.style.minHeight = "";
   answer.replaceChildren(done, ahead);
-  answer.style.minHeight = `${Math.max(answer.offsetHeight, ahead.offsetHeight)}px`; // the page does not move with every new line
+  if (!inside) answer.style.minHeight = `${Math.max(answer.offsetHeight, ahead.offsetHeight)}px`; // the page does not move with every new line
   let kept = 0;
   return {
     write(tokens, doses, over) {
       const words = wordsFromPieces(tokens), styles = styleWords(words);
+      const wrong = new Set(slips(question.id, words, over ? ending(tokens) : "growing").wrong);
       while (done.childNodes.length > 3 * kept) done.lastChild.remove();
       for (let i = kept; i < words.length; i++) {
         done.append(wordNode(styles[i], i, Math.max(...doses.slice(words[i].start, words[i].end)), true));
+        if (wrong.has(i)) done.lastElementChild.classList.add("slip");
       }
       kept = Math.max(0, words.length - 1);
       if (over) ahead.remove();
@@ -256,6 +260,8 @@ function buttons({ give = "Give it again", busy = false } = {}) {
   $("give").dataset.busy = busy ? "yes" : "";
   $("hold").disabled = !shown;
   $("paint").disabled = !question.normal;
+  $("next").hidden = busy || !shown || !drug || !isTask(question.id);
+  $("give").classList.toggle("main", $("next").hidden); // only one button leads on
 }
 
 function endPainting() {
@@ -349,10 +355,13 @@ async function trip(next, { from = null, paint = null } = {}) {
     pen.write(tokens, doses, true);
     const strongest = Math.max(...doses);
     shown = { tokens, doses, lights, strongest, paint, light: meanLight(lights) };
-    $("spoken").textContent = `${next.name} answer: ${tokens.join("")}`;
     $("readout").classList.remove("on");
     finished(next, tops);
+    const marked = [...$("answer").querySelectorAll(".slip")].map(word => word.textContent).join(" ");
+    $("spoken").textContent = `${next.name} answer: ${tokens.join("")}${marked ? ` Underlined as wrong: ${marked}` : ""}`;
     buttons();
+    const hidden = inside || $("next").hidden ? 0 : $("next").getBoundingClientRect().bottom + 24 - $("shelf").getBoundingClientRect().top;
+    if (hidden > 0) scrollBy({ top: hidden, behavior: still ? "auto" : "smooth" }); // the way on must not hide behind the drug names
     readyToRead();
     // Coming down: the light settles to the average of the whole answer.
     if (!still) await sleep(1400, signal);
@@ -367,11 +376,21 @@ async function trip(next, { from = null, paint = null } = {}) {
 
 function finished(next, tops) {
   const most = [...tops].sort((a, b) => b[1] - a[1])[0];
-  const where = most ? `Bright spots moved furthest from sober, most often ${partName(most[0].split(",").map(Number))}.` : "";
+  const where = isTask(question.id) ? verdict(shown.tokens) : most ? `Bright spots moved furthest from sober, most often ${partName(most[0].split(",").map(Number))}.` : "";
   const left = drugs.filter(({ id }) => ![...$("shelf").children].find(b => b.value === id).classList.contains("tried"));
-  const more = next.id === "placebo" ? "This push was random. It can sound strange too, so strange alone proves nothing."
+  const more = next.id === "placebo" && (!isTask(question.id) || $("answer").querySelector(".slip")) ? "This push was random. It can sound strange too, so strange alone proves nothing."
     : left.length === 1 ? `Only the ${left[0].name} is left.` : "";
   $("status").textContent = [where, more].filter(Boolean).join(" ");
+}
+
+// For the two tasks with one right answer: what the underlined words are.
+const ending = tokens => tokens.length >= 100 ? "cut" : "done";
+function verdict(tokens) {
+  const { wrong, complete, found } = slips(question.id, wordsFromPieces(tokens), ending(tokens)), many = wrong.length > 1;
+  if (wrong.length) return question.id === "countdown" ? `Underlined: ${wrong.length} number${many ? "s that break" : " that breaks"} the count.`
+    : `Underlined: ${wrong.length} name${many ? "s that don’t" : " that doesn’t"} belong there.`;
+  if (complete) return "It got this right. Try another dose or another drug.";
+  return found ? "No mistake in the list, but the list is not complete." : "It wrote no list that this page can check.";
 }
 
 function failed(error) {
@@ -639,10 +658,12 @@ $("chart").onpointerleave = () => { if (reading && !playing) read(reading.number
 
 // ---- drugs ----
 
+const find = id => index.questions.find(q => q.id === id);
+
 function tease(item) {
   const [id, level] = item.first;
   $("teaser").firstChild.textContent = `“${item.quote}”`;
-  $("teaser").lastChild.textContent = `${item.name}, ${percent(level)} dose. Asked: ${index.questions.find(q => q.id === id).question}`;
+  $("teaser").lastChild.textContent = `${item.name}, ${percent(level)} dose. Asked: ${find(id).question}`;
 }
 
 for (const item of drugs) {
@@ -669,15 +690,17 @@ for (const item of drugs) {
     if (!index) { early = button; return; } // taken as soon as the recordings are here
     if (body.classList.contains("leaving")) return;
     if (body.dataset.scene === "intro") {
-      const [id, level] = item.first;
-      wanted = level;
-      setQuestion(index.questions.find(q => q.id === id));
+      guided = true;
+      wanted = 0.8;
+      setQuestion(find(item.task));
     } else if (painted) { // while painting, a drug only changes the color
       setDrug(item);
       mind.preview(item, 0.25);
       return;
     }
-    if (question.normal) trip(item, { from: button, paint: shown?.paint });
+    const paint = shown?.paint; // painted words belong to one question
+    if (guided && !paint && item.task !== question.id) setQuestion(find(item.task));
+    if (question.normal) trip(item, { from: button, paint });
   };
   $("shelf").append(button);
   const term = document.createElement("dt"), text = document.createElement("dd");
@@ -712,6 +735,15 @@ $("dose-input").onkeydown = event => {
   settle(next, 500);
 };
 
+$("next").onclick = () => {
+  const [id, level] = drug.first;
+  guided = false;
+  wanted = level;
+  endPainting();
+  setQuestion(find(id));
+  $("give").focus({ preventScroll: true }); // the button that was pressed goes away
+  trip(drug);
+};
 $("give").onclick = () => {
   if ($("give").dataset.busy) {
     stop();
@@ -853,6 +885,7 @@ function listQuestions() {
     button.setAttribute("aria-current", item === question);
     button.onclick = () => {
       $("questions").close();
+      guided = false;
       if (item.id === "who") wanted = 1; // below 100%, most drugs only say "I'm a language model" here
       setQuestion(item);
       scrollTo({ top: 0 });
@@ -867,6 +900,7 @@ function listQuestions() {
 $("question").onclick = () => { listQuestions(); $("questions").showModal(); };
 
 async function ask(prompt) {
+  guided = false;
   const signal = stop();
   endPainting();
   setDrug(null);

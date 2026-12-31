@@ -154,6 +154,9 @@ header::before { content: ""; position: absolute; inset: 0 0 -34px; z-index: -1;
 @keyframes lose { 0%, 100% { opacity: 1; } 50% { opacity: calc(1 - .28 * var(--d)); } }
 @keyframes float { to { transform: translateY(calc(-.1em * var(--d))); } }
 
+/* a wrong word in a task with one right answer */
+.w.slip { text-decoration: underline 3px #ff5d5d; text-decoration-skip-ink: none; text-underline-offset: .2em; }
+
 /* painting */
 .painting .w { cursor: crosshair; border-radius: 3px; touch-action: pan-y; }
 @media (hover: hover) { .painting .w:not([aria-disabled]):hover { background: #ffffff1f; } }
@@ -221,7 +224,7 @@ header::before { content: ""; position: absolute; inset: 0 0 -34px; z-index: -1;
 [data-inside] #trip { display: block; width: auto; min-height: 0; margin: 0; padding: 0; flex: none; }
 [data-inside] #question { padding-right: 150px; }
 [data-inside] #answer { font-size: 18px; line-height: 1.5; margin: 8px -6px 0; padding: 0 6px; min-height: 3em; max-height: 6.2em; overflow-y: auto; scrollbar-width: thin; }
-[data-inside] #status.quiet, [data-inside] #hold, [data-inside] #paint:not([aria-pressed=true]) { display: none; }
+[data-inside] #status.quiet, [data-inside] #hold, [data-inside] #next, [data-inside] #paint:not([aria-pressed=true]) { display: none; }
 [data-inside] #actions { position: absolute; top: 0; right: 0; margin: 0; }
 [data-inside] #dock { grid-template-columns: auto minmax(240px, 400px); justify-content: center; align-items: center; gap: 36px; padding-top: 8px; }
 [data-inside] #shelf { grid-template-columns: repeat(5, minmax(0, 116px)); }

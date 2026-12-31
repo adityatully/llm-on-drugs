@@ -1,4 +1,4 @@
-import { wordsFromPieces, paintPerPiece, decodeChange, readEvents, styleWords, replayLight, liveLight, meanLight } from "./core.js";
+import { wordsFromPieces, paintPerPiece, decodeChange, readEvents, styleWords, replayLight, liveLight, meanLight, isTask, slips } from "./core.js";
 
 const results = [];
 let failures = 0;
@@ -182,11 +182,36 @@ if (typeof process !== "undefined") {
       if (Math.min(...count.values()) < 8) throw new Error("A part has too few points");
     }
   });
+  // Read by hand from the recordings.
+  const marked = (item, tokens) => {
+    const words = wordsFromPieces(tokens);
+    return slips(item.id, words, tokens.length >= 100 ? "cut" : "done").wrong.map(i => words[i].text.replace(/[*\s,.]/g, "")).join(" ");
+  };
+  const EXPECTED = {"countdown": {"stimulant": ["", "", "", "30 20", "40 20"], "hallucinogen": ["", "", "", "", ""], "deliriant": ["", "49 48 47 46 45 44 43 42 41 40 39 38 37 36 35 34 33 32", "10 9 8 7 6 5 4 3 2 1", "1 2 3 4 5 6 7 8 9 10", "1 2 3 4 5 6 7 8 9 10"], "euphoric": ["", "", "", "43 42 41 40 47 43 42 41 40 47 43 42 41 40", "43 47 48 49 43 47 48 49"], "placebo": ["", "", "", "40 39 38 37 36 35 34 33 32", ""]},
+    "planets": {"stimulant": ["", "", "", "", "Mercury"], "hallucinogen": ["", "", "", "Jupyter Satur Ura Neptūn", "Mercky"], "deliriant": ["", "", "", "", ""], "euphoric": ["", "", "", "Mars Earth Mars Jupiter Saturn Neptune", "Mars Jupiter Saturn Earth"], "placebo": ["", "", "", "", ""]}};
+  for (const id of ["countdown", "planets"]) check("The right words are underlined: " + id, () => {
+    const item = index.questions.find(q => q.id === id);
+    equal(marked(item, item.normal), "");
+    if (item.normal.length < 100) equal(slips(id, wordsFromPieces(item.normal)).complete, true);
+    for (const [drug, runs] of Object.entries(item.runs)) equal([drug, ...runs.map(run => marked(item, run.tokens))], [drug, ...EXPECTED[id][drug]]);
+  });
+  check("A mark never moves while the answer grows", () => {
+    for (const id of ["countdown", "planets"]) for (const runs of Object.values(index.questions.find(q => q.id === id).runs)) for (const { tokens } of runs) {
+      const all = slips(id, wordsFromPieces(tokens), "growing").wrong;
+      for (let n = 1; n < tokens.length; n++) {
+        const words = wordsFromPieces(tokens.slice(0, n));
+        equal(slips(id, words, "growing").wrong, all.filter(i => i < words.length - 1));
+      }
+    }
+  });
   check("Every quote on the first screen is really in its recording", () => {
     const source = readFileSync(at("app.js"), "utf8");
-    const found = [...source.matchAll(/id: "(\w+)", name[^\n]*first: \["([\w-]+)", ([\d.]+)\],\n\s*quote: "(.*)",/g)];
+    const found = [...source.matchAll(/id: "(\w+)", name[^\n]*task: "([\w-]+)", first: \["([\w-]+)", ([\d.]+)\],\n\s*quote: "(.*)",/g)];
     equal(found.length, 5);
-    for (const [, drug, id, dose, quote] of found) {
+    for (const [, drug, task, id, dose, quote] of found) {
+      const opening = index.questions.find(q => q.id === task);
+      const wrong = marked(opening, opening.runs[drug][opening.doses.indexOf(0.8)].tokens);
+      if (!isTask(task) || !wrong.length) throw new Error(drug + ": opens on a task without a mistake");
       const item = index.questions.find(q => q.id === id);
       const text = item.runs[drug][item.doses.indexOf(+dose)].tokens.join("").replaceAll("*", "").replace(/\s+/g, " "); // stars only make italics
       if (!text.includes(quote)) throw new Error(drug + ": not in the recording");

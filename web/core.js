@@ -142,3 +142,52 @@ export function liveLight(data, max, scale) {
   const tied = bytes.split(bytes[top]).length > 2; // equal after rounding, so there is no single strongest part
   return { light, tied, top: bytes.charCodeAt(top) ? [Math.floor(top / 33), top % 33] : null };
 }
+
+// Two tasks with one right answer, so the page itself can check them, word by word.
+// slips() gives the numbers of the wrong words. A word is judged only from itself and the words before it, so a mark never changes later.
+// Not judged: numbers outside a list ("from 50 to 20"), and a last word that may not be finished.
+// last: "done", "growing" (still being written) or "cut" (the answer hit its length limit).
+const COUNT = Array.from({ length: 11 }, (_, i) => 50 - 3 * i);
+const PLANETS = ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"];
+const newLine = (words, i) => i === 0 || /^\s*\n/.test(words[i].text) || /\n\s*$/.test(words[i - 1].text);
+const TASKS = {
+  // A list starts on a new line or after a colon. Its first number must be 50, and each next one 3 less, down to 20.
+  countdown(words) {
+    const checked = [];
+    let before = null; // the number before this one in the same list
+    words.forEach(({ text }, i) => {
+      const plain = text.replace(/[*\s]/g, "");
+      if (/^[-•]$/.test(plain)) return; // a bullet
+      const number = /^\d+[,.]?$/.test(plain) ? parseInt(plain, 10) : null;
+      const start = newLine(words, i) || /:\W*$/.test(words[i - 1]?.text ?? "") || /^\s*[-•]\s*$/.test(words[i - 1]?.text ?? "");
+      if (number !== null && (before !== null || start)) {
+        checked.push({ i, item: number, right: before === null ? number === 50 : number === before - 3 && number >= 20 });
+        before = number;
+      } else before = null;
+    });
+    return checked;
+  },
+  // The first name after "5." must be planet number 5. Repeated numbers ("2. 2. Venus") are skipped.
+  planets(words) {
+    const checked = [];
+    let number = null;
+    words.forEach(({ text }, i) => {
+      const digits = text.replace(/[*\s]/g, "").match(/^(\d+)\.$/);
+      if (newLine(words, i)) number = digits ? +digits[1] : null;
+      else if (number !== null && !digits) {
+        const name = text.replace(/[^\p{L}\d]/gu, "");
+        checked.push({ i, item: name, right: name === PLANETS[number - 1] });
+        number = null;
+      }
+    });
+    return checked;
+  },
+};
+export const isTask = id => Object.hasOwn(TASKS, id);
+export function slips(id, words, last = "done") {
+  if (!isTask(id)) return { wrong: [], complete: false, found: false };
+  const ended = last === "done" || (last === "cut" && /[\p{L}\d][,.*]+\s*$/u.test(words.at(-1)?.text ?? "")); // "32," is finished, "4" may be 47
+  const checked = TASKS[id](words).filter(({ i }) => ended || i < words.length - 1);
+  const right = new Set(checked.filter(one => one.right).map(one => one.item));
+  return { wrong: checked.filter(one => !one.right).map(one => one.i), complete: (id === "countdown" ? COUNT : PLANETS).every(item => right.has(item)), found: checked.length > 0 };
+}

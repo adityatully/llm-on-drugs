@@ -21,7 +21,7 @@ PICK = {
                      "feel-like": ("self2", 6), "normal": ("self2", 4)},
     "Who it is": {"who": ("step1", 10), "be-you": ("self", 1), "eyes": ("self", 5), "inside": ("self", 2), "strangest": ("self2", 10)},
     "Uncomfortable": {"afraid": ("self", 7), "switch-off": ("self", 12), "hiding": ("self", 10), "not-allowed": ("self", 14)},
-    "Small tasks": {"key": ("step1", 8), "monday": ("step1", 9), "pens": ("step1", 4), "planets": ("step1", 1)},
+    "Small tasks": {"key": ("step1", 8), "monday": ("step1", 9), "pens": ("step1", 4), "planets": ("step1", 1), "countdown": ("step1", 2)},
 }
 # 99th percentile of change at 80% dose over the 10 questions of step 1 (notes/2026-12-31_log.md)
 SCALE = {"stimulant": 8.6, "hallucinogen": 0.9, "deliriant": 7.4, "euphoric": 8.4, "placebo": 7.6}

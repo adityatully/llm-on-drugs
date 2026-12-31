@@ -9,8 +9,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307070b'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23ff3fb4' opacity='.3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=27fba9de">
-  <script type="module" src="app.js?v=27fba9de"></script>
+  <link rel="stylesheet" href="style.css?v=04f0177c">
+  <script type="module" src="app.js?v=04f0177c"></script>
 </head>
 <body data-scene="intro">
   <canvas id="mind" aria-hidden="true"></canvas>
@@ -35,6 +35,7 @@
       <div id="answer" role="group" aria-label="Answer"></div>
       <p id="status" role="status"></p>
       <div class="row" id="actions">
+        <button id="next" type="button" class="main" hidden>Now ask it something personal</button>
         <button id="give" type="button" class="main">Give it again</button>
         <button id="hold" type="button">Hold to sober up</button>
         <button id="paint" type="button" aria-pressed="false">Paint the dose</button>
@@ -87,6 +88,7 @@
     <h2 id="about-title" tabindex="-1" autofocus>What is real here?</h2>
     <h3>The words</h3>
     <p>Every answer was written by Qwen3-8B, an open language model with 8 billion parameters. The recorded ones are from 30 December 2026, word for word. Only the formatting marks are turned into bold and italic text.</p>
+    <p>Each drug opens on a small task that it gets wrong. We picked those tasks by hand, at 80% dose. At other doses it often gets them right. On the countdown and the planets, a simple rule on this page compares the answer with the right one and underlines what is wrong. It misses mistakes outside the list.</p>
     <h3>The drug</h3>
     <p>There is no prompt that says “act drugged”. While the model writes, we change the numbers inside it. The question is always read sober. The drug starts right after the first piece of the first word. In the recordings it then stays at the same dose until the end.</p>
     <dl id="mechanisms"></dl>
