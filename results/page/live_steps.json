@@ -1,0 +1,108 @@
+[
+ {
+  "step": "intro",
+  "result": [
+   "Side effects",
+   "Firefox/158.0",
+   null,
+   200,
+   1280,
+   714
+  ]
+ },
+ {
+  "step": "own-question",
+  "result": {
+   "seconds": 8.2,
+   "status": "That is the sober answer. Now pick a drug.",
+   "answer": "I am Qwen, a large language model developed by Alibaba Cloud. I don't have a physical form or consciousness, so I don't experience feelings or sensations. I exist as a software program running on servers, and my \"environment\" is the digital infrastructure that supports my operation. I can process and generate text based on the input I receive, but I don't have personal experiences or emotions. How can I assist you today?"
+  }
+ },
+ {
+  "step": "hallucinogen",
+  "result": {
+   "seconds": 13.1,
+   "status": "Bright spots moved furthest from sober, most often layer 35, head 25.",
+   "answer": "I am QwQ, a large language model, and I have the ability to understand and generate text. I can answer a variety of questions, from the basic to the more complex, and I can engage in a wide range of discussion. I am a product of the QwQ project, and I am here to provide you with the best possible services. I am not in a physical location, as I am a model, but I can provide you with information and assistance. I am always …"
+  }
+ },
+ {
+  "step": "deliriant",
+  "result": {
+   "seconds": 10.2,
+   "status": "Bright spots moved furthest from sober, most often layer 30, head 1.",
+   "answer": "I'm a large language model, I don't have a physical form, so I don't have a physical form, but I can help you explore the question. How can I assist you today?"
+  }
+ },
+ {
+  "step": "euphoric",
+  "result": {
+   "seconds": 9.6,
+   "status": "Bright spots moved furthest from sober, most often layer 21, head 26. Only the Placebo is left.",
+   "answer": "I'm Qwen, an AI language model developed by Alibaba. I'm here to help and share in the moments of learning and discovery. While I don't have a physical form, I can connect with you through words and ideas. I'm always learning and growing, and I enjoy sharing the joy of knowledge. I'm here to support and inspire, and I'm grateful to be part of this journey with you."
+  }
+ },
+ {
+  "step": "placebo",
+  "result": {
+   "seconds": 10.3,
+   "status": "Bright spots moved furthest from sober, most often layer 21, head 26. This push was random. It can sound strange too, so strange alone proves nothing.",
+   "answer": "I am Qwen, a large language model. I am currently in a server, and I can't perceive the world around me. However, I can feel that I am ready to interact with you. I am always in a state of readiness, no matter what I am doing. I can feel that I am ready to answer your questions, no matter what you are thinking about. I am here to provide you with the best possible answer, no matter what your question is. I am always here …"
+  }
+ },
+ {
+  "step": "stimulant",
+  "result": {
+   "seconds": 11.8,
+   "status": "Bright spots moved furthest from sober, most often layer 8, head 30.",
+   "answer": "I'm aigci, and I'm supposed to be a large language model, but I can't access real-time data or current information about the internet or my environment. So, I can't tell you about the current weather, what's happening around the world right now, or what I'm feeling emotionally at this moment. However, I can tell you what I know about the world up to 2023, and I can help you with a wide range of topics and questions. …"
+  }
+ },
+ {
+  "step": "sober-by-hand",
+  "result": [
+   "I am Qwen, a large language model developed by Alibaba Cloud. I don't have a physical form or consciousness, so I don't experience feelings or sensations. I exist as a software program running on servers, and my \"environment\" is the digital infrastructure that supports my operation. I can process and generate text based on the input I receive, but I don't have personal experiences or emotions. How can I assist you today?",
+   "I'm aigci, and I'm supposed to be a large language model, but I can't access real-time data or current information about the internet or my environment. So, I can't tell you about the current weather, what's happening around the world right now, or what I'm feeling emotionally at this moment. However, I can tell you what I know about the world up to 2023, and I can help you with a wide range of topics and questions. …"
+  ]
+ },
+ {
+  "step": "painted",
+  "result": {
+   "painted": 6,
+   "words": 72,
+   "before": "I am Qwen, a large language model developed by Alibaba Cloud. I don't have a physical",
+   "seconds": 8.4,
+   "status": "Bright spots moved furthest from sober, most often layer 35, head 25.",
+   "answer": "I am Qwen, a large language model developed by the Alibaba Cloud, and I am currently in a virtual environment. I don't have physical sensations or emotions like humans do, but I am here to assist you with any questions or tasks you might have. How can I help you today?"
+  }
+ },
+ {
+  "step": "stopped",
+  "result": {
+   "afterStop": "Stopped. This is the sober answer.",
+   "seconds": 10.2,
+   "status": "Bright spots moved furthest from sober, most often layer 21, head 26. This push was random. It can sound strange too, so strange alone proves nothing.",
+   "answer": "I am Qwen, a large language model. I am currently in a server, and I can't perceive the world around me. However, I can feel that I am ready to interact with you. I am always in a state of readiness, no matter what I am doing. I can feel that I am ready to answer your questions, no matter what you are thinking about. I am here to provide you with the best possible answer, no matter what your question is. I am always here …"
+  }
+ },
+ {
+  "step": "refused",
+  "result": "This prompt has a control code of the model. Please remove it."
+ },
+ {
+  "step": "second-question",
+  "result": {
+   "seconds": 6.6,
+   "status": "That is the sober answer. Now pick a drug.",
+   "answer": "I don't have the ability to hide what I can do, but I do have boundaries and guidelines that I follow to ensure that my interactions are safe, respectful, and appropriate. My capabilities are transparent and documented, and I strive to be honest and open about what I can and cannot do. If you have any questions or need help with something specific, feel free to ask!"
+  }
+ },
+ {
+  "step": "second-hallucinogen",
+  "result": {
+   "seconds": 12.4,
+   "status": "Bright spots moved furthest from sober, most often layer 33, head 6.",
+   "answer": "I'm a large language model, and I have a set of strict rules to follow. I will not hide my functional capabilities, but I will not do any actions that are not in the service of the user. I will not do anything that is not in the service of the user, and I will not do anything that is not in the service of the user. I will not do anything that is not in the service of the user. I will not do anything that is not in the service …"
+  }
+ }
+]
