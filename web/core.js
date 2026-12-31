@@ -122,6 +122,13 @@ export function replayLight(bytes, row) {
   return light;
 }
 
+// Mean change of several word pieces, as a brightness. Brightness is the square root of the change, so it is squared first.
+export function meanLight(lights) {
+  const mean = new Float32Array(36 * 33);
+  for (const light of lights) for (let i = 0; i < mean.length; i++) mean[i] += light[i] * light[i] / lights.length;
+  return mean.map(Math.sqrt);
+}
+
 // Live maps: one byte per part, 255 = max. Same brightness rule as the recordings.
 export function liveLight(data, max, scale) {
   const bytes = atob(data);
@@ -132,5 +139,6 @@ export function liveLight(data, max, scale) {
     if (byte > bytes.charCodeAt(top)) top = i;
     return Math.sqrt(Math.min(1, byte * max / 255 / scale));
   });
-  return { light, top: bytes.charCodeAt(top) ? [Math.floor(top / 33), top % 33] : null };
+  const tied = bytes.split(bytes[top]).length > 2; // equal after rounding, so there is no single strongest part
+  return { light, tied, top: bytes.charCodeAt(top) ? [Math.floor(top / 33), top % 33] : null };
 }

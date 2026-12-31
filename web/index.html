@@ -19,6 +19,7 @@
   <header>
     <button id="home" type="button" aria-label="Side effects, back to the start">Side effects</button>
     <p id="banner" hidden>Demo mode: painted answers are stitched together, not from the model</p>
+    <button id="inside-open" type="button" aria-pressed="false">Look inside</button>
     <button id="about-open" type="button">What is real?</button>
   </header>
 
@@ -40,13 +41,28 @@
       </div>
     </section>
     <p id="readout" aria-hidden="true"></p>
+    <section id="inside" hidden aria-label="Inside the model">
+      <p id="inside-title"></p>
+      <div id="plot">
+        <span class="axis top">Layer 36</span><span class="axis bottom">Layer 1</span>
+        <div id="enter"></div>
+        <div id="chart" tabindex="0" role="group" aria-label="The 1,188 parts. Arrow keys move, Enter follows a part through the answer."><i id="front" hidden></i><i id="spot" hidden></i></div>
+        <span class="axis heads">32 attention heads</span><span class="axis mlp">MLP</span>
+      </div>
+      <p id="cell" role="status"></p>
+      <div id="scrub">
+        <button id="slow" type="button">Slow motion</button>
+        <span class="line" id="word-line"><input id="word" type="range" min="0" max="1" step="1" value="0" aria-label="Which word"></span>
+      </div>
+      <p id="inside-note">Brightness shows how far a part moved from sober on the same words, not how active it is. It does not prove that the part causes the effect. Click a dot to follow it through the answer.</p>
+    </section>
   </main>
 
   <footer id="dock">
     <div id="shelf" role="group" aria-label="Pick a drug"></div>
     <label id="dose">
       <span>Dose</span>
-      <span id="line"><input id="dose-input" type="range" min="0" max="100" step="1" value="80"></span>
+      <span class="line" id="line"><input id="dose-input" type="range" min="0" max="100" step="1" value="80"></span>
       <output id="dose-value"></output>
     </label>
   </footer>

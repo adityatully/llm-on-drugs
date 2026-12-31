@@ -38,9 +38,9 @@ function seeded(seed) {
 
 export function buildPoints(density) {
   const rnd = seeded(7);
-  const points = []; // x y z | layer part angle base | four random numbers
+  const points = []; // x y z | layer part angle base | four random numbers | 1 for the one point that stands for its part in the chart
   const add = (x, y, z, layer, part, angle, base) =>
-    points.push([x, y, z, layer, part, angle, base, rnd(), rnd(), rnd(), rnd()]);
+    points.push([x, y, z, layer, part, angle, base, rnd(), rnd(), rnd(), rnd(), 0]);
   for (let layer = 0; layer < LAYERS; layer++) {
     const y = -1.02 + 1.78 * layer / (LAYERS - 1);
     const low = Math.min(1, Math.max(0, (-0.2 - y) / 0.5));
@@ -88,6 +88,7 @@ export function buildPoints(density) {
   for (const point of points) {
     const id = point[3] * 33 + point[4], count = seen.get(id) ?? 0;
     seen.set(id, count + 1);
+    if (point[3] >= 0 && !count) point[11] = 1;
     (point[3] >= 0 && count < 3 ? first : rest).push(point);
   }
   points.splice(0, points.length);
@@ -115,9 +116,11 @@ const POINTS_VS = HEAD + `
 layout(location=0) in vec3 aPos;
 layout(location=1) in vec4 aCell; // layer, part, angle, base light
 layout(location=2) in vec4 aRnd;
+layout(location=3) in float aOne;
+uniform float uFlat, uCell; uniform vec4 uBox; // the chart: 0 = brain, 1 = chart; size of a dot; left, bottom, width, height
 uniform sampler2D uMap;
 uniform float uScale, uTurn, uTilt, uPixel, uGain, uCalm;
-out vec3 vCol;
+out vec3 vCol; out float vDisc;
 vec2 spin(vec2 v, float a) { float c = cos(a), s = sin(a); return vec2(c*v.x - s*v.y, s*v.x + c*v.y); }
 vec3 rainbow(float t) { return .5 + .5*cos(6.2832*(t + vec3(0., .33, .67))); }
 void main() {
@@ -177,14 +180,28 @@ void main() {
   vCol = mix(cold, drug, tint) * light * uGain;
   float size = dust ? 1. + 1.6 * aRnd.x : 1.5 + 1.5 * aRnd.x * aRnd.x * aRnd.x + 2.0 * v + wave;
   gl_PointSize = clamp(size * uPixel * depth, 1., 14. * uPixel);
+
+  // The brain unfolds into a chart: one row per layer, one column per head, the MLP at the right.
+  // One point per part stays, and its light depends on the measured value only.
+  float f = clamp(uFlat * 1.7 - aRnd.x * .7, 0., 1.);
+  f = f * f * (3. - 2. * f);
+  vDisc = f * aOne;
+  if (dust) vCol *= 1. - .8 * f;
+  else {
+    vec2 cell = uBox.xy + uBox.zw * vec2((aCell.y + .5 + (aCell.y > 31.5 ? .8 : 0.)) / 33.8, (aCell.x + .5) / 36.);
+    gl_Position.xy = mix(gl_Position.xy, cell, f);
+    vec3 part = mix(vec3(.055, .06, .078), mix(uColA, uColB, v * v) * (.16 + 1.7 * v * v), smoothstep(0., .2, v));
+    vCol = mix(vCol, part * aOne, f);
+    gl_PointSize = mix(gl_PointSize, uCell, f);
+  }
 }`;
 
 const POINTS_FS = `#version 300 es
 precision mediump float;
-in vec3 vCol; out vec4 o;
+in vec3 vCol; in float vDisc; out vec4 o;
 void main() {
   vec2 d = gl_PointCoord * 2. - 1.;
-  float a = exp(-dot(d, d) * 2.6) - .07;
+  float a = mix(exp(-dot(d, d) * 2.6) - .07, smoothstep(1., .72, length(d)), vDisc);
   if (a <= 0.) discard;
   o = vec4(vCol * a, 1.);
 }`;
@@ -273,7 +290,7 @@ void main() {
 
 export function createMind(canvas, { still = false } = {}) {
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "high-performance" });
-  const silent = { ok: false, take() {}, sober() {}, dose() {}, light() {}, place() {}, point() {}, preview() {} };
+  const silent = { ok: false, take() {}, sober() {}, dose() {}, light() {}, place() {}, point() {}, preview() {}, front() {}, chart() {} };
   if (!gl) return silent;
 
   function program(vs, fs) {
@@ -297,7 +314,7 @@ export function createMind(canvas, { still = false } = {}) {
 
   const small = Math.min(innerWidth, innerHeight) < 600;
   const data = buildPoints(small ? 34 : 86);
-  const total = data.length / 11;
+  const total = data.length / 12;
   let points, trail, final, pointsVao, emptyVao, mapTexture, now, memory = [], format;
 
   function setup() {
@@ -309,9 +326,9 @@ export function createMind(canvas, { still = false } = {}) {
     gl.bindVertexArray(pointsVao);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-    [[0, 3, 0], [1, 4, 3], [2, 4, 7]].forEach(([slot, size, from]) => {
+    [[0, 3, 0], [1, 4, 3], [2, 4, 7], [3, 1, 11]].forEach(([slot, size, from]) => {
       gl.enableVertexAttribArray(slot);
-      gl.vertexAttribPointer(slot, size, gl.FLOAT, false, 44, from * 4);
+      gl.vertexAttribPointer(slot, size, gl.FLOAT, false, 48, from * 4);
     });
     mapTexture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, mapTexture);
@@ -340,16 +357,16 @@ export function createMind(canvas, { still = false } = {}) {
     time: 0, dose: 0, doseTo: 0, wave: 2, waving: false, turn: 0, tilt: 0,
     weights: new Float32Array(5), weightsTo: new Float32Array(5),
     a: [0.8, 0.86, 1], b: [1, 1, 1], aTo: [0.8, 0.86, 1], bTo: [1, 1, 1],
-    x: 0, y: 0, s: 0.6, xTo: 0, yTo: 0, sTo: 0.6, placed: false, px: 0, py: 0, pxTo: 0, pyTo: 0,
+    x: 0, y: 0, s: 0.6, xTo: 0, yTo: 0, sTo: 0.6, placed: false, flat: 0, flatTo: 0, box: [0, 0, 1, 1], cell: 8, px: 0, py: 0, pxTo: 0, pyTo: 0,
     map: new Float32Array(LAYERS * PARTS), mapTo: new Float32Array(LAYERS * PARTS),
   };
   const bytes = new Uint8Array(LAYERS * PARTS);
   let quality = small ? 0.8 : 1, share = 1, slow = 0, fast = 0, last = 0, queued = false, lost = false;
 
   function resize() {
-    const ratio = Math.min(devicePixelRatio || 1, 2) * quality;
-    const limit = Math.min(1, Math.sqrt(3.2e6 / (innerWidth * innerHeight * ratio * ratio)));
-    const w = Math.max(2, Math.round(innerWidth * ratio * limit)), h = Math.max(2, Math.round(innerHeight * ratio * limit));
+    const ratio = Math.min(devicePixelRatio || 1, 2) * quality, W = canvas.clientWidth || innerWidth, H = canvas.clientHeight || innerHeight;
+    const limit = Math.min(1, Math.sqrt(3.2e6 / (W * H * ratio * ratio)));
+    const w = Math.max(2, Math.round(W * ratio * limit)), h = Math.max(2, Math.round(H * ratio * limit));
     if (now && canvas.width === w && canvas.height === h) return;
     canvas.width = w;
     canvas.height = h;
@@ -365,7 +382,7 @@ export function createMind(canvas, { still = false } = {}) {
     gl.uniform1f(at.uTime, state.time);
     gl.uniform1f(at.uDose, state.dose);
     gl.uniform1f(at.uWave, state.wave);
-    gl.uniform1fv(at.uW, state.weights.map(w => w * state.dose));
+    gl.uniform1fv(at.uW, state.weights.map(w => w * state.dose * (1 - state.flat)));
     gl.uniform3fv(at.uColA, state.a);
     gl.uniform3fv(at.uColB, state.b);
     gl.uniform2f(at.uCenter, state.x, state.y);
@@ -381,6 +398,8 @@ export function createMind(canvas, { still = false } = {}) {
   function draw(dt) {
     const ease = rate => still ? 1 : 1 - Math.exp(-dt * rate);
     const toward = (key, rate) => { state[key] += (state[key + "To"] - state[key]) * ease(rate); };
+    toward("flat", state.flatTo ? 2.6 : 3.4);
+    if (Math.abs(state.flatTo - state.flat) < 0.004) state.flat = state.flatTo;
     toward("dose", state.doseTo > state.dose ? 2.2 : 0.75); // comes on fast, fades slowly
     for (const k of ["x", "y", "s"]) toward(k, 2.6);
     for (const k of ["px", "py"]) toward(k, 3);
@@ -418,6 +437,9 @@ export function createMind(canvas, { still = false } = {}) {
     gl.uniform1f(points.at.uPixel, h / 800 * (0.75 + state.s * 0.5));
     gl.uniform1f(points.at.uGain, (small ? 1.5 : 1) / share);
     gl.uniform1f(points.at.uCalm, still ? 0 : 1);
+    gl.uniform1f(points.at.uFlat, state.flat);
+    gl.uniform4fv(points.at.uBox, state.box);
+    gl.uniform1f(points.at.uCell, state.cell * h / (canvas.clientHeight || innerHeight));
     gl.bindVertexArray(pointsVao);
     gl.drawArrays(gl.POINTS, 0, Math.floor(total * share));
     gl.disable(gl.BLEND);
@@ -493,5 +515,15 @@ export function createMind(canvas, { still = false } = {}) {
       changed();
     },
     point(x, y) { state.pxTo = x; state.pyTo = y; },
+    front(layer) { state.waving = false; state.wave = layer === null ? 2 : layer / (LAYERS - 1); changed(); }, // the layer that is being computed
+    chart(rect) { // a rectangle on the page, or null for the brain
+      state.flatTo = rect ? 1 : 0;
+      if (rect) {
+        const view = canvas.getBoundingClientRect(), W = view.width, H = view.height; // on a phone the canvas is taller than the window
+        state.box = [(rect.left - view.left) / W * 2 - 1, 1 - (rect.bottom - view.top) / H * 2, rect.width / W * 2, rect.height / H * 2];
+        state.cell = Math.min(rect.width / 33.8, rect.height / 36) * 0.86;
+      }
+      changed();
+    },
   };
 }

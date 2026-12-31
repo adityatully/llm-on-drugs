@@ -19,3 +19,7 @@ The rest:
 ## Page (2026-12-31)
 - Sound: a low hum that bends with the drug and the dose.
 - A short clip or picture of a run that people can share.
+- The invisible trip: the planets answer on the Euphoric starts like the sober one, but the inside changes from the second word piece.
+- Which one was random? Guess between Euphoric and Placebo from two answers.
+- Five answers to one question grow side by side.
+- Almost written: show the words that narrowly lost (needs a new run).

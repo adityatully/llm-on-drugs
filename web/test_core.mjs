@@ -1,4 +1,4 @@
-import { wordsFromPieces, paintPerPiece, decodeChange, readEvents, styleWords, replayLight, liveLight } from "./core.js";
+import { wordsFromPieces, paintPerPiece, decodeChange, readEvents, styleWords, replayLight, liveLight, meanLight } from "./core.js";
 
 const results = [];
 let failures = 0;
@@ -142,8 +142,17 @@ check("Recorded and live light use the same order and brightness", () => {
   const bytes = new Uint8Array(1188);
   bytes[33 * 5 + 32] = 255; bytes[7] = 51;
   const live = liveLight(btoa(String.fromCharCode(...bytes)), 8, 8);
-  equal(live.top, [5, 32]);
+  equal([live.top, live.tied], [[5, 32], false]);
+  bytes[3] = 255;
+  equal(liveLight(btoa(String.fromCharCode(...bytes)), 8, 8).tied, true);
   equal([live.light[33 * 5 + 32], live.light[7]], [1, Math.fround(Math.sqrt(0.2))]);
+});
+
+check("A mean is taken over the change, not over the brightness", () => {
+  const a = new Float32Array(1188), b = new Float32Array(1188);
+  a[5] = 1; b[5] = 0.5; // changes 1 and 0.25
+  equal(meanLight([a, b])[5], Math.fround(Math.sqrt(0.625)));
+  equal(meanLight([a])[5], 1);
 });
 
 if (typeof process !== "undefined") {
@@ -163,12 +172,12 @@ if (typeof process !== "undefined") {
     for (const density of [34, 86]) {
       const points = buildPoints(density), count = new Map();
       equal(points.some(Number.isNaN), false);
-      for (let i = 0; i < points.length; i += 11) {
+      for (let i = 0; i < points.length; i += 12) {
         if (points[i + 3] >= 0) count.set(points[i + 3] * 33 + points[i + 4], (count.get(points[i + 3] * 33 + points[i + 4]) ?? 0) + 1);
       }
       equal(count.size, 36 * 33);
       const slow = new Set(); // the slowest device draws the first 30 percent
-      for (let i = 0; i < points.length * 0.3; i += 11) if (points[i + 3] >= 0) slow.add(points[i + 3] * 33 + points[i + 4]);
+      for (let i = 0; i < points.length * 0.3; i += 12) if (points[i + 3] >= 0) slow.add(points[i + 3] * 33 + points[i + 4]);
       equal(slow.size, 36 * 33);
       if (Math.min(...count.values()) < 8) throw new Error("A part has too few points");
     }

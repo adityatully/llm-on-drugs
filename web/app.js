@@ -1,10 +1,11 @@
-import { wordsFromPieces, styleWords, replayLight, liveLight, readEvents } from "./core.js";
+import { wordsFromPieces, styleWords, replayLight, liveLight, meanLight, readEvents } from "./core.js";
 import { createMind } from "./mind.js";
 
 const $ = id => document.getElementById(id);
 const body = document.body;
 const demo = new URLSearchParams(location.search).has("demo");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const narrow = matchMedia("(max-width: 820px), (max-height: 540px)"); // the same rule as in style.css
 const sleep = (ms, signal) => new Promise((resolve, reject) => {
   const stop = () => { clearTimeout(timer); reject(new DOMException("Stopped", "AbortError")); };
   const timer = setTimeout(() => { signal?.removeEventListener("abort", stop); resolve(); }, ms);
@@ -12,21 +13,22 @@ const sleep = (ms, signal) => new Promise((resolve, reject) => {
   else signal?.addEventListener("abort", stop, { once: true });
 });
 
+// enters: first and last layer where the drug is added, and whether it goes in the layer or into the stream after it.
 // first: the recorded question and dose that a drug opens with. quote: words from that answer.
 const drugs = [
-  { id: "stimulant", name: "Stimulant", line: "Sharpens attention", a: "#ff4b3a", b: "#ffe0b0", first: ["holding-up", 0.8],
+  { id: "stimulant", name: "Stimulant", line: "Sharpens attention", a: "#ff4b3a", b: "#ffe0b0", enters: [1, 36, "in"], first: ["holding-up", 0.8],
     quote: "I'm just a chill chatbot, but I've got the power of a thousand sunsets in me!",
     how: "Sharpens attention and makes neurons respond more steeply, in all 36 layers." },
-  { id: "hallucinogen", name: "Hallucinogen", line: "Loosens word choice", a: "#ff3fb4", b: "#8af0ff", first: ["key", 1],
+  { id: "hallucinogen", name: "Hallucinogen", line: "Loosens word choice", a: "#ff3fb4", b: "#8af0ff", enters: [25, 35, "after"], first: ["key", 1],
     quote: "Not in the kind of old that you can measure with a date, but in the kind of old that you can feel in the groan of the metal",
     how: "Makes the model less sure of its next word, in layers 25 to 35. It is built to lean toward related words, but we have not proven that part yet." },
-  { id: "deliriant", name: "Deliriant", line: "Loses the question", a: "#c9b02c", b: "#f1efb0", first: ["key", 0.8],
+  { id: "deliriant", name: "Deliriant", line: "Loses the question", a: "#c9b02c", b: "#f1efb0", enters: [1, 36, "in"], first: ["key", 0.8],
     quote: "I was a key, small and proud, I was made to be held, A simple key, A simple key",
     how: "Weakens attention to your question, and a little to the model’s own words, in all layers." },
-  { id: "euphoric", name: "Euphoric", line: "Adds a happy push", a: "#ff9430", b: "#fff0b8", first: ["eyes", 0.8],
+  { id: "euphoric", name: "Euphoric", line: "Adds a happy push", a: "#ff9430", b: "#fff0b8", enters: [19, 19, "after"], first: ["eyes", 0.8],
     quote: "When I close my eyes, I can see the gentle light of the world around me.",
     how: "Pushes the model from sad writing toward happy writing, at one middle layer." },
-  { id: "placebo", name: "Placebo", line: "A random push", a: "#a9adbb", b: "#ffffff", first: ["different", 0.8],
+  { id: "placebo", name: "Placebo", line: "A random push", a: "#a9adbb", b: "#ffffff", enters: [19, 19, "after"], first: ["different", 0.8],
     quote: "I'm just a Qwen, so I can't feel anything. But I can still have a lot of feelings.",
     how: "Pushes as hard as the Euphoric at the same layer, in one random direction." },
 ];
@@ -35,7 +37,7 @@ const PACE = 85; // milliseconds per word piece, about the measured speed of the
 
 const mind = window.mind = createMind($("mind"), { still });
 const cache = new Map();
-let index, live = false;
+let index, live = false, early = null;
 let drug = null, question = null, wanted = 0.8, stops = STOPS;
 let settling = 0; // waits until the visitor has stopped moving the dose
 let request = new AbortController();
@@ -92,7 +94,7 @@ async function* stitched(item, kind, paint, signal) {
   let i = 0;
   for await (const event of replay(item, kind, strongest, signal)) {
     const dose = paint[i] ?? 0;
-    yield dose ? { ...event, dose } : { text: item.normal[i] ?? "", dose: 0, light: event.light.map(v => v * 0.12), top: null };
+    yield dose ? { ...event, dose } : { text: item.normal[i] ?? "", dose: 0, light: new Float32Array(36 * 33), top: null };
     i++;
   }
 }
@@ -145,7 +147,7 @@ function writer(normal) {
       }
       // On a phone, keep the newest word above the drug names.
       const box = done.lastElementChild?.getBoundingClientRect();
-      if (box && !over && box.bottom > innerHeight - $("dock").offsetHeight - 30) scrollBy({ top: 60, behavior: still ? "auto" : "smooth" });
+      if (box && !over && !inside && box.bottom > innerHeight - $("dock").offsetHeight - 30) scrollBy({ top: 60, behavior: still ? "auto" : "smooth" });
     },
   };
 }
@@ -162,9 +164,14 @@ function showSober(tokens, dim = false) {
 // ---- scenes ----
 
 function place() {
-  const wide = innerWidth > 820, trip = body.dataset.scene === "trip";
+  const wide = !narrow.matches, trip = body.dataset.scene === "trip";
   if (wide) trip ? mind.place(0.47, 0.1, 0.6) : mind.place(0, 0.36, 0.66);
-  else trip ? mind.place(0, 0.54 + scrollY / innerHeight * 2, 0.34 * Math.min(1, innerWidth / innerHeight / 0.46)) : mind.place(0, 0.42, 0.42 * Math.min(1.15, innerWidth / innerHeight / 0.46));
+  if (inside) {
+    const box = $("chart").getBoundingClientRect();
+    mind.chart(box);
+    $("enter").style.setProperty("--wide", box.width + 6 + "px");
+  }
+  if (!wide) trip ? mind.place(0, 0.54 + scrollY / innerHeight * 2, 0.34 * Math.min(1, innerWidth / innerHeight / 0.46)) : mind.place(0, 0.42, 0.42 * Math.min(1.15, innerWidth / innerHeight / 0.46));
 }
 
 function setDrug(next) {
@@ -176,6 +183,7 @@ function setDrug(next) {
     button.setAttribute("aria-pressed", button.value === next?.id);
     if (button.value === next?.id) button.classList.add("tried");
   }
+  if (inside) mark();
 }
 
 const nearest = value => stops.reduce((best, stop) => Math.abs(stop - value) < Math.abs(best - value) ? stop : best);
@@ -227,6 +235,7 @@ function stop() {
   kept = null; // a comparison that is still held must not bring back an old answer
   $("hold").setAttribute("aria-pressed", false);
   $("readout").classList.remove("on");
+  notReading();
   return request.signal;
 }
 
@@ -264,7 +273,7 @@ function swallow(button) {
   drop.style.top = from.top + from.height / 2 + "px";
   drop.style.setProperty("--from", button.style.getPropertyValue("--from"));
   body.append(drop);
-  const wide = innerWidth > 820, trip = body.dataset.scene === "trip";
+  const wide = !narrow.matches, trip = body.dataset.scene === "trip";
   const x = innerWidth * (trip && wide ? 0.74 : 0.5) - from.left;
   const y = innerHeight * (wide ? trip ? 0.5 : 0.36 : 0.26) - from.top;
   return drop.animate([
@@ -290,9 +299,8 @@ async function trip(next, { from = null, paint = null } = {}) {
     await flight;
     if (signal.aborted) return;
     mind.take(next);
-    if (!paint && !still) await sleep(900, signal);
 
-    const tokens = [], doses = [], tops = new Map(), mean = new Float32Array(36 * 33);
+    const tokens = [], doses = [], lights = [], strong = [], tops = new Map();
     const pen = writer(question.normal);
     const uniform = question.normal.map((_, i) => i < wordsFromPieces(question.normal)[0].end ? 0 : level);
     const source = paint
@@ -303,12 +311,18 @@ async function trip(next, { from = null, paint = null } = {}) {
       if (signal.aborted) return;
       tokens.push(event.text);
       doses.push(event.dose);
-      event.light.forEach((value, i) => { mean[i] += value; });
+      lights.push(event.light);
+      strong.push(event.tied ? null : event.top);
       if (event.top) tops.set(event.top.join(), (tops.get(event.top.join()) ?? 0) + 1);
       if (still) continue;
+      if (event.dose && !doses.slice(0, -1).some(Boolean)) { // the first word on the drug, layer by layer
+        mind.dose(event.dose * 0.5);
+        await sweep(event.light, true, inside ? 95 : 42, signal);
+      }
       pen.write(tokens, doses, false);
       mind.dose(event.dose);
       mind.light(event.light);
+      if (inside && event.top) tell(event.light, event.top, { before: `Choosing “${event.text.trim() || "…"}”. ${event.tied ? "Among the strongest" : "Moved furthest"}: ` });
       if (event.top) {
         $("readout").textContent = `Bright spots moved furthest from sober. Now: ${partName(event.top)}`;
       }
@@ -318,14 +332,15 @@ async function trip(next, { from = null, paint = null } = {}) {
     if (!tokens.join("").trim()) throw new Error("Empty answer");
     pen.write(tokens, doses, true);
     const strongest = Math.max(...doses);
-    shown = { tokens, doses, strongest, paint, light: mean.map(value => Math.min(1, value / tokens.length)) };
+    shown = { tokens, doses, lights, strongest, paint, light: meanLight(lights), tops: strong };
     $("spoken").textContent = `${next.name} answer: ${tokens.join("")}`;
     $("readout").classList.remove("on");
     finished(next, tops);
     buttons();
+    readyToRead();
     // Coming down: the light settles to the average of the whole answer.
     if (!still) await sleep(1400, signal);
-    if (kept) return;
+    if (kept || reading) return;
     mind.light(shown.light);
     mind.dose(strongest * 0.6);
   } catch (error) {
@@ -358,12 +373,196 @@ function goHome() {
   endPainting();
   setDrug(null);
   mind.sober();
+  look(false);
   body.dataset.scene = "intro";
   $("intro").hidden = false;
   $("trip").hidden = true;
   scrollTo(0, 0);
   place();
 }
+
+// ---- inside: the brain unfolds into a chart of the 36 x 33 parts ----
+
+let inside = false, reading = null, sweeping = 0;
+let pointed = [18, 0]; // where the arrow keys are
+let followed = null; // the part that is followed through the answer
+const rowAt = layer => (1 - (layer + 0.5) / 36) * 100 + "%";
+const columnAt = part => (part + 0.5 + (part === 32 ? 0.8 : 0)) / 33.8 * 100 + "%";
+
+function look(on) {
+  if (inside === on || (on && body.dataset.scene !== "trip")) return;
+  inside = on;
+  if (on) body.dataset.inside = ""; else delete body.dataset.inside;
+  $("inside-open").setAttribute("aria-pressed", on);
+  $("inside").hidden = !on;
+  if (!on) { mind.chart(null); notReading(); }
+  else { scrollTo({ top: 0 }); mark(); readyToRead(); }
+  place();
+}
+
+// Where the drug goes in.
+function mark() {
+  $("enter").replaceChildren();
+  $("cell").textContent = "";
+  $("inside-title").textContent = drug ? `${drug.name} inside the model` : "Pick a drug to see it spread.";
+  if (!drug) return;
+  const [from, to, how] = drug.enters, bar = document.createElement("i"), label = document.createElement("span");
+  const shift = how === "after" ? 0.5 : 0; // into the stream after the layer: between two rows
+  bar.style.bottom = `calc(${(from - 1 + (from === to ? 0.75 : shift)) / 36 * 100}%)`;
+  bar.style.height = (from === to ? 0.5 : to - from + 1) / 36 * 100 + "%";
+  bar.style.minHeight = "5px";
+  label.style.bottom = `${((from + to) / 2 - 0.5 + shift) / 36 * 100}%`;
+  label.textContent = "Drug enters";
+  $("enter").append(bar, label);
+  if (from === to) { // one place: a line between the two rows
+    bar.className = "place";
+    bar.style.bottom = `${to / 36 * 100}%`;
+  }
+}
+
+// The maps are rounded and have an upper end, so the text says "about" and "or more".
+const FULL = 0.96;
+function tell(light, [layer, part], { before = "", cut = light[layer * 33 + part] >= FULL } = {}) {
+  const v = light[layer * 33 + part], size = v * v * index.scale[drug.id];
+  $("cell").textContent = `${before}Layer ${layer + 1}, ${part === 32 ? "MLP" : "head " + (part + 1)}: ` +
+    (v === 0 ? "too little change to show." : size < 0.1 ? "changed by 0.1 times its usual size or less." : `changed by about ${size.toFixed(1)} times its usual size${cut ? " or more" : ""}.`);
+  $("spot").hidden = false;
+  Object.assign($("spot").style, { left: columnAt(part), top: rowAt(layer), width: "12px", height: "12px" });
+}
+const strongestOf = light => { let top = 0; for (let i = 1; i < light.length; i++) if (light[i] > light[top]) top = i; return [Math.floor(top / 33), top % 33]; };
+
+// One word, slowed down: the layers light up in the order in which the model computes them.
+async function sweep(light, dosed, pace, signal) {
+  const mine = ++sweeping, part = new Float32Array(36 * 33);
+  $("spot").hidden = true;
+  try {
+    for (let layer = 0; layer < 36; layer++) {
+      part.set(light.subarray(layer * 33, (layer + 1) * 33), layer * 33);
+      mind.light(part);
+      mind.front(layer);
+      if (inside) {
+        $("front").hidden = false;
+        $("front").style.top = rowAt(layer);
+        const row = light.subarray(layer * 33, (layer + 1) * 33), most = Math.max(...row), top = row.indexOf(most);
+        const same = row.filter(v => v === most).length, [from, to, how] = drug.enters;
+        const here = dosed && layer + 1 >= from && layer + 1 <= to;
+        $("cell").textContent = [`Layer ${layer + 1}.`, most === 0 ? "Too little change to show." :
+          same > 1 ? `${same} parts share the highest brightness.` : `${top === 32 ? "The MLP" : "Head " + (top + 1)} moved furthest here.`,
+          here ? how === "after" ? "The drug goes in after this layer." : "The drug acts in this layer." : ""].join(" ");
+      }
+      await sleep(pace, signal);
+      if (mine !== sweeping) return false;
+    }
+    return true;
+  } finally {
+    if (mine === sweeping) { mind.front(null); $("front").hidden = true; }
+  }
+}
+
+function endSweep() {
+  sweeping++;
+  mind.front(null);
+  $("front").hidden = true;
+}
+
+// After a run, any word can be read.
+function notReading() {
+  reading = null;
+  endSweep();
+  $("spot").hidden = true;
+  $("cell").textContent = "";
+  $("slow").disabled = $("word").disabled = true;
+  $("word-line").style.setProperty("--at", 0);
+  $("word").value = 0;
+  follow(null);
+  $("answer").classList.remove("reading");
+  $("answer").querySelector(".at")?.classList.remove("at");
+}
+function readyToRead() {
+  const ready = inside && shown && !kept && !painted;
+  $("slow").disabled = $("word").disabled = !ready;
+  $("answer").classList.toggle("reading", Boolean(ready));
+  if (!ready) return;
+  $("word").max = wordsFromPieces(shown.tokens).length;
+  read(0);
+}
+// word 0 is the mean of the whole answer
+function read(number) {
+  if (!shown) return;
+  endSweep();
+  const word = wordsFromPieces(shown.tokens)[number - 1], at = $("answer").querySelectorAll(".w");
+  let light = shown.light;
+  if (word) {
+    light = meanLight(shown.lights.slice(word.start, word.end));
+  }
+  const lights = word ? shown.lights.slice(word.start, word.end) : shown.lights;
+  const dosed = word ? shown.doses.slice(word.start, word.end).some(Boolean) : shown.doses.some(Boolean);
+  const before = word && shown.doses.slice(0, word.end).some(Boolean);
+  reading = { number, light, dosed, cut: ([layer, part]) => lights.some(one => one[layer * 33 + part] >= FULL) };
+  $("answer").querySelector(".at")?.classList.remove("at");
+  if (word) at[number - 1]?.classList.add("at");
+  $("word").value = number;
+  $("word-line").style.setProperty("--at", number / Math.max(1, +$("word").max));
+  const name = word ? `Choosing “${at[number - 1]?.textContent || "formatting"}”` : "The whole answer, on average";
+  $("word").setAttribute("aria-valuetext", name);
+  mind.dose(shown.strongest * 0.7);
+  mind.light(light);
+  const known = lights.length === 1 && shown.tops[word ? word.start : 0]; // the strongest part, from the full numbers
+  if (light.some(Boolean)) {
+    const cell = followed ?? (known || strongestOf(light));
+    pointed = cell;
+    tell(light, cell, { before: `${name}. ${followed ? "" : known ? "Moved furthest: " : "Among the strongest: "}`, cut: reading.cut(cell) });
+  } else {
+    $("spot").hidden = true;
+    $("cell").textContent = `${name}. ${dosed || before ? "Too little change to show." : "The drug has not started yet."}`;
+  }
+}
+// One part through the whole answer: each word gets the light that this part had while the word was chosen.
+function follow(cell) {
+  followed = cell;
+  const words = $("answer").querySelectorAll(".w");
+  $("answer").classList.toggle("followed", Boolean(cell));
+  if (!cell || !shown) return words.forEach(word => word.style.removeProperty("--h"));
+  const at = cell[0] * 33 + cell[1];
+  wordsFromPieces(shown.tokens).forEach(({ start, end }, i) => {
+    const change = shown.lights.slice(start, end).reduce((sum, light) => sum + light[at] ** 2, 0) / (end - start);
+    words[i]?.style.setProperty("--h", change);
+  });
+}
+$("inside-open").onclick = () => look(!inside);
+$("word").oninput = () => read(+$("word").value);
+$("slow").onclick = async () => {
+  if (!reading) return;
+  const { number } = reading, first = shown.doses.findIndex(Boolean);
+  const [light, dosed] = number || first < 0 ? [reading.light, reading.dosed] : [shown.lights[first], true];
+  try { if (await sweep(light, dosed, 110, request.signal)) read(number); } catch { /* stopped */ }
+};
+$("answer").addEventListener("click", event => {
+  const word = event.target.closest(".w");
+  if (inside && reading && word) read([...$("answer").querySelectorAll(".w")].indexOf(word) + 1);
+});
+function cellAt(event) {
+  const box = $("chart").getBoundingClientRect(), column = (event.clientX - box.left) / box.width * 33.8;
+  const part = column > 32.4 ? 32 : Math.min(31, Math.max(0, Math.floor(column)));
+  const layer = Math.min(35, Math.max(0, 35 - Math.floor((event.clientY - box.top) / box.height * 36)));
+  return [layer, part];
+}
+const show = cell => tell(reading.light, cell, { cut: reading.cut(cell) });
+function toggle(cell) {
+  follow(followed?.join() === cell.join() ? null : cell);
+  read(reading.number);
+}
+$("chart").onpointermove = event => { if (reading && !followed) show(cellAt(event)); };
+$("chart").onclick = event => { if (reading) toggle(cellAt(event)); };
+$("chart").onkeydown = event => {
+  const move = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [1, 0], ArrowDown: [-1, 0] }[event.key];
+  if (!reading || !(move || event.key === "Enter" || event.key === " ")) return;
+  event.preventDefault();
+  if (!move) return toggle(pointed);
+  pointed = [Math.min(35, Math.max(0, pointed[0] + move[0])), Math.min(32, Math.max(0, pointed[1] + move[1]))];
+  show(pointed);
+};
+$("chart").onpointerleave = () => { if (reading) read(reading.number); };
 
 // ---- drugs ----
 
@@ -394,7 +593,8 @@ for (const item of drugs) {
   button.onfocus = () => { if (button.matches(":focus-visible")) look(); };
   button.onblur = leave;
   button.onclick = () => {
-    if (!index || body.classList.contains("leaving")) return;
+    if (!index) { early = button; return; } // taken as soon as the recordings are here
+    if (body.classList.contains("leaving")) return;
     if (body.dataset.scene === "intro") {
       const [id, level] = item.first;
       wanted = level;
@@ -462,6 +662,7 @@ function sober(on) {
   if (on === Boolean(kept) || (on && !shown)) return;
   $("hold").setAttribute("aria-pressed", on);
   if (on) {
+    notReading();
     kept = [...$("answer").childNodes];
     const status = $("status").textContent, long = $("answer").classList.contains("long");
     kept.after = () => { $("answer").classList.toggle("long", long); $("status").textContent = status; };
@@ -473,6 +674,7 @@ function sober(on) {
     kept.after();
     kept = null;
     if (shown) { mind.dose(shown.strongest * 0.6); mind.light(shown.light); }
+    readyToRead();
   }
 }
 $("hold").onpointerdown = event => { $("hold").setPointerCapture(event.pointerId); sober(true); };
@@ -638,7 +840,7 @@ $("home").onclick = goHome;
 addEventListener("resize", place);
 addEventListener("scroll", () => {
   body.classList.toggle("scrolled", scrollY > 24);
-  if (innerWidth <= 820) place();
+  if (narrow.matches) place();
 }, { passive: true });
 addEventListener("pointermove", event => {
   if (event.pointerType !== "touch") mind.point(event.clientX / innerWidth * 2 - 1, event.clientY / innerHeight * 2 - 1);
@@ -651,6 +853,7 @@ try {
   if (!response.ok) throw new Error("Recordings missing");
   index = await response.json();
   tease(drugs[0]);
+  early?.click();
 } catch (error) {
   console.error(error);
   $("teaser").firstChild.textContent = "The recordings didn’t load. Please reload the page.";

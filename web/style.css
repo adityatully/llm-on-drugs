@@ -192,19 +192,55 @@ header::before { content: ""; position: absolute; inset: 0 0 -34px; z-index: -1;
 [data-scene=intro] #dose { display: none; }
 #dose output { flex: none; width: 2.9em; text-align: right; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 /* --at is the dose, from 0 to 1. The knob is 20px wide, so its center runs from 10px to 100% - 10px. */
-#line { position: relative; flex: 1; height: 44px; }
-#line::before, #line::after { content: ""; position: absolute; top: 21px; left: 10px; height: 2px; border-radius: 2px; pointer-events: none; }
-#line::before { right: 10px; background: #ffffff2e; }
-#line::after { width: calc(var(--at, .8) * (100% - 20px)); background: var(--accent); box-shadow: 0 0 14px var(--accent); }
-#line i { position: absolute; top: 18px; left: calc(10px + var(--at) * (100% - 20px)); width: 2px; height: 8px; margin-left: -1px; border-radius: 1px; background: #ffffff66; pointer-events: none; }
-#dose-input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 44px; margin: 0; appearance: none; -webkit-appearance: none; background: none; cursor: grab; touch-action: pan-y; }
-#dose-input:active { cursor: grabbing; }
-#dose-input::-webkit-slider-runnable-track { height: 44px; background: none; }
-#dose-input::-moz-range-track { height: 44px; background: none; }
-#dose-input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: 12px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 18px var(--accent); transition: box-shadow .2s; }
-#dose-input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 18px var(--accent); }
-#dose-input:active::-webkit-slider-thumb { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 26px var(--accent); }
-#dose-input:active::-moz-range-thumb { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 26px var(--accent); }
+.line { position: relative; flex: 1; height: 44px; }
+.line::before, .line::after { content: ""; position: absolute; top: 21px; left: 10px; height: 2px; border-radius: 2px; pointer-events: none; }
+.line::before { right: 10px; background: #ffffff2e; }
+.line::after { width: calc(var(--at, .8) * (100% - 20px)); background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+.line i { position: absolute; top: 18px; left: calc(10px + var(--at) * (100% - 20px)); width: 2px; height: 8px; margin-left: -1px; border-radius: 1px; background: #ffffff66; pointer-events: none; }
+.line input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 44px; margin: 0; appearance: none; -webkit-appearance: none; background: none; cursor: grab; touch-action: pan-y; }
+.line input:active { cursor: grabbing; }
+.line input::-webkit-slider-runnable-track { height: 44px; background: none; }
+.line input::-moz-range-track { height: 44px; background: none; }
+.line input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: 12px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 18px var(--accent); transition: box-shadow .2s; }
+.line input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 18px var(--accent); }
+.line input:active::-webkit-slider-thumb { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 26px var(--accent); }
+.line input:active::-moz-range-thumb { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 26px var(--accent); }
+
+/* ---- inside: the brain unfolds into a chart ---- */
+#inside-open { margin-left: auto; min-height: 44px; color: #c3c7d4; font-size: 16px; text-shadow: 0 0 10px #07070b, 0 0 3px #07070b; }
+#inside-open:hover, #inside-open[aria-pressed=true] { color: var(--ink); }
+#inside-open[aria-pressed=true] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+#inside-open + #about-open { margin-left: 10px; }
+[data-scene=intro] #inside-open { display: none; }
+[data-scene=intro] #inside-open + #about-open { margin-left: auto; }
+#inside { position: fixed; z-index: 1; top: 84px; bottom: 150px; right: var(--edge); width: min(43vw, 640px); display: flex; flex-direction: column; animation: show .5s .45s both; }
+#inside[hidden] { display: none; }
+@keyframes show { from { opacity: 0; } }
+#inside-title { font-size: 18px; font-weight: 600; line-height: 1.35; }
+#plot { position: relative; flex: 1; min-height: 0; margin: 14px 0 26px 74px; }
+#chart { position: absolute; inset: 0; cursor: crosshair; }
+.axis { position: absolute; color: var(--soft); font-size: 13px; line-height: 1; white-space: nowrap; }
+.axis.top, .axis.bottom { right: calc(100% + 18px); }
+.axis.top { top: 0; } .axis.bottom { bottom: 0; }
+.axis.heads { top: calc(100% + 9px); left: 0; }
+.axis.mlp { top: calc(100% + 9px); right: 0; }
+#enter { position: absolute; inset: 0 calc(100% + 6px) 0 auto; width: 5px; }
+#enter i { position: absolute; right: 0; width: 5px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+#enter span { position: absolute; right: 14px; translate: 0 50%; color: color-mix(in srgb, var(--accent) 60%, #fff); font-size: 13px; line-height: 1.15; width: 56px; text-align: right; }
+#enter .place { right: auto; left: calc(100% + 2px); height: 1.5px !important; min-height: 0 !important; opacity: .8; translate: 0 50%; width: var(--wide); }
+#front { position: absolute; left: -4px; right: -4px; height: 2px; background: #fff; box-shadow: 0 0 16px 2px var(--accent); }
+#spot { position: absolute; border: 1.5px solid #fff; border-radius: 50%; translate: -50% -50%; pointer-events: none; }
+#front[hidden], #spot[hidden] { display: none; }
+#cell { min-height: 2.8em; font-size: 15px; line-height: 1.4; color: #d9dce6; }
+#scrub { display: flex; align-items: center; gap: 14px; }
+#slow { flex: none; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--glass); font-size: 15px; }
+#slow:disabled { opacity: .4; }
+#inside-note { color: var(--soft); font-size: 14px; line-height: 1.4; margin-top: 4px; }
+.reading .w { cursor: pointer; }
+.w.at { outline: 1.5px solid var(--accent-2); outline-offset: 2px; border-radius: 3px; }
+#answer.followed .w { background: color-mix(in srgb, var(--accent) calc(var(--h, 0) * 85%), transparent); border-radius: 3px; }
+#chart:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 6px; }
+[data-inside] #readout { display: none; }
 
 /* ---- dialogs ---- */
 dialog {
@@ -239,7 +275,7 @@ dialog p, dialog dd { color: #ced1dc; }
   #trip { padding-top: 76px; }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-height: 540px) {
   #shade { background: linear-gradient(180deg, #07070b00 26%, #07070bcc 44%, #07070bea 70%); }
   #intro { padding-bottom: 258px; }
   #intro h1 { font-size: clamp(50px, 17.4vw, 132px); }
@@ -258,6 +294,14 @@ dialog p, dialog dd { color: #ced1dc; }
   #shelf small { display: none; }
   [data-scene=trip] #shelf button { font-size: 12.5px; font-stretch: 88%; }
   #dose { padding: 0 14px; }
+  header { gap: 10px; }
+  #inside-open, #about-open { font-size: 14px; }
+  #inside { position: absolute; top: 66px; bottom: auto; left: var(--edge); right: var(--edge); width: auto; }
+  #inside-title { font-size: 16px; }
+  #plot { flex: none; height: 38dvh; min-height: 250px; margin-left: 58px; }
+  .axis.top, .axis.bottom { right: calc(100% + 14px); font-size: 12px; }
+  #enter span { font-size: 12px; width: 46px; right: 11px; }
+  [data-inside] #trip { padding-top: calc(max(38dvh, 250px) + 330px); }
   #banner { position: absolute; top: 100%; left: var(--edge); right: var(--edge); width: fit-content; font-size: 12px; padding: 3px 10px; line-height: 1.25; }
   header > :not(#banner) { white-space: nowrap; }
 }
