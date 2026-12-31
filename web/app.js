@@ -1,5 +1,5 @@
-import { wordsFromPieces, styleWords, replayLight, liveLight, meanLight, readEvents } from "./core.js";
-import { createMind } from "./mind.js";
+import { wordsFromPieces, styleWords, replayLight, liveLight, meanLight, readEvents } from "./core.js?v=c1f5af4c";
+import { createMind } from "./mind.js?v=c1f5af4c";
 
 const $ = id => document.getElementById(id);
 const body = document.body;
@@ -53,7 +53,7 @@ const partName = ([layer, part]) => `layer ${layer + 1}, ${part === 32 ? "MLP" :
 async function maps(id, kind, signal) {
   const name = `replays/${id}-${kind}.bin`;
   if (!cache.has(name)) {
-    const response = await fetch(name, { signal });
+    const response = await fetch(name, { signal, cache: "no-cache" });
     if (!response.ok) throw new Error("Recording missing");
     cache.set(name, new Uint8Array(await response.arrayBuffer()));
   }
@@ -121,13 +121,21 @@ function wordNode(style, i, dose, drugged) {
 }
 
 // The writer keeps finished words and redraws only the last one, which may still grow.
+// The sober answer stands still behind it, faded. Its words go out as the new answer passes over them.
 function writer(normal) {
   const answer = $("answer");
   const done = document.createElement("span");
   const ahead = document.createElement("span");
   ahead.className = "ahead";
-  answer.replaceChildren(done, ahead);
+  ahead.ariaHidden = "true";
   answer.classList.toggle("long", normal.join("").length > 330);
+  const sober = wordsFromPieces(normal), soberStyles = styleWords(sober);
+  ahead.append(...sober.map((_, i) => wordNode(soberStyles[i], i, 0, false)));
+  const faded = [...ahead.querySelectorAll(".w")];
+  for (const word of faded) word.className = "f"; // not a word that can be painted or read
+  answer.style.minHeight = "";
+  answer.replaceChildren(done, ahead);
+  answer.style.minHeight = `${Math.max(answer.offsetHeight, ahead.offsetHeight)}px`; // the page does not move with every new line
   let kept = 0;
   return {
     write(tokens, doses, over) {
@@ -137,8 +145,14 @@ function writer(normal) {
         done.append(wordNode(styles[i], i, Math.max(...doses.slice(words[i].start, words[i].end)), true));
       }
       kept = Math.max(0, words.length - 1);
-      const rest = over ? [] : normal.slice(tokens.length);
-      ahead.textContent = styleWords(wordsFromPieces(rest)).map(w => w.gap + w.parts.map(p => p.text).join("") + w.after).join("");
+      if (over) ahead.remove();
+      const pen = done.lastElementChild;
+      if (pen && !over) {
+        const top = pen.offsetTop, bottom = top + pen.offsetHeight, right = pen.offsetLeft + pen.offsetWidth + 24;
+        for (const word of faded) {
+          if (word.offsetTop + word.offsetHeight / 2 < top || (word.offsetTop < bottom - 4 && word.offsetLeft < right)) word.classList.add("gone");
+        }
+      }
       if (over && tokens.length >= 100) {
         const cut = document.createElement("span");
         cut.className = "cut";
@@ -849,7 +863,7 @@ $("banner").hidden = !demo;
 place();
 
 try {
-  const response = await fetch("replays/index.json");
+  const response = await fetch("replays/index.json", { cache: "no-cache" });
   if (!response.ok) throw new Error("Recordings missing");
   index = await response.json();
   tease(drugs[0]);

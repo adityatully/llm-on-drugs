@@ -361,7 +361,7 @@ export function createMind(canvas, { still = false } = {}) {
     map: new Float32Array(LAYERS * PARTS), mapTo: new Float32Array(LAYERS * PARTS),
   };
   const bytes = new Uint8Array(LAYERS * PARTS);
-  let quality = small ? 0.8 : 1, share = 1, slow = 0, fast = 0, last = 0, queued = false, lost = false;
+  let quality = small ? 0.8 : 1, share = 1, slow = 0, trial = null, useless = 0, last = 0, queued = false, lost = false;
 
   function resize() {
     const ratio = Math.min(devicePixelRatio || 1, 2) * quality, W = canvas.clientWidth || innerWidth, H = canvas.clientHeight || innerHeight;
@@ -370,11 +370,15 @@ export function createMind(canvas, { still = false } = {}) {
     if (now && canvas.width === w && canvas.height === h) return;
     canvas.width = w;
     canvas.height = h;
-    for (const old of [now, ...memory]) {
-      if (old) { gl.deleteTexture(old.texture); gl.deleteFramebuffer(old.frame); }
-    }
+    const past = [now, ...memory], last = memory[0];
     now = target(w, h, false);
     memory = [target(w, h, true), target(w, h, true)];
+    if (last) { // carry the light trails over, so a new size does not flash
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, last.frame);
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, memory[0].frame);
+      gl.blitFramebuffer(0, 0, last.w, last.h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.LINEAR);
+    }
+    for (const old of past) if (old) { gl.deleteTexture(old.texture); gl.deleteFramebuffer(old.frame); }
   }
 
   function shared({ p, at }) {
@@ -461,17 +465,30 @@ export function createMind(canvas, { still = false } = {}) {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  // A slow device gets fewer pixels first, then fewer points. It never stutters on purpose.
+  // A slow device gets fewer pixels first, then fewer points. Browsers that save battery stop at 30 frames per second,
+  // whatever we draw. So every step is a trial: if it does not make the page faster, it is taken back.
   function adapt(dt) {
-    if (dt > 0.2) return;
+    if (dt > 0.2 || ++seen < 90) return; // the first frames are slow because the page is still loading
+    if (trial) {
+      trial.times.push(dt);
+      if (trial.times.length < 40) return;
+      const typical = trial.times.slice(10).sort((a, b) => a - b)[15];
+      if (typical > trial.before * 0.85) { ({ quality, share } = trial); useless++; }
+      trial = null;
+      return resize();
+    }
     slow = dt > 0.024 ? slow + 1 : Math.max(0, slow - 1);
-    if (slow < 24) return;
+    recent = [...recent.slice(-23), dt];
+    if (slow < 24 || useless > 1) return;
     slow = 0;
-    if (quality > 0.45) quality *= 0.78;
-    else if (share > 0.4) share *= 0.75;
+    const next = { quality: Math.max(0.35, quality * 0.6), share: Math.max(0.3, share * 0.55) }, pixels = useless === 0 && next.quality < quality;
+    if (!pixels && next.share >= share) return;
+    trial = { quality, share, times: [], before: [...recent].sort((a, b) => a - b)[12] };
+    if (pixels) quality = next.quality; else share = next.share;
     resize();
   }
 
+  let recent = [], seen = 0;
   function frame(at) {
     queued = false;
     if (lost) return;
@@ -489,7 +506,7 @@ export function createMind(canvas, { still = false } = {}) {
 
   canvas.addEventListener("webglcontextlost", event => { event.preventDefault(); lost = true; });
   canvas.addEventListener("webglcontextrestored", () => { lost = false; last = 0; setup(); request(); });
-  document.addEventListener("visibilitychange", () => { last = 0; slow = 0; });
+  document.addEventListener("visibilitychange", () => { last = 0; slow = 0; seen = 60; trial = trial && Object.assign(trial, { times: [] }); });
   addEventListener("resize", changed);
 
   try { setup(); } catch (error) { console.error(error); return silent; }
