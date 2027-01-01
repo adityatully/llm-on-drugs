@@ -61,6 +61,20 @@ Started 2027-01-01 from `docs/vision.md`. **Settled** = the user said it. **Prop
 **Record book entry**
 - Name, author (any name they choose), recipe, one claim in plain words, one example, the twin's example, the circuit if traced, status: new, repeated by us, or did not hold up.
 
+## Proposed: the drug benchmark
+
+We run it ourselves, when the GPU is free. The visitor's own examples are shown as "picked by the author" and never count as proof.
+
+1. **Claim test.** Questions for the claimed effect, for example "forgets what you told it". Chosen by us, not by the author.
+2. **Side effects.** The same questions for every drug: counting, facts, memory, language, mood, talk about itself. So drugs can be compared.
+3. **Random twins.** Several drugs of the same size on random parts get the same questions. The drug must beat them.
+4. **Safety.** Fixed harmful requests. If the drug refuses less than the sober model, it is not published.
+
+- The sober model must do well on the checkable questions first. Otherwise a mistake says nothing.
+- Part of the questions stays hidden, outside this public repo. Only totals are shown for them.
+- The pass rule is written down before the first submitted drug is run.
+- With many submissions some pass by luck. So "Repeated" needs a second run on new questions.
+
 ## Proposed: not in version 1
 
 Long chats, accounts, comments, votes, other models, uploading code or vectors, automatic circuit search over whole answers.
@@ -86,7 +100,8 @@ Long chats, accounts, comments, votes, other models, uploading code or vectors, 
 3. How deep does the tracer go? **Settled for now 2027-01-01.** It starts people off with: the broken word and what the sober model wanted,
    about 10 suspects ("changed a lot" kept apart from "proven to matter"), a card per neuron (words it pushes for, texts where it fires, readers, writers),
    a switch to test each part next to a random one, and a map of their own: links are dotted until a test confirms them. The map is what they submit.
-4. How do submissions work? Proposed: the drug is stored in the link itself, and entries are added by us after a check. No accounts, no database.
+4. How do submissions work? **Settled 2027-01-01:** no GitHub. We check every drug ourselves, on a fixed benchmark, because people can pick only the questions that worked.
+   **Proposed:** sharing is a link that holds the recipe. "Submit" on the site sends the recipe, a name and a claim to private storage that only we read.
 5. What stays of the current page?
 6. Hosting. Proposed: free Hugging Face GPU, recordings for everything else.
 7. Order of work and what is done by 4 January, 5:30 am IST.
