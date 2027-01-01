@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Inside Qwen3-8B · The lab</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22 fill=%22%23daa88a%22 stroke=%22%2320262f%22 stroke-width=%222%22%3E%3Cpath d=%22M7 21 25 11%22 stroke=%22%238390a0%22 stroke-width=%223%22/%3E%3Ccircle cx=%227%22 cy=%2221%22 r=%226%22/%3E%3Crect x=%2219%22 y=%225%22 width=%2212%22 height=%2212%22 rx=%223%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..650&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..500;1,8..60,400&amp;display=swap">
+</head>
+<body>
+<main>
+  <header><span>Qwen3-8B · <span id="mode">Recorded experiment</span></span>
+    <button class="link" id="skip">Go to the lab</button></header>
+  <article id="story">
+    <section class="top">
+      <h1 id="lead" tabindex="-1">What happens if you turn up one neuron in an AI?</h1>
+      <p id="question">Loading the recorded experiment…</p>
+      <p id="answer" class="say"></p>
+      <p id="count"></p>
+    </section>
+    <div id="next" hidden><h2 id="instruction"></h2><button class="go" id="advance"></button></div>
+    <div id="recording" class="graph"></div>
+    <div id="caption" class="columns"></div>
+  </article>
+  <article id="lab" hidden>
+    <h1 id="turn" tabindex="-1">Now you try.</h1>
+    <p id="connection" role="status">The live model is offline. You can still explore the recorded experiment.</p>
+    <p id="shared" role="status"></p>
+    <section id="bench">
+      <textarea id="prompt" rows="2" placeholder="Ask the AI anything" aria-label="Your question" autocomplete="off">How would you describe your favorite season and why you enjoy it?</textarea>
+      <div id="examples" class="line small">
+        <button class="link">How do I make a cup of tea?</button>
+        <button class="link">What's on your mind right now?</button>
+        <button class="link">Tell a short story about a lost key, from the key's point of view.</button>
+      </div>
+      <div class="line controls">
+        <label>Drug <select id="drug">
+          <option value="custom">Make your own</option><option value="hallucinogen">Hallucinogen</option>
+          <option value="stimulant">Stimulant</option><option value="deliriant">Deliriant</option>
+          <option value="euphoric">Euphoric</option><option value="placebo">Placebo</option>
+        </select></label>
+        <div class="line starters">
+          <button class="link" data-word="forget">Forget</button><button class="link" data-word="ocean">Ocean</button>
+          <button class="link" data-word="money">Money</button><button class="link" data-word="sorry">Sorry</button>
+          <button class="link" id="french">French</button>
+        </div>
+      </div>
+      <p id="description"></p>
+      <div id="custom">
+        <form id="lookup" class="line">
+          <input type="text" id="word" value="forget" placeholder="Type a word" required aria-label="Word to look for">
+          <button class="secondary">Find neurons</button>
+        </form>
+        <details id="manual"><summary>Choose by layer and neuron number</summary>
+          <form id="numbers" class="line">
+            <label>Layer <input id="layer" type="number" min="1" max="36" required></label>
+            <label>Neuron <input id="neuron" type="number" min="0" max="12287" required></label>
+            <button class="secondary">Add neuron</button>
+          </form>
+        </details>
+        <p id="finding" role="status"></p>
+        <p id="summary" aria-live="polite"></p>
+        <details id="picker" hidden><summary>Choose which ones</summary><div id="choices"></div></details>
+      </div>
+      <div id="dose" class="line">
+        <label class="slider"><span id="power">Size</span>
+          <input type="range" id="strength" min="0" max="1.5" step="0.01" value="0.6">
+          <output id="value" for="strength">0.6</output>
+        </label>
+        <button class="go" id="run" disabled>Run</button>
+        <button class="link" id="copy">Copy link</button><span id="copied" role="status"></span>
+      </div>
+      <input id="url" aria-label="Recipe link to copy" readonly hidden>
+      <p id="running" role="status"></p>
+    </section>
+    <section id="answers" tabindex="-1" hidden>
+      <p id="used" class="small"></p>
+      <div class="columns">
+        <div><h3>Normal answer</h3><div class="say reply" id="normal"></div></div>
+        <div><h3>Drugged answer</h3><div class="say reply" id="drugged"></div></div>
+      </div>
+      <h2 id="hint" role="status"></h2>
+      <p id="tracing" role="status"></p>
+    </section>
+    <section id="trace" hidden>
+      <h2 id="prediction" tabindex="-1"></h2>
+      <p id="guide"></p>
+      <div id="circuit" class="graph"></div>
+      <p id="legend" class="small"></p>
+      <details><summary>Read the list of suspects and links</summary><div id="list"></div></details>
+      <div id="card" hidden>
+        <h2 id="part" tabindex="-1"></h2>
+        <p id="explain"></p>
+        <div class="line">
+          <button class="go" id="single">Set it back to normal</button>
+          <button class="link" id="inside">Look inside</button>
+        </div>
+        <p id="looking" role="status"></p>
+        <div id="neurons"></div>
+      </div>
+      <div class="line actions">
+        <button class="secondary" id="group">Set all ten back</button>
+        <span id="search"><button class="link" id="scan">Search all 1,188 parts</button> · This takes about 40 seconds.</span>
+      </div>
+      <p id="testing" role="status"></p>
+      <div id="result" tabindex="-1" hidden></div>
+    </section>
+    <section id="notes" hidden>
+      <h2>What you found</h2>
+      <label class="tick"><input type="checkbox" id="save"> <span>Include my question in future entries</span></label>
+      <p class="small" id="privacy">Each test stays in this browser. The link shares only the drug and its strength.</p>
+      <ol id="history"></ol>
+    </section>
+    <section>
+      <h2>What is real here?</h2>
+      <p>The recorded experiment was measured on Qwen3-8B. A live test changes parts for just one word, keeping the earlier words fixed. J-lens words are hints about what a neuron pushes the model to say. One drug and one question prove nothing general.</p>
+    </section>
+  </article>
+  <footer><span id="where"></span><div class="line"><button class="link" id="back" hidden>Back</button><button class="link" id="theme">Paper</button></div></footer>
+</main>
+<script src="story.js"></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>
