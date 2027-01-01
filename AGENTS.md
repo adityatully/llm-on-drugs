@@ -14,7 +14,7 @@
 | `page` | `web/` | workspace-write |
 | `review` | nothing, it only reports | read-only |
 
-The lead (Claude) owns everything else. All work ends up on `main`. There are no long-lived branches, and only one writing worker runs at a time.
+The lead (Claude) owns everything else. All work ends up on `main`. There are no long-lived branches, and two writing workers run at the same time only if their folders do not overlap.
 
 ## Rules
 - Change only the files you own. Do not change `docs/run_format.md`.

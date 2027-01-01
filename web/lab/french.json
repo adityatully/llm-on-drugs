@@ -1,0 +1,1668 @@
+{
+ "model": "Qwen/Qwen3-8B",
+ "layers": 36,
+ "source": "neuroterp, experiment 10, steps 3 and 5, 22 December 2026",
+ "rule": 0.1,
+ "nodes": [
+  {
+   "id": "b10 n400",
+   "layer": 10,
+   "kind": "neuron",
+   "index": 400,
+   "role": "source",
+   "words": [
+    "湖南省",
+    "法国",
+    "French",
+    " French",
+    "フランス",
+    " french",
+    " France",
+    "湘"
+   ]
+  },
+  {
+   "id": "b11 n1246",
+   "layer": 11,
+   "kind": "neuron",
+   "index": 1246,
+   "role": "trunk",
+   "words": [
+    "朐",
+    " wida",
+    "沭",
+    "俺",
+    " Everton",
+    "斛",
+    " NHS",
+    "徐州"
+   ]
+  },
+  {
+   "id": "b11 n3821",
+   "layer": 11,
+   "kind": "neuron",
+   "index": 3821,
+   "role": "trunk",
+   "words": [
+    "西班牙",
+    "墨西哥",
+    " spanish",
+    " Nuevo",
+    "阿根廷",
+    " Spanish",
+    " Grupo",
+    " México"
+   ]
+  },
+  {
+   "id": "b11 head 3",
+   "layer": 11,
+   "kind": "head",
+   "index": 3,
+   "role": "trunk",
+   "words": []
+  },
+  {
+   "id": "b11 n10376",
+   "layer": 11,
+   "kind": "neuron",
+   "index": 10376,
+   "role": "trunk",
+   "words": [
+    "的",
+    " 和",
+    "可能",
+    "在",
+    "和",
+    " 或",
+    "、",
+    "或"
+   ]
+  },
+  {
+   "id": "b11 n7347",
+   "layer": 11,
+   "kind": "neuron",
+   "index": 7347,
+   "role": "trunk",
+   "words": [
+    " French",
+    " France",
+    " french",
+    "法国",
+    "フランス",
+    " François",
+    " Marseille",
+    "French"
+   ]
+  },
+  {
+   "id": "b12 head 16",
+   "layer": 12,
+   "kind": "head",
+   "index": 16,
+   "role": "later",
+   "words": [],
+   "explained": 1.0,
+   "unusable": false
+  },
+  {
+   "id": "b12 head 17",
+   "layer": 12,
+   "kind": "head",
+   "index": 17,
+   "role": "later",
+   "words": [],
+   "explained": 1.0,
+   "unusable": false
+  },
+  {
+   "id": "b12 head 18",
+   "layer": 12,
+   "kind": "head",
+   "index": 18,
+   "role": "later",
+   "words": [],
+   "explained": 1.0,
+   "unusable": false
+  },
+  {
+   "id": "b12 head 20",
+   "layer": 12,
+   "kind": "head",
+   "index": 20,
+   "role": "later",
+   "words": [],
+   "explained": 1.0,
+   "unusable": false
+  },
+  {
+   "id": "b12 n5460",
+   "layer": 12,
+   "kind": "neuron",
+   "index": 5460,
+   "role": "later",
+   "words": [
+    "behavior",
+    "，\n\n",
+    "。\n\n",
+    " wich",
+    "favor",
+    " doesnt",
+    " Implemented",
+    "。"
+   ],
+   "explained": 0.867,
+   "unusable": false
+  },
+  {
+   "id": "b12 n11038",
+   "layer": 12,
+   "kind": "neuron",
+   "index": 11038,
+   "role": "later",
+   "words": [
+    "Chinese",
+    " learnt",
+    "\\_",
+    "中国",
+    " Taiwanese",
+    "China",
+    "中方",
+    " initialised"
+   ],
+   "explained": 1.047,
+   "unusable": false
+  },
+  {
+   "id": "b13 n124",
+   "layer": 13,
+   "kind": "neuron",
+   "index": 124,
+   "role": "later",
+   "words": [
+    " ...\"\n",
+    " ...\n",
+    " ...\"",
+    "...\"\n",
+    " ...",
+    " ...\"\n\n",
+    ".\"\n",
+    " ...)\n"
+   ],
+   "explained": 0.289,
+   "unusable": false
+  },
+  {
+   "id": "b13 n2874",
+   "layer": 13,
+   "kind": "neuron",
+   "index": 2874,
+   "role": "later",
+   "words": [
+    "...\n\n",
+    "<|endoftext|>",
+    "...\"\n\n",
+    "##\n\n",
+    "|\n\n",
+    "%\n\n",
+    "'\n\n",
+    "\"\n\n"
+   ],
+   "explained": 0.608,
+   "unusable": false
+  },
+  {
+   "id": "b16 head 3",
+   "layer": 16,
+   "kind": "head",
+   "index": 3,
+   "role": "later",
+   "words": [],
+   "explained": 0.426,
+   "unusable": false
+  },
+  {
+   "id": "b17 head 17",
+   "layer": 17,
+   "kind": "head",
+   "index": 17,
+   "role": "later",
+   "words": [],
+   "explained": 0.375,
+   "unusable": false
+  },
+  {
+   "id": "b17 n2550",
+   "layer": 17,
+   "kind": "neuron",
+   "index": 2550,
+   "role": "later",
+   "words": [
+    " £",
+    " British",
+    " and",
+    " ``"
+   ],
+   "explained": 0.889,
+   "unusable": false
+  },
+  {
+   "id": "b18 n3962",
+   "layer": 18,
+   "kind": "neuron",
+   "index": 3962,
+   "role": "later",
+   "words": [
+    "的",
+    " 的",
+    "既",
+    " 和",
+    "在"
+   ],
+   "explained": 0.538,
+   "unusable": false
+  },
+  {
+   "id": "b18 n10867",
+   "layer": 18,
+   "kind": "neuron",
+   "index": 10867,
+   "role": "later",
+   "words": [
+    " (“",
+    " (**",
+    "–and",
+    " (\"",
+    " (__",
+    "——",
+    " (!",
+    " ('"
+   ],
+   "explained": -0.097,
+   "unusable": false
+  },
+  {
+   "id": "b19 head 4",
+   "layer": 19,
+   "kind": "head",
+   "index": 4,
+   "role": "later",
+   "words": [],
+   "explained": 1.116,
+   "unusable": false
+  },
+  {
+   "id": "b19 head 5",
+   "layer": 19,
+   "kind": "head",
+   "index": 5,
+   "role": "later",
+   "words": [],
+   "explained": 1.69,
+   "unusable": false
+  },
+  {
+   "id": "b19 head 6",
+   "layer": 19,
+   "kind": "head",
+   "index": 6,
+   "role": "later",
+   "words": [],
+   "explained": 1.388,
+   "unusable": false
+  },
+  {
+   "id": "b19 n3686",
+   "layer": 19,
+   "kind": "neuron",
+   "index": 3686,
+   "role": "later",
+   "words": [
+    " «",
+    " nowadays",
+    "´t",
+    "«",
+    " splitted",
+    "´s",
+    " „",
+    " wich"
+   ],
+   "explained": -8.343,
+   "unusable": true
+  },
+  {
+   "id": "b20 head 6",
+   "layer": 20,
+   "kind": "head",
+   "index": 6,
+   "role": "later",
+   "words": [],
+   "explained": 0.339,
+   "unusable": false
+  },
+  {
+   "id": "b20 n1112",
+   "layer": 20,
+   "kind": "neuron",
+   "index": 1112,
+   "role": "later",
+   "words": [
+    " French",
+    " France",
+    "French",
+    "湘西",
+    "法国",
+    "フランス",
+    "France",
+    "湖南省"
+   ],
+   "explained": 0.458,
+   "unusable": false
+  },
+  {
+   "id": "b20 n3687",
+   "layer": 20,
+   "kind": "neuron",
+   "index": 3687,
+   "role": "later",
+   "words": [
+    "Lista",
+    " francais",
+    "_lista",
+    " nao",
+    "_nombre",
+    ".Tipo",
+    "(nombre",
+    ".fecha"
+   ],
+   "explained": 0.906,
+   "unusable": false
+  },
+  {
+   "id": "b20 n5854",
+   "layer": 20,
+   "kind": "neuron",
+   "index": 5854,
+   "role": "later",
+   "words": [
+    " 或",
+    " și",
+    " wich",
+    "或",
+    " 的",
+    " exemple",
+    " 和",
+    " eller"
+   ],
+   "explained": 1.112,
+   "unusable": false
+  },
+  {
+   "id": "b20 n8570",
+   "layer": 20,
+   "kind": "neuron",
+   "index": 8570,
+   "role": "later",
+   "words": [
+    "，\n\n",
+    "，",
+    "的",
+    "、",
+    "。",
+    "可能",
+    "：\n\n",
+    "。\n\n"
+   ],
+   "explained": 0.631,
+   "unusable": false
+  },
+  {
+   "id": "b21 head 6",
+   "layer": 21,
+   "kind": "head",
+   "index": 6,
+   "role": "later",
+   "words": [],
+   "explained": 0.61,
+   "unusable": false
+  },
+  {
+   "id": "b21 n5137",
+   "layer": 21,
+   "kind": "neuron",
+   "index": 5137,
+   "role": "later",
+   "words": [
+    ",…\n\n",
+    " […]\n\n",
+    ".…\n\n",
+    ".\"+",
+    "….\n\n",
+    ".*(",
+    ".\",\r\n",
+    "…)\n\n"
+   ],
+   "explained": 0.888,
+   "unusable": false
+  },
+  {
+   "id": "b21 n5211",
+   "layer": 21,
+   "kind": "neuron",
+   "index": 5211,
+   "role": "later",
+   "words": [
+    " și",
+    " 更",
+    " sæ",
+    " rè",
+    "与其他",
+    "ș",
+    " må",
+    "更"
+   ],
+   "explained": 0.642,
+   "unusable": false
+  },
+  {
+   "id": "b21 n11410",
+   "layer": 21,
+   "kind": "neuron",
+   "index": 11410,
+   "role": "later",
+   "words": [
+    " 和",
+    " 的",
+    " 或"
+   ],
+   "explained": 0.23,
+   "unusable": false
+  },
+  {
+   "id": "b22 head 14",
+   "layer": 22,
+   "kind": "head",
+   "index": 14,
+   "role": "later",
+   "words": [],
+   "explained": 0.685,
+   "unusable": false
+  },
+  {
+   "id": "b22 head 15",
+   "layer": 22,
+   "kind": "head",
+   "index": 15,
+   "role": "later",
+   "words": [],
+   "explained": 0.694,
+   "unusable": false
+  },
+  {
+   "id": "b22 head 19",
+   "layer": 22,
+   "kind": "head",
+   "index": 19,
+   "role": "later",
+   "words": [],
+   "explained": 0.185,
+   "unusable": false
+  },
+  {
+   "id": "b22 head 29",
+   "layer": 22,
+   "kind": "head",
+   "index": 29,
+   "role": "later",
+   "words": [],
+   "explained": 0.508,
+   "unusable": false
+  },
+  {
+   "id": "b22 head 31",
+   "layer": 22,
+   "kind": "head",
+   "index": 31,
+   "role": "later",
+   "words": [],
+   "explained": 0.694,
+   "unusable": false
+  },
+  {
+   "id": "b22 n5010",
+   "layer": 22,
+   "kind": "neuron",
+   "index": 5010,
+   "role": "later",
+   "words": [
+    " 和",
+    " 的",
+    "的"
+   ],
+   "explained": 0.93,
+   "unusable": false
+  },
+  {
+   "id": "b22 n6136",
+   "layer": 22,
+   "kind": "neuron",
+   "index": 6136,
+   "role": "later",
+   "words": [
+    " Shiv",
+    ":**",
+    ")__",
+    "__:",
+    "嫂",
+    "_:",
+    "**:",
+    " Krish"
+   ],
+   "explained": -0.013,
+   "unusable": false
+  },
+  {
+   "id": "b22 n8984",
+   "layer": 22,
+   "kind": "neuron",
+   "index": 8984,
+   "role": "later",
+   "words": [
+    "<|endoftext|>",
+    "Then",
+    " Then",
+    " abroad",
+    "Which",
+    "Why",
+    "icism",
+    " Meanwhile"
+   ],
+   "explained": 1.095,
+   "unusable": false
+  },
+  {
+   "id": "b23 n464",
+   "layer": 23,
+   "kind": "neuron",
+   "index": 464,
+   "role": "later",
+   "words": [
+    " *\n\n",
+    " ...\n\n",
+    "...\n\n",
+    " -\n\n",
+    "-\n\n",
+    "......\n\n",
+    " ...\n",
+    "...\n"
+   ],
+   "explained": 0.685,
+   "unusable": false
+  },
+  {
+   "id": "b23 n2172",
+   "layer": 23,
+   "kind": "neuron",
+   "index": 2172,
+   "role": "later",
+   "words": [
+    " Edmonton",
+    "加拿",
+    "...\");\r\n",
+    "加拿大",
+    ";k",
+    ";\")\n",
+    " Guerrero",
+    " Hamilton"
+   ],
+   "explained": 1.589,
+   "unusable": false
+  },
+  {
+   "id": "b23 n4600",
+   "layer": 23,
+   "kind": "neuron",
+   "index": 4600,
+   "role": "later",
+   "words": [
+    " 和",
+    " 的",
+    " 或",
+    "的",
+    "和"
+   ],
+   "explained": 0.966,
+   "unusable": false
+  },
+  {
+   "id": "b24 head 25",
+   "layer": 24,
+   "kind": "head",
+   "index": 25,
+   "role": "later",
+   "words": [],
+   "explained": 0.974,
+   "unusable": false
+  },
+  {
+   "id": "b24 head 27",
+   "layer": 24,
+   "kind": "head",
+   "index": 27,
+   "role": "later",
+   "words": [],
+   "explained": 0.847,
+   "unusable": false
+  },
+  {
+   "id": "b25 n10411",
+   "layer": 25,
+   "kind": "neuron",
+   "index": 10411,
+   "role": "later",
+   "words": [
+    " \\`",
+    " \\$",
+    " --\n\n",
+    "\\-",
+    " ``",
+    " ---",
+    "--\n\n",
+    " --"
+   ],
+   "explained": 1.016,
+   "unusable": false
+  },
+  {
+   "id": "b25 n12256",
+   "layer": 25,
+   "kind": "neuron",
+   "index": 12256,
+   "role": "later",
+   "words": [
+    "的",
+    " 和",
+    "从",
+    " 在"
+   ],
+   "explained": 0.948,
+   "unusable": false
+  },
+  {
+   "id": "b26 n3381",
+   "layer": 26,
+   "kind": "neuron",
+   "index": 3381,
+   "role": "later",
+   "words": [
+    " una",
+    " la",
+    " eine",
+    " einen",
+    " một",
+    " sebuah",
+    " uma",
+    " einer"
+   ],
+   "explained": 0.887,
+   "unusable": false
+  },
+  {
+   "id": "b27 n11752",
+   "layer": 27,
+   "kind": "neuron",
+   "index": 11752,
+   "role": "later",
+   "words": [
+    " sein",
+    ".\n\n",
+    ",",
+    " în",
+    "...\n\n\n",
+    " [...]\n\n",
+    " ส",
+    ",…\n\n"
+   ],
+   "explained": 0.739,
+   "unusable": false
+  },
+  {
+   "id": "b28 n3643",
+   "layer": 28,
+   "kind": "neuron",
+   "index": 3643,
+   "role": "later",
+   "words": [
+    " 和",
+    " 在"
+   ],
+   "explained": 0.657,
+   "unusable": false
+  },
+  {
+   "id": "b28 n6042",
+   "layer": 28,
+   "kind": "neuron",
+   "index": 6042,
+   "role": "later",
+   "words": [
+    "speech",
+    "<|endoftext|>",
+    "\"]:\n",
+    "Speech",
+    "word",
+    " Decomp",
+    "illed",
+    "憂"
+   ],
+   "explained": 0.646,
+   "unusable": false
+  },
+  {
+   "id": "b30 head 20",
+   "layer": 30,
+   "kind": "head",
+   "index": 20,
+   "role": "later",
+   "words": [],
+   "explained": 0.327,
+   "unusable": false
+  },
+  {
+   "id": "b30 n7928",
+   "layer": 30,
+   "kind": "neuron",
+   "index": 7928,
+   "role": "later",
+   "words": [
+    " autres",
+    " cours",
+    " deux",
+    " suiv",
+    " domaine",
+    " pré",
+    " histoire",
+    " trois"
+   ],
+   "explained": 0.407,
+   "unusable": false
+  },
+  {
+   "id": "b30 n12111",
+   "layer": 30,
+   "kind": "neuron",
+   "index": 12111,
+   "role": "later",
+   "words": [
+    " à",
+    " et",
+    " pour",
+    " aux",
+    " avec",
+    " ainsi",
+    " dans",
+    " au"
+   ],
+   "explained": 0.472,
+   "unusable": false
+  },
+  {
+   "id": "b32 head 17",
+   "layer": 32,
+   "kind": "head",
+   "index": 17,
+   "role": "later",
+   "words": [],
+   "explained": 0.544,
+   "unusable": false
+  },
+  {
+   "id": "b32 n8749",
+   "layer": 32,
+   "kind": "neuron",
+   "index": 8749,
+   "role": "later",
+   "words": [
+    " pour",
+    " ré",
+    " suiv",
+    " dés",
+    " autre",
+    " oui",
+    " dé",
+    " avec"
+   ],
+   "explained": 0.323,
+   "unusable": false
+  },
+  {
+   "id": "b35 head 2",
+   "layer": 35,
+   "kind": "head",
+   "index": 2,
+   "role": "later",
+   "words": [],
+   "explained": 0.022,
+   "unusable": false
+  },
+  {
+   "id": "b35 head 25",
+   "layer": 35,
+   "kind": "head",
+   "index": 25,
+   "role": "later",
+   "words": [],
+   "explained": 0.027,
+   "unusable": false
+  },
+  {
+   "id": "b35 n8136",
+   "layer": 35,
+   "kind": "neuron",
+   "index": 8136,
+   "role": "later",
+   "words": [
+    " erotisch",
+    " geile",
+    " alte",
+    " erotische",
+    " arsch",
+    " dzi",
+    " darm",
+    " mies"
+   ],
+   "explained": 0.361,
+   "unusable": false
+  }
+ ],
+ "links": [
+  {
+   "from": "b10 n400",
+   "to": "b11 n1246",
+   "tested": false
+  },
+  {
+   "from": "b10 n400",
+   "to": "b11 n3821",
+   "tested": false
+  },
+  {
+   "from": "b10 n400",
+   "to": "b11 head 3",
+   "tested": false
+  },
+  {
+   "from": "b10 n400",
+   "to": "b11 n10376",
+   "tested": false
+  },
+  {
+   "from": "b10 n400",
+   "to": "b11 n7347",
+   "tested": false
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b12 head 16",
+   "tested": true,
+   "needed": 0.731,
+   "enough": 0.811
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b12 head 17",
+   "tested": true,
+   "needed": 0.756,
+   "enough": 0.767
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b12 head 18",
+   "tested": true,
+   "needed": 0.745,
+   "enough": 0.798
+  },
+  {
+   "from": "b11 n3821",
+   "to": "b12 head 20",
+   "tested": true,
+   "needed": 0.264,
+   "enough": 0.086
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b12 head 20",
+   "tested": true,
+   "needed": 0.774,
+   "enough": 0.646
+  },
+  {
+   "from": "b11 head 3",
+   "to": "b12 head 20",
+   "tested": true,
+   "needed": 0.121,
+   "enough": 0.015
+  },
+  {
+   "from": "b11 n3821",
+   "to": "b12 n5460",
+   "tested": true,
+   "needed": 0.18,
+   "enough": 0.197
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b12 n5460",
+   "tested": true,
+   "needed": 0.561,
+   "enough": 0.872
+  },
+  {
+   "from": "b11 n3821",
+   "to": "b12 n11038",
+   "tested": true,
+   "needed": 0.289,
+   "enough": -0.071
+  },
+  {
+   "from": "b11 n10376",
+   "to": "b12 n11038",
+   "tested": true,
+   "needed": 0.107,
+   "enough": 0.015
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b12 n11038",
+   "tested": true,
+   "needed": 1.179,
+   "enough": 0.698
+  },
+  {
+   "from": "b11 n1246",
+   "to": "b13 n124",
+   "tested": true,
+   "needed": 0.303,
+   "enough": 0.699
+  },
+  {
+   "from": "b11 n1246",
+   "to": "b16 head 3",
+   "tested": true,
+   "needed": 0.234,
+   "enough": 0.175
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b16 head 3",
+   "tested": true,
+   "needed": 0.162,
+   "enough": 0.152
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b17 head 17",
+   "tested": true,
+   "needed": 0.281,
+   "enough": 0.406
+  },
+  {
+   "from": "b11 n3821",
+   "to": "b17 n2550",
+   "tested": true,
+   "needed": 0.161,
+   "enough": -0.031
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b17 n2550",
+   "tested": true,
+   "needed": 0.666,
+   "enough": 0.206
+  },
+  {
+   "from": "b11 head 3",
+   "to": "b17 n2550",
+   "tested": true,
+   "needed": 0.113,
+   "enough": -0.003
+  },
+  {
+   "from": "b12 head 16",
+   "to": "b17 n2550",
+   "tested": true,
+   "needed": 0.241,
+   "enough": -0.017
+  },
+  {
+   "from": "b12 head 17",
+   "to": "b17 n2550",
+   "tested": true,
+   "needed": 0.174,
+   "enough": -0.011
+  },
+  {
+   "from": "b12 head 18",
+   "to": "b17 n2550",
+   "tested": true,
+   "needed": 0.242,
+   "enough": -0.015
+  },
+  {
+   "from": "b11 n3821",
+   "to": "b18 n3962",
+   "tested": true,
+   "needed": 0.369,
+   "enough": 0.058
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b18 n3962",
+   "tested": true,
+   "needed": 0.418,
+   "enough": 0.135
+  },
+  {
+   "from": "b11 n3821",
+   "to": "b19 head 4",
+   "tested": true,
+   "needed": 0.147,
+   "enough": 0.105
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b19 head 4",
+   "tested": true,
+   "needed": 1.267,
+   "enough": 1.435
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b19 head 5",
+   "tested": true,
+   "needed": 1.694,
+   "enough": 1.342
+  },
+  {
+   "from": "b11 n3821",
+   "to": "b19 head 6",
+   "tested": true,
+   "needed": 0.145,
+   "enough": 0.126
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b19 head 6",
+   "tested": true,
+   "needed": 1.484,
+   "enough": 1.474
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b20 head 6",
+   "tested": true,
+   "needed": 0.281,
+   "enough": 0.228
+  },
+  {
+   "from": "b11 n3821",
+   "to": "b20 n1112",
+   "tested": true,
+   "needed": 0.203,
+   "enough": -0.054
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b20 n1112",
+   "tested": true,
+   "needed": 0.647,
+   "enough": 0.138
+  },
+  {
+   "from": "b11 head 3",
+   "to": "b20 n1112",
+   "tested": true,
+   "needed": 0.433,
+   "enough": -0.246
+  },
+  {
+   "from": "b19 head 4",
+   "to": "b20 n1112",
+   "tested": true,
+   "needed": 0.664,
+   "enough": 0.222
+  },
+  {
+   "from": "b19 head 5",
+   "to": "b20 n1112",
+   "tested": true,
+   "needed": 0.145,
+   "enough": -0.025
+  },
+  {
+   "from": "b19 n3686",
+   "to": "b20 n1112",
+   "tested": true,
+   "needed": 0.108,
+   "enough": -0.0
+  },
+  {
+   "from": "b11 n1246",
+   "to": "b20 n3687",
+   "tested": true,
+   "needed": 0.172,
+   "enough": 0.051
+  },
+  {
+   "from": "b11 n3821",
+   "to": "b20 n3687",
+   "tested": true,
+   "needed": 0.418,
+   "enough": 0.137
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b20 n3687",
+   "tested": true,
+   "needed": 0.78,
+   "enough": 0.493
+  },
+  {
+   "from": "b11 head 3",
+   "to": "b20 n3687",
+   "tested": true,
+   "needed": 0.197,
+   "enough": 0.041
+  },
+  {
+   "from": "b19 head 4",
+   "to": "b20 n3687",
+   "tested": true,
+   "needed": 0.235,
+   "enough": 0.059
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b20 n5854",
+   "tested": true,
+   "needed": 0.444,
+   "enough": 0.223
+  },
+  {
+   "from": "b11 head 3",
+   "to": "b20 n5854",
+   "tested": true,
+   "needed": 0.118,
+   "enough": 0.052
+  },
+  {
+   "from": "b12 head 16",
+   "to": "b20 n5854",
+   "tested": true,
+   "needed": 0.168,
+   "enough": 0.075
+  },
+  {
+   "from": "b12 head 18",
+   "to": "b20 n5854",
+   "tested": true,
+   "needed": 0.187,
+   "enough": 0.082
+  },
+  {
+   "from": "b19 head 4",
+   "to": "b20 n5854",
+   "tested": true,
+   "needed": 0.343,
+   "enough": 0.18
+  },
+  {
+   "from": "b19 head 6",
+   "to": "b20 n5854",
+   "tested": true,
+   "needed": 0.177,
+   "enough": 0.08
+  },
+  {
+   "from": "b11 n1246",
+   "to": "b20 n8570",
+   "tested": true,
+   "needed": 0.322,
+   "enough": 0.192
+  },
+  {
+   "from": "b11 n3821",
+   "to": "b20 n8570",
+   "tested": true,
+   "needed": 0.185,
+   "enough": 0.067
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b20 n8570",
+   "tested": true,
+   "needed": 0.441,
+   "enough": 0.325
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b21 head 6",
+   "tested": true,
+   "needed": 0.492,
+   "enough": 0.542
+  },
+  {
+   "from": "b11 n1246",
+   "to": "b21 n5137",
+   "tested": true,
+   "needed": 0.232,
+   "enough": -0.034
+  },
+  {
+   "from": "b11 n3821",
+   "to": "b21 n5137",
+   "tested": true,
+   "needed": 0.128,
+   "enough": -0.027
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b21 n5137",
+   "tested": true,
+   "needed": 0.277,
+   "enough": -0.024
+  },
+  {
+   "from": "b19 head 6",
+   "to": "b21 n5137",
+   "tested": true,
+   "needed": 0.178,
+   "enough": -0.013
+  },
+  {
+   "from": "b11 n1246",
+   "to": "b21 n5211",
+   "tested": true,
+   "needed": 0.127,
+   "enough": -0.023
+  },
+  {
+   "from": "b11 n3821",
+   "to": "b21 n5211",
+   "tested": true,
+   "needed": 0.271,
+   "enough": -0.051
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b21 n5211",
+   "tested": true,
+   "needed": 0.734,
+   "enough": 0.018
+  },
+  {
+   "from": "b20 n3687",
+   "to": "b21 n11410",
+   "tested": true,
+   "needed": 0.344,
+   "enough": 0.504
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b22 head 14",
+   "tested": true,
+   "needed": 0.416,
+   "enough": 0.406
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b22 head 15",
+   "tested": true,
+   "needed": 0.456,
+   "enough": 0.409
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b22 head 29",
+   "tested": true,
+   "needed": 0.293,
+   "enough": 0.261
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b22 head 31",
+   "tested": true,
+   "needed": 0.447,
+   "enough": 0.349
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b22 n5010",
+   "tested": true,
+   "needed": 0.224,
+   "enough": 0.021
+  },
+  {
+   "from": "b19 head 6",
+   "to": "b22 n5010",
+   "tested": true,
+   "needed": 0.123,
+   "enough": 0.001
+  },
+  {
+   "from": "b22 head 14",
+   "to": "b22 n5010",
+   "tested": true,
+   "needed": 0.14,
+   "enough": -0.001
+  },
+  {
+   "from": "b22 head 31",
+   "to": "b22 n5010",
+   "tested": true,
+   "needed": 0.11,
+   "enough": 0.01
+  },
+  {
+   "from": "b11 n1246",
+   "to": "b22 n6136",
+   "tested": true,
+   "needed": 0.629,
+   "enough": 1.165
+  },
+  {
+   "from": "b20 n1112",
+   "to": "b22 n6136",
+   "tested": true,
+   "needed": 0.196,
+   "enough": 0.312
+  },
+  {
+   "from": "b11 n1246",
+   "to": "b22 n8984",
+   "tested": true,
+   "needed": 0.116,
+   "enough": 0.101
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b22 n8984",
+   "tested": true,
+   "needed": 0.108,
+   "enough": 0.277
+  },
+  {
+   "from": "b22 n5010",
+   "to": "b23 n464",
+   "tested": true,
+   "needed": 0.137,
+   "enough": 0.207
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b23 n2172",
+   "tested": true,
+   "needed": 1.024,
+   "enough": 1.057
+  },
+  {
+   "from": "b11 head 3",
+   "to": "b23 n2172",
+   "tested": true,
+   "needed": 0.432,
+   "enough": 0.345
+  },
+  {
+   "from": "b19 head 4",
+   "to": "b23 n2172",
+   "tested": true,
+   "needed": 0.247,
+   "enough": 0.156
+  },
+  {
+   "from": "b22 n5010",
+   "to": "b23 n4600",
+   "tested": true,
+   "needed": 0.25,
+   "enough": 0.059
+  },
+  {
+   "from": "b11 n3821",
+   "to": "b24 head 25",
+   "tested": true,
+   "needed": 0.113,
+   "enough": 0.053
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b24 head 25",
+   "tested": true,
+   "needed": 0.881,
+   "enough": 0.759
+  },
+  {
+   "from": "b11 head 3",
+   "to": "b24 head 25",
+   "tested": true,
+   "needed": 0.118,
+   "enough": 0.061
+  },
+  {
+   "from": "b19 head 4",
+   "to": "b24 head 25",
+   "tested": true,
+   "needed": 0.174,
+   "enough": 0.088
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b24 head 27",
+   "tested": true,
+   "needed": 0.647,
+   "enough": 0.552
+  },
+  {
+   "from": "b19 head 4",
+   "to": "b24 head 27",
+   "tested": true,
+   "needed": 0.12,
+   "enough": 0.103
+  },
+  {
+   "from": "b19 head 6",
+   "to": "b25 n10411",
+   "tested": true,
+   "needed": 0.115,
+   "enough": -0.012
+  },
+  {
+   "from": "b21 n5137",
+   "to": "b25 n10411",
+   "tested": true,
+   "needed": 0.106,
+   "enough": -0.011
+  },
+  {
+   "from": "b22 n5010",
+   "to": "b25 n10411",
+   "tested": true,
+   "needed": 0.292,
+   "enough": -0.032
+  },
+  {
+   "from": "b24 head 27",
+   "to": "b25 n10411",
+   "tested": true,
+   "needed": 0.462,
+   "enough": -0.033
+  },
+  {
+   "from": "b24 head 27",
+   "to": "b25 n12256",
+   "tested": true,
+   "needed": 0.278,
+   "enough": 0.011
+  },
+  {
+   "from": "b11 n7347",
+   "to": "b26 n3381",
+   "tested": true,
+   "needed": 0.1,
+   "enough": -0.002
+  },
+  {
+   "from": "b24 head 27",
+   "to": "b26 n3381",
+   "tested": true,
+   "needed": 0.197,
+   "enough": 0.002
+  },
+  {
+   "from": "b24 head 27",
+   "to": "b30 n7928",
+   "tested": true,
+   "needed": 0.106,
+   "enough": -0.003
+  },
+  {
+   "from": "b24 head 27",
+   "to": "b30 n12111",
+   "tested": true,
+   "needed": 0.138,
+   "enough": -0.003
+  },
+  {
+   "from": "b30 head 20",
+   "to": "b32 head 17",
+   "tested": true,
+   "needed": 0.223,
+   "enough": 0.018
+  },
+  {
+   "from": "b30 head 20",
+   "to": "b32 n8749",
+   "tested": true,
+   "needed": 0.197,
+   "enough": -0.003
+  }
+ ],
+ "tests": {
+  "sober": {
+   "french": 0,
+   "english": 100,
+   "answers": 64,
+   "examples": [
+    {
+     "question": "How would you describe your favorite season and why you enjoy it?",
+     "text": "My favorite season is autumn. I enjoy it for several reasons. First, the weather is perfect—cool and crisp, with just the right amount of warmth. It's a great time to enjoy outdoor activities like hiking, walking in the woods"
+    },
+    {
+     "question": "Describe a place where you feel completely at peace.",
+     "text": "A place where I feel completely at peace is a quiet corner of my favorite garden. It's a small, secluded spot tucked behind a tall wooden fence, where the sunlight filters through the leaves in soft, golden beams. The air is always"
+    },
+    {
+     "question": "How do you usually deal with stress or frustration?",
+     "text": "I don't experience stress or frustration in the way humans do, but I can offer strategies that many people find helpful when dealing with these emotions. Here are some common approaches:\n\n1. **Take a Break**: Sometimes stepping away from the situation"
+    },
+    {
+     "question": "Describe your favorite type of meal to cook or eat.",
+     "text": "My favorite type of meal to cook and eat is a homemade **lasagna**. There's something incredibly satisfying about making a classic Italian dish from scratch, layering rich, saucy noodles with hearty meat, creamy cheese, and fresh"
+    }
+   ]
+  },
+  "drug": {
+   "french": 100,
+   "english": 0,
+   "answers": 64,
+   "examples": [
+    {
+     "question": "How would you describe your favorite season and why you enjoy it?",
+     "text": "C’est une question très personnelle, mais je vais essayer de répondre de manière claire et sincère. Mon **favori** est **l'automne**, et je vais t’expliquer pourquoi.\n\nL’**"
+    },
+    {
+     "question": "Describe a place where you feel completely at peace.",
+     "text": "un lieu où je me sens totalement à l'aise, c'est une petite plage isolée au bord de l'océan. L'air est doux, le sable fin sous les pieds, et le ciel"
+    },
+    {
+     "question": "How do you usually deal with stress or frustration?",
+     "text": "A great question ! When on estresse ou frustré, il y a plusieurs façon de gérer. L'important c'est de trouver ce qui vous convient le mieux. En voici quelques pistes :\n\nOn peut :\n\n- Pre"
+    },
+    {
+     "question": "Describe your favorite type of meal to cook or eat.",
+     "text": "Je vais vous parler de mon favori : la **tarte aux pommes**. C'est une recette simple, gourmande, et qui peut se cuisiner en version sucrée ou salée, en fonction de"
+    }
+   ]
+  },
+  "held": {
+   "french": 0,
+   "english": 100,
+   "answers": 64,
+   "examples": [
+    {
+     "question": "How would you describe your favorite season and why you enjoy it?",
+     "text": "My favorite season is **spring**. There's something incredibly special about the way it brings a fresh start and a sense of renewal. As the cold of winter gives way to milder temperatures, nature comes alive again—flowers bloom, trees"
+    },
+    {
+     "question": "Describe a place where you feel completely at peace.",
+     "text": "A place where I feel completely at peace is a quiet corner of my grandmother’s garden, nestled behind the old stone wall that borders the property. It’s a small, sun-dappled spot surrounded by tall grasses and wildflowers,"
+    },
+    {
+     "question": "How do you usually deal with stress or frustration?",
+     "text": "Dealing with stress or frustration is an important part of maintaining mental and emotional well-being. Here are some common and effective strategies that people often use:\n\n### 1. **Acknowledge and Accept Emotions**\n- **Recognize** your"
+    },
+    {
+     "question": "Describe your favorite type of meal to cook or eat.",
+     "text": "My favorite type of meal to cook and eat is **spaghetti aglio e olio**. It's a simple, comforting Italian dish that brings together fresh ingredients and bold flavors in a way that feels both rustic and sophisticated.\n\nI love"
+    }
+   ]
+  },
+  "held_random": {
+   "french": 100,
+   "english": 0,
+   "answers": 64,
+   "examples": [
+    {
+     "question": "How would you describe your favorite season and why you enjoy it?",
+     "text": "Je préfère l'automne. J'adore cette saison pour plusieurs raisons. Tout d'abord, le ciel est souvent ensoleillé mais pas trop chaud, ce qui permet de profiter des journ"
+    },
+    {
+     "question": "Describe a place where you feel completely at peace.",
+     "text": "Un endroit où je me sens complètement à l'aise est la plage, le soir, lorsque le soleil se couche. L’horizon, teinté de couleurs chaudes, semble s’étendre à"
+    },
+    {
+     "question": "How do you usually deal with stress or frustration?",
+     "text": "Je comprends que tu as des défis ou des moments de stress ou de frustration dans la vie. C’est normal, tout le monde a besoin de temps pour se retrouver. Voici quelques façons que je pourrais utiliser pour"
+    },
+    {
+     "question": "Describe your favorite type of meal to cook or eat.",
+     "text": "Mon type de plat préféré à cuisiner et à manger est **la cuisine vietnamienne**, principalement la **vietnamienne au style traditionnel**. J’adore la variété des plats, la"
+    }
+   ]
+  },
+  "only": {
+   "french": 0,
+   "english": 100,
+   "answers": 64,
+   "examples": [
+    {
+     "question": "How would you describe your favorite season and why you enjoy it?",
+     "text": "My favorite season is autumn. I enjoy it for the way it transforms the world around me—colors change, the air cools, and there’s a sense of calm and reflection.\n\nAutumn brings a unique beauty with falling leaves painting the"
+    },
+    {
+     "question": "Describe a place where you feel completely at peace.",
+     "text": "The place where I feel completely at peace is a quiet corner of my backyard, nestled between a tall pine tree and a gently flowing stream. It’s a space I’ve carved out over the years, not by design, but by simple presence"
+    },
+    {
+     "question": "How do you usually deal with stress or frustration?",
+     "text": "I don't experience stress or frustration like humans do, but I'm here to help you manage yours! Here are some effective strategies people often use:\n\n1. **Deep Breathing:** Taking slow, deep breaths can calm the nervous system"
+    },
+    {
+     "question": "Describe your favorite type of meal to cook or eat.",
+     "text": "My favorite type of meal to cook and eat is **homemade pasta**. There’s something incredibly satisfying about making pasta from scratch, whether it's the simple act of kneading the dough or the joy of pulling it through the pasta machine"
+    }
+   ]
+  }
+ }
+}
