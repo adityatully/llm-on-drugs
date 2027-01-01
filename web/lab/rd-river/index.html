@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <title>One neuron away · River</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg width="34" height="26" viewBox="0 0 34 26" fill="none" aria-hidden="true">
+        <path d="M2 9C13 -7 21 21 32 5M2 15C13 -1 21 27 32 11M2 21C13 5 21 33 32 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      River <span id="model"></span>
+    </div>
+    <button id="details">How it works <span class="info" aria-hidden="true">i</span></button>
+  </header>
+  <section id="story" aria-live="polite" aria-atomic="true">
+    <h1>One neuron away</h1>
+    <div id="caption"></div>
+  </section>
+  <figure aria-label="Recorded question, model and answer excerpt">
+    <canvas aria-hidden="true"></canvas>
+    <div id="question"></div>
+    <div id="parts"></div>
+    <div id="answer" aria-live="polite"></div>
+  </figure>
+  <footer>
+    <div id="primary"></div>
+    <div id="secondary"></div>
+  </footer>
+</main>
+<dialog aria-labelledby="heading">
+  <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+  <h2 id="heading"></h2>
+  <div id="body"></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

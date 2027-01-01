@@ -1,0 +1,133 @@
+:root {
+  color-scheme:dark;
+  --accent:#a1f9e2;
+  --ink:#f1f3fa;
+  --muted:#b3bbce;
+  font:400 18px/1.45 "DM Sans",system-ui,sans-serif;
+  color:var(--ink);
+  background:#07090f;
+  letter-spacing:-.023em;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,p {margin:0}
+main {position:relative; height:100vh; height:100dvh; min-height:560px; overflow:hidden; isolation:isolate}
+canvas,#parts,#haze,section {position:absolute; inset:0; width:100%; height:100%}
+#parts,#haze {pointer-events:none}
+#haze {
+  background:radial-gradient(ellipse 26% 31% at 69% 31%,#2383951b,transparent),
+             radial-gradient(ellipse 29% 36% at 70% 68%,#6650ed1d,transparent);
+}
+header {
+  position:absolute; z-index:2; inset:0 4.3% auto;
+  display:flex; align-items:center; height:clamp(68px,10vh,110px);
+}
+#model {display:flex; align-items:center; gap:12px; font-size:21px; font-weight:600; letter-spacing:-.055em}
+#model i {
+  width:23px; height:23px; transform:rotate(-22deg);
+  background:radial-gradient(ellipse at 50% 50%,currentColor 39%,transparent 47%) 0 0 / 100% 33.333%;
+}
+button {
+  padding:10px 4px; background:none; color:var(--muted); cursor:pointer;
+  border:none; font-family:inherit; font-weight:500;
+  font-size:17px; line-height:1.3; letter-spacing:-.025em;
+  transition:color .2s, background-color .2s, transform .25s;
+}
+button:hover,button:focus-visible {color:var(--accent)}
+button:focus-visible {outline:2px solid var(--accent); outline-offset:4px; border-radius:12px}
+button:active {transform:scale(.97)}
+#about {margin-left:auto}
+#about span,#lens span {font-size:20px; vertical-align:-1px; margin-left:3px}
+h1 {font-size:min(8.65vw,15.1vh); font-weight:500; letter-spacing:-.085em; line-height:.93}
+p {font-size:clamp(17px,1.4vw,20px); color:var(--muted); text-wrap:balance}
+.primary {
+  color:#071812; background:var(--accent); padding:15px 23px 15px 26px;
+  border-radius:40px; display:inline-flex; align-items:center; gap:23px; font-weight:600;
+}
+.primary span {font-size:24px; line-height:1}
+.primary:hover,.primary:focus-visible {color:#071812; background:#c8fff1; transform:translateY(-2px)}
+#intro {inset:50% auto auto 8.4%; height:auto; width:35%; transform:translateY(-50%)}
+#intro h1 {margin-left:-.045em}
+#intro p {max-width:19em; margin:clamp(20px,4vh,44px) 0 clamp(24px,4.2vh,48px)}
+#sampling,#status,#skip,.controls,#hint,#flight p {
+  position:absolute; bottom:5.3%; left:50%; translate:-50%; text-align:center;
+}
+#status {bottom:50%}
+#sampling {display:none}
+#flight p {bottom:27%; width:90%; color:var(--ink)}
+#outcome {position:absolute; top:16%; left:0; width:100%; translate:0 -50%; text-align:center}
+#outcome h1 {font-size:min(8.1vw,11vh); line-height:1.08; letter-spacing:-.071em}
+#outcome.long h1 {font-size:min(6.2vw,9vh)}
+#outcome p {margin-top:14px}
+.controls {display:flex; gap:32px; align-items:center; white-space:nowrap}
+.hold::before {content:""; display:inline-block; width:5px; height:12px; margin-right:9px; border-inline:2px solid currentColor}
+.hold[aria-pressed=true] {color:var(--accent)}
+.hold[aria-pressed=true]::before {border:6px solid transparent; border-left:9px solid currentColor; width:0; height:0; margin-right:2px}
+.part,#focus,.endpoint {
+  position:absolute; top:0; left:0; color:var(--light); background:currentColor;
+  width:var(--size); height:var(--size); border-radius:50%;
+  box-shadow:0 0 19px color-mix(in srgb,currentColor 57%,transparent);
+}
+.head {border-radius:24%}
+.part {translate:-50% -50%; will-change:transform}
+.source::before {
+  content:""; position:absolute; inset:-16vmin; background:radial-gradient(circle,#fff 0%,#aaaaff66 5%,#7265ff20 31%,transparent 67%);
+  opacity:var(--burst);
+}
+#focus {z-index:1; translate:-50% -50%}
+#readout {position:absolute; left:5%; top:50%; width:29%; translate:0 -50%; text-align:right}
+#readout h1 {font-size:min(6.2vw,10vh); line-height:1.1; letter-spacing:-.066em; overflow-wrap:anywhere}
+#readout .wide {font-size:min(5vw,9vh)}
+#readout p {margin-top:16px; font-size:17px}
+#other {font-size:clamp(20px,2vw,32px); color:#d7deee; margin-top:6px; overflow-wrap:anywhere}
+#lens {color:var(--accent); padding:10px 0}
+#links {position:absolute; inset:0; pointer-events:none}
+.branch {position:absolute; pointer-events:auto; translate:0 -50%; width:25%; padding:12px 0 12px 36px; text-align:left; color:var(--ink)}
+.endpoint {translate:-50% -50%; top:50%}
+.branch strong {display:block; font-size:clamp(22px,2vw,32px); font-weight:500; letter-spacing:-.045em}
+.branch small {font-size:15px; color:var(--muted)}
+.dash {position:absolute; transform-origin:0 50%; height:2px; background:repeating-linear-gradient(90deg,#acb6cb88 0 3px,transparent 3px 11px); pointer-events:none}
+#hint {bottom:16%; width:90%; font-size:17px}
+dialog {
+  width:min(92%,560px); padding:36px; max-height:85dvh; color:var(--ink);
+  background:#10141e; border:1px solid #ffffff1f; border-radius:24px;
+}
+dialog::backdrop {background:#03050bd9}
+dialog form {float:right}
+dialog button {font-size:28px; padding:0 6px}
+h2 {font-size:32px; font-weight:500; letter-spacing:-.05em}
+dialog h3 {font-weight:500; margin:24px 0 0; font-size:19px}
+dialog p {margin-top:12px; font-size:17px; text-wrap:wrap; overflow-wrap:anywhere}
+@media(max-width:699px) {
+  main {min-height:670px}
+  header {inset-inline:5%; height:8.5%}
+  #model {font-size:18px; gap:8px}
+  #model i {width:20px; height:20px}
+  button {font-size:16px}
+  #intro {inset:10.3% 0 auto; width:100%; text-align:center; transform:none}
+  #intro h1 {font-size:min(16.4vw,7.8dvh)}
+  #intro p {margin:1.9dvh auto 2.4dvh; max-width:17em}
+  .primary {padding:12px 19px 12px 22px; gap:14px}
+  #sampling {display:block; bottom:2.4%; font-size:14px; color:var(--muted); width:100%}
+  #haze {background:radial-gradient(ellipse 52% 26% at 50% 66%,#4a78ff20,transparent)}
+  #outcome {top:18%}
+  #outcome h1 {font-size:clamp(34px,12.5vw,68px)}
+  #outcome.long h1 {font-size:min(9vw,5dvh); text-wrap:balance}
+  #outcome p {margin-top:9px}
+  .controls {width:100%; justify-content:center; gap:4vw; bottom:5%}
+  .controls button {font-size:15px}
+  #result .primary {padding:12px 16px; gap:8px}
+  #readout {left:5%; top:19%; width:90%; text-align:center}
+  #readout h1,#readout .wide {font-size:clamp(32px,11vw,58px)}
+  #readout p,#other {margin-top:3px}
+  #lens {padding:4px}
+  .branch {width:42%; padding:12px 0 12px 16px}
+  .branch strong {font-size:20px}
+  .branch small {display:block; font-size:14px}
+  #hint {font-size:16px; bottom:14%}
+  dialog {padding:24px}
+}
+@media(prefers-reduced-motion:reduce) {
+  button {transition:none}
+  button:hover,button:active {transform:none!important}
+}

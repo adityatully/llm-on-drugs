@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dust · One neuron</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main aria-busy="true">
+    <canvas aria-hidden="true"></canvas>
+    <div id="haze"></div>
+    <div id="parts" aria-hidden="true"></div>
+    <header>
+      <div id="model"><i aria-hidden="true"></i><span></span></div>
+      <button id="reset" hidden>← Start over</button>
+      <button id="about">Details <span aria-hidden="true">+</span></button>
+    </header>
+    <section id="intro" hidden>
+      <h1><span></span><br>neurons.</h1>
+      <p>Can changing just one make Qwen switch languages?</p>
+      <button class="primary" id="start">Turn up one neuron <span aria-hidden="true">↑</span></button>
+    </section>
+    <div id="sampling" hidden>Showing every eighth neuron</div>
+    <section id="flight" hidden>
+      <p></p>
+      <button id="skip">Skip to answer →</button>
+    </section>
+    <section id="result" hidden>
+      <div id="outcome" aria-live="polite">
+        <h1></h1><p></p>
+      </div>
+      <div class="controls">
+        <button class="primary" id="trace">Trace the signal <span aria-hidden="true">→</span></button>
+        <button class="hold"></button>
+      </div>
+    </section>
+    <section id="explore" hidden>
+      <div id="readout">
+        <button id="lens">J-lens <span aria-hidden="true">+</span></button>
+        <h1></h1>
+        <div id="other"></div>
+        <p></p>
+      </div>
+      <div id="focus"></div>
+      <div id="links"></div>
+      <p id="hint"></p>
+      <div class="controls">
+        <button id="back"></button>
+        <button class="hold"></button>
+      </div>
+    </section>
+    <div id="status" role="status">Loading the recording…</div>
+  </main>
+  <dialog aria-labelledby="topic">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="topic"></h2>
+    <div id="copy"></div>
+  </dialog>
+</body>
+</html>
