@@ -27,7 +27,7 @@ For a neuron, the amount in a recipe is raw. The page works with a **size**: len
 - Suspects (changed 2 January, after the first GPU test: the parts that change most are mostly not the ones that matter): the 10 parts with the largest `estimate`, without `own`, the MLPs that a recipe changes itself. `estimate` = how far setting this part alone to sober should bring the sober word back, from one gradient (`drugs/suspects.py`). It is a prediction until a test confirms it. `change` stays as extra information.
 - Links are measured: set `from` to sober at this word only, and see how much the change of `to` (a later layer, or the MLP of the same layer after a head) shrinks. share = 1 - change after / change before. Only share >= 0.1 is listed. `own` parts may be a `from`.
 
-**test** -> `{"parts", "drugged", "sober", "writes", "returned": bool, "back", "random": {"back": [20 numbers], "returned": n}, "beats": n, "noise", "seconds"}`
+**test** -> `{"parts", "drugged", "sober", "writes", "returned": bool, "back", "random": {"back": [20 numbers], "returned": n, "distinct": n}, "beats": n, "noise", "seconds"}`
 - At this word only, the parts get their sober output. `writes` = the word the model now chooses. back: 0 = no effect, 1 = all the way to the sober word, may be outside.
 - Random: 20 sets of as many parts. Heads from the same layers, MLPs from the nearest other layers, never `own`, never one of the tested parts.
 

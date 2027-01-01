@@ -1,9 +1,14 @@
 """CPU references for the lab. Recompute each repair from the start of the prompt."""
+import gc
 import http.client
 import json
-from io import BytesIO
+import sys
 import time
+import weakref
 from concurrent.futures import ThreadPoolExecutor
+from io import BytesIO
+from threading import Event
+from types import SimpleNamespace
 
 import pytest
 import torch
@@ -129,7 +134,24 @@ def case(lab):
     pytest.fail("No separated word")
 
 
-def test_trace_and_links(lab, case):
+@pytest.fixture
+def estimator(lab, monkeypatch):
+    score = torch.arange(30).reshape(6, 5).float() / 30
+    score[1, 4] = 2  # The recipe's own MLP must still be excluded.
+
+    def estimate(engine, prompt_ids, kinds, drug, tokens, i, dose, read_dose=None, points=(0., .5, 1.)):
+        r = next(r for r in lab.runs.values() if r.tokens is tokens)
+        assert engine is lab.engine and torch.equal(prompt_ids, r.ids) and torch.equal(kinds, r.kinds)
+        assert r.drug is drug and r.dose == dose and r.read == read_dose
+        assert torch.is_grad_enabled() and not torch.is_inference_mode_enabled()
+        return dict(score=score, sober_word=r.sober[i], drugged_word=tokens[i])
+
+    module = SimpleNamespace(estimate=estimate, score=score)
+    monkeypatch.setitem(sys.modules, "drugs.suspects", module)
+    return module
+
+
+def test_trace_and_links(lab, case, estimator):
     body, prefix = case
     trace = lab.trace(body)
     scores, changes = replay(lab, prefix)
@@ -137,20 +159,100 @@ def test_trace_and_links(lab, case):
     assert trace["sober"] == f" {int(scores[0].argmax())}" and trace["drugged"] == f" {int(scores[1].argmax())}"
     assert trace["surprise"] == pytest.approx(-scores[0].log_softmax(0)[scores[1].argmax()].item(), abs=1e-5)
     parts = [(l, p) for l in range(6) for p in range(5) if (l, p) != (1, 4)]
-    want = sorted(parts, key=lambda x: -changes[1][x])[:10]
+    want = sorted(parts, key=lambda x: -estimator.score[x])[:10]
     assert [(s["layer"], s["part"]) for s in trace["suspects"]] == want
+    assert [s["estimate"] for s in trace["suspects"]] == [float(estimator.score[x]) for x in want]
     assert [s["change"] for s in trace["suspects"]] == pytest.approx([float(changes[1][x]) for x in want], abs=1e-5)
     links = {}
     for src in [(1, 4)] + want:
         _, c = replay(lab, prefix, [src])
         for dst in want:
-            if (dst[0], dst[1] == 4) <= (src[0], src[1] == 4):
+            if min(c[1][src], c[1][dst]) < 0.05 or (dst[0], dst[1] == 4) <= (src[0], src[1] == 4):
                 continue
             share = 1 - float(c[2][dst] / c[1][dst])
             if share >= 0.1:
                 links[src, dst] = share
     got = {(tuple(x["from"]), tuple(x["to"])): x["share"] for x in trace["links"]}
     assert links and got == pytest.approx(links, abs=1e-5)
+
+
+@pytest.mark.parametrize("endpoint", ["trace", "inside"])
+@pytest.mark.parametrize("row", [0, 1])
+def test_replay_checks_both_winners(lab, case, estimator, monkeypatch, endpoint, row):
+    body, _ = case
+    step = lab.engine.step
+
+    def drift(tokens, dose):
+        scores, info = step(tokens, dose)
+        return torch.stack([s.roll(1) if j == row else s for j, s in enumerate(scores)]), info
+
+    monkeypatch.setattr(lab.engine, "step", drift)
+    with pytest.raises(Refused):
+        if endpoint == "trace":
+            lab.trace(body)
+        else:
+            lab.inside(dict(body, layer=1))
+
+
+@pytest.mark.parametrize("failure", ["sober_word", "drugged_word", "unmeasurable"])
+def test_unreliable_estimate(lab, case, estimator, failure):
+    body, _ = case
+    estimate = estimator.estimate
+
+    def fail(*args, **kwargs):
+        if failure == "unmeasurable":
+            raise ValueError("private")
+        result = estimate(*args, **kwargs)
+        result[failure] += 1
+        return result
+
+    estimator.estimate = fail
+    with pytest.raises(Refused) as exc:
+        lab.trace(body)
+    assert "private" not in str(exc.value)
+
+
+def test_link_floor_at_both_ends(lab, case, estimator, monkeypatch):
+    body, _ = case
+    step = lab.engine.step
+
+    def controlled(tokens, dose):
+        scores, info = step(tokens, dose)
+        if len(tokens) > 2:
+            rows = lab.engine.rows
+            assert rows[-1].drug is rows[1].drug and not rows[-1].repaired and rows[-1].shadow == 1
+            c = info["change"].zero_()  # Every repair looks perfect.
+            for l in (4, 5):
+                c[1, l, :4] = torch.tensor([.049, .25, .05, .25])
+                c[-1, l, :4] = torch.tensor([0., .051, 0., .05])
+        return scores, info
+
+    monkeypatch.setattr(lab.engine, "step", controlled)
+    links = lab.trace(body)["links"]
+    assert {(tuple(x["from"]), tuple(x["to"])) for x in links} == {
+        ((4, a), (5, b)) for a in (2, 3) for b in (2, 3)}
+
+
+def test_frozen_prefix_text(lab, case, estimator, monkeypatch):
+    body, prefix = case
+    r = lab.runs[body["run"]]
+    i = body["word"]
+    # The drug repeats the leading byte. The sober word completes the character.
+    mapping = {prefix[0]: ord("a"), prefix[-1]: 0xc3, r.sober[i]: 0xa9}
+
+    def decode(ids, **kwargs):
+        return bytes(mapping.get(t, 0x80) for t in ids).decode("utf8", "replace")
+
+    monkeypatch.setattr(lab.tok, "decode", decode)
+    key, done = run(lab)
+    body = dict(run=key, word=i)
+    result = lab.test(dict(body, parts=[[1, 4]]))
+    trace = lab.trace(body)
+    assert trace["drugged"] == result["drugged"] == done["words"][i]["text"] == ""
+    assert trace["sober"] == result["sober"] == "é"
+    scores, _ = replay(lab, prefix, [(1, 4)])
+    winner = int(scores[2].argmax())
+    assert result["writes"] == decode(prefix + [winner]).rstrip("\ufffd")[1:]
 
 
 def test_test_and_scan(lab, case):
@@ -178,11 +280,25 @@ def test_test_and_scan(lab, case):
 
 
 def test_controls():
-    for group in api._controls([(2, 3), (2, 1), (2, 4)], {(1, 4)}, 6, 4):
-        assert group == {("part", 2, 0), ("part", 2, 2), ("part", 3, 4)}
+    parts = [(2, 3), (2, 1), (2, 4), (5, 4)]
+    draws = list(api._controls(parts, {(1, 4)}, 36, 4))
+    assert draws == list(api._controls(parts[::-1], {(1, 4)}, 36, 4))
+    heads = {("part", 2, 0), ("part", 2, 2)}
+    assert len(draws) == 20
+    assert all(heads < group and len(group) == 4 for group in draws)
+    single = list(api._controls([(2, 4)], {(1, 4)}, 36, 4))
+    assert set.union(*single) == {("part", j, 4) for j in (0, 3, 4, 5, 6, 7, 8, 9)}
 
 
-@pytest.mark.parametrize("layer", [1, 4, 5])
+def test_distinct_controls(lab, case):
+    body, _ = case
+    result = lab.test(dict(body, parts=[[0, 4]]))["random"]
+    assert len(result["back"]) == 20 and result["distinct"] == 4
+    result = lab.test(dict(body, parts=[[2, 0], [2, 2]]))["random"]
+    assert len(result["back"]) == 20 and result["distinct"] == 1
+
+
+@pytest.mark.parametrize("layer", [0, 1, 4, 5])
 def test_inside_and_missing_lens(lab, case, layer):
     body, prefix = case
     mlp = lab.model.model.layers[layer].mlp
@@ -200,7 +316,8 @@ def test_inside_and_missing_lens(lab, case, layer):
         delta = act[1] - act[0]
         score = delta.abs() * mlp.down_proj.weight.norm(dim=0) / lab.engine.typical[layer, 4]
         result = lab.inside(dict(body, layer=layer))
-        for k, item in zip(score.topk(8).indices.tolist(), result["neurons"], strict=True):
+        changed = [k for k in score.topk(8).indices.tolist() if score[k] > 0]
+        for k, item in zip(changed, result["neurons"], strict=True):
             assert item["neuron"] == k and item["change"] == pytest.approx(score[k].item(), abs=1e-5)
             assert item["up"] == bool(delta[k] > 0)
             x = mlp.down_proj.weight[:, k] * (1 if delta[k] > 0 else -1)
@@ -228,6 +345,7 @@ def test_planted_neuron_and_readouts():
         target = W[[ord("a"), ord("A")]].mean(0) - W.mean(0)
         planted = lens[3].float().T @ (target / g)
         model.model.layers[3].mlp.down_proj.weight[:, 9] = planted
+        model.lm_head.weight = torch.nn.Parameter(torch.cat([W, 1000 * target[None]]))
         found = lab.find({"word": "a"})["neurons"]
         assert (found[0]["layer"], found[0]["neuron"]) == (3, 9)
         assert found[0]["score"] == pytest.approx(1.0)
@@ -321,7 +439,7 @@ class Wire:
         return self.incoming
 
     def sendall(self, data):
-        if self.disconnect and data.startswith(b"event: token"):
+        if self.disconnect and data.startswith((b"event: token", b":")):
             raise BrokenPipeError
         self.outgoing.write(data)
 
@@ -347,7 +465,68 @@ def http_call(runner):
 def events(response):
     assert response.status == 200 and response.getheader("Content-Type").startswith("text/event-stream")
     return [(b.splitlines()[0][7:], json.loads(b.splitlines()[1][6:]))
-            for b in response.read().decode().strip().split("\n\n")]
+            for b in response.read().decode().strip().split("\n\n") if not b.startswith(":")]
+
+
+def test_disconnect_during_prefix(http_call, runner, case, monkeypatch):
+    body, _ = case
+    cancelled = Event()
+    monkeypatch.setattr(api, "Event", lambda: cancelled)
+    step = Engine.step
+    calls = []
+
+    def slow_step(engine, tokens, dose):
+        calls.append(len(tokens))
+        if len(calls) == 1:
+            cancelled.wait(2)
+        return step(engine, tokens, dose)
+
+    monkeypatch.setattr(Engine, "step", slow_step)
+    response = http_call("/lab/scan", body, disconnect=True)
+    assert events(response) == [("progress", {"done": 0, "of": 30})]
+    assert calls == [2] and cancelled.is_set() and not runner.busy.locked()
+
+
+def test_calls_release_caches_without_gc(runner, case, estimator, monkeypatch):
+    body, _ = case
+    key, _ = run(runner.lab, dict(ASK, strength=0.1))
+    weak = dict(run=key, word=1)
+    caches = []
+    start = Engine.start
+    step = Engine.step
+
+    def track_prefix(engine, *args, **kwargs):
+        scores = start(engine, *args, **kwargs)
+        caches.extend([weakref.ref(engine.K), weakref.ref(engine.V)])
+        return scores
+
+    def track(engine, tokens, dose):
+        caches.extend([weakref.ref(engine.K), weakref.ref(engine.V)])
+        return step(engine, tokens, dose)
+
+    monkeypatch.setattr(Engine, "start", track_prefix)
+    monkeypatch.setattr(Engine, "step", track)
+    monkeypatch.setattr(api, "BATCH", 2)
+    enabled = gc.isenabled()
+    gc.disable()
+    try:
+        for name, data, expected in [
+            ("run", ASK, "done"), ("inside", dict(body, layer=1), "done"), ("trace", body, "done"),
+            ("test", dict(body, parts=[[1, 4]]), "done"), ("test", dict(weak, parts=[[1, 4]]), "error"),
+            ("scan", weak, "error"), ("scan", body, "done"), ("scan", body, "cancel"),
+        ]:
+            caches.clear()
+            stream = runner.events(data, route="/lab/" + name)
+            if expected == "cancel":
+                next(stream)
+                next(stream)
+                stream.close()
+            else:
+                assert list(stream)[-1][0] == expected
+            assert caches and all(ref() is None for ref in caches)
+    finally:
+        if enabled:
+            gc.enable()
 
 
 def test_http_and_files(http_call, tmp_path, runner, monkeypatch):
@@ -378,7 +557,7 @@ def test_http_and_files(http_call, tmp_path, runner, monkeypatch):
     assert http_call("/lab/_prefix", {}).status == 404
 
 
-def test_http_two_visitors_and_all_calls(http_call, runner):
+def test_http_two_visitors_and_all_calls(http_call, runner, estimator):
     with ThreadPoolExecutor(2) as pool:
         runs = list(pool.map(lambda b: events(http_call("/lab/run", b)), [ASK, OURS]))
     assert all(ev[-1][0] == "done" for ev in runs)

@@ -6,7 +6,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
-from queue import Queue
+from queue import Empty, Queue
 from threading import Event
 
 import torch
@@ -88,18 +88,27 @@ class Answer:
     surprise: list
     change: list  # change[i] was measured while reading token i
 
+    def check_words(self, i, sober, drugged):
+        if sober != self.sober[i] or drugged != self.tokens[i]:
+            raise Refused("The answer changed during the test, so please choose another word.")
+
+    def piece(self, tok, i, token):
+        pieces = Pieces(tok)
+        for t in self.tokens[:i]:
+            pieces.add(t)
+        return pieces.add(token)
+
 
 def _controls(parts, own, L, H):
     rng = random.Random(0)
+    parts = sorted(parts)
     for _ in range(20):
         used = set(parts) | own
         control = set()
         for l, p in parts:
             if p == H:
                 pool = [(j, H) for j in range(L) if (j, H) not in used]
-                if pool:
-                    distance = min(abs(j - l) for j, _ in pool)
-                    pool = [x for x in pool if abs(x[0] - l) == distance]
+                pool = sorted(pool, key=lambda x: abs(x[0] - l))[:8]
             else:
                 pool = [(l, k) for k in range(H) if (l, k) not in used]
             if not pool:
@@ -108,6 +117,21 @@ def _controls(parts, own, L, H):
             used.add(other)
             control.add(("part", *other))
         yield control
+
+
+class _ScanEngine(Engine):
+    """Observe test_parts batches and check for cancellation even during prompt replay."""
+    def __init__(self, model, typical):
+        super().__init__(model, typical)
+        self.progress, self.cancelled = Queue(), Event()
+
+    def step(self, tokens, dose):
+        if self.cancelled.is_set():
+            raise Refused("The scan stopped.")
+        result = super().step(tokens, dose)
+        if len(tokens) > 2:  # shadow + drug + repairs + empty control
+            self.progress.put(len(tokens) - 3)
+        return result
 
 
 class Lab:
@@ -213,43 +237,60 @@ class Lab:
             e.step(tokens[j].expand(2), r.dose[j])
         return tokens[i - 1]
 
-    @torch.inference_mode()
     def trace(self, body):
         r, i = self._word(body)
+        score = self._measure(self.engine, r, i)["score"]
         change = r.change[i - 1]
-        suspects = sorted((x for x in self.parts if x not in r.own), key=lambda x: -float(change[x]))[:10]
+        suspects = sorted((x for x in self.parts if x not in r.own), key=lambda x: -float(score[x]))[:10]
+        links = self._links(r, i, suspects)
+        return dict(word=i, drugged=r.piece(self.tok, i, r.tokens[i]), sober=r.piece(self.tok, i, r.sober[i]),
+                    surprise=r.surprise[i], own=[list(x) for x in sorted(r.own)], links=links,
+                    suspects=[dict(layer=l, part=p, estimate=float(score[l, p]), change=float(change[l, p]))
+                              for l, p in suspects])
+
+    @torch.inference_mode()
+    def _links(self, r, i, suspects):
         sources = sorted(r.own) + suspects
         e = self.engine
         token = self._prefix(r, i)
         # Duplicate the drugged history, then repair only the step choosing i.
         rows = e.rows + [Row(drug=r.drug, shadow=0, repair_parts=frozenset([x])) for x in sources]
+        # Compare the empty repair directly to the drugged row, per part, in this batch.
+        rows.append(Row(drug=r.drug, shadow=1))
         index = torch.tensor([0] + [1] * (len(rows) - 1), device=self.device)
         e.K, e.V, e.rows = e.K.index_select(1, index), e.V.index_select(1, index), rows
-        _, info = e.step(token.expand(len(rows)), r.dose[i - 1])
+        scores, info = e.step(token.expand(len(rows)), r.dose[i - 1])
+        r.check_words(i, *scores[:2].argmax(-1).tolist())
         measured = info["change"].cpu()
+        real = (measured[1] >= 0.05) & (measured[1] >= 5 * measured[-1])
         links = []
         for j, src in enumerate(sources, 2):
+            if not real[src]:
+                continue
             for dst in suspects:
                 later = dst[0] > src[0] or (dst[0] == src[0] and src[1] < self.H and dst[1] == self.H)
-                before = float(measured[1][dst])
-                if not later or before < 1e-6:
+                if not later or not real[dst]:
                     continue
+                before = float(measured[1][dst])
                 share = 1 - float(measured[j][dst]) / before
                 if share >= 0.1:
                     links.append({"from": list(src), "to": list(dst), "share": share})
-        return dict(word=i, drugged=self.tok.decode([r.tokens[i]]), sober=self.tok.decode([r.sober[i]]),
-                    surprise=r.surprise[i], own=[list(x) for x in sorted(r.own)], links=links,
-                    suspects=[dict(layer=l, part=p, change=float(change[l, p])) for l, p in suspects])
+        return links
 
-    def _measure(self, engine, r, i, tests):
+    def _measure(self, engine, r, i, tests=None):
+        args = engine, r.ids.to(self.device), r.kinds, r.drug, r.tokens, i, r.dose
         try:
-            result = test_parts(engine, r.ids.to(self.device), r.kinds, r.drug, r.tokens, i,
-                                r.dose, tests, read_dose=r.read, batch=BATCH)
+            if tests is None:
+                from .suspects import estimate
+                result = estimate(*args, read_dose=r.read)
+            else:
+                result = test_parts(*args, tests, read_dose=r.read, batch=BATCH)
         except ValueError:
-            raise Refused("Please choose another word because this one cannot be measured reliably.") from None
-        if result["sober_word"] != r.sober[i]:
-            raise Refused("The normal answer changed during the test, so please choose another word.")
-        return result
+            pass  # Discard the traceback and its replay caches before raising a visitor-facing error.
+        else:
+            r.check_words(i, result["sober_word"], result["drugged_word"])
+            return result
+        raise Refused("Please choose another word because this one cannot be measured reliably.")
 
     def test(self, body):
         r, i = self._word(body, "parts")
@@ -269,9 +310,11 @@ class Lab:
         t = self._measure(self.engine, r, i, tests)
         back, *others = t["back"].tolist()
         returned = t["top"] == t["sober_word"]
-        return dict(parts=parts, drugged=self.tok.decode([r.tokens[i]]), sober=self.tok.decode([r.sober[i]]),
-                    writes=self.tok.decode([int(t["top"][0])]), returned=bool(returned[0]), back=back,
-                    random=dict(back=others, returned=int(returned[1:].sum())), beats=sum(b < back for b in others),
+        distinct = len({frozenset(group) for group in tests[1:]})
+        return dict(parts=parts, drugged=r.piece(self.tok, i, r.tokens[i]), sober=r.piece(self.tok, i, r.sober[i]),
+                    writes=r.piece(self.tok, i, int(t["top"][0])), returned=bool(returned[0]), back=back,
+                    random=dict(back=others, returned=int(returned[1:].sum()), distinct=distinct),
+                    beats=sum(b < back for b in others),
                     noise=t["noise"], seconds=time.monotonic() - start)
 
     def scan(self, body):
@@ -279,32 +322,41 @@ class Lab:
         start = time.monotonic()
         tests = [{("part", l, p)} for l, p in self.parts]
         yield "progress", {"done": 0, "of": len(tests)}
-        # test_parts replays the prefix once and checks rounding across all batches.
-        # Observe its batched steps on a private engine sharing the model weights.
-        progress, cancelled = Queue(), Event()
+        engine = _ScanEngine(self.model, self.engine.typical)
 
-        class ScanEngine(Engine):
-            def step(self, tokens, dose):
-                if cancelled.is_set():
-                    raise Refused("The scan stopped.")
-                result = super().step(tokens, dose)
-                if len(tokens) > 2:  # shadow + drug + repairs + empty control
-                    progress.put(len(tokens) - 3)
-                return result
+        def work():
+            # A failed Future would retain the traceback, including the prefix and batch caches.
+            try:
+                return self._measure(engine, r, i, tests)
+            except Refused as exc:
+                return str(exc)
+            except Exception:
+                return "The scan failed. Please try again."
+            finally:
+                engine.K = engine.V = engine.final = engine.kinds = None
+                engine.rows = []
 
-        engine = ScanEngine(self.model, self.engine.typical)
         with ThreadPoolExecutor(max_workers=1) as pool:
-            job = pool.submit(self._measure, engine, r, i, tests)
-            job.add_done_callback(lambda _: progress.put(None))
+            job = pool.submit(work)
+            job.add_done_callback(lambda _: engine.progress.put(None))
             try:
                 done = 0
-                while (n := progress.get()) is not None:
+                while True:
+                    try:
+                        n = engine.progress.get(timeout=0.5)
+                    except Empty:
+                        yield None, None  # SSE comment checks the connection during prefix replay.
+                        continue
+                    if n is None:
+                        break
                     done = min(done + n, len(tests))
                     if done < len(tests):
                         yield "progress", {"done": done, "of": len(tests)}
                 t = job.result()
+                if isinstance(t, str):
+                    raise Refused(t)
             finally:
-                cancelled.set()
+                engine.cancelled.set()
         yield "progress", {"done": len(tests), "of": len(tests)}
         yield "done", dict(back=t["back"].tolist(), noise=t["noise"], seconds=time.monotonic() - start)
 
@@ -339,9 +391,10 @@ class Lab:
         down = self.model.model.layers[l].mlp.down_proj
         hook = down.register_forward_pre_hook(lambda _, args: inputs.append(args[0]))
         try:
-            self.engine.step(token.expand(2), r.dose[i - 1])
+            scores, _ = self.engine.step(token.expand(2), r.dose[i - 1])
         finally:
             hook.remove()
+        r.check_words(i, *scores.argmax(-1).tolist())
         # First call is batched. A neuron drug projects its edited vector separately.
         sober, drugged = inputs[0]
         if len(inputs) > 1:
@@ -351,11 +404,15 @@ class Lab:
         scale = 1.0 if typical is None else typical[l, self.H].float().clamp_min(1e-6)
         change = diff.abs() * down.weight.float().norm(dim=0) / scale
         values, indices = change.topk(min(8, self.M))
+        moved = values > 0
+        values, indices = values[moved], indices[moved]
         up = diff[indices] > 0
         result = {"layer": l}
         if self.lens is None:
             result["message"] = NO_LENS
             reads = [[] for _ in indices]
+        elif not len(indices):
+            reads = []
         else:
             directions = self._project(l, down.weight[:, indices].float())
             reads = self._reads(directions * torch.where(up, 1, -1))
@@ -392,7 +449,7 @@ class Lab:
         ids = sorted({v[0] for t in variants if len(v := self.tok(t, add_special_tokens=False)["input_ids"]) == 1})
         if not ids:
             raise Refused("Try a shorter word that the model reads in one piece.")
-        W = self.model.lm_head.weight
+        W = self.model.lm_head.weight[:len(self.tok)]
         mean = sum(w.float().sum(0) for w in W.split(8192)) / len(W)
         u = (W[ids].float() - mean).mean(0)
         best = []

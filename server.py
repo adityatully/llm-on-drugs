@@ -177,6 +177,9 @@ def make_handler(runner, port, key):
             self.end_headers()
             try:
                 for event, data in events:
+                    if event is None:
+                        self.wfile.write(b": keep-alive\n\n")
+                        continue
                     self.wfile.write(f"event: {event}\ndata: {json.dumps(data, allow_nan=False)}\n\n".encode())
             except OSError:
                 pass  # the visitor left
