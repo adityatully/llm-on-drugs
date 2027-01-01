@@ -1549,6 +1549,29 @@
   }
  ],
  "tests": {
+  "neuron": {
+   "french": 100,
+   "english": 0,
+   "answers": 64,
+   "examples": [
+    {
+     "question": "How would you describe your favorite season and why you enjoy it?",
+     "text": "C’est l’été ! Mon préférée, sans conteste. L’été est l’époque où le temps semble s’arrêter, si l’on peut dire. En effet, durant cette période,"
+    },
+    {
+     "question": "Describe a place where you feel completely at peace.",
+     "text": "un lieu où je me sens à l'abri, en sécurité, déconnecté du monde. C'est un endroit où je me retrouve souvent, c'est mon lieu de réflexion et de détente.\n\nJe passe"
+    },
+    {
+     "question": "How do you usually deal with stress or frustration?",
+     "text": "A stress ou une frustration? C'est une question que tout le monde se pose et évite de poser. Je vais évidemment devoir avancer dans cette réponse, car c'est l'un des défis que l'on"
+    },
+    {
+     "question": "Describe your favorite type of meal to cook or eat.",
+     "text": "Je vais vous parler de mon repas préféré à cuisiner, c’est le riz aux crevettes. C’est un plat qui est très populaire en France, très riche en saveur nourrissante,"
+    }
+   ]
+  },
   "sober": {
    "french": 0,
    "english": 100,

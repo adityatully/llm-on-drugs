@@ -55,9 +55,14 @@ def main():
     table = (OLD / "results/exp10/arrows.txt").read_text()
     questions = [q["question"] for q in json.load(open(OLD / "third_party/chinese_auditing/data/random_chat_questions.json"))]
     tests = {}
-    for arm, key in ARMS.items():
-        fr, en = map(int, re.search(rf"^  {arm} +French +(\d+)%  English +(\d+)%", table, re.M).groups())
-        answers = arrows["answers"][arm]
+    push = json.load(open(BIG / "exp10/trunk.json"))["answers"]["push"]  # the neuron itself, turned up (step 3)
+    table3 = (OLD / "results/exp10/trunk.txt").read_text()
+    for arm, key in {"push": "neuron", **ARMS}.items():
+        if key == "neuron":
+            fr, en = map(int, re.search(r"^push +(\d+)% +(\d+)%", table3, re.M).groups())
+        else:
+            fr, en = map(int, re.search(rf"^  {arm} +French +(\d+)%  English +(\d+)%", table, re.M).groups())
+        answers = push if key == "neuron" else arrows["answers"][arm]
         seen, some = set(), []
         for a in answers:
             if a["q"] not in seen:

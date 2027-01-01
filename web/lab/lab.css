@@ -1,0 +1,274 @@
+:root {
+  color-scheme: dark;
+  --night: #07070b;
+  --text: #f5f6fa;
+  --secondary: #b5bdcc;
+  --muted: #99a4b8;
+  --ice: #a9d4ff;
+  --sun: #ffb370;
+  --border: #272b35;
+  --mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font: 16px/1.45 Archivo, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--night);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: auto;
+  max-width: 1920px;
+  padding: 0 clamp(28px, 5vw, 104px);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  --signal: var(--ice);
+}
+body:is([data-mode="neuron"], [data-mode="held_random"]) { --signal: var(--sun) }
+p, h1, h2, h3 { margin: 0 }
+button, a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible { outline: 2px solid #ffe0af; outline-offset: 4px }
+button svg, nav svg, #key svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+header, footer, .brand, nav, #key, #key span, .meta { display: flex; align-items: center }
+header, footer, .meta { justify-content: space-between }
+header { height: clamp(68px, 9vh, 94px); border-bottom: 1px solid var(--border) }
+.brand { gap: 12px; font-size: 20px; font-weight: 600; letter-spacing: -.035em }
+.brand svg { color: var(--sun) }
+#model {
+  border-left: 1px solid #414755;
+  padding-left: 18px;
+  margin-left: 6px;
+  font: 13px var(--mono);
+  letter-spacing: .015em;
+  color: var(--secondary);
+}
+nav { height: 100%; gap: clamp(20px, 2.6vw, 48px); color: var(--secondary); font-size: 15px }
+nav a { height: 100%; position: relative }
+nav svg { width: 18px; height: 18px }
+nav a:hover, nav a[aria-current], #reset:hover, #details:hover { color: white }
+nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  background: var(--sun);
+  height: 2px;
+  width: 100%;
+}
+nav a[aria-current] svg { color: var(--sun) }
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 60fr);
+  gap: 5%;
+  padding: clamp(22px, 3.5vh, 44px) 0;
+}
+#story { align-self: center; padding: 20px 0 }
+.eyebrow, h3 {
+  font: 500 12px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  color: var(--muted);
+}
+#state { display: flex; align-items: center; color: var(--signal); gap: 12px }
+#state::before { content: ''; width: 30px; height: 1px; background: currentColor }
+h1 {
+  font-size: clamp(32px, 3.25vw, 64px);
+  font-weight: 500;
+  letter-spacing: -.046em;
+  line-height: 1.1;
+  text-wrap: balance;
+  margin: .5em 0 .8em;
+}
+#follow {
+  display: block;
+  font-size: .7em;
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: -.03em;
+  color: var(--secondary);
+  margin-top: .58em;
+}
+#actions { display: grid; justify-items: start; gap: 14px }
+#compare { display: grid; gap: 10px }
+#turn, #compare button {
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 7px;
+  min-height: 52px;
+  padding: 12px 23px;
+  letter-spacing: -.015em;
+}
+#compare button { border: 1px solid #484e59; justify-content: start }
+#compare button:hover { background: #18191f; border-color: var(--secondary) }
+#turn, #compare button[aria-pressed="true"] {
+  background: var(--sun);
+  color: #211408;
+  border-color: var(--sun);
+}
+#turn:hover { background: #ffc38c }
+#turn:active, #compare button:active { transform: translateY(1px) }
+#reset, #details { min-height: 36px; font-size: 14px; color: var(--secondary) }
+#reset svg { width: 17px }
+#limit {
+  margin-top: 16px;
+  max-width: 42ch;
+  font-size: 15px;
+  color: var(--secondary);
+}
+#experiment {
+  display: grid;
+  grid-template-rows: auto minmax(370px, 1fr) auto;
+  gap: 10px;
+  min-width: 0;
+}
+#answer, #question { text-align: center; justify-self: center; width: 100% }
+#answer { max-width: 680px; min-height: 132px }
+.meta { justify-content: center; gap: 16px; margin-bottom: 9px }
+#count { font-size: 14px; color: var(--signal); font-variant-numeric: tabular-nums }
+.meta .eyebrow { border-right: 1px solid #414755; padding-right: 16px }
+#excerpt {
+  font-size: clamp(17px, 1.3vw, 21px);
+  line-height: 1.4;
+  letter-spacing: -.012em;
+  text-wrap: pretty;
+}
+#question p { color: #d7dce5; font-size: 16px; margin-top: 6px }
+[data-look="c"] #question { grid-row: 1; text-align: left }
+[data-look="c"] #answer { grid-row: 3; text-align: right; justify-self: end }
+[data-look="c"] .meta { justify-content: end }
+#plot { position: relative; grid-row: 2; user-select: none; touch-action: manipulation }
+#circuit { width: 100%; height: 100%; position: absolute; inset: 0; overflow: visible }
+#guides, #edges, .part > * { pointer-events: none }
+#guides { fill: none; stroke: #93bde5; stroke-opacity: .11; stroke-width: .8 }
+#guides text {
+  fill: var(--muted);
+  stroke: none;
+  text-anchor: middle;
+  dominant-baseline: central;
+  font: 11px var(--mono);
+}
+#edges { fill: none; stroke: #739cd1 }
+.link > :first-child { stroke-opacity: .42 }
+.untested { stroke: #adbfdb; stroke-opacity: .35; stroke-dasharray: 4 5 }
+.beam { stroke: #ffb565; mix-blend-mode: screen }
+[data-look="c"] .link > :first-child { stroke-opacity: .31 }
+[data-look="c"] .beam { stroke: #ffa14b; stroke-opacity: .78 }
+.part { color: #a5d4ff; cursor: pointer; outline: none }
+.part .target { fill: transparent; pointer-events: all }
+.halo { fill: url(#cool); mix-blend-mode: screen }
+.mask, .lens, .rim { fill: var(--night) }
+.rim, .lens { stroke: currentColor; stroke-width: 1.3 }
+.lens { stroke-width: 1.8 }
+.core { fill: currentColor }
+.quiet { color: #536680 }
+.quiet .halo { display: none }
+.lit { color: #ffcd85 }
+.lit .halo { fill: url(#warm) }
+.lit .core { fill: #fff0c2 }
+.outline { fill: none; stroke: transparent; stroke-width: 1.6 }
+.chosen .outline, .part:focus-visible .outline { stroke: white }
+.part.dim { opacity: .23 }
+#edges .dim { opacity: .08 }
+#plot:has(.chosen) .link:not(.dim) > :first-child { stroke-opacity: .85 }
+footer { border-top: 1px solid var(--border); min-height: 72px }
+#key { gap: 28px; color: var(--secondary); font-size: 14px }
+#key span { gap: 9px }
+#key svg { color: var(--ice); width: 22px }
+#details span { font-size: 20px }
+#inspect, dialog {
+  position: fixed;
+  background: #10131b;
+  color: var(--secondary);
+  border: 1px solid #384250;
+  border-radius: 10px;
+  padding: 24px;
+  font-size: 14px;
+  box-shadow: 0 12px 42px #0009;
+}
+#inspect {
+  z-index: 2;
+  width: min(330px, 100% - 24px);
+  display: flex;
+  flex-direction: column;
+  max-height: min(430px, 80vh);
+  padding: 18px;
+}
+#info { overflow-y: auto; padding-right: 6px; overscroll-behavior: contain }
+#inspect h2 { font-size: 16px; flex-shrink: 0 }
+h2 { color: var(--text); font-size: 21px; font-weight: 550; padding-right: 30px }
+h3 { color: var(--ice); font-size: 11px; margin: 18px 0 6px }
+#info p { overflow-wrap: anywhere }
+#info div { color: var(--text); margin: 6px 0 10px }
+#info small { display: block; color: var(--secondary); font-size: 13px }
+.close { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; font-size: 24px }
+dialog { margin: auto; width: min(520px, 100% - 28px); font-size: 15px; max-height: 86svh }
+dialog::backdrop { background: #000b }
+dialog p { margin-top: 11px }
+#credit { font: 12px/1.5 var(--mono); color: var(--muted) }
+
+@media (max-width: 800px) {
+  body { padding: 0 16px }
+  header { height: 54px }
+  .brand { font-size: 16px; gap: 7px }
+  .brand svg { width: 22px }
+  #model, nav svg { display: none }
+  nav { font-size: 13px; gap: 16px }
+  main { display: flex; flex-direction: column; padding: 16px 0 12px; gap: 0 }
+  #story { display: contents; text-align: center }
+  #state { display: none }
+  h1 { font-size: clamp(24px, 5vw, 31px); margin: 0 auto 12px; max-width: 560px }
+  #follow { font-size: .71em; margin-top: 7px }
+  #actions { justify-items: center; gap: 8px; margin: 0 auto 14px; max-width: 480px }
+  #actions:has(#turn[hidden]) { grid-template-columns: 1fr auto }
+  #turn, #compare button { min-height: 43px; font-size: 14px; padding: 8px 15px }
+  #compare { grid-template-columns: repeat(2, 1fr); width: 100%; gap: 8px }
+  #compare button { justify-content: center; font-size: 13px; padding: 6px; line-height: 1.25 }
+  #compare svg { display: none }
+  #reset { height: 100%; flex-direction: column; gap: 1px; font-size: 12px }
+  #limit { order: 1; margin: 14px auto 0; font-size: 13px }
+  #experiment {
+    flex: 1;
+    grid-template-rows: auto minmax(clamp(310px, 86vw, 480px), 1fr) auto;
+    gap: 4px;
+  }
+  #answer { min-height: 137px; max-width: 520px }
+  .meta { gap: 8px; margin-bottom: 6px }
+  .meta .eyebrow { padding-right: 8px }
+  .eyebrow { font-size: 10px; letter-spacing: .08em }
+  #count { font-size: 12px }
+  #excerpt, #question p { font-size: 14px; line-height: 1.35 }
+  #question p { margin: 3px auto 0; max-width: 42ch; text-wrap: balance }
+  [data-look="c"] #question, [data-look="c"] #answer { text-align: center; justify-self: center }
+  [data-look="c"] .meta { justify-content: center }
+  #guides text { font-size: 10px }
+  .rim { stroke-width: 1 }
+  .lens { stroke-width: 1.4 }
+  #inspect { width: calc(100% - 24px); max-height: 43vh }
+  footer { flex-direction: column; padding: 12px 0 6px; gap: 4px }
+  #key { gap: 16px; font-size: 12px }
+  #key span { gap: 5px }
+  #key svg { width: 18px }
+  #details { font-size: 13px }
+}
