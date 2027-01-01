@@ -2,11 +2,12 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {test} from 'node:test'
 import {layout, load, name, neighbors, pathOrder} from './data.js'
+import {hub, navigate, sentence, share, startTrail, trailLayout, trailView, words} from './trail.js'
 
 const raw = JSON.parse(await readFile(new URL('french.json', import.meta.url), 'utf8'))
 const graph = load(raw)
 
-for (const look of 'abc') {
+for (const look of 'ac') {
   // Check the requested viewports as well as the smaller plot that
   // remains after reserving space for the controls and answer.
   for (const [w, h, phone] of [
@@ -42,7 +43,6 @@ for (const look of 'abc') {
         }
         if (a.layer === b.layer) continue
         if (look === 'a') assert.ok(a.y > b.y)
-        if (look === 'b') assert.ok(a.distance < b.distance)
         if (look === 'c') assert.ok(phone ? a.y < b.y : a.x < b.x)
       }
       const measured = links.filter(link => link.tested).sort((a,b) => a.needed - b.needed)
@@ -103,3 +103,167 @@ test('held: the first parts stay lit, none of the held parts does', () => {
     assert.equal(lit, node.role !== 'later', node.id)
   }
 })
+
+
+const start = startTrail(graph)
+const view = trail => trailView(graph, trail, 'neuron')
+const go = (trail, action) => navigate(graph, trail, action)
+const hubTrail = go(start, hub(graph).id)
+
+test('turning up the source reveals the observed reactions and marks the busiest tested sender', () => {
+  const sober = trailView(graph, start, 'sober')
+  assert.equal(sober.lit, false)
+  assert.equal(sober.branches.length, 0)
+  const turned = view(start)
+  assert.ok(turned.lit)
+  assert.equal(turned.branches.length, graph.trunk)
+  assert.ok(turned.branches.every(b => b.lit && !b.active && b.share === 'not tested'))
+  assert.deepEqual(turned.branches.filter(b => b.hint).map(b => b.node.id), ['b11 n7347'])
+  const changed = {...graph, links: graph.links.map(l =>
+    l.from === 'b11 n7347' ? {...l, tested: false} : l)}
+  assert.equal(hub(changed).id, 'b11 n3821')
+})
+
+function* pages(id, direction) {
+  let trail = [{id, direction, offset: 0}]
+  for (let offset = 0; offset <= graph.links.length; offset += 4) {
+    const page = view(trail)
+    assert.equal(page.offset, offset)
+    yield page
+    if (!page.more) return
+    trail = go(trail, 'more')
+  }
+  assert.fail('pagination did not terminate')
+}
+
+test('every tested link appears once, strongest first, four at a time in either direction', () => {
+  for (const node of graph.nodes.values()) {
+    for (const direction of ['outgoing', 'incoming']) {
+      if (node.role === 'source' && direction === 'outgoing') continue
+      const expected = neighbors(graph.links, node.id)[direction].filter(l => l.tested)
+        .sort((a, b) => b.needed - a.needed)
+      const seen = []
+      for (const page of pages(node.id, direction)) {
+        assert.ok(page.branches.length <= 4)
+        seen.push(...page.branches.map(b => b.link))
+        assert.equal(page.more, expected.length - seen.length)
+        for (const b of page.branches) {
+          assert.equal(b.node.id, direction === 'incoming' ? b.link.from : b.link.to)
+          assert.equal(b.active, b.link.active)
+        }
+        if (!page.branches.length) {
+          assert.ok(page.next)
+          assert.ok(view(go([{id: node.id, direction, offset: 0}], page.next)).branches.length)
+        }
+      }
+      assert.deepEqual(seen, expected)
+    }
+  }
+})
+
+test('the trail restores the chosen page, direction and earlier stops', () => {
+  const pageTwo = go(hubTrail, 'more')
+  const child = go(pageTwo, view(pageTwo).branches[0].node.id)
+  const reversed = go(child, 'incoming')
+  assert.equal(view(reversed).offset, 0)
+  assert.ok(view(reversed).branches.every(b => b.link.to === child.at(-1).id))
+  assert.deepEqual(go(reversed, 'back'), pageTwo)
+  const previous = go(reversed, view(reversed).branches[0].node.id)
+  assert.deepEqual(go(previous, 'back'), reversed)
+  assert.deepEqual(go(previous, 0), start)
+  assert.deepEqual(go(go(pageTwo, 'incoming'), 'outgoing'), hubTrail)
+  assert.deepEqual(go(start, 'back'), start)
+})
+
+test('endpoints offer a way back or a switch to the first reactions', () => {
+  const end = go(hubTrail, 'b12 n11038')
+  assert.equal(view(end).next, 'back')
+  assert.deepEqual(go(end, view(end).next), hubTrail)
+  const reverse = go(start, 'incoming')
+  assert.deepEqual(go(reverse, view(reverse).next), start)
+})
+
+test('shares use plain words, respect direction and cap only the displayed value', () => {
+  const link = graph.links.find(l => l.from === 'b11 n7347' && l.to === 'b24 head 27')
+  assert.equal(share({tested: true, needed: .145}, false), 'needs 15% of its signal from here')
+  assert.equal(share(link, false), 'needs 65% of its signal from here')
+  assert.equal(share(link, true), 'needed for 65% of the signal')
+  assert.equal(share({tested: true, needed: 1}, false), 'needs 100% of its signal from here')
+  assert.equal(share(view(hubTrail).branches[0].link, false), 'needs all of it from here')
+  assert.ok(view(hubTrail).branches[0].link.needed > 1)
+})
+
+test('sentences reflect zero, one, mixed and more than four outgoing links', () => {
+  assert.equal(sentence(graph, 'b12 n11038'), 'In this trace nothing we measured goes further from here.')
+  assert.equal(sentence(graph, 'b11 n10376'), 'Neuron 10376 in layer 12 feeds 1 neuron.')
+  assert.equal(sentence(graph, 'b19 head 4'),
+    'Attention head 4 in layer 20 gets all of its signal from neuron 7347 in layer 12 and passes it on to 4 neurons and 2 attention heads.')
+  assert.equal(sentence(graph, 'b24 head 27'),
+    'Attention head 27 in layer 25 gets most of its signal from neuron 7347 in layer 12 and passes it on to 5 neurons.')
+})
+
+test('held parts and untested links stay dark, random holding leaves the trail unchanged', () => {
+  for (const trail of [start, hubTrail, go(hubTrail, 'b19 head 5')]) {
+    assert.deepEqual(trailView(graph, trail, 'held_random'), view(trail))
+    const held = trailView(graph, trail, 'held')
+    assert.equal(held.lit, held.current.role !== 'later')
+    for (const item of [...held.branches, ...held.history]) {
+      assert.equal(item.lit, item.node.role !== 'later')
+      assert.ok(!item.active)
+    }
+  }
+})
+
+// Estimate wrapped text using ems, allowing a full em for CJK characters.
+function lines(text, width, size) {
+  if (!text) return 0
+  let rows = 1, used = 0
+  for (const token of text.split(' ')) {
+    const length = [...token].reduce((n, c) => n + size * (c.charCodeAt(0) > 255 ? 1 : .55), 0)
+    assert.ok(length <= width, token)
+    if (used + length > width) { rows++; used = 0 }
+    used += length + size * .28
+  }
+  return rows
+}
+
+for (const [viewport, height, width] of [[360, 740, 328], [1440, 900, 777]]) {
+  test(`trail label and touch boxes at ${viewport} × ${height}, every part and both directions`, () => {
+    for (const node of graph.nodes.values()) {
+      for (const direction of ['incoming', 'outgoing']) {
+        for (const page of pages(node.id, direction)) {
+          const history = Array(7).fill({node})
+          const scene = trailLayout({...page, history}, width)
+          const {compact, current, controls, choices, crumbs} = scene
+          const boxes = [current, controls, ...choices, ...crumbs]
+          for (const [i, a] of boxes.entries()) {
+            assert.ok(a.w >= 44 && a.h >= 44 && a.x >= 0 && a.y >= 0)
+            assert.ok(a.x + a.w <= width + .01 && a.y + a.h <= scene.height)
+            for (const b of boxes.slice(i + 1)) {
+              assert.ok(a.x + a.w <= b.x + .01 || b.x + b.w <= a.x + .01 ||
+                a.y + a.h <= b.y || b.y + b.h <= a.y, node.id)
+            }
+          }
+          const caption = n => name(n).replace(' in layer', ', layer')
+          const available = current.w - (compact ? 70 : 0)
+          const title = lines(caption(node), available, compact ? 17 : 19)
+          const hints = lines(words(node), available, compact ? 13 : 15)
+          assert.ok(title * 23 + hints * 20 + 3 <= current.h - (compact ? 0 : 63), node.id)
+          for (const [i, b] of page.branches.entries()) {
+            const box = choices[i]
+            const w = box.w - (compact ? 48 : 0)
+            const label = lines(caption(b.node), w, 15) * 19 + lines(words(b.node), w, 13) * 17 + 3
+            const share = lines(b.share, w - 4, 13) * 17
+            const hint = b.hint ? lines('Start here: this part feeds the most others.', w, compact ? 14 : 13) * 17 : 0
+            if (compact) assert.ok(label + share + hint <= box.h, b.node.id)
+            else {
+              assert.ok(label <= 78, b.node.id)
+              assert.ok(share + hint + 5 <= box.h - 120, b.node.id)
+            }
+            assert.ok(page.incoming ? box.y >= current.y + current.h : box.y + box.h <= current.y)
+          }
+        }
+      }
+    }
+  })
+}

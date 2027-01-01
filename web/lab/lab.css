@@ -129,7 +129,7 @@ h1 {
 }
 #turn:hover { background: #ffc38c }
 #turn:active, #compare button:active { transform: translateY(1px) }
-#reset, #details { min-height: 36px; font-size: 14px; color: var(--secondary) }
+#reset, #details { min-height: 44px; font-size: 14px; color: var(--secondary) }
 #reset svg { width: 17px }
 #limit {
   margin-top: 16px;
@@ -242,7 +242,7 @@ dialog p { margin-top: 11px }
   #follow { font-size: .71em; margin-top: 7px }
   #actions { justify-items: center; gap: 8px; margin: 0 auto 14px; max-width: 480px }
   #actions:has(#turn[hidden]) { grid-template-columns: 1fr auto }
-  #turn, #compare button { min-height: 43px; font-size: 14px; padding: 8px 15px }
+  #turn, #compare button { min-height: 44px; font-size: 14px; padding: 8px 15px }
   #compare { grid-template-columns: repeat(2, 1fr); width: 100%; gap: 8px }
   #compare button { justify-content: center; font-size: 13px; padding: 6px; line-height: 1.25 }
   #compare svg { display: none }
@@ -271,4 +271,95 @@ dialog p { margin-top: 11px }
   #key span { gap: 5px }
   #key svg { width: 18px }
   #details { font-size: 13px }
+}
+
+/* Trail */
+button, nav a { min-height: 44px; min-width: 44px }
+#whole, #back { color: var(--ice); font-size: 15px }
+#whole::after { content: '↗' }
+#back::before { content: '←' }
+#whole:hover, #back:hover { color: white }
+[data-look="trail"] #experiment { grid-template-rows: auto 1fr auto }
+#trail {
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+}
+#switch {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--secondary);
+  font-size: 14px;
+}
+#switch button { padding: 0 16px; border-radius: 9px }
+#switch [aria-pressed="true"] { background: #222630; color: var(--text) }
+#summary { max-width: 61ch; font-size: 15px; text-align: center; text-wrap: balance; color: #d7dce5 }
+#stage { width: 100%; position: relative; touch-action: manipulation }
+.wires, .stop, .stop svg, .controls, .earlier { position: absolute }
+.wires { inset: 0; fill: none; stroke: #586477; pointer-events: none }
+.wires .live { stroke: #ffb565 }
+.history-line { stroke: var(--border) }
+.stop { display: block; text-align: center; font-size: 15px; line-height: 19px; border-radius: 8px }
+.stop:focus-visible { outline-offset: -2px }
+.stop svg { width: 48px; height: 48px; stroke: none; overflow: visible; pointer-events: none }
+.stop .quiet { color: #667a94 }
+.stop:hover .outline, .stop:focus-visible .outline { stroke: white }
+.caption, .share, .hint { position: absolute; left: 0; width: 100%; text-wrap: balance }
+.caption { bottom: 106px }
+.title { display: block; font-weight: 550; letter-spacing: -.02em }
+.hints { display: block; font-size: 13px; color: var(--secondary); line-height: 17px; margin-top: 3px; overflow-wrap: anywhere }
+.share, .hint { color: var(--secondary); font-size: 13px; line-height: 17px }
+.share { top: 120px; padding: 2px; background: var(--night) }
+.hint { top: 142px; color: var(--sun); background: var(--night) }
+
+.reverse .choice .caption { top: 106px; bottom: auto }
+.reverse .share { top: auto; bottom: 120px }
+[data-mode="sober"] .here .caption { top: 70px }
+.here .caption { top: 63px; bottom: auto; font-size: 19px; line-height: 23px }
+.here .hints { font-size: 15px; line-height: 20px }
+.reverse .here .caption { top: auto; bottom: 63px }
+.controls { display: flex; gap: 18px; justify-content: center }
+.controls button, .earlier { color: var(--ice); font-size: 14px; padding: 0 5px }
+.reverse:not(.compact) .controls button { background: var(--night) }
+.controls .next { color: var(--text); font-weight: 550 }
+.controls button:hover { text-decoration: underline }
+.crumb { padding-top: 31px; font: 13px/16px var(--mono) }
+.layer { display: block; font-size: 11px; color: var(--muted) }
+#stage.compact .stop:not(.crumb) {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 1px;
+  text-align: left;
+  padding-left: 48px;
+}
+#stage.compact .stop.here { padding-left: 70px }
+.compact :is(.caption, .hint, .share) { position: static; text-wrap: wrap; padding: 0 }
+.compact .hints { margin: 0 }
+.compact .here .title { font-size: 17px }
+.compact .share, .compact .hints { font-size: 13px; line-height: 17px }
+.compact .hint { font-size: 14px }
+@media (min-width: 801px) {
+  [data-look="trail"] #answer { min-height: 108px }
+  [data-look="trail"] main { padding: 20px 0 }
+}
+#measurements div { color: var(--text); margin-top: 12px }
+#measurements small { display: block; color: var(--secondary); font-size: 14px }
+#measurements p { overflow-wrap: anywhere }
+#edges .background { opacity: .17 }
+.part.background { opacity: .32 }
+#plot:has(.chosen) :is(.part, #edges g):not(.dim) { opacity: 1 }
+#plot:has(.chosen) #edges .dim { opacity: .08 }
+@media (max-width: 800px) {
+  #whole, #back { font-size: 13px; gap: 5px }
+  body:not([data-look="trail"]) .brand { font-size: 0; gap: 0 }
+  #summary { font-size: 14px }
+  #trail { gap: 6px; padding: 6px 0 }
+  [data-look="trail"][data-mode="sober"] #stage { margin: 46px 0 }
+  #switch button { padding: 0 12px }
 }

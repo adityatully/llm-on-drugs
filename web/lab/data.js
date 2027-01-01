@@ -1,5 +1,4 @@
 import {rising} from './look_a.js'
-import {orbit} from './look_b.js'
 import {flow} from './look_c.js'
 
 export function name(node) {
@@ -67,11 +66,11 @@ export function load(data) {
 
 export function layout(graph, look, width, height, mobile = width < 600) {
   const {rows} = graph
-  const radius = Math.min(7.6, Math.min(width, height) / (look === 'b' ? 86 : 70))
+  const radius = Math.min(7.6, Math.min(width, height) / 70)
   const margin = radius * 3.25 + 6
   const stops = rows.map((_, i) => (i + Math.min(i, 2) * .85) / (rows.length - 1 + 1.7))
   const tick = i => i === 0 || i === rows.length - 1 || (i - 2) % 3 === 0
-  const {nodes, guides, path} = {a: rising, b: orbit, c: flow}[look]({
+  const {nodes, guides, path} = {a: rising, c: flow}[look]({
     width, height, rows, stops, margin, tick, mobile
   })
   const placed = new Map(nodes.map(node => [node.id, {
