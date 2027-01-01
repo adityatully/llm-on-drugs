@@ -72,16 +72,28 @@ export function buildRecipe(settings, calibration) {
   return {drug: {kind: 'recipe', recipe}, strength: 1}
 }
 
+export function tokenText(text, ...others) {
+  if (!text.trim() || others.some(s => s != null && s !== text && s.trim() === text.trim()))
+    return text.replace(/\n/g,'↵').replace(/\s/g,'␣') || '∅'
+  return text.trim()
+}
+
+// After the answers diverge the trace gives only one choice, with no known boundary.
+export function possiblePiece(sober, prefix, normal) {
+  const start = prefix + sober
+  const rest = normal.startsWith(start) ? normal.slice(start.length) : ''
+  return /[\p{L}\p{N}]$/u.test(sober) && (!rest || /^[\p{L}\p{M}\p{N}'’]/u.test(rest))
+}
+
 export function verdict(r) {
-  const total = r.random.back.length
-  const win = total === 20 && r.beats >= 19 && r.back > r.noise
-  let words = 'A different word appeared'
-  if (r.returned) words = 'The right word came back'
-  else if (r.writes === r.drugged) words = 'Nothing changed'
-  const random = r.returned && r.random.returned > 0 ? 'Random parts did this too'
-    : r.random.returned ? 'Some random sets brought it back' : 'No random set brought it back'
-  const distinct = r.random.distinct < 20 ? r.random.distinct + ' different random sets' : ''
-  return {words, random, win, distinct, score: 'Beat ' + r.beats + ' of ' + total + ' random sets'}
+  const {back, returned, distinct} = r.random
+  const total = back.length
+  const win = total === 20 && r.beats >= 19 && r.back > r.noise && returned < 5
+  let words = r.returned ? 'The normal word returned'
+    : r.writes === r.drugged ? 'The chosen word stayed the same' : 'A different word appeared'
+  if (returned >= 5) words += ' — '+(r.parts?.length > 1 ? 'this group is' : 'this part is')+' not special here.'
+  return {words, win, random: returned+' of '+total+' random sets restored the normal word.',
+    distinct: distinct+' different random sets', score: 'Beat ' + r.beats + ' of ' + total + ' random sets'}
 }
 
 export function guidance(done, fixed = false) {
@@ -102,35 +114,48 @@ export function best(back) {
     .sort((a, b) => b.score - a.score).slice(0, 10)
 }
 
-// Equal slots keep coincident layers and dense clusters individually selectable.
-// Long links take the outer lanes, short ones join adjacent nodes directly.
-export function layout(parts, links, width) {
+// One mark per source and destination. Keep the original trace intact for the list.
+export function layout(parts, links, width, own = []) {
   const vertical = width < 900
-  const ordered = [...parts].sort((a, b) => a.layer - b.layer || a.part - b.part)
+  const sources = new Set(own.map(String))
+  const ordered = parts.filter(p => !sources.has(key(p))).sort((a,b) => a.layer-b.layer || a.part-b.part)
+  if (own.length) ordered.unshift({layers:own.map(([l])=>l+1).sort((a,b)=>a-b)})
   const height = vertical ? ordered.length * 64 + 12 : 318
-  const positions = [.45, .61, .36, .54, .69, .4, .63, .49, .33, .57]
-  const nodes = ordered.map((p, i) => ({
-    ...p, i,
-    x: vertical ? width * (.64 + (positions[i] - .5) * .52) : width * (i + .5) / ordered.length,
-    y: vertical ? 38 + i * 64 : 60 + positions[i] * 240
-  }))
-  const byId = new Map(nodes.map(n => [key(n), n]))
-  const edges = []
-  for (const {from, to, share} of links) {
-    const a = byId.get(String(from)), b = byId.get(String(to))
+  const center = vertical ? (width+138)/2 : 174
+  const spread = vertical ? Math.min(160,(width-144)/2) : 136
+  const nodes = ordered.map((p,i) => {
+    const offset = Math.sin(i*2.4) * (vertical ? spread*.08 : 20)
+    return {...p,i,
+      x:vertical ? center+offset : width*(i+.5)/ordered.length,
+      y:vertical ? 38+i*64 : center+offset}
+  })
+  const byId = new Map(nodes.map(n => [key(n),n]))
+  const pairs = new Map(), strongest = new Map()
+  for (const {from,to,share} of links) {
+    const a = sources.has(String(from)) ? nodes[0] : byId.get(String(from))
+    const b = byId.get(String(to))
     if (!a || !b || a.i >= b.i) continue
-    const far = b.i - a.i > 1
-    let controls
-    if (vertical) {
-      const x = width * (.86 + .013 * (b.i - a.i))
-      const mid = (a.y + b.y) / 2
-      controls = far ? [x, a.y + 24, x, b.y - 24] : [a.x, mid, b.x, mid]
-    } else {
-      const y = (a.y + b.y > 364) ? height + 8 + 4 * (b.i - a.i) : 32 - 3 * (b.i - a.i)
-      const mid = (a.x + b.x) / 2
-      controls = far ? [a.x + 35, y, b.x - 35, y] : [mid, a.y, mid, b.y]
-    }
-    edges.push({a, b, share, controls})
+    const id = a.i+','+b.i
+    if (pairs.get(id)?.share >= share) continue
+    const edge = {a,b,share}
+    pairs.set(id,edge)
+    if (!strongest.has(b) || strongest.get(b).share < share) strongest.set(b,edge)
   }
-  return {nodes, edges, vertical, height}
+  const edges = [...pairs.values()]
+  for (const edge of edges) {
+    const {a,b,share} = edge
+    edge.primary = share >= .3 || strongest.get(b) === edge
+    // Alternate sides and lift longer arcs farther from the row of nodes.
+    const span = b.i-a.i
+    const side = span%2 ? -1 : 1
+    const bend = (5-span)*(vertical ? 6 : 10)
+    const lane = center + side * spread * (.54 + .074*span)
+    const mid = vertical ? (a.y+b.y)/2 : (a.x+b.x)/2
+    edge.controls = vertical
+      ? span === 1 ? [a.x,mid,b.x,mid] : [lane,a.y+bend,lane,b.y-bend]
+      : span === 1 ? [mid,a.y,mid,b.y] : [a.x+bend,lane,b.x-bend,lane]
+  }
+  return {nodes,edges,vertical,height,total:links.length}
 }
+
+export const visible = (edge,node) => edge.primary || edge.a === node || edge.b === node

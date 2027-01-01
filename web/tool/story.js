@@ -47,7 +47,8 @@ const figure = (() => {
     box.classList.toggle('vertical', vertical)
     const canvas = svg(box, 'svg', {'aria-hidden': true})
     nodes.forEach((n, i) => {
-      const tick = (i ? '' : 'Layer ') + (n.layer+1)
+      if (n.layers) return
+      const tick = (i && !nodes[i-1].layers ? '' : 'Layer ') + (n.layer+1)
       if (vertical) {
         svg(canvas, 'line', {x1: '50%', x2:'100%', y1:n.y, y2:n.y, stroke:'var(--line)'})
         place(box, element('span', tick, 'number'), 27, n.y)
@@ -57,7 +58,7 @@ const figure = (() => {
       }
     })
     const lines = svg(canvas, 'g', {class:animate ? 'draw' : ''})
-    edges.forEach(({a,b,share,controls,dim}, i) => {
+    const paths = edges.map(({a,b,share,controls,dim}, i) => {
       if (share == null) {
         svg(lines, 'path', {d:'M'+[a.x,a.y]+'C'+controls+' '+[b.x,b.y], fill:'none',
           stroke:'var(--soft)', 'stroke-width':3, 'stroke-linecap':'round', 'stroke-dasharray':'.1 9', opacity:dim ? .3 : 1})
@@ -71,16 +72,36 @@ const figure = (() => {
         svg(grad, 'stop', {offset:1,'stop-color':b.color})
         fill = 'url(#' + id + ')'
       }
-      svg(lines, 'path', {d:ribbon(a,b,controls,share), fill, opacity:dim ? .28 : 1})
+      return svg(lines, 'path', {d:ribbon(a,b,controls,share), fill, opacity:dim ? .28 : 1})
     })
+    let hovered, focused
+    function reveal() {
+      let shown = 0
+      edges.forEach((edge,i) => {
+        const show = layout.visible(edge,hovered) || layout.visible(edge,focused)
+        paths[i].style.display = show ? '' : 'none'
+        if (show) shown++
+      })
+      layout.count(shown)
+    }
+    if (layout.visible) reveal()
     for (const n of nodes) {
       const node = element(n.action ? 'button' : 'div', null, 'node ' + n.shape)
       const mark = element('i')
       if (n.color) mark.style.background = mark.style.borderColor = n.color
       if (n.dim) node.classList.add('dim')
       if (n.ask) node.classList.add('ask')
+      const name = n.layers ? 'Your drug, MLP layers '+n.layers.join(', ') : 'Layer ' + (n.layer+1) + ', ' + n.name
+      node.setAttribute('aria-label', name + (n.color && box.id === 'circuit' ? ', beat random sets' : ''))
+      if (!n.action) node.setAttribute('role','img')
+      if (layout.visible) {
+        if (!n.action) node.tabIndex = 0
+        node.onmouseenter = () => { hovered = n; reveal() }
+        node.onmouseleave = () => { hovered = null; reveal() }
+        node.onfocus = () => { focused = n; reveal() }
+        node.onblur = () => { focused = null; reveal() }
+      }
       if (n.action) {
-        node.setAttribute('aria-label', 'Layer ' + (n.layer+1) + ', ' + n.name + (n.color && box.id === 'circuit' ? ', beat random sets' : ''))
         node.onclick = n.action
         if (!n.ask) node.setAttribute('aria-pressed', String(!!n.selected))
       }
@@ -88,8 +109,9 @@ const figure = (() => {
       node.append(mark)
       place(box,node,n.x,n.y)
       const label = element('span', n.label, 'label')
+      if (n.layers) label.append(element('span',(n.layers.length === 1 ? 'Layer ' : 'Layers ')+n.layers.join(', '),'layers'))
       if (n.clue) label.append(element('span','“' + n.clue + '”','clue'))
-      place(box,label,vertical ? 61 : n.x + (n.dx || 0), vertical ? n.y : n.y + n.dy)
+      place(box,label,vertical ? (n.layers ? 4 : 61) : n.x + (n.dx || 0), vertical ? n.y : n.y + n.dy)
     }
   }
   return {draw, element, ink}
@@ -171,13 +193,13 @@ const figure = (() => {
     caption.replaceChildren()
     if (step === 1) {
       caption.append(element('p','Words in quotes are J-lens clues. They hint at what a neuron pushes the model to say.','small'),
-        element('p',ids.length + ' of the ' + nodes.length + ' parts we measured. A thicker line means the next part loses more without it. Dotted means untested.','small'))
+        element('p',ids.length + ' of the ' + nodes.length + ' parts we measured. A thicker line means restoring the earlier part removed more of the drug’s effect on the next one. Dotted means untested.','small'))
     } else if (step === 2) {
       const loss = links.find(l => l.from === ids[1] && l.to === ids[4]).needed
       const left = element('p'), right = element('p')
-      left.append(element('strong','It listens to neuron 7347. '),'Without that neuron, Head 27 loses ' + Math.round(loss*100) + '% of its signal.')
+      left.append(element('strong','When we restore neuron 7347, '),'Head 27 loses ' + Math.round(loss*100) + '% of the change the drug caused.')
       const clues = [5,6].map(i => element('q',nodes.find(n => n.id === ids[i]).words[0].trim()))
-      right.append(element('strong','It feeds two neurons near the end. '),'Their J-lens clues are ',clues[0],' and ',clues[1],'.')
+      right.append(element('strong','Restoring Head 27 reduces the change in two later neurons. '),'Their J-lens clues are ',clues[0],' and ',clues[1],'.')
       caption.append(left,right)
     } else if (step === 3) {
       for (const [t,title] of [[tests.held,'Hold the '+later+' later parts'],[tests.held_random,'Hold '+later+' random parts']]) {
@@ -201,6 +223,7 @@ const figure = (() => {
     const focus = n === 4 ? $('turn') : n === 1 ? $('recording').querySelector('button') : $('advance')
     focus?.focus({preventScroll:true})
     window.scrollTo(0,0)
+    focus?.scrollIntoView({block:'nearest'})
   }
   $('advance').onclick = () => go(step+1)
   $('back').onclick = () => go(step === 4 ? previous : step-1)

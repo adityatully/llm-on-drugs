@@ -1,11 +1,14 @@
 import {title, drugs, buildRecipe, encode, decode, describe, neuronName, pair, key, partName,
-  fullName, nextTest, guidance, layout, best, verdict, percent} from './logic.js'
+  fullName, nextTest, guidance, layout, visible, best, verdict, percent, tokenText, possiblePiece} from './logic.js'
 import {connect} from './api.js'
 
 const $ = id => document.getElementById(id)
 const {element, draw, ink} = figure
 const say = text => element('span', text, 'say')
-const quote = text => element('q', text.trim() || (text.includes('\n') ? '↵' : '␣'))
+function quote(text, entry) {
+  const piece = entry.piece && text === entry.sober
+  return element('q', tokenText(text,entry.before,entry.after,entry.sober) + (piece ? '…' : ''))
+}
 function focus(el, end = el) {
   if ($('lab').hidden) return
   el.focus({preventScroll:true})
@@ -75,15 +78,16 @@ function fixedChoices() {
     el.setAttribute('aria-describedby','connection')
     el.title = 'The live model is needed to change this.'
   }
-  $('examples').replaceChildren(...api.questions.map(q => {
+  const questions = api.questions.length === 1 ? [] : api.questions
+  $('examples').replaceChildren(...questions.map(q => {
     const b = element('button',q,'link')
-    b.onclick = () => { $('prompt').value = q }
+    b.onclick = () => setPrompt(q)
     return b
   }))
   $('drug').replaceChildren(...api.drugs.map(name => new Option(title(name),name)))
   document.querySelector('.starters').replaceChildren(...api.presets.map(d => {
     const b = element('button',title(d.name),'link')
-    b.onclick = () => choose(d)
+    b.onclick = () => { edit(); choose(d) }
     return b
   }))
   $('duration').hidden = true
@@ -93,7 +97,7 @@ function choose(d) {
   cancel()
   $('drug').value = d.name
   for (const b of $('examples').children) b.disabled = !api.hasQuestion(d.name,b.textContent)
-  if (!api.hasQuestion(d.name,$('prompt').value)) $('prompt').value = $('examples').querySelector(':enabled').textContent
+  if (!api.hasQuestion(d.name,$('prompt').value)) $('prompt').value = api.questions.find(q => api.hasQuestion(d.name,q))
   $('choices').replaceChildren()
   $('picker').hidden = true
   message('summary','')
@@ -112,7 +116,6 @@ const picked = () => [...$('choices').querySelectorAll(':checked')].map(el => el
 const settings = () => ({drug:custom() ? picked() : $('drug').value, strength:$('strength').valueAsNumber})
 function resetCopy() {
   message('copied','')
-  message('shared','')
   $('url').hidden = true
 }
 function controls(strength = .6) {
@@ -150,6 +153,7 @@ $('choices').onchange = e => {
     e.target.checked = false
     return message('finding','Untick a neuron before adding another.')
   }
+  edit()
   resetCopy()
   message('finding','')
   summarize()
@@ -204,19 +208,31 @@ $('copy').onclick = async () => {
     message('copied','Copy the selected link.')
   }
 }
+function edit() {
+  if (active?.status === 'running') cancel()
+  message('shared','')
+}
+function setPrompt(text) {
+  edit()
+  $('prompt').value = text
+}
+$('prompt').oninput = edit
 $('drug').onchange = () => {
+  edit()
   if (api?.presets) return choose(api.presets[$('drug').selectedIndex])
   if (active?.status === 'finding') cancel()
   controls()
   if (custom() && !$('choices').childElementCount) find('forget')
 }
-$('strength').oninput = () => { resetCopy(); message('value',$('strength').value) }
-for (const example of $('examples').children) example.onclick = () => { $('prompt').value = example.textContent }
-for (const starter of document.querySelectorAll('[data-word]')) starter.onclick = () => find(starter.dataset.word)
-$('french').onclick = () => find('',{layer:10,neuron:400})
-$('lookup').onsubmit = e => { e.preventDefault(); find($('word').value.trim()) }
+$('strength').oninput = () => { edit(); resetCopy(); message('value',$('strength').value) }
+for (const example of $('examples').children) example.onclick = () => setPrompt(example.textContent)
+$('lookup').oninput = $('numbers').oninput = edit
+for (const starter of document.querySelectorAll('[data-word]')) starter.onclick = () => { edit(); find(starter.dataset.word) }
+$('french').onclick = () => { edit(); find('',{layer:10,neuron:400}) }
+$('lookup').onsubmit = e => { e.preventDefault(); edit(); find($('word').value.trim()) }
 $('numbers').onsubmit = e => {
   e.preventDefault()
+  edit()
   find('',{layer:$('layer').valueAsNumber-1,neuron:$('neuron').valueAsNumber},true)
 }
 function find(word, coords, manual = false) {
@@ -254,6 +270,7 @@ function beginStream(current, label) {
 }
 $('prompt').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('run').click() } }
 $('run').onclick = () => {
+  message('shared','')
   const prompt = $('prompt').value.trim()
   if (!prompt) { $('prompt').focus(); return message('running','Type a question first.') }
   const value = settings()
@@ -273,13 +290,13 @@ $('run').onclick = () => {
     const done = await call('run',{prompt,...recipe},(type,data) => {
       if (type === 'start') {
         id = data.run
-        beginStream(current,label)
+        beginStream(current,prompt+' · '+label)
         if (api.waiting) message('running','Writing both answers…')
       }
       if (type === 'token' && ['normal','drugged'].includes(data.row)) $(data.row).textContent += data.text
     })
     if (!id) throw Error('The run did not start. Please try again.')
-    run = {id,prompt,label,tests:new Map()}
+    run = {id,label,words:done.words,tests:new Map()}
     trace = null
     message('tracing','')
     message('hint',guidance(done,!!api.presets))
@@ -295,7 +312,8 @@ function markWords({words,pick}) {
   for (const w of words) {
     if (!w.testable) { box.append(w.text); continue }
     const text = w.text.trim()
-    const button = element('button',text || (w.text.includes('\n') ? '↵' : '␣'))
+    const button = element('button',text || w.text)
+    if (!text) button.setAttribute('aria-label',tokenText(w.text))
     const available = api.available('trace',{run:run.id,word:w.i})
     button.style.textDecorationThickness = available ? ((api.presets ? 2 : 1) + 4*w.surprise/max) + 'px' : '1px'
     if (!available) button.title = 'This word was not recorded.'
@@ -315,50 +333,65 @@ function loadTrace(word,button) {
     tested = run.tests.get(word)
     trace = data
     for (const b of $('drugged').querySelectorAll('button')) b.setAttribute('aria-pressed',String(b === button))
-    $('prediction').replaceChildren('The normal model would have written ',quote(data.sober),' here.')
+    const prefix = run.words.slice(0,word).map(w=>w.text).join('')
+    trace.piece = possiblePiece(data.sober,prefix,$('normal').textContent)
+    $('prediction').replaceChildren('The normal model would have written ',
+      quote(data.sober,{before:data.drugged,sober:data.sober,piece:trace.piece}),' here.')
+    message('pieces',trace.piece ? 'The model writes in pieces, so this may be the start of a word.' : '')
     $('trace').hidden = false
-    showParts(data.suspects,false)
+    showParts()
   })
 }
-function showParts(next, searched) {
-  scanned = searched
-  parts = next
+function showParts(back) {
+  scanned = back
+  parts = back ? best(back) : trace.suspects
   selected = null
   $('trace').querySelector('details').open = false
   $('card').hidden = $('result').hidden = true
   message('testing','')
-  message('guide',searched ? 'Best repairs, chosen after looking at all parts. Press one to see the measured recovery.'
+  message('guide',scanned ? 'Best repairs, chosen after looking at all parts. Press one to see the measured recovery.'
     : 'These ten parts are estimated to matter most for this word. Press one to test it.')
   message('legend', 'Squares are attention heads. Circles are groups of neurons called MLPs. ' +
-    (searched ? 'Only links from the original trace are available. ' : '') +
+    (scanned ? 'Only links from the original trace are available. ' : '') +
     'A thicker link means that restoring the earlier part removed more of the change in the next one. ' +
-    'A part gets color when tested alone if it beats at least 19 of 20 random sets and exceeds measurement noise.')
+    (!trace.own?.length ? 'This drug has no source node because it does not directly change specific MLPs. ' : '') +
+    'A part gets color only if, tested alone, it beats at least 19 of 20 random sets, its recovery exceeds measurement noise and fewer than 5 random sets restored the normal word.')
   message('group',parts.length === 10 ? 'Set all ten back' : 'Set all back')
-  $('search').hidden = searched || !api.available('scan',target())
+  $('search').hidden = !!scanned || !api.available('scan',target())
   $('group').hidden = !canTest(parts)
   renderCircuit(true)
   focus($('prediction'),$('circuit'))
 }
 function renderCircuit(animate = false) {
   const box = $('circuit')
-  if (!trace || !box.clientWidth) return
   lastWidth = box.clientWidth
-  const graph = layout(parts,trace.links,lastWidth)
+  if (!trace || !lastWidth) {
+    box.replaceChildren()
+    $('list').replaceChildren()
+    return message('linkCount','')
+  }
+  const graph = layout(parts,trace.links,lastWidth,trace.own)
+  graph.visible = visible
+  graph.count = shown => message('linkCount','Showing '+shown+' of '+graph.total+' measured links. Focus or hover over a part to see all its links.')
   for (const n of graph.nodes) {
+    if (n.layers) {
+      Object.assign(n,{label:'Your drug',shape:'source',dy:94})
+      continue
+    }
     const p = parts.find(p => key(p) === key(n))
     Object.assign(n,{name:partName(p),label:partName(p),shape:n.part === 32 ? '' : 'head',
-      action:() => select(p),selected:p === selected,dy:n.y < 178 ? -42 : 42,
+      action:() => select(p),selected:p === selected,dy:n.i%2 ? 42 : -42,
       color:tested.get(key(p))?.win ? ink(n.layer/35) : null})
   }
   draw(box,graph,animate)
   renderList()
 }
 let lastWidth
-new ResizeObserver(([entry]) => {
-  if (lastWidth !== entry.contentRect.width) renderCircuit()
+new ResizeObserver(() => {
+  if (lastWidth !== $('circuit').clientWidth) renderCircuit()
 }).observe($('circuit'))
 const asPart = ([layer,part]) => ({layer,part})
-const ownPart = p => trace.own.some(id => String(id) === key(p))
+const ownPart = p => trace.own?.some(id => String(id) === key(p))
 const canTest = group => api.available('test',{...target(),parts:group.map(pair)})
 const change = p => 'Change ' + Number(p.change.toPrecision(3)) + ' × typical output'
 const amount = p => scanned ? 'Recovery ' + percent(p.score) + (ownPart(p) ? ' · Directly changed by this recipe' : '') : 'estimated to bring the word back '+percent(p.estimate)+' of the way'
@@ -372,11 +405,22 @@ function renderList() {
     b.onclick = () => select(p)
     list.append(b)
   }
+  if (scanned) {
+    const missed = parts.filter(p => !ownPart(p) && !trace.suspects.some(s => key(s) === key(p)))
+    if (missed.length) list.append(element('p','The estimate missed '+missed.map(fullName).join(', ')+'.'))
+    list.append(element('p','Original estimates and measured recovery'))
+    for (const p of trace.suspects) {
+      const score = scanned[p.layer*33+p.part]
+      list.append(element('p',fullName(p)+' · Estimate '+percent(p.estimate)+' · Measured '+(Number.isFinite(score) ? percent(score) : 'unavailable')))
+    }
+  }
+  if (trace.own?.length) list.append(element('p','Your drug groups the MLPs changed directly. When several reach the same part, the drawing uses the largest share. Each measured link is listed below.'))
   for (const link of trace.links) {
-    if (scanned && ![link.from,link.to].every(id => parts.some(p => key(p) === String(id)))) continue
     list.append(element('p',fullName(asPart(link.from))+' → '+fullName(asPart(link.to))+' · '+percent(link.share)+' less change','small'))
   }
 }
+const late = p => p.part === 32 && p.layer >= 28
+const lateNote = 'A late part can restore the word without being where the effect began.'
 function select(p, show = true) {
   cancel()
   message('testing','')
@@ -388,7 +432,8 @@ function select(p, show = true) {
   const original = trace.suspects.find(s => key(s) === key(p))
   message('explain',(p.part === 32 ? 'This group of neurons transforms information at the current word. '
     : 'An attention head carries information between words. ') + (scanned ? amount(p) : 'It is '+amount(p)+'. '+change(p)) +
-    (scanned ? ' · Chosen after looking. ' + (original ? change(original) : 'The scan did not report its change.') : ''))
+    (scanned ? ' · Chosen after looking. ' + (original ? change(original) : 'The scan did not report its change.') : '') +
+    (late(p) ? ' '+lateNote : ''))
   showMeasurement(p)
   $('single').hidden = !canTest([p])
   $('inside').hidden = p.part !== 32 || !api.available('inside',{...target(),layer:p.layer})
@@ -414,7 +459,7 @@ $('scan').onclick = () => job('testing','Preparing the search…',async call => 
   const data = await call('scan',target(),(type,p) => {
     if (api.waiting && type === 'progress') message('testing','Testing parts · '+p.done+' of '+p.of)
   })
-  showParts(best(data.back),true)
+  showParts(data.back)
 })
 
 function compare(group) {
@@ -424,7 +469,7 @@ function compare(group) {
     try {
       data = await call('test',{...target(),parts:group.map(pair)})
     } catch (error) {
-      if (active === current) record(label,trace)
+      if (active === current) record(finding(label,trace))
       throw error
     }
     const result = verdict(data)
@@ -435,17 +480,18 @@ function compare(group) {
     }
     const columns = element('div',null,'columns')
     const left = element('div'), right = element('div'), wrote = element('p')
-    wrote.append(quote(data.drugged),' → ',quote(data.writes))
+    const entry = finding(label,data)
+    wrote.append(quote(entry.before,entry),' → ',quote(entry.after,entry))
     left.append(element('h2',result.words),wrote,element('p',result.score+' · Recovery '+percent(data.back),'small'))
-    right.append(element('h2',result.random),element('p',data.random.returned+' of '+data.random.back.length+' random sets restored the normal word.'))
-    if (result.distinct) right.append(element('p',result.distinct,'small'))
+    right.append(element('h2',result.random),element('p',result.distinct))
     columns.append(left,right)
     const explanation = 'Recovery measures how far the score moved toward the normal word. ' +
       (Math.abs(data.back) <= data.noise ? 'This movement is within measurement noise. ' : '') +
       (group.length > 1 ? 'This tests the group together. ' : '') +
+      (group.length > 1 && group.some(late) ? lateNote+' ' : '') +
       (data.returned ? 'Try the same drug on another question.' : '')
     const box = $('result')
-    box.replaceChildren(element('p',label),columns,element('p',explanation,'small'))
+    box.replaceChildren(element('p',label),element('p','This tests one word, with the earlier words kept fixed.'),columns,element('p',explanation,'small'))
     if (!data.returned && data.writes === data.drugged) {
       const {part,action,hint} = nextTest(parts.filter(p => canTest([p])),tested,
         group.length > 1 || $('group').hidden,scanned,$('search').hidden)
@@ -458,7 +504,7 @@ function compare(group) {
       box.append(element('p',hint),button)
     }
     box.hidden = false
-    record(label,data)
+    record(entry)
     focus(box)
   })
 }
@@ -470,18 +516,18 @@ let findings = []
 const localWarning = () => message('privacy','Browser storage is unavailable. New tests may only last until you leave this page.')
 function line(entry) {
   const li = element('li')
-  li.append(entry.label.replace(/^Fake lab · Simulated answers and measurements · /,''),' · ',quote(entry.before))
-  if (entry.after != null) li.append(' → ',quote(entry.after))
+  li.append(entry.label.replace(/^Fake lab · Simulated answers and measurements · /,''),' · ',quote(entry.before,entry))
+  if (entry.after != null) li.append(' → ',quote(entry.after,entry))
   if (entry.part) li.append(' · '+entry.part)
   li.append(' · '+(entry.score || 'Test failed without a measurement'))
-  if (entry.part && entry.score) li.append(' restored ',quote(entry.sober))
-  if (entry.question) li.append(' · '+entry.question)
+  if (entry.part && entry.score) li.append(' restored ',quote(entry.sober,entry))
   return li
 }
-function record(part,data) {
-  const entry = {label:run.label, part, before:data.drugged, after:data.writes,
+function finding(part,data) {
+  return {label:run.label, piece:trace.piece, part, before:data.drugged, after:data.writes,
     sober:data.sober, score:data.random && data.random.returned+' of '+data.random.back.length+' random sets'}
-  if ($('save').checked) entry.question = run.prompt
+}
+function record(entry) {
   findings.unshift(entry)
   $('history').prepend(line(entry))
   $('notes').hidden = false
@@ -489,6 +535,11 @@ function record(part,data) {
 }
 try {
   const entries = JSON.parse(localStorage.getItem(store) || '[]')
+  if (entries.some(e => Object.hasOwn(e,'question'))) {
+    for (const e of entries) delete e.question
+    try { localStorage.setItem(store,JSON.stringify(entries)) }
+    catch { localStorage.removeItem(store); localWarning() }
+  }
   $('history').replaceChildren(...entries.map(line))
   $('notes').hidden = !entries.length
   findings = entries

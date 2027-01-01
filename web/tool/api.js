@@ -135,10 +135,12 @@ function playback({date, drugs, questions, files}) {
     if (name === 'test') return answer(item.test[testKey(item,body.parts)])
     throw Error('This call was not recorded.')
   }
+  const recorded = questions.filter((_,i) => files.some(f => f.question === i))
+  const when = new Date(date).toLocaleDateString('en-GB',{dateStyle:'long',timeZone:'UTC'})
   return {
     request, available, presets, drugs:presets.map(d => d.name), waiting:false,
-    questions:questions.filter((_,i) => files.some(f => f.question === i)),
+    questions:recorded,
     hasQuestion:lookup,
-    message:'Recorded on the real Qwen3-8B on '+date+'. Pick a drug and a question. For your own question the live model is needed.'
+    message:'Recorded on the real Qwen3-8B on '+when+'. Pick a drug'+(recorded.length > 1 ? ' and a question' : '')+'. For your own question the live model is needed.'
   }
 }

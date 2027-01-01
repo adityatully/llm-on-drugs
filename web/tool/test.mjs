@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {runInNewContext} from 'node:vm'
 import {connect, events} from './api.js'
-import {encode, decode, describe, buildRecipe, layout, best, guidance, verdict, key, nextTest} from './logic.js'
+import {encode, decode, describe, buildRecipe, layout, best, guidance, verdict, key, nextTest, tokenText, possiblePiece, visible} from './logic.js'
 
 const selection = {drug:[[10,400],[12,0]],strength:1.5}
 const preset = {drug:'euphoric',strength:.2}
@@ -55,6 +56,36 @@ for (const width of [288,324,360,799,899,900,991,1200]) {
     if (i) assert.ok(vertical ? n.y-nodes[i-1].y >= 48 : n.x-nodes[i-1].x >= 80)
   }
 }
+// Two edited MLPs share a target. Keep only the stronger measurement in the graph.
+const own = [[1,32],[2,32]]
+const measured = [
+  {from:own[0],to:[35,32],share:.15}, {from:own[1],to:[35,32],share:.24},
+  ...[.29,.3,.33].map((share,i)=>({from:[parts[i+3].layer,parts[i+3].part],to:[35,32],share})),
+  {from:own[0],to:[34,30],share:.11}
+]
+for (const width of [288,360,899,900,1200]) {
+  const {nodes,edges,total}=layout(parts,measured,width,own)
+  assert.equal(nodes.length,11)
+  assert.deepEqual(nodes[0].layers,[2,3])
+  assert.equal(total,6)
+  assert.equal(edges.length,5)
+  const shown = node => edges.filter(e=>visible(e,node)).map(e=>e.share)
+  assert.deepEqual(shown(),[.3,.33,.11])
+  assert.deepEqual(shown(nodes[0]),[.24,.3,.33,.11])
+  assert.deepEqual(shown(nodes.at(-1)),[.24,.29,.3,.33,.11])
+  assert.deepEqual(shown(edges[1].a),[.29,.3,.33,.11])
+  const all = nodes.flatMap((b,i)=>nodes.slice(0,i).map(a=>({
+    from:a.layers ? own[0] : [a.layer,a.part],to:[b.layer,b.part],share:.5})))
+  for (const {a,b,controls:[cx,cy,dx,dy]} of layout(parts,all,width,own).edges) {
+    for (let i=0; i<=40; i++) {
+      const t=i/40,u=1-t
+      const axis=(p,c,d,q)=>p*u**3+3*c*u*u*t+3*d*u*t*t+q*t**3
+      const x=axis(a.x,cx,dx,b.x),y=axis(a.y,cy,dy,b.y)
+      for (const n of nodes) if (n.i!==a.i && n.i!==b.i) assert.ok(Math.hypot(n.x-x,n.y-y)>30)
+    }
+  }
+}
+assert.equal(layout(parts,measured,960).nodes.some(n=>n.layers),false)
 const back = Array.from({length:1188},(_,i)=>i)
 assert.equal(best(back).length,10)
 assert.equal(key(best(back)[0]),'35,32')
@@ -71,13 +102,29 @@ assert.equal(nextTest(suspects,tested,true,false).action,'scan')
 assert.equal(nextTest(suspects,tested,true,true).action,'answers')
 assert.equal(nextTest(best(back),tested,false,true).part.score,1187)
 
-const result = {random:{returned:0,back:Array(20).fill(.05)},beats:19,back:.8,noise:.01,returned:true}
-assert.equal(verdict(result).words,'The right word came back')
+const result = {random:{returned:0,distinct:20,back:Array(20).fill(.05)},beats:19,back:.8,noise:.01,returned:true}
+assert.equal(verdict(result).words,'The normal word returned')
 assert.equal(verdict(result).win,true)
 assert.equal(verdict({...result,beats:18}).win,false)
 assert.equal(verdict({...result,noise:.9}).win,false)
-assert.equal(verdict({...result,random:{...result.random,returned:2}}).random,'Random parts did this too')
-assert.equal(verdict({...result,returned:false,drugged:' a',writes:' a'}).words,'Nothing changed')
+const controls = returned => verdict({...result,random:{...result.random,returned,distinct:8}})
+assert.equal(controls(4).win,true)
+for (const n of [5,17,20]) {
+  assert.equal(controls(n).win,false)
+  assert.match(controls(n).words,/The normal word returned .*this part is not special here/)
+  assert.equal(controls(n).random,n+' of 20 random sets restored the normal word.')
+  assert.equal(controls(n).distinct,'8 different random sets')
+}
+assert.equal(verdict({...result,noise:result.back}).win,false)
+assert.equal(tokenText(' Count','Count'),'␣Count')
+assert.equal(tokenText('\nCount',' Count'),'↵Count')
+assert.equal(tokenText(' Count',' other'),'Count')
+assert.equal(tokenText('Count',' Count'),'Count')
+assert.equal(tokenText('\n'),'↵')
+assert.ok(possiblePiece(' don','I',"I don't"))
+assert.ok(possiblePiece(' don','I','My favorite'))
+assert.ok(!possiblePiece(' love','I','I love spring'))
+assert.equal(verdict({...result,returned:false,drugged:' a',writes:' a'}).words,'The chosen word stayed the same')
 assert.match(guidance({same:true}),/more strength/)
 assert.match(guidance({broken:true,same:true}),/only broke/)
 
@@ -111,6 +158,7 @@ assert.ok(html.includes(data.tests.sober.examples[0].question+'</textarea>'))
 assert.match(html,/<select id="drug">\s*<option value="custom">/)
 assert.deepEqual([...html.matchAll(/data-word="(\w+)"/g)].map(m=>m[1]),['forget','ocean','money','sorry'])
 assert.match(html,/<section id="notes" hidden>/)
+assert.doesNotMatch(html,/Include my question|id="save"/)
 assert.match(html,/<details id="picker" hidden>/)
 const names = [...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1])
 assert.equal(names.length,new Set(names).size)
@@ -120,7 +168,7 @@ for (const code of [read('story.js'),read('lab.js')]) {
 }
 
 assert.equal(verdict({...result,random:{...result.random,distinct:6}}).distinct,'6 different random sets')
-assert.equal(verdict({...result,random:{...result.random,distinct:20}}).distinct,'')
+assert.equal(verdict({...result,random:{...result.random,distinct:20}}).distinct,'20 different random sets')
 assert.equal(nextTest(suspects,tested,true,false,true).action,'answers')
 assert.doesNotMatch(guidance({same:true},true),/strength/)
 
@@ -129,7 +177,7 @@ const fakePrompt = 'Fake question?'
 const fakeNeuron = {layer:10,neuron:400,amount_at_1:2,up:['fake'],down:[]}
 const fakeFind = {word:'ocean',neurons:[{layer:2,neuron:1,reads:['fake'],amount_at_1:2.0001}]}
 const fakeIndex = {
-  date:'fake-date', questions:[fakePrompt,'Unfinished?'],
+  date:'2027-01-02', questions:[fakePrompt,'Unfinished?'],
   drugs:[
     {name:'ocean',kind:'recipe',strength:.6,find:fakeFind,recipe:{blocks:[{layer:2,neurons:[1],amount:1.2}]}},
     {name:'French',kind:'recipe',strength:.6,find:fakeNeuron,recipe:{blocks:[{layer:10,neurons:[400],amount:1.2}]}},
@@ -181,7 +229,8 @@ try {
     }
     globalThis.matchMedia = () => ({matches:true})
     const api = await connect()
-    assert.match(api.message,/Recorded on the real Qwen3-8B on fake-date/)
+    assert.match(api.message,/Recorded on the real Qwen3-8B on 2 January 2027/)
+    assert.doesNotMatch(api.message,/and a question/)
     assert.deepEqual(api.drugs,['ocean','French','euphoric'])
     assert.deepEqual(api.questions,[fakePrompt])
     assert.deepEqual(await api.request('find',{word:'ocean'}),fakeFind)
@@ -235,4 +284,98 @@ try {
   globalThis.setTimeout = originalTimer
   globalThis.performance = originalClock
 }
-console.log('Passed recipes, links, layout, estimates, results, streams, page references and recorded playback.')
+
+
+// Complete a second trace while Back has hidden the graph, then reopen at the same width.
+const element = (tag,textContent='') => ({
+  tag,textContent,children:[],style:{},classList:{toggle(){},add(){}},setAttribute(k,v){this[k]=v},focus(){},scrollIntoView(){},
+  getBoundingClientRect:()=>({top:0,bottom:1}),
+  get childNodes(){return this.children},
+  append(...items){this.children.push(...items)},prepend(...items){this.children.unshift(...items)},
+  replaceChildren(...items){this.children=items},
+  querySelector:()=>({}), querySelectorAll(tag){return this.children.filter(el=>el.tag===tag)}
+})
+const page = Object.fromEntries(names.map(id=>[id,element(id)]))
+Object.assign(page.drug,{value:'custom',options:[],selectedOptions:[{}]})
+page.prompt.value = fakePrompt
+page.strength.valueAsNumber = .8
+let resize, signal
+let stored = JSON.stringify([{label:'old',before:'a',question:'private'}])
+Object.assign(globalThis,{
+  document:{getElementById:id=>page[id],querySelectorAll:()=>[],createElement:element,createElementNS:(_,tag)=>element(tag)},
+  window:{addEventListener(){},scrollTo(){}},location:{hash:''},innerHeight:800,
+  ResizeObserver:class {constructor(callback){resize=()=>callback([{contentRect:{width:page.circuit.clientWidth}}])} observe(){}},
+  localStorage:{getItem:()=>stored,setItem(k,v){stored=v}},
+  fetch:async (url,options)=>{
+    if(url==='french.json') return Response.json(data)
+    signal=options?.signal
+    if(url==='../../live') return Response.json({live:true,lab:1,drugs:['euphoric']})
+    if(url.endsWith('/run') || url.endsWith('/scan')) return new Response((url.endsWith('/run') ? fakeCase.run : fakeEntry.scan).map(([type,data])=>
+      'event: '+type+'\ndata: '+JSON.stringify(data)+'\n\n').join(''),{headers:{'content-type':'text/event-stream'}})
+    if(url.endsWith('/find')) return Response.json(fakeFind)
+    if(url.endsWith('/test')) return Response.json(fakeTest)
+    const {word}=JSON.parse(options.body)
+    return Response.json({...fakeTrace,word,suspects:[fakeTrace.suspects[word-1]]})
+  }
+})
+const settle = () => new Promise(resolve=>setImmediate(resolve))
+globalThis.figure=runInNewContext(read('story.js')+'\nfigure',{document,window,location,ResizeObserver,fetch})
+await settle()
+assert.equal(page.recording.querySelectorAll('div').filter(el=>el['aria-label']).length,7)
+location.hash='#%zz'
+await import('./lab.js')
+await settle()
+assert.deepEqual(JSON.parse(stored),[{label:'old',before:'a'}])
+assert.match(page.shared.textContent,/invalid/)
+assert.equal(page.word.value,'forget')
+page.drug.value='euphoric'
+page.drug.onchange()
+assert.equal(page.shared.textContent,'')
+page.run.onclick()
+await settle()
+assert.ok(page.used.textContent.includes(fakePrompt))
+assert.match(page.used.textContent,/Euphoric/)
+const buttons=page.drugged.querySelectorAll('button')
+page.circuit.clientWidth=960
+buttons[0].onclick()
+await settle()
+assert.equal(page.circuit.querySelectorAll('button')[0]['aria-label'],'Layer 3, MLP')
+buttons[1].onclick()
+page.lab.hidden=true
+page.circuit.clientWidth=0
+resize()
+await settle()
+page.lab.hidden=false
+page.circuit.clientWidth=960
+resize()
+assert.equal(page.circuit.querySelectorAll('button')[0]['aria-label'],'Layer 2, Head 0')
+page.group.onclick()
+await settle()
+assert.equal(page.result.children[1].textContent,'This tests one word, with the earlier words kept fixed.')
+assert.equal(JSON.parse(stored).length,2)
+assert.ok(!stored.includes(fakePrompt))
+page.scan.onclick()
+await settle()
+assert.ok(page.list.children.some(el=>el.textContent.includes('Estimate 10% · Measured unavailable')))
+assert.ok(page.list.children.some(el=>el.textContent.includes('missed Layer 1')))
+for (const edit of [page.prompt.oninput,page.drug.onchange,page.strength.oninput]) {
+  page.run.onclick()
+  edit()
+  assert.ok(signal.aborted)
+  await settle()
+}
+const graph=layout(parts,measured,324,own)
+let count
+figure.draw(page.circuit,{...graph,visible,count:n=>{count=n}})
+assert.equal(count,3)
+const source=page.circuit.querySelectorAll('div')[0]
+assert.match(source['aria-label'],/Your drug, MLP layers 2, 3/)
+source.onmouseenter()
+assert.equal(count,4)
+source.onmouseleave()
+assert.equal(count,3)
+source.onfocus()
+assert.equal(count,4)
+source.onblur()
+assert.equal(count,3)
+console.log('Passed recipes, circuits, results, streams, recordings, Back and privacy.')
