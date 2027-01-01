@@ -106,7 +106,8 @@ def test_scan_last_mlp_and_average(model, prompt):
     args = frozen(model, prompt, make_drug("deliriant", model), 6, 0.8)
     scan = test_parts(*args[:-1], [{("part", l, p)} for l in range(6) for p in range(5)])
     single = [suspects.estimate(*args, points=(a,))["score"] for a in (0., .5, 1.)]
-    torch.testing.assert_close(suspects.estimate(*args)["score"], torch.stack(single).mean(0))
+    torch.testing.assert_close(suspects.estimate(*args)["score"], torch.stack(single[::2]).mean(0))  # the default: both ends
+    torch.testing.assert_close(suspects.estimate(*args, points=(0., .5, 1.))["score"], torch.stack(single).mean(0))
     score = single[0].flatten()
     assert torch.corrcoef(torch.stack([score, scan["back"]]))[0, 1] > 0.9
     assert abs(float(score[-1] - scan["back"][-1])) < 0.01
