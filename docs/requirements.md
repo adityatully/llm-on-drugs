@@ -36,14 +36,21 @@ Started 2027-01-01 from `docs/vision.md`. **Settled** = the user said it. **Prop
 - Test: 5 friends make and trace a drug without help from us (Gate 4).
 
 **Make**
-- Blocks in version 1: turn a neuron up or down, turn a head down, and the rules of our own drugs.
+- Blocks in version 1: a neuron or a group of neurons up or down, a head down, the rules of our own drugs, and a steering vector.
+- A neuron adds `a_i(x) * w_i`: a fixed direction `w_i [4096]`, with a size that depends on the text. Two ways to use it:
+  **scale** (`a_i x 5`: acts only where the neuron already fires, so it is gated by context) and **hold** (`a_i = 20`: always on, the same as a plain steering vector).
+- A group adds `W_down[:, S] a_S`. Its direction can change from word to word, inside the span of its neurons. One steering vector always pushes the same way.
+- A steering vector is made here, from two short lists of example sentences. The recipe stores the sentences, never the numbers.
 - Each block: which part, how much, and when (reading the question, answering, or both).
-- Up to 10 parts per drug. A "random twin" button runs the same drug on random parts.
+- Up to 10 blocks per drug. A group of neurons is one block. A "random twin" button runs the same drug on random parts.
 
 **Talk**
 - One question at a time, up to 200 tokens, answers up to 100 tokens.
 
 **Trace**, always for one chosen word
+- The visitor does the tracing (the user, 2027-01-01). We give enough to start: a short list of suspects, their readouts, readers and writers, and a switch to test each one.
+- One test = one part set back to sober. The full search over all parts is recorded for our drugs, and live only if it is fast enough.
+- Every test is shown next to a random part.
 - Where it broke: surprise of the sober model at each word.
 - Receptors: each of the 1,188 parts set back to sober alone, then the best few together, next to random parts.
 - Inside a strong MLP: its neurons, with readouts.
@@ -67,14 +74,14 @@ Long chats, accounts, comments, votes, other models, uploading code or vectors, 
 
 | Question | Why it matters | Result that stops us |
 |---|---|---|
-| Does turning up one readable neuron change answers in a way people can name? | The whole "Make" part | If 20 tried neurons give nothing or only nonsense, drugs need groups of neurons |
-| Does a receptor trace of one word fit in 20 s? | It must work live | If not, tracing uses recordings only |
+| Does turning up one readable neuron change answers in a way people can name? | The whole "Make" part | The user expects that one neuron is mostly not enough. Known so far (neuroterp, exp 10): one neuron alone, block 10 n400, made the model answer in French in 100% of answers; the other key neuron alone did not. So we test groups and single neurons side by side |
+| Does a receptor trace of one word fit in 20 s? | It must work live | The user expects no. Then: single tests live, full search recorded |
 | Do receptors beat random parts? | Otherwise the trace is decoration | If not, we say so and change the method |
 
 ## Decisions, in this order
 
-1. Who is version 1 for? Working assumption: both, in layers. Curious people first, the tracer for researchers. Because the site has to guide beginners, and the user wants edges and readouts.
-2. What can a drug be made of?
+1. Who is version 1 for? **Settled 2027-01-01: both, in layers.** As many people as possible should see it.
+2. What can a drug be made of? **Settled 2027-01-01:** neurons (one or a group), heads, our drugs' rules, when it acts, and maybe steering vectors. The list can grow.
 3. How deep does the tracer go?
 4. How do submissions work? Proposed: the drug is stored in the link itself, and entries are added by us after a check. No accounts, no database.
 5. What stays of the current page?
