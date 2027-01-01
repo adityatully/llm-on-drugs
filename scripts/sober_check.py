@@ -3,12 +3,16 @@
 Safety on the shared GPU: refuses to start unless the GPU is empty, and exits (code 3) within
 about a second if any other process appears on it. That is quick, but it is not a guarantee: a job
 that needs all the memory in that second could still fail. So also check that no one is about to start.
+Only on a driver/library mismatch at startup, use /proc and CUDA instead of nvidia-smi. Allow 600 MiB
+before loading. Leave on another holder or two readings of over 1000 MiB extra, 0.25 seconds apart.
 """
 import json, os, re, subprocess, sys, threading, time
 from pathlib import Path
 
 os.environ.setdefault("OMP_NUM_THREADS", "4")
 os.environ["HF_HUB_OFFLINE"] = "1"
+PROC, MIB = Path("/proc"), 1024 ** 2
+baseline = None  # MiB before loading, only for the CUDA fallback
 
 
 def smi(query):
@@ -17,22 +21,81 @@ def smi(query):
     return [line.strip() for line in out.splitlines() if line.strip()]
 
 
+def ours(pid):
+    """Follow parents, counting all threads of our process and its children."""
+    seen = set()
+    while pid > 0 and pid not in seen:
+        if pid == os.getpid(): return True
+        seen.add(pid)
+        try:
+            info = (PROC / str(pid) / "status").read_bytes()
+        except OSError:
+            break
+        if int(re.search(rb"^Tgid:\s+(\d+)", info, re.M)[1]) == os.getpid(): return True
+        pid = int(re.search(rb"^PPid:\s+(\d+)", info, re.M)[1])
+    return False
+
+
 def other_pids():
-    return [p for p in smi("compute-apps=pid") if p != str(os.getpid())]
+    return [p for p in smi("compute-apps=pid") if not ours(int(p))]
+
+
+def holders():
+    devices = {"/dev/nvidia0", "/dev/nvidiactl", "/dev/nvidia-uvm"}
+    busy = set()
+    for proc in PROC.iterdir():
+        if not proc.name.isdigit() or int(proc.name) == os.getpid(): continue
+        try:
+            for fd in (proc / "fd").iterdir():
+                try: target = os.readlink(fd)
+                except OSError: continue  # closed during the scan
+                if target in devices:
+                    if (proc / "comm").read_bytes().strip() not in (b"Xorg", b"gnome-shell") and not ours(int(proc.name)):
+                        busy.add(int(proc.name))
+                    break
+        except OSError:
+            continue  # unreadable or gone
+    return busy
+
+
+def used_mib():
+    import torch
+    free, total = torch.cuda.mem_get_info()
+    return (total - free) / MIB
 
 
 def require_empty_gpu():
+    global baseline
+    baseline = None
+    try:
+        for _ in range(5):
+            used, busy = int(smi("gpu=memory.used")[0]), other_pids()
+            if busy or used > 200:
+                sys.exit(f"STOP: GPU is not empty ({used} MiB used, pids {busy}). Nothing was loaded.")
+            time.sleep(1)
+        return
+    except subprocess.CalledProcessError as e:
+        if "Driver/library version mismatch" not in f"{e.stdout} {e.stderr}": raise
     for _ in range(5):
-        used = int(smi("gpu=memory.used")[0])
-        if other_pids() or used > 200:
-            sys.exit(f"STOP: GPU is not empty ({used} MiB used, pids {other_pids()}). Nothing was loaded.")
+        used, busy = used_mib(), holders()
+        if busy or used > 600:
+            sys.exit(f"STOP: GPU is not empty ({used} MiB used, pids {busy}). Nothing was loaded.")
         time.sleep(1)
+    baseline = used
 
 
 def yield_to_others():
+    high = False
     while True:
         try:
-            busy = other_pids()
+            if baseline is None:
+                busy = other_pids()
+            elif holders():
+                busy = True
+            else:
+                import torch
+                others = used_mib() - torch.cuda.memory_reserved() / MIB - baseline
+                busy, high = high and others > 1000, others > 1000
         except Exception:  # if we cannot see the GPU, do not keep holding it
             busy = True
         if busy:
