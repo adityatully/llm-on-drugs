@@ -26,7 +26,7 @@ For a neuron, the amount in a recipe is raw. The page works with a **size**: len
 - The server keeps the last 8 runs in memory for 15 minutes. Trace, test, inside and scan share one two-row replay for the last run and word examined. Changing the selection, evicting its run or encountering an error discards it. An unknown run gives the error "This answer is no longer in memory. Please run it again."
 
 **trace** -> `{"word", "drugged", "sober", "surprise", "own": [[l, 32]], "suspects": [{"layer", "part", "estimate", "change"}] x 10, "links": [{"from": [l, p], "to": [l, p], "share"}]}`
-- Suspects are the 10 parts with the largest `estimate`, excluding `own`, the MLPs that a recipe changes itself. `estimate` predicts how far setting this part alone to sober should bring the sober word back, using gradients at three points (`drugs/suspects.py`). A test checks the prediction. `change` stays as extra information.
+- Suspects are the 10 parts with the largest `estimate`, excluding `own`, the MLPs that a recipe changes itself. `estimate` predicts how far setting this part alone to sober should bring the sober word back, using gradients at two points, drugged and sober (`drugs/suspects.py`). A test checks the prediction. `change` stays as extra information.
 - Links are measured: set `from` to sober at this word only, and see how much the change of `to` (a later layer, or the MLP of the same layer after a head) shrinks. share = 1 - change after / change before. Only share >= 0.1 is listed. `own` parts may be a `from`.
 
 **test** -> `{"parts", "drugged", "sober", "writes", "returned": bool, "back", "random": {"back": [20 numbers], "returned": n, "distinct": n}, "beats": n, "noise", "seconds"}`

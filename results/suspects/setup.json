@@ -1,0 +1,42 @@
+{
+ "model": "Qwen/Qwen3-8B",
+ "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+ "dtype": "bf16",
+ "attention": "eager",
+ "decoding": "greedy",
+ "drug_seed": 0,
+ "torch": "2.15.0+cu132",
+ "transformers": "5.23.0",
+ "gpu": "NVIDIA RTX A5000",
+ "new_tokens": 48,
+ "countdown_tokens": 64,
+ "strengths": {
+  "stimulant": {
+   "strength": 0.39
+  },
+  "depressant": {
+   "strength": 0.84
+  },
+  "hallucinogen": {
+   "T": 25
+  },
+  "dissociative": {
+   "strength": 0.6
+  },
+  "deliriant": {
+   "c": 11
+  },
+  "anaesthetic": {
+   "strength": 0.75
+  },
+  "euphoric": {
+   "c0": 20
+  },
+  "placebo": {
+   "c0": 20
+  }
+ },
+ "calibration": "5f33a28e0b33773f",
+ "mt1": "8e74fff70dbcda60",
+ "code": "4fe636b46edf0a90"
+}

@@ -57,7 +57,7 @@ def _contributions(model, token, keys, values, pins, delta, direction):
 
 
 @torch.inference_mode(False)
-def estimate(engine, prompt_ids, kinds, drug, tokens, i, dose, read_dose=None, points=(0.0, 0.5, 1.0), prefix=None):
+def estimate(engine, prompt_ids, kinds, drug, tokens, i, dose, read_dose=None, points=(0.0, 1.0), prefix=None):
     """Signed estimates of test_parts back, one part at a time, at the step choosing token i."""
     if not 1 <= i < len(tokens) or i > len(dose):
         raise ValueError("Choose a word after the first one within the recorded answer and doses.")

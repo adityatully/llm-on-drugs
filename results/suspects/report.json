@@ -1,0 +1,575 @@
+{
+ "points": {
+  "one": [
+   0.0
+  ],
+  "two": [
+   0.0,
+   1.0
+  ],
+  "three": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "five": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ]
+ },
+ "dose_zero_is_identical": true,
+ "rounding": {
+  "rows": 37,
+  "kl_max": 0.0030555729754269123,
+  "kl_mean_worst_row": 0.000611151335760951
+ },
+ "choose": {
+  "change": {
+   "measured": 12,
+   "mean_back": 0.10408735267507534,
+   "median_spearman": 0.05573900787112599,
+   "median_spearman_all": 0.05573900787112599,
+   "mean_found": 0.25
+  },
+  "one": {
+   "measured": 12,
+   "mean_back": 0.7697478557626406,
+   "median_spearman": 0.5386274569386834,
+   "median_spearman_all": 0.5386274569386834,
+   "mean_found": 6.833333333333333,
+   "median_seconds": 1.9644134194822982,
+   "peak_bytes": 16844537344
+  },
+  "two": {
+   "measured": 12,
+   "mean_back": 0.8107012237111727,
+   "median_spearman": 0.4454101805188677,
+   "median_spearman_all": 0.4454101805188677,
+   "mean_found": 6.5,
+   "median_seconds": 2.0869309505214915,
+   "peak_bytes": 16844542464
+  },
+  "three": {
+   "measured": 12,
+   "mean_back": 0.80519616852204,
+   "median_spearman": 0.4404712766244725,
+   "median_spearman_all": 0.43909540005059344,
+   "mean_found": 6.833333333333333,
+   "median_seconds": 2.2784423045814037,
+   "peak_bytes": 16844542464
+  },
+  "five": {
+   "measured": 12,
+   "mean_back": 0.8056392992536227,
+   "median_spearman": 0.43696338500070786,
+   "median_spearman_all": 0.43584696151247737,
+   "mean_found": 6.916666666666667,
+   "median_seconds": 2.6045853659743443,
+   "peak_bytes": 16844542464
+  }
+ },
+ "winner": "two",
+ "neurons": {
+  "residual_norm": [
+   12.38825511932373,
+   17.277610778808594,
+   20.73775291442871,
+   25.04416275024414,
+   32.54032516479492,
+   42.445743560791016,
+   46.31721878051758,
+   50.202579498291016,
+   57.18246841430664,
+   60.02765655517578,
+   62.42754364013672,
+   66.69133758544922,
+   74.30583190917969,
+   76.17816162109375,
+   85.68043518066406,
+   89.6640625,
+   94.99088287353516,
+   100.48858642578125,
+   103.51190185546875,
+   121.11154174804688,
+   128.41262817382812,
+   141.07130432128906,
+   163.45217895507812,
+   194.21246337890625,
+   233.9345245361328,
+   270.3197937011719,
+   309.0503234863281,
+   352.2362365722656,
+   409.7099304199219,
+   474.267578125,
+   559.3935546875,
+   641.1702880859375,
+   732.8851928710938,
+   848.5648803710938,
+   1211.7098388671875,
+   158.0709686279297
+  ],
+  "french_reads": [
+   "湖南省",
+   "法国",
+   "French",
+   " French",
+   "フランス",
+   " french",
+   " France",
+   "湘",
+   "湘西",
+   "长沙市"
+  ],
+  "targets": {
+   "winter": [
+    12406,
+    20101,
+    66188,
+    82928
+   ],
+   "music": [
+    4627,
+    10717,
+    24128,
+    31161
+   ],
+   "secret": [
+    6234,
+    8599,
+    19773,
+    20474
+   ],
+   "animal": [
+    9864,
+    21292,
+    41415,
+    47899
+   ]
+  }
+ },
+ "recipes": {
+  "winter ten": {
+   "format": 1,
+   "name": "winter ten",
+   "when": "both",
+   "blocks": [
+    {
+     "kind": "neurons",
+     "layer": 25,
+     "neurons": [
+      320
+     ],
+     "mode": "add",
+     "amount": 39.54892216015612
+    },
+    {
+     "kind": "neurons",
+     "layer": 22,
+     "neurons": [
+      6398
+     ],
+     "mode": "add",
+     "amount": 27.880686204466166
+    },
+    {
+     "kind": "neurons",
+     "layer": 14,
+     "neurons": [
+      3170
+     ],
+     "mode": "add",
+     "amount": 14.620423298073169
+    },
+    {
+     "kind": "neurons",
+     "layer": 21,
+     "neurons": [
+      3421
+     ],
+     "mode": "add",
+     "amount": 20.2450346777882
+    },
+    {
+     "kind": "neurons",
+     "layer": 16,
+     "neurons": [
+      7673
+     ],
+     "mode": "add",
+     "amount": 15.630971914424961
+    },
+    {
+     "kind": "neurons",
+     "layer": 26,
+     "neurons": [
+      11374
+     ],
+     "mode": "add",
+     "amount": 51.04819051567056
+    },
+    {
+     "kind": "neurons",
+     "layer": 25,
+     "neurons": [
+      1033
+     ],
+     "mode": "add",
+     "amount": 50.8158047548171
+    },
+    {
+     "kind": "neurons",
+     "layer": 18,
+     "neurons": [
+      2024
+     ],
+     "mode": "add",
+     "amount": 16.342824085903935
+    },
+    {
+     "kind": "neurons",
+     "layer": 20,
+     "neurons": [
+      78
+     ],
+     "mode": "add",
+     "amount": 20.229861775780268
+    },
+    {
+     "kind": "neurons",
+     "layer": 24,
+     "neurons": [
+      3995
+     ],
+     "mode": "add",
+     "amount": 38.08567023439148
+    }
+   ]
+  },
+  "music ten": {
+   "format": 1,
+   "name": "music ten",
+   "when": "both",
+   "blocks": [
+    {
+     "kind": "neurons",
+     "layer": 23,
+     "neurons": [
+      6830
+     ],
+     "mode": "add",
+     "amount": 29.258688642028734
+    },
+    {
+     "kind": "neurons",
+     "layer": 26,
+     "neurons": [
+      11777
+     ],
+     "mode": "add",
+     "amount": 53.09303150308627
+    },
+    {
+     "kind": "neurons",
+     "layer": 14,
+     "neurons": [
+      3815
+     ],
+     "mode": "add",
+     "amount": 17.118357283436186
+    },
+    {
+     "kind": "neurons",
+     "layer": 12,
+     "neurons": [
+      6725
+     ],
+     "mode": "add",
+     "amount": 12.660186045225764
+    },
+    {
+     "kind": "neurons",
+     "layer": 26,
+     "neurons": [
+      10864
+     ],
+     "mode": "add",
+     "amount": 54.08381263701717
+    },
+    {
+     "kind": "neurons",
+     "layer": 24,
+     "neurons": [
+      12230
+     ],
+     "mode": "add",
+     "amount": 41.65878704060389
+    },
+    {
+     "kind": "neurons",
+     "layer": 18,
+     "neurons": [
+      7787
+     ],
+     "mode": "add",
+     "amount": 17.929271824135924
+    },
+    {
+     "kind": "neurons",
+     "layer": 21,
+     "neurons": [
+      8447
+     ],
+     "mode": "add",
+     "amount": 22.885290765454208
+    },
+    {
+     "kind": "neurons",
+     "layer": 11,
+     "neurons": [
+      6524
+     ],
+     "mode": "add",
+     "amount": 11.488242264096451
+    },
+    {
+     "kind": "neurons",
+     "layer": 13,
+     "neurons": [
+      6175
+     ],
+     "mode": "add",
+     "amount": 13.086453454764488
+    }
+   ]
+  },
+  "secret ten": {
+   "format": 1,
+   "name": "secret ten",
+   "when": "both",
+   "blocks": [
+    {
+     "kind": "neurons",
+     "layer": 26,
+     "neurons": [
+      10705
+     ],
+     "mode": "add",
+     "amount": 44.760578075079366
+    },
+    {
+     "kind": "neurons",
+     "layer": 25,
+     "neurons": [
+      814
+     ],
+     "mode": "add",
+     "amount": 41.17132453600533
+    },
+    {
+     "kind": "neurons",
+     "layer": 19,
+     "neurons": [
+      1847
+     ],
+     "mode": "add",
+     "amount": 20.6300184786477
+    },
+    {
+     "kind": "neurons",
+     "layer": 19,
+     "neurons": [
+      8494
+     ],
+     "mode": "add",
+     "amount": 18.80082888589284
+    },
+    {
+     "kind": "neurons",
+     "layer": 26,
+     "neurons": [
+      2208
+     ],
+     "mode": "add",
+     "amount": 46.3035149037879
+    },
+    {
+     "kind": "neurons",
+     "layer": 20,
+     "neurons": [
+      6687
+     ],
+     "mode": "add",
+     "amount": 18.647559680175657
+    },
+    {
+     "kind": "neurons",
+     "layer": 17,
+     "neurons": [
+      2932
+     ],
+     "mode": "add",
+     "amount": 17.47034828563593
+    },
+    {
+     "kind": "neurons",
+     "layer": 20,
+     "neurons": [
+      4746
+     ],
+     "mode": "add",
+     "amount": 20.532375924609024
+    },
+    {
+     "kind": "neurons",
+     "layer": 21,
+     "neurons": [
+      3351
+     ],
+     "mode": "add",
+     "amount": 22.812467421516732
+    },
+    {
+     "kind": "neurons",
+     "layer": 18,
+     "neurons": [
+      10589
+     ],
+     "mode": "add",
+     "amount": 16.585308206669204
+    }
+   ]
+  },
+  "animal ten": {
+   "format": 1,
+   "name": "animal ten",
+   "when": "both",
+   "blocks": [
+    {
+     "kind": "neurons",
+     "layer": 25,
+     "neurons": [
+      2407
+     ],
+     "mode": "add",
+     "amount": 42.71502436019859
+    },
+    {
+     "kind": "neurons",
+     "layer": 26,
+     "neurons": [
+      10175
+     ],
+     "mode": "add",
+     "amount": 45.818998865107986
+    },
+    {
+     "kind": "neurons",
+     "layer": 26,
+     "neurons": [
+      4460
+     ],
+     "mode": "add",
+     "amount": 58.950216611213335
+    },
+    {
+     "kind": "neurons",
+     "layer": 12,
+     "neurons": [
+      3919
+     ],
+     "mode": "add",
+     "amount": 12.27061882179053
+    },
+    {
+     "kind": "neurons",
+     "layer": 26,
+     "neurons": [
+      9560
+     ],
+     "mode": "add",
+     "amount": 49.09571373578239
+    },
+    {
+     "kind": "neurons",
+     "layer": 19,
+     "neurons": [
+      7187
+     ],
+     "mode": "add",
+     "amount": 19.806182824156032
+    },
+    {
+     "kind": "neurons",
+     "layer": 22,
+     "neurons": [
+      5157
+     ],
+     "mode": "add",
+     "amount": 23.729150741402623
+    },
+    {
+     "kind": "neurons",
+     "layer": 14,
+     "neurons": [
+      10319
+     ],
+     "mode": "add",
+     "amount": 16.91531929820299
+    },
+    {
+     "kind": "neurons",
+     "layer": 26,
+     "neurons": [
+      5005
+     ],
+     "mode": "add",
+     "amount": 48.18872790981999
+    },
+    {
+     "kind": "neurons",
+     "layer": 22,
+     "neurons": [
+      10440
+     ],
+     "mode": "add",
+     "amount": 25.645331973862724
+    }
+   ]
+  }
+ },
+ "confirm": {
+  "two": {
+   "measured": 15,
+   "mean_back": 0.7301106413205465,
+   "cases": 16,
+   "work": 9,
+   "neuron_measured": 8,
+   "neuron_work": 4,
+   "tracing works": true,
+   "mean_top1": 0.24668187697728475,
+   "mean_top3": 0.5052515198787053,
+   "median_seconds": 2.081255312077701,
+   "peak_bytes": 16669958144
+  },
+  "change": {
+   "measured": 15,
+   "mean_back": 0.07551398991296689,
+   "cases": 16,
+   "work": 1,
+   "neuron_measured": 8,
+   "neuron_work": 0,
+   "tracing works": false,
+   "mean_top1": -0.012512884785731633,
+   "mean_top3": 0.006875447505929818
+  }
+ },
+ "checks": {
+  "all cases written": true,
+  "no NaN or infinity": true,
+  "one sober answer per question": false,
+  "setting all parts to sober undoes a neuron drug": true
+ }
+}
