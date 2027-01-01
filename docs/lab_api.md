@@ -23,8 +23,8 @@ For a neuron, the amount in a recipe is raw. The page works with a **size**: len
 - `done {"seconds", "same": bool, "broken": bool, "words": [{"i", "text", "surprise", "testable"}], "pick": i | null, "finished": [bool, bool]}`. `words` are the drugged tokens. surprise = -log p of the sober model, after the same words. testable = the sober model would have written another token here, i >= 1. pick = the most surprising testable word with two letters or a digit, outside repeated text, in an answer that is not broken. `broken` = empty, or more than 30% repeated 4-grams.
 - The server keeps the last 8 runs in memory for 15 minutes: token ids, kinds, doses, change. An unknown run gives the error "This answer is no longer in memory. Please run it again."
 
-**trace** -> `{"word", "drugged", "sober", "surprise", "own": [[l, 32]], "suspects": [{"layer", "part", "change"}] x 10, "links": [{"from": [l, p], "to": [l, p], "share"}]}`
-- Suspects: the 10 parts whose output changed most when word i was chosen (reading word i - 1), without `own`, the MLPs that a recipe changes itself.
+**trace** -> `{"word", "drugged", "sober", "surprise", "own": [[l, 32]], "suspects": [{"layer", "part", "estimate", "change"}] x 10, "links": [{"from": [l, p], "to": [l, p], "share"}]}`
+- Suspects (changed 2 January, after the first GPU test: the parts that change most are mostly not the ones that matter): the 10 parts with the largest `estimate`, without `own`, the MLPs that a recipe changes itself. `estimate` = how far setting this part alone to sober should bring the sober word back, from one gradient (`drugs/suspects.py`). It is a prediction until a test confirms it. `change` stays as extra information.
 - Links are measured: set `from` to sober at this word only, and see how much the change of `to` (a later layer, or the MLP of the same layer after a head) shrinks. share = 1 - change after / change before. Only share >= 0.1 is listed. `own` parts may be a `from`.
 
 **test** -> `{"parts", "drugged", "sober", "writes", "returned": bool, "back", "random": {"back": [20 numbers], "returned": n}, "beats": n, "noise", "seconds"}`
