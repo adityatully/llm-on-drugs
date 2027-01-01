@@ -4,11 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What happens inside?</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..650&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=DM+Sans:wght@400..650&amp;display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="themes.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
+  <!-- Only for choosing a theme. Remove it with the themes that lose. -->
+  <div id="themes" role="group" aria-label="Color theme">
+    <button value="dusk">Dusk</button>
+    <button value="aurora">Aurora</button>
+    <button value="flood">Flood</button>
+    <button value="navy">Navy</button>
+  </div>
   <p id="loading" role="status">Loading the experiment…</p>
   <main hidden>
     <section class="experiment" aria-label="Language experiment">

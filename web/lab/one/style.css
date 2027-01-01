@@ -5,17 +5,28 @@
   --muted: #9eaabe;
   --line: #252d3c;
   --gold: #ffca82;
+  --bg: #090e18; --cover: #0a101b; --card: #151f2e; --raised: #1a2434; --raised2: #243044;
+  --off: #202e44; --offedge: #8296b6; --rest1: #7c94bb; --rest2: #354965; --rest3: #8da1bf; --restvein: #d1e0fa;
+  --d1: #ffce82; --d2: #ffc06a; --d3: #ffd58c; --vein: #fff0bf; --glow: .48;
+  --answer: #ffe4b7; --litword: #ffda9f; --act: #ffcb88; --onact: #261909; --guide: #9db8e6;
+  --room: none; --grain: none; --grain-amount: 0;
   font: 450 16px/1.5 "DM Sans", "Helvetica Neue", Arial, sans-serif;
-  background: #090e18;
+  background: var(--bg);
   color: var(--ink);
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 body, h1, h2, h3, p, ul { margin: 0 }
-body {
-  background: radial-gradient(ellipse 80% 580px at 50% 0, #101927 0, transparent 92%),
-    linear-gradient(#0a101b, #090e18 65%);
-}
+/* No background on body: it would cover the layers below. The html element has it. */
+/* The room takes the color of the drug while the answer is French, then stands still. */
+body::before, body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none }
+body::before { background: var(--room); opacity: 0; transition: opacity .9s ease-out }
+body.french::before { opacity: 1 }
+body::after { background: var(--grain); opacity: var(--grain-amount); mix-blend-mode: overlay }
+@media (prefers-reduced-motion: reduce) { body::before { transition: none } }
+#themes { position: absolute; z-index: 9; left: 5%; top: 18px; display: flex; gap: 4px; color: var(--soft); font-size: 14px }
+#themes button { padding: 0 9px }
+#themes [aria-pressed=true] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px }
 button, summary {
   cursor: pointer;
   background: none;
@@ -51,7 +62,7 @@ main { width: min(1240px, 90%); margin: auto; padding-bottom: 64px }
   align-items: center;
   justify-content: center;
 }
-.question { font-size: 19px; letter-spacing: -.018em; color: #c3cbda; gap: 11px }
+.question { font-size: 19px; letter-spacing: -.018em; color: var(--soft); gap: 11px }
 .question svg { color: var(--muted) }
 .drug { gap: 22px; margin: 18px 0 16px }
 #source {
@@ -70,13 +81,13 @@ main { width: min(1240px, 90%); margin: auto; padding-bottom: 64px }
   background: var(--gold);
 }
 #turn {
-  background: linear-gradient(172deg, #ffddaa, #ffc278);
-  color: #261909;
+  background: var(--act);
+  color: var(--onact);
   height: 48px;
   font-size: 17px;
   font-weight: 650;
   letter-spacing: -.025em;
-  box-shadow: inset 0 1px #fff0ce, 0 3px 8px #0003;
+  box-shadow: 0 3px 10px #0003;
   padding: 0 21px;
   border-radius: 14px;
   gap: 14px;
@@ -84,10 +95,10 @@ main { width: min(1240px, 90%); margin: auto; padding-bottom: 64px }
 #turn svg { stroke-width: 2.1 }
 #turn:hover { filter: brightness(1.08) }
 #turn:active, .actions button:active { transform: translateY(1px) }
-.push #turn { background: #273144; box-shadow: inset 0 1px #404c60; color: var(--ink) }
+.push #turn { background: var(--raised); box-shadow: none; color: var(--ink) }
 .push #turn svg { transform: rotate(180deg) }
 .push #source { color: var(--gold) }
-.push #source::before { box-shadow: 0 0 15px #ffb04c80 }
+.push #source::before { box-shadow: 0 0 15px var(--gold) }
 .answers { position: relative; display: grid; align-items: center; min-height: min(9.6vw, 132px) }
 .answers > * {
   font-size: min(6.75vw, 94px);
@@ -99,13 +110,13 @@ main { width: min(1240px, 90%); margin: auto; padding-bottom: 64px }
 .answers [lang=fr] { font-size: min(8.2vw, 116px) }
 .answers .short { font-size: min(9vw, 124px) }
 #previous { display: grid; align-items: center; position: absolute; inset: 0; opacity: 0; pointer-events: none }
-[lang=fr] { color: #ffe4b7 }
+[lang=fr] { color: var(--answer) }
 .comparison { margin-top: 15px; gap: 24px; color: var(--soft); font-size: 17px }
-.comparison p + p { border-left: 1px solid #394253; padding-left: 24px }
+.comparison p + p { border-left: 1px solid var(--line); padding-left: 24px }
 .metric { gap: 12px; text-wrap: balance }
 #count { color: var(--ink) }
 #plot { display: grid; grid-template-rows: repeat(4, 3px); grid-auto-flow: column; gap: 2px }
-#plot i { width: 3px; border-radius: 50%; background: #697588 }
+#plot i { width: 3px; border-radius: 50%; background: var(--offedge) }
 #plot .lit { background: var(--gold) }
 
 .circuit, .test, .findings, details { border-top: 1px solid var(--line) }
@@ -124,9 +135,9 @@ h2 { font-size: 32px; line-height: 1.17; font-weight: 550; letter-spacing: -.045
 #paths { position: absolute; inset: 0; overflow: visible; pointer-events: none }
 #paths text {
   font-size: 14px;
-  fill: #92a0b7;
+  fill: var(--muted);
   paint-order: stroke;
-  stroke: #0a101b;
+  stroke: var(--cover);
   stroke-width: 7px;
   stroke-linejoin: round;
 }
@@ -149,30 +160,29 @@ h2 { font-size: 32px; line-height: 1.17; font-weight: 550; letter-spacing: -.045
   width: var(--size);
   height: var(--size);
   border-radius: inherit;
-  background: #202e44;
+  background: var(--off);
 }
 .part::before { content: ''; position: absolute }
 .bud {
   flex: none;
   position: relative;
-  border: 1px solid #8296b6;
+  border: 1px solid var(--offedge);
 }
-.source .bud { border-color: #dfae72 }
+.source .bud { border-color: var(--gold) }
 .part.lit .bud {
-  background: radial-gradient(circle at 48% 43%, #fff1cf, #ffce82 78%);
-  border-color: #ffe5b7;
-  box-shadow: 0 0 12px #ffc56455, 0 0 42px #ffac343d;
+  background: radial-gradient(circle at 48% 43%, color-mix(in oklab, var(--lit), white 62%), var(--lit) 82%);
+  border-color: color-mix(in oklab, var(--lit), white 45%);
+  box-shadow: 0 0 calc(var(--glow) * 30px) color-mix(in srgb, var(--lit) 55%, transparent),
+    0 0 calc(var(--glow) * 95px) color-mix(in srgb, var(--lit) 38%, transparent);
 }
-.part.lit.source .bud { box-shadow: 0 0 16px #ffbc586b, 0 0 50px #ffae3d4d }
 .part.extra .bud { opacity: .5; box-shadow: none }
-.part.extra.lit .bud { box-shadow: 0 0 12px #ffb95155 }
 .part.dim .bud { opacity: .32; box-shadow: none }
 .part.dim.extra .bud { opacity: .15 }
-.part.dim::before, .part.extra::before { background: #0a101b }
+.part.dim::before, .part.extra::before { background: var(--cover) }
 .part.neighbor .bud, .part[aria-pressed=true] .bud, .part:focus-visible .bud { opacity: 1 }
 .part[aria-pressed=true], .part:focus-visible { z-index: 2 }
 .part[aria-pressed=true] .bud, .part:focus-visible .bud {
-  outline: 2px solid #f5f6fd;
+  outline: 2px solid var(--ink);
   outline-offset: 5px;
 }
 .part:focus-visible { outline: none }
@@ -187,7 +197,7 @@ h2 { font-size: 32px; line-height: 1.17; font-weight: 550; letter-spacing: -.045
   font-weight: 450;
   letter-spacing: -.012em;
   color: var(--soft);
-  text-shadow: 0 1px 4px #090e18;
+  text-shadow: 0 1px 4px var(--bg);
 }
 .word, .head .label {
   font-size: 23px;
@@ -196,14 +206,14 @@ h2 { font-size: 32px; line-height: 1.17; font-weight: 550; letter-spacing: -.045
   color: var(--ink);
 }
 .word { display: block; margin-bottom: 2px }
-.lit .word, .lit.head .label { color: #ffda9f }
+.lit .word, .lit.head .label { color: var(--litword) }
 .dim .label, .dim .word { color: var(--muted) }
 .above { bottom: calc(36px + var(--size) / 2) }
 .below { top: calc(36px + var(--size) / 2) }
 .trunk .above { transform: translateX(-56px) }
 .key { gap: 26px; font-size: 15px; color: var(--muted); min-height: 70px }
 .key span { gap: 9px }
-.key span::before { content: ''; width: 11px; height: 11px; background: #9eaabe }
+.key span::before { content: ''; width: 11px; height: 11px; background: var(--muted) }
 .key .circle::before { border-radius: 50% }
 .key .square::before { border-radius: 3px }
 .key .dotted::before { height: 0; width: 22px; border-top: 3px dotted; background: none }
@@ -212,8 +222,8 @@ h2 { font-size: 32px; line-height: 1.17; font-weight: 550; letter-spacing: -.045
   position: relative;
   z-index: 3;
   border-radius: 17px;
-  background: #151f2e;
-  box-shadow: inset 0 1px #2a3548;
+  background: var(--card);
+  box-shadow: none;
   padding: 15px 60px 15px 24px;
   margin: 8px 0 24px;
   color: var(--soft);
@@ -221,7 +231,7 @@ h2 { font-size: 32px; line-height: 1.17; font-weight: 550; letter-spacing: -.045
 .full ~ #detail {
   position: sticky;
   bottom: 10px;
-  box-shadow: inset 0 1px #344058, 0 9px 26px #050910bf;
+  box-shadow: 0 9px 26px #050910bf;
 }
 .info { display: grid; grid-template-columns: .55fr 1.45fr 1.6fr; align-items: center; gap: 26px }
 h3 { font-size: 20px; letter-spacing: -.03em; font-weight: 550; color: var(--ink) }
@@ -242,10 +252,10 @@ h3 { font-size: 20px; letter-spacing: -.03em; font-weight: 550; color: var(--ink
   font-weight: 500;
   letter-spacing: -.015em;
   padding: 11px 18px;
-  background: #1a2434;
+  background: var(--raised);
   border-radius: 12px;
 }
-.actions button:hover { background: #243044 }
+.actions button:hover { background: var(--raised2) }
 .actions button[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--soft) }
 .findings { align-items: flex-start }
 ul { list-style: none; width: min(74%, 880px); padding: 0 }
@@ -259,6 +269,7 @@ details[open] summary::after { content: '−' }
 summary::-webkit-details-marker { display: none }
 
 @media (max-width: 1050px) {
+  #themes { position: static; justify-content: center; padding-top: 8px }
   main { width: 92% }
   .test { align-items: flex-start; flex-direction: column }
   #note { max-width: none }

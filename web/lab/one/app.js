@@ -103,7 +103,7 @@ function guides() {
     return {layer: nodes.get(id).layer + 1, start: (down ? y : x) - 4*bend*t*(1-t)}
   })
   const xy = (u,v) => down ? [v,u] : [u,v]
-  const group = svg('g', {fill:'none', stroke:'#9db8e6', 'stroke-width':1, opacity:.085})
+  const group = svg('g', {fill:'none', stroke:'var(--guide)', 'stroke-width':1, opacity:.085})
   for (const [i, {layer, start}] of anchors.entries()) {
     const next = anchors[i+1]
     const steps = next ? next.layer - layer : 1
@@ -157,23 +157,24 @@ function branch(edge, i, build) {
   const opacity = own ? 1 : selected ? (extra ? .05 : .19) : extra ? .19 : 1
   const group = svg('g', {opacity})
   if (!edge.tested) {
-    svg('path', {d:stem([a,c,d,b], 1).path(0), fill:'none', stroke:own ? '#f1f4fa' : '#8e99ad',
+    svg('path', {d:stem([a,c,d,b], 1).path(0), fill:'none', stroke:own ? 'var(--ink)' : 'var(--muted)',
       'stroke-width': extra ? 2 : 3, 'stroke-linecap':'round', 'stroke-dasharray':'0.1 9'}, group)
     return
   }
   const size = expanded ? 2.5 : phone.matches ? 3.8 : 6.6
   const {shape, path} = stem([a,c,d,b], 1 + size * Math.min(1, edge.needed))
-  const colors = hot ? ['#ffc56e','#d98c38','#ffda8d'] : ['#7c94bb','#354965','#8da1bf']
+  const t = k => depth(nodes.get(edge.from)) * (1 - k/2) + depth(nodes.get(edge.to)) * k/2
+  const colors = [0,1,2].map(k => hot ? shade(t(k)) : `var(--rest${k+1})`)
   const gradient = svg('linearGradient', {id:'stem'+i, gradientUnits:'userSpaceOnUse',
     x1:a.x, y1:a.y, x2:b.x, y2:b.y}, group)
-  colors.forEach((color,k) => svg('stop', {offset:k/2, 'stop-color':color}, gradient))
+  colors.forEach((color,k) => svg('stop', {offset:k/2, style:'stop-color:' + color}, gradient))
   if (hot && !expanded) {
-    const glow = svg('path', {d:shape, fill:'#ffad42', opacity:.48}, group)
+    const glow = svg('path', {d:shape, fill:'url(#stem'+i+')', style:'opacity:var(--glow)'}, group)
     glow.style.filter = 'blur(8px)'
   }
   svg('path', {d:shape, fill:'url(#stem'+i+')'}, group)
   const vein = (k, alpha, w) => svg('path', {d:path(k), opacity:alpha, fill:'none',
-    stroke:hot ? '#fff0bf' : '#d1e0fa', 'stroke-width':w}, group)
+    stroke:hot ? 'var(--vein)' : 'var(--restvein)', 'stroke-width':w}, group)
   if (!expanded) {
     vein(-.88, .68, .85)
     vein(-.4, .43, .65)
@@ -184,6 +185,10 @@ function branch(edge, i, build) {
   if (build && hot) play(group, [{opacity:0}, {opacity}], 360, delay(edge.from))
 }
 
+// Where a part sits between the first and the last layer shown, and its color there.
+const depth = n => Math.min(1, (n.layer - source.layer) / (nodes.get(main.at(-1)[0]).layer - source.layer))
+const shade = t => t < .5 ? `color-mix(in oklab, var(--d2) ${t*200}%, var(--d1))`
+  : `color-mix(in oklab, var(--d3) ${t*200-100}%, var(--d2))`
 const delay = id => (nodes.get(id).layer - source.layer) * 62
 function paint(build = false) {
   $('paths').replaceChildren()
@@ -225,6 +230,7 @@ function layout() {
     button.style.left = x + 'px'
     button.style.top = y + 'px'
     button.dataset.id = id
+    button.style.setProperty('--lit', shade(depth(n)))
     button.setAttribute('aria-controls','detail')
     const bud = document.createElement('span')
     bud.className = 'bud'
@@ -347,6 +353,7 @@ function change(key) {
   answer.textContent = firstLine(t)
   answer.lang = t.french === 100 ? 'fr' : 'en'
   answer.classList.toggle('short', key === 'neuron')
+  document.body.classList.toggle('french', answer.lang === 'fr')
   document.title = $('why').textContent = normal ? 'What happens inside?' :
     answer.lang === 'fr' ? 'Why French?' : 'Where did it stop?'
   $('activation').hidden = !normal
@@ -416,6 +423,16 @@ function start(raw) {
     else if (selected) closePart()
   })
   document.querySelector('main').hidden = false
+  const pick = name => {
+    document.documentElement.dataset.theme = name
+    for (const b of $('themes').children) b.setAttribute('aria-pressed', b.value === name)
+  }
+  for (const b of $('themes').children) b.onclick = () => {
+    pick(b.value)
+    history.replaceState(null, '', '?theme=' + b.value)
+  }
+  const wanted = new URLSearchParams(location.search).get('theme')
+  pick([...$('themes').children].some(b => b.value === wanted) ? wanted : 'dusk')
   layout()
   change('sober')
   $('loading').hidden = true
