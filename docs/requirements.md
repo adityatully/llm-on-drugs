@@ -63,6 +63,8 @@ Started 2027-01-01 from `docs/vision.md`. **Settled** = the user said it. **Prop
 
 ## Proposed: the drug benchmark
 
+**Parked 2027-01-01 (the user):** the details, such as picking a claim from a list or writing it freely, wait until real submissions arrive.
+
 We run it ourselves, when the GPU is free. The visitor's own examples are shown as "picked by the author" and never count as proof.
 
 1. **Claim test.** Questions for the claimed effect, for example "forgets what you told it". Chosen by us, not by the author.
