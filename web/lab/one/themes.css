@@ -1,48 +1,37 @@
-/* Each theme: a quiet room, and the room after the drug. d1, d2 and d3 run from the first layer shown to the last. */
-:root[data-theme]:not([data-theme=navy]) {
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
-  --grain-amount: .3;
-}
-[data-theme]:not([data-theme=navy]) :is(.answers > *, h2, .word, .head .label) { font-family: "Bricolage Grotesque", "DM Sans", sans-serif; letter-spacing: -.03em }
-[data-theme]:not([data-theme=navy]) .answers > * { font-weight: 650 }
+/* Two quiet rooms. Soft contrast, muted colors that belong together, no glow, no grain.
+   The drug only warms the room a little. d1, d2 and d3 run from the first layer shown to the last. */
+:root { --glow: 0; --sheen: 10%; --vein: transparent; --restvein: transparent }
+.answers > * { font-weight: 480; letter-spacing: -.05em; font-size: min(5.9vw, 82px) }
+.answers [lang=fr], .answers .short { font-size: min(7vw, 98px) }
+#paths text { stroke: none }
+.label { text-shadow: none; font-size: 16px }
+.comparison { font-size: 18px }
+#turn, .push #turn { box-shadow: none }
+.push #source::before { box-shadow: none }
 
-[data-theme]:not([data-theme=navy]) #paths text { stroke: none }
-[data-theme]:not([data-theme=navy]) .label { text-shadow: none }
-
-[data-theme=dusk] {
-  --bg: #140e22; --ink: #f8f0f6; --soft: #cbbcd6; --muted: #ab9bbb; --line: #ffffff1f;
-  --cover: #241231; --card: #2a1838; --raised: #ffffff17; --raised2: #ffffff26;
-  --off: #32264b; --offedge: #8f7bb0; --rest1: #8a76ad; --rest2: #493a66; --rest3: #a08cc2; --restvein: #e0d2f5;
-  --gold: #ffb478; --act: #ffb478; --onact: #2b1020; --guide: #ffffff;
-  --d1: #ffb56b; --d2: #ff6484; --d3: #b795ff; --vein: #ffe9dc; --glow: .55;
-  --answer: #ffdcc4; --litword: #ffe3d6;
-  --room: radial-gradient(90% 60% at 50% 108%, #c2453fcc, transparent 75%), radial-gradient(70% 70% at 100% 20%, #5c2a8f99, transparent), linear-gradient(#1c1136, #4b1849 55%, #6d1f47);
+[data-theme=evening] {
+  --bg: #20262f; --cover: #272a32; --card: #2c323c; --raised: #323944; --raised2: #3a424e; --line: #39414d;
+  --ink: #dedad1; --soft: #b9bdc2; --muted: #a0a7b0;
+  --off: #323b47; --offedge: #6c7887; --rest1: #64707f; --rest2: #46505d; --rest3: #64707f;
+  --gold: #d7a77c; --act: #d7a77c; --onact: #2a1f16; --guide: #b9c6d6;
+  --d1: #d7a77c; --d2: #c08d98; --d3: #8ea6c2;
+  --answer: #ead0b6; --litword: #dedad1;
+  --room: linear-gradient(#2a282d, #2e2a2c);
 }
-[data-theme=aurora] {
-  --bg: #07130f; --ink: #effaf4; --soft: #b0cfc3; --muted: #8fb0a4; --line: #ffffff1c;
-  --cover: #0a2523; --card: #0f2d2b; --raised: #ffffff14; --raised2: #ffffff22;
-  --off: #17352e; --offedge: #5f9485; --rest1: #5c9183; --rest2: #24483f; --rest3: #79ad9f; --restvein: #d3f2e6;
-  --gold: #e4fa78; --act: #e4fa78; --onact: #14210a; --guide: #c8ffe6;
-  --d1: #e8ff7a; --d2: #3cf0ad; --d3: #86b4ff; --vein: #f4ffe0; --glow: .5;
-  --answer: #eaffc9; --litword: #e5ffe6;
-  --room: radial-gradient(95% 75% at 12% 0, #0e7a5ecc, transparent), radial-gradient(80% 85% at 100% 100%, #46329ccc, transparent), #072322;
+[data-theme=paper] {
+  color-scheme: light;
+  --bg: #efeae0; --cover: #f1e7d9; --card: #e5dece; --raised: #e1d9ca; --raised2: #d8cfbd; --line: #d8d0c1;
+  --ink: #2d3340; --soft: #525b6b; --muted: #5f6775;
+  --off: #ddd6c8; --offedge: #a39c8d; --rest1: #bbb3a4; --rest2: #cfc8ba; --rest3: #bbb3a4;
+  --gold: #a85f33; --act: #9c552c; --onact: #fbf5ea; --guide: #6b6252;
+  --d1: #c07a4d; --d2: #a86d7d; --d3: #6685a8;
+  --answer: #8f4c28; --litword: #2d3340;
+  --room: linear-gradient(#f3e7d6, #f1e4d3);
 }
-[data-theme=flood] {
-  --bg: #17110f; --ink: #fbf0e6; --soft: #d3c1b5; --muted: #b3a095; --line: #ffffff1f;
-  --cover: #17110f; --card: #2b201c; --raised: #ffffff17; --raised2: #ffffff26;
-  --off: #392b26; --offedge: #9d8478; --rest1: #9a8175; --rest2: #54423a; --rest3: #b09689; --restvein: #f0dfd4;
-  --gold: #ff6a45; --act: #ff6a45; --onact: #260a04; --guide: #ffffff;
-  --d1: #fff3d6; --d2: #ffe9b8; --d3: #fff6e6; --vein: #ffffff; --glow: 0;
-  --answer: #fbf0e6; --litword: #fff3d6;
-  --room: #f5613d; --grain-amount: .2;
+@media (max-width: 760px) {
+  .answers > * { font-size: min(9.4vw, 54px) }
+  .answers [lang=fr] { font-size: min(9vw, 60px) }
+  .answers .short { font-size: min(14.5vw, 84px) }
+  .label { font-size: 15px }
+  .comparison { font-size: 16px }
 }
-[data-theme=flood] .french {
-  --ink: #260a04; --soft: #3d1208; --muted: #47150a; --answer: #260a04; --litword: #260a04; --line: #260a0433; --gold: #260a04;
-  --cover: #f5613d; --card: #ffdcc4; --raised: #260a041f; --raised2: #260a0433; --guide: #260a04;
-  color: var(--ink);
-}
-[data-theme=flood] .french .findings [lang=en] { color: var(--ink) }
-/* Kerning pulls the apostrophes of this font onto the letters. */
-[data-theme]:not([data-theme=navy]) .answers > [lang=fr] { font-kerning: none; letter-spacing: -.012em }
-[data-theme=dusk] .french { --soft: #f2e4ef; --muted: #ecd9ea; --offedge: #d9c0d6 }
-[data-theme=aurora] .french { --soft: #d6efe5; --muted: #c6e6da }

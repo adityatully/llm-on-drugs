@@ -170,8 +170,8 @@ h2 { font-size: 32px; line-height: 1.17; font-weight: 550; letter-spacing: -.045
 }
 .source .bud { border-color: var(--gold) }
 .part.lit .bud {
-  background: radial-gradient(circle at 48% 43%, color-mix(in oklab, var(--lit), white 62%), var(--lit) 82%);
-  border-color: color-mix(in oklab, var(--lit), white 45%);
+  background: radial-gradient(circle at 48% 43%, color-mix(in oklab, var(--lit), white var(--sheen)), var(--lit) 82%);
+  border-color: var(--lit);
   box-shadow: 0 0 calc(var(--glow) * 30px) color-mix(in srgb, var(--lit) 55%, transparent),
     0 0 calc(var(--glow) * 95px) color-mix(in srgb, var(--lit) 38%, transparent);
 }

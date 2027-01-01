@@ -432,7 +432,7 @@ function start(raw) {
     history.replaceState(null, '', '?theme=' + b.value)
   }
   const wanted = new URLSearchParams(location.search).get('theme')
-  pick([...$('themes').children].some(b => b.value === wanted) ? wanted : 'dusk')
+  pick([...$('themes').children].some(b => b.value === wanted) ? wanted : 'evening')
   layout()
   change('sober')
   $('loading').hidden = true
