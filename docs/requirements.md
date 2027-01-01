@@ -61,6 +61,22 @@ Started 2027-01-01 from `docs/vision.md`. **Settled** = the user said it. **Prop
 **Record book entry**
 - Name, author (any name they choose), recipe, one claim in plain words, one example, the twin's example, the circuit if traced, status: new, repeated by us, or did not hold up.
 
+## Components (what must exist, not how it looks)
+
+1. Drug bench: search, blocks, amounts, when it acts.
+2. Talk: question, sober answer, drugged answer, the broken word.
+3. Circuit view.
+4. Part card: readouts, example texts, readers, writers, test switch.
+5. Guide: hints, next step, short explanations.
+6. Library: our drugs with their circuits, later the record book.
+7. Share link and submit.
+8. "What is real here?"
+
+**Circuit view (the user's wish):** the usual picture of a network, made beautiful. Neurons are circles, attention heads are visible as heads, connections light up. Appealing and fascinating, and it is the centre of the site.
+**Proposed rule:** everything that lights up is a measurement. Nothing glows only for show.
+
+**Open:** keep or drop the brain shape, painting the dose, the text effects. Decide while trying designs.
+
 ## Proposed: the drug benchmark
 
 **Parked 2027-01-01 (the user):** the details, such as picking a claim from a list or writing it freely, wait until real submissions arrive.
@@ -104,6 +120,7 @@ Long chats, accounts, comments, votes, other models, uploading code or vectors, 
    a switch to test each part next to a random one, and a map of their own: links are dotted until a test confirms them. The map is what they submit.
 4. How do submissions work? **Settled 2027-01-01:** no GitHub. We check every drug ourselves, on a fixed benchmark, because people can pick only the questions that worked.
    **Proposed:** sharing is a link that holds the recipe. "Submit" on the site sends the recipe, a name and a claim to private storage that only we read.
-5. What stays of the current page?
+5. What stays of the current page? **Settled 2027-01-01:** we fix the components, not the design. The look comes from rounds of trying.
+   The circuit view replaces the dot chart. The brain shape is undecided.
 6. Hosting. Proposed: free Hugging Face GPU, recordings for everything else.
 7. Order of work and what is done by 4 January, 5:30 am IST.
