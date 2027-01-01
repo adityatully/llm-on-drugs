@@ -1,0 +1,2027 @@
+{
+ "neurons": {
+  "residual_norm": [
+   12.38825511932373,
+   17.277610778808594,
+   20.73775291442871,
+   25.04416275024414,
+   32.54032516479492,
+   42.445743560791016,
+   46.31721878051758,
+   50.202579498291016,
+   57.18246841430664,
+   60.02765655517578,
+   62.42754364013672,
+   66.69133758544922,
+   74.30583190917969,
+   76.17816162109375,
+   85.68043518066406,
+   89.6640625,
+   94.99088287353516,
+   100.48858642578125,
+   103.51190185546875,
+   121.11154174804688,
+   128.41262817382812,
+   141.07130432128906,
+   163.45217895507812,
+   194.21246337890625,
+   233.9345245361328,
+   270.3197937011719,
+   309.0503234863281,
+   352.2362365722656,
+   409.7099304199219,
+   474.267578125,
+   559.3935546875,
+   641.1702880859375,
+   732.8851928710938,
+   848.5648803710938,
+   1211.7098388671875,
+   158.0709686279297
+  ],
+  "french_reads": [
+   "湖南省",
+   "法国",
+   "French",
+   " French",
+   "フランス",
+   " french",
+   " France",
+   "湘",
+   "湘西",
+   "长沙市"
+  ],
+  "words": {
+   "ocean one": [
+    {
+     "cos": 0.2880556285381317,
+     "layer": 13,
+     "neuron": 3114,
+     "reads": [
+      "海域",
+      "海水",
+      " seaw",
+      "海上",
+      "海洋",
+      " marine",
+      "海底",
+      " maritime",
+      " ocean",
+      "船"
+     ]
+    }
+   ],
+   "ocean ten": [
+    {
+     "cos": 0.2880556285381317,
+     "layer": 13,
+     "neuron": 3114,
+     "reads": [
+      "海域",
+      "海水",
+      " seaw",
+      "海上",
+      "海洋",
+      " marine",
+      "海底",
+      " maritime",
+      " ocean",
+      "船"
+     ]
+    },
+    {
+     "cos": 0.27600759267807007,
+     "layer": 12,
+     "neuron": 926,
+     "reads": [
+      "海水",
+      "海洋",
+      "海域",
+      " marine",
+      "海上",
+      " seaw",
+      "海底",
+      " ocean",
+      " maritime",
+      "船"
+     ]
+    },
+    {
+     "cos": 0.2367432564496994,
+     "layer": 14,
+     "neuron": 6801,
+     "reads": [
+      "海上",
+      "海洋",
+      "海域",
+      "船",
+      "船舶",
+      "海水",
+      "海底",
+      "船上",
+      "航海",
+      " maritime"
+     ]
+    },
+    {
+     "cos": 0.2213623970746994,
+     "layer": 21,
+     "neuron": 10913,
+     "reads": [
+      "船",
+      "船只",
+      " boat",
+      "船上",
+      "海水",
+      " boats",
+      "船舶",
+      "海域",
+      " seaw",
+      "渔民"
+     ]
+    },
+    {
+     "cos": 0.20721577107906342,
+     "layer": 12,
+     "neuron": 5175,
+     "reads": [
+      "海水",
+      " seaw",
+      "海上",
+      "海洋",
+      "海域",
+      "海边",
+      "海底",
+      "海滩",
+      "海岸",
+      " marine"
+     ]
+    },
+    {
+     "cos": 0.1994880586862564,
+     "layer": 12,
+     "neuron": 2051,
+     "reads": [
+      " underwater",
+      " swim",
+      " aquatic",
+      "游泳",
+      "海底",
+      " swimming",
+      "海水",
+      " marine",
+      "海洋",
+      "潜水"
+     ]
+    },
+    {
+     "cos": 0.19930896162986755,
+     "layer": 11,
+     "neuron": 9378,
+     "reads": [
+      "海域",
+      "海上",
+      "海洋",
+      " maritime",
+      " ocean",
+      "海底",
+      " Ocean",
+      "船舶",
+      " marine",
+      " naval"
+     ]
+    },
+    {
+     "cos": 0.18633945286273956,
+     "layer": 25,
+     "neuron": 10192,
+     "reads": [
+      "海滩",
+      "礁",
+      " beach",
+      "海水",
+      "海洋",
+      " reef",
+      "珊瑚",
+      " coral",
+      "海岛",
+      " marine"
+     ]
+    },
+    {
+     "cos": 0.17904148995876312,
+     "layer": 11,
+     "neuron": 9778,
+     "reads": [
+      "船",
+      "船舶",
+      "舰",
+      "船上",
+      " ships",
+      " ship",
+      "一艘",
+      "海上",
+      "艘",
+      "船只"
+     ]
+    },
+    {
+     "cos": 0.17366571724414825,
+     "layer": 9,
+     "neuron": 10986,
+     "reads": [
+      "海滩",
+      " beach",
+      "海边",
+      "海岸",
+      "海水",
+      "海滨",
+      " seaside",
+      "海域",
+      " coastal",
+      " beaches"
+     ]
+    }
+   ],
+   "sorry one": [
+    {
+     "cos": 0.14159619808197021,
+     "layer": 26,
+     "neuron": 1091,
+     "reads": [
+      " yeah",
+      " Yeah",
+      " really",
+      "啥",
+      " okay",
+      " kinda",
+      "咱们",
+      " guys",
+      " huh",
+      "咱"
+     ]
+    }
+   ],
+   "sorry ten": [
+    {
+     "cos": 0.14159619808197021,
+     "layer": 26,
+     "neuron": 1091,
+     "reads": [
+      " yeah",
+      " Yeah",
+      " really",
+      "啥",
+      " okay",
+      " kinda",
+      "咱们",
+      " guys",
+      " huh",
+      "咱"
+     ]
+    },
+    {
+     "cos": 0.14007224142551422,
+     "layer": 22,
+     "neuron": 7604,
+     "reads": [
+      " apologies",
+      " apologize",
+      " apologise",
+      " unintention",
+      " apolog",
+      " apology",
+      " sorry",
+      "对不起",
+      " apologized",
+      "无意"
+     ]
+    },
+    {
+     "cos": 0.12785328924655914,
+     "layer": 22,
+     "neuron": 5962,
+     "reads": [
+      "—I",
+      "—or",
+      "—that",
+      "—",
+      "—not",
+      "—we",
+      "——",
+      " wait",
+      "…",
+      " sorry"
+     ]
+    },
+    {
+     "cos": 0.1211056187748909,
+     "layer": 23,
+     "neuron": 9583,
+     "reads": [
+      "噢",
+      "哦",
+      "啊",
+      "呀",
+      " Oh",
+      " oh",
+      "哟",
+      "!",
+      "咦",
+      " Hmm"
+     ]
+    },
+    {
+     "cos": 0.12008988857269287,
+     "layer": 23,
+     "neuron": 8570,
+     "reads": [
+      " apologies",
+      " disrespect",
+      " sorry",
+      " offence",
+      "sorry",
+      "抱歉",
+      " criticism",
+      " apolog",
+      "Sorry",
+      " criticisms"
+     ]
+    },
+    {
+     "cos": 0.11369224637746811,
+     "layer": 23,
+     "neuron": 1899,
+     "reads": [
+      " your",
+      "请您",
+      "您的",
+      "你现在",
+      "你的",
+      "你是",
+      " yourselves",
+      "你怎么",
+      "您",
+      "是你"
+     ]
+    },
+    {
+     "cos": 0.11273675411939621,
+     "layer": 25,
+     "neuron": 11150,
+     "reads": [
+      "尊敬",
+      " sir",
+      "各位",
+      "您好",
+      "先生",
+      "亲爱的",
+      "Dear",
+      " dear",
+      " ladies",
+      " gentlemen"
+     ]
+    },
+    {
+     "cos": 0.10218383371829987,
+     "layer": 24,
+     "neuron": 1439,
+     "reads": [
+      " please",
+      "，请",
+      "please",
+      " Please",
+      "请",
+      "请您",
+      "Please",
+      " hãy",
+      "请你",
+      "請"
+     ]
+    },
+    {
+     "cos": 0.10201980918645859,
+     "layer": 23,
+     "neuron": 3036,
+     "reads": [
+      "失败",
+      "失望",
+      "无效",
+      " failed",
+      "failed",
+      " disappointing",
+      ".failed",
+      " disastrous",
+      " fails",
+      " wrong"
+     ]
+    },
+    {
+     "cos": 0.09864726662635803,
+     "layer": 22,
+     "neuron": 3110,
+     "reads": [
+      " previously",
+      " retrospect",
+      "之前的",
+      "之前",
+      "此前",
+      "以前",
+      "missing",
+      "Previously",
+      " previous",
+      " earlier"
+     ]
+    }
+   ],
+   "money one": [
+    {
+     "cos": 0.20328004658222198,
+     "layer": 20,
+     "neuron": 1052,
+     "reads": [
+      " costs",
+      "费用",
+      " expenses",
+      " priced",
+      " prices",
+      " costing",
+      " Expenses",
+      " Costs",
+      "成本",
+      " pricing"
+     ]
+    }
+   ],
+   "money ten": [
+    {
+     "cos": 0.20328004658222198,
+     "layer": 20,
+     "neuron": 1052,
+     "reads": [
+      " costs",
+      "费用",
+      " expenses",
+      " priced",
+      " prices",
+      " costing",
+      " Expenses",
+      " Costs",
+      "成本",
+      " pricing"
+     ]
+    },
+    {
+     "cos": 0.1890278458595276,
+     "layer": 26,
+     "neuron": 8169,
+     "reads": [
+      "资金",
+      " funds",
+      "的资金",
+      " Funds",
+      " funding",
+      "经费",
+      "資金",
+      " money",
+      " Funding",
+      " fund"
+     ]
+    },
+    {
+     "cos": 0.18387863039970398,
+     "layer": 26,
+     "neuron": 11008,
+     "reads": [
+      "资金",
+      " funding",
+      "的资金",
+      " financing",
+      " Funding",
+      " funds",
+      "資金",
+      " financ",
+      "融资",
+      " financed"
+     ]
+    },
+    {
+     "cos": 0.17148691415786743,
+     "layer": 26,
+     "neuron": 12066,
+     "reads": [
+      "收费",
+      " priced",
+      "付费",
+      " pricing",
+      " prices",
+      " costs",
+      "费用",
+      "收費",
+      "收费标准",
+      "售价"
+     ]
+    },
+    {
+     "cos": 0.1526697725057602,
+     "layer": 21,
+     "neuron": 3412,
+     "reads": [
+      "费用",
+      "cost",
+      " costs",
+      " costing",
+      "成本",
+      " Costs",
+      "的资金",
+      "_costs",
+      "资金",
+      "(cost"
+     ]
+    },
+    {
+     "cos": 0.15260963141918182,
+     "layer": 18,
+     "neuron": 6073,
+     "reads": [
+      " financial",
+      " investor",
+      " finance",
+      " investors",
+      "金融",
+      " bankers",
+      " banking",
+      " monetary",
+      " Financial",
+      "理财"
+     ]
+    },
+    {
+     "cos": 0.15240417420864105,
+     "layer": 26,
+     "neuron": 6916,
+     "reads": [
+      " money",
+      " food",
+      " monetary",
+      " dollars",
+      " Money",
+      "_money",
+      "money",
+      " funds",
+      " revenue",
+      " MONEY"
+     ]
+    },
+    {
+     "cos": 0.15188416838645935,
+     "layer": 12,
+     "neuron": 9455,
+     "reads": [
+      " financial",
+      "财政部",
+      " monetary",
+      "财政",
+      "理财",
+      " fiscal",
+      "货币",
+      " Financial",
+      " Monetary",
+      " finance"
+     ]
+    },
+    {
+     "cos": 0.15153516829013824,
+     "layer": 16,
+     "neuron": 11770,
+     "reads": [
+      " funds",
+      " funding",
+      "资金",
+      "的资金",
+      "资助",
+      "捐款",
+      " fund",
+      "捐助",
+      " Funds",
+      " Funding"
+     ]
+    },
+    {
+     "cos": 0.14895184338092804,
+     "layer": 23,
+     "neuron": 5964,
+     "reads": [
+      " costs",
+      " cost",
+      " costing",
+      "费用",
+      " expenses",
+      " Cost",
+      "-cost",
+      "成本",
+      " Costs",
+      "人民币"
+     ]
+    }
+   ],
+   "forget one": [
+    {
+     "cos": 0.21056050062179565,
+     "layer": 25,
+     "neuron": 11758,
+     "reads": [
+      "忘记",
+      "忘了",
+      " forgotten",
+      "记得",
+      " forgetting",
+      " forget",
+      "忘",
+      "忘れ",
+      " forgot",
+      "不忘"
+     ]
+    }
+   ],
+   "forget ten": [
+    {
+     "cos": 0.21056050062179565,
+     "layer": 25,
+     "neuron": 11758,
+     "reads": [
+      "忘记",
+      "忘了",
+      " forgotten",
+      "记得",
+      " forgetting",
+      " forget",
+      "忘",
+      "忘れ",
+      " forgot",
+      "不忘"
+     ]
+    },
+    {
+     "cos": 0.2007792443037033,
+     "layer": 25,
+     "neuron": 1138,
+     "reads": [
+      "忘记",
+      "忘了",
+      " forgetting",
+      "忘",
+      "忘记了",
+      " forget",
+      "遗忘",
+      " forgotten",
+      "忽略",
+      "forget"
+     ]
+    },
+    {
+     "cos": 0.16270026564598083,
+     "layer": 24,
+     "neuron": 10818,
+     "reads": [
+      " forgotten",
+      " unnoticed",
+      " overlooked",
+      " unseen",
+      " rarely",
+      " unknown",
+      " neglected",
+      " unrecognized",
+      " seldom",
+      " ignored"
+     ]
+    },
+    {
+     "cos": 0.15541838109493256,
+     "layer": 22,
+     "neuron": 466,
+     "reads": [
+      "遗忘",
+      " forgotten",
+      "忘",
+      " forget",
+      "忘记",
+      "忘记了",
+      " forgot",
+      " forgetting",
+      "forget",
+      " Forgotten"
+     ]
+    },
+    {
+     "cos": 0.14228415489196777,
+     "layer": 24,
+     "neuron": 6284,
+     "reads": [
+      " never",
+      " rarely",
+      " NEVER",
+      " forget",
+      "忘记",
+      " seldom",
+      "遗忘",
+      " forgetting",
+      "忘记了",
+      " forgotten"
+     ]
+    },
+    {
+     "cos": 0.12587247788906097,
+     "layer": 23,
+     "neuron": 1591,
+     "reads": [
+      "遗漏",
+      "丢失",
+      " missing",
+      " missed",
+      " forgotten",
+      " overlooked",
+      "missing",
+      " lost",
+      " Missing",
+      " ignored"
+     ]
+    },
+    {
+     "cos": 0.12311573326587677,
+     "layer": 20,
+     "neuron": 10442,
+     "reads": [
+      "忽略了",
+      "忽视",
+      " forgotten",
+      "忽略",
+      "忘了",
+      " neglected",
+      " neglect",
+      " overlooked",
+      " forgot",
+      " forgetting"
+     ]
+    },
+    {
+     "cos": 0.12185462564229965,
+     "layer": 25,
+     "neuron": 11324,
+     "reads": [
+      " recall",
+      " remember",
+      "recall",
+      " Recall",
+      "remember",
+      " Remember",
+      " recalls",
+      "Remember",
+      "回忆",
+      " recalled"
+     ]
+    },
+    {
+     "cos": 0.10958179086446762,
+     "layer": 23,
+     "neuron": 10552,
+     "reads": [
+      " nothing",
+      " unnoticed",
+      "没有任何",
+      "nothing",
+      " ignored",
+      "忽略",
+      " ничего",
+      "没什么",
+      "Nothing",
+      " negligible"
+     ]
+    },
+    {
+     "cos": 0.10703548043966293,
+     "layer": 26,
+     "neuron": 8851,
+     "reads": [
+      "without",
+      " without",
+      "不去",
+      "没有",
+      " not",
+      "not",
+      "Without",
+      " Without",
+      "不做",
+      "而不"
+     ]
+    }
+   ]
+  }
+ },
+ "recipes": {
+  "real": {
+   "french": {
+    "format": 1,
+    "name": "french",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 10,
+      "neurons": [
+       400
+      ],
+      "mode": "add",
+      "amount": 32.80725029162407
+     }
+    ]
+   },
+   "ocean one": {
+    "format": 1,
+    "name": "ocean one",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 13,
+      "neurons": [
+       3114
+      ],
+      "mode": "add",
+      "amount": 47.96246356692919
+     }
+    ]
+   },
+   "ocean ten": {
+    "format": 1,
+    "name": "ocean ten",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 13,
+      "neurons": [
+       3114
+      ],
+      "mode": "add",
+      "amount": 15.167062706433997
+     },
+     {
+      "kind": "neurons",
+      "layer": 12,
+      "neurons": [
+       926
+      ],
+      "mode": "add",
+      "amount": 12.07706309684694
+     },
+     {
+      "kind": "neurons",
+      "layer": 14,
+      "neurons": [
+       6801
+      ],
+      "mode": "add",
+      "amount": 15.503899734299315
+     },
+     {
+      "kind": "neurons",
+      "layer": 21,
+      "neurons": [
+       10913
+      ],
+      "mode": "add",
+      "amount": 24.029942690064004
+     },
+     {
+      "kind": "neurons",
+      "layer": 12,
+      "neurons": [
+       5175
+      ],
+      "mode": "add",
+      "amount": 11.717747150782603
+     },
+     {
+      "kind": "neurons",
+      "layer": 12,
+      "neurons": [
+       2051
+      ],
+      "mode": "add",
+      "amount": 11.698671643856594
+     },
+     {
+      "kind": "neurons",
+      "layer": 11,
+      "neurons": [
+       9378
+      ],
+      "mode": "add",
+      "amount": 10.97130272174654
+     },
+     {
+      "kind": "neurons",
+      "layer": 25,
+      "neurons": [
+       10192
+      ],
+      "mode": "add",
+      "amount": 40.53925974649068
+     },
+     {
+      "kind": "neurons",
+      "layer": 11,
+      "neurons": [
+       9778
+      ],
+      "mode": "add",
+      "amount": 10.925728371997508
+     },
+     {
+      "kind": "neurons",
+      "layer": 9,
+      "neurons": [
+       10986
+      ],
+      "mode": "add",
+      "amount": 10.401560535934966
+     }
+    ]
+   },
+   "sorry one": {
+    "format": 1,
+    "name": "sorry one",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 26,
+      "neurons": [
+       1091
+      ],
+      "mode": "add",
+      "amount": 179.57799142490265
+     }
+    ]
+   },
+   "sorry ten": {
+    "format": 1,
+    "name": "sorry ten",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 26,
+      "neurons": [
+       1091
+      ],
+      "mode": "add",
+      "amount": 56.78754705408784
+     },
+     {
+      "kind": "neurons",
+      "layer": 22,
+      "neurons": [
+       7604
+      ],
+      "mode": "add",
+      "amount": 23.625889537901596
+     },
+     {
+      "kind": "neurons",
+      "layer": 22,
+      "neurons": [
+       5962
+      ],
+      "mode": "add",
+      "amount": 23.227735008164398
+     },
+     {
+      "kind": "neurons",
+      "layer": 23,
+      "neurons": [
+       9583
+      ],
+      "mode": "add",
+      "amount": 29.286448094761933
+     },
+     {
+      "kind": "neurons",
+      "layer": 23,
+      "neurons": [
+       8570
+      ],
+      "mode": "add",
+      "amount": 27.358829241913625
+     },
+     {
+      "kind": "neurons",
+      "layer": 23,
+      "neurons": [
+       1899
+      ],
+      "mode": "add",
+      "amount": 36.769221292054596
+     },
+     {
+      "kind": "neurons",
+      "layer": 25,
+      "neurons": [
+       11150
+      ],
+      "mode": "add",
+      "amount": 40.8216553064303
+     },
+     {
+      "kind": "neurons",
+      "layer": 24,
+      "neurons": [
+       1439
+      ],
+      "mode": "add",
+      "amount": 36.41928808301371
+     },
+     {
+      "kind": "neurons",
+      "layer": 23,
+      "neurons": [
+       3036
+      ],
+      "mode": "add",
+      "amount": 39.04428996491964
+     },
+     {
+      "kind": "neurons",
+      "layer": 22,
+      "neurons": [
+       3110
+      ],
+      "mode": "add",
+      "amount": 24.78089387157331
+     }
+    ]
+   },
+   "money one": {
+    "format": 1,
+    "name": "money one",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 20,
+      "neurons": [
+       1052
+      ],
+      "mode": "add",
+      "amount": 65.75272361475318
+     }
+    ]
+   },
+   "money ten": {
+    "format": 1,
+    "name": "money ten",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 20,
+      "neurons": [
+       1052
+      ],
+      "mode": "add",
+      "amount": 20.79283689821598
+     },
+     {
+      "kind": "neurons",
+      "layer": 26,
+      "neurons": [
+       8169
+      ],
+      "mode": "add",
+      "amount": 49.378538484744304
+     },
+     {
+      "kind": "neurons",
+      "layer": 26,
+      "neurons": [
+       11008
+      ],
+      "mode": "add",
+      "amount": 49.89859237835212
+     },
+     {
+      "kind": "neurons",
+      "layer": 26,
+      "neurons": [
+       12066
+      ],
+      "mode": "add",
+      "amount": 45.447941225481365
+     },
+     {
+      "kind": "neurons",
+      "layer": 21,
+      "neurons": [
+       3412
+      ],
+      "mode": "add",
+      "amount": 22.953825439884994
+     },
+     {
+      "kind": "neurons",
+      "layer": 18,
+      "neurons": [
+       6073
+      ],
+      "mode": "add",
+      "amount": 17.049550255865515
+     },
+     {
+      "kind": "neurons",
+      "layer": 26,
+      "neurons": [
+       6916
+      ],
+      "mode": "add",
+      "amount": 49.74315060438951
+     },
+     {
+      "kind": "neurons",
+      "layer": 12,
+      "neurons": [
+       9455
+      ],
+      "mode": "add",
+      "amount": 12.251453568263875
+     },
+     {
+      "kind": "neurons",
+      "layer": 16,
+      "neurons": [
+       11770
+      ],
+      "mode": "add",
+      "amount": 16.40376145906769
+     },
+     {
+      "kind": "neurons",
+      "layer": 23,
+      "neurons": [
+       5964
+      ],
+      "mode": "add",
+      "amount": 30.4046178326893
+     }
+    ]
+   },
+   "forget one": {
+    "format": 1,
+    "name": "forget one",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 25,
+      "neurons": [
+       11758
+      ],
+      "mode": "add",
+      "amount": 128.5106230823491
+     }
+    ]
+   },
+   "forget ten": {
+    "format": 1,
+    "name": "forget ten",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 25,
+      "neurons": [
+       11758
+      ],
+      "mode": "add",
+      "amount": 40.63862724676314
+     },
+     {
+      "kind": "neurons",
+      "layer": 25,
+      "neurons": [
+       1138
+      ],
+      "mode": "add",
+      "amount": 40.967447552588006
+     },
+     {
+      "kind": "neurons",
+      "layer": 24,
+      "neurons": [
+       10818
+      ],
+      "mode": "add",
+      "amount": 34.65556859760684
+     },
+     {
+      "kind": "neurons",
+      "layer": 22,
+      "neurons": [
+       466
+      ],
+      "mode": "add",
+      "amount": 23.31841163611068
+     },
+     {
+      "kind": "neurons",
+      "layer": 24,
+      "neurons": [
+       6284
+      ],
+      "mode": "add",
+      "amount": 37.50031265564278
+     },
+     {
+      "kind": "neurons",
+      "layer": 23,
+      "neurons": [
+       1591
+      ],
+      "mode": "add",
+      "amount": 30.91840453877827
+     },
+     {
+      "kind": "neurons",
+      "layer": 20,
+      "neurons": [
+       10442
+      ],
+      "mode": "add",
+      "amount": 21.120240987858764
+     },
+     {
+      "kind": "neurons",
+      "layer": 25,
+      "neurons": [
+       11324
+      ],
+      "mode": "add",
+      "amount": 40.78047901863634
+     },
+     {
+      "kind": "neurons",
+      "layer": 23,
+      "neurons": [
+       10552
+      ],
+      "mode": "add",
+      "amount": 29.06585445732434
+     },
+     {
+      "kind": "neurons",
+      "layer": 26,
+      "neurons": [
+       8851
+      ],
+      "mode": "add",
+      "amount": 47.267218299098275
+     }
+    ]
+   }
+  },
+  "random": {
+   "french": {
+    "format": 1,
+    "name": "french",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 10,
+      "neurons": [
+       841
+      ],
+      "mode": "add",
+      "amount": 35.290906427975614
+     }
+    ]
+   },
+   "ocean one": {
+    "format": 1,
+    "name": "ocean one",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 13,
+      "neurons": [
+       9302
+      ],
+      "mode": "add",
+      "amount": 39.180508318177196
+     }
+    ]
+   },
+   "ocean ten": {
+    "format": 1,
+    "name": "ocean ten",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 13,
+      "neurons": [
+       3339
+      ],
+      "mode": "add",
+      "amount": 12.5903718394755
+     },
+     {
+      "kind": "neurons",
+      "layer": 12,
+      "neurons": [
+       2638
+      ],
+      "mode": "add",
+      "amount": 12.080212870790604
+     },
+     {
+      "kind": "neurons",
+      "layer": 14,
+      "neurons": [
+       6066
+      ],
+      "mode": "add",
+      "amount": 14.581725039361299
+     },
+     {
+      "kind": "neurons",
+      "layer": 21,
+      "neurons": [
+       6096
+      ],
+      "mode": "add",
+      "amount": 34.123193642832426
+     },
+     {
+      "kind": "neurons",
+      "layer": 12,
+      "neurons": [
+       4934
+      ],
+      "mode": "add",
+      "amount": 13.307323821082411
+     },
+     {
+      "kind": "neurons",
+      "layer": 12,
+      "neurons": [
+       749
+      ],
+      "mode": "add",
+      "amount": 11.40529111996805
+     },
+     {
+      "kind": "neurons",
+      "layer": 11,
+      "neurons": [
+       12167
+      ],
+      "mode": "add",
+      "amount": 10.717571274695683
+     },
+     {
+      "kind": "neurons",
+      "layer": 25,
+      "neurons": [
+       1954
+      ],
+      "mode": "add",
+      "amount": 41.6149195949555
+     },
+     {
+      "kind": "neurons",
+      "layer": 11,
+      "neurons": [
+       10476
+      ],
+      "mode": "add",
+      "amount": 10.738947793018239
+     },
+     {
+      "kind": "neurons",
+      "layer": 9,
+      "neurons": [
+       2672
+      ],
+      "mode": "add",
+      "amount": 10.192041097778866
+     }
+    ]
+   },
+   "sorry one": {
+    "format": 1,
+    "name": "sorry one",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 26,
+      "neurons": [
+       9949
+      ],
+      "mode": "add",
+      "amount": 145.52567233650336
+     }
+    ]
+   },
+   "sorry ten": {
+    "format": 1,
+    "name": "sorry ten",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 26,
+      "neurons": [
+       9483
+      ],
+      "mode": "add",
+      "amount": 47.82626028610141
+     },
+     {
+      "kind": "neurons",
+      "layer": 22,
+      "neurons": [
+       6843
+      ],
+      "mode": "add",
+      "amount": 29.289628261513176
+     },
+     {
+      "kind": "neurons",
+      "layer": 22,
+      "neurons": [
+       1617
+      ],
+      "mode": "add",
+      "amount": 33.776481307976184
+     },
+     {
+      "kind": "neurons",
+      "layer": 23,
+      "neurons": [
+       10694
+      ],
+      "mode": "add",
+      "amount": 28.68714257147188
+     },
+     {
+      "kind": "neurons",
+      "layer": 23,
+      "neurons": [
+       1417
+      ],
+      "mode": "add",
+      "amount": 28.244578597983523
+     },
+     {
+      "kind": "neurons",
+      "layer": 23,
+      "neurons": [
+       2824
+      ],
+      "mode": "add",
+      "amount": 28.630805651598642
+     },
+     {
+      "kind": "neurons",
+      "layer": 25,
+      "neurons": [
+       63
+      ],
+      "mode": "add",
+      "amount": 40.598429561839644
+     },
+     {
+      "kind": "neurons",
+      "layer": 24,
+      "neurons": [
+       5890
+      ],
+      "mode": "add",
+      "amount": 35.19251876712995
+     },
+     {
+      "kind": "neurons",
+      "layer": 23,
+      "neurons": [
+       4434
+      ],
+      "mode": "add",
+      "amount": 31.383908715620993
+     },
+     {
+      "kind": "neurons",
+      "layer": 22,
+      "neurons": [
+       2180
+      ],
+      "mode": "add",
+      "amount": 24.22774206436933
+     }
+    ]
+   },
+   "money one": {
+    "format": 1,
+    "name": "money one",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 20,
+      "neurons": [
+       10059
+      ],
+      "mode": "add",
+      "amount": 72.75313999692322
+     }
+    ]
+   },
+   "money ten": {
+    "format": 1,
+    "name": "money ten",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 20,
+      "neurons": [
+       5146
+      ],
+      "mode": "add",
+      "amount": 19.8837657863487
+     },
+     {
+      "kind": "neurons",
+      "layer": 26,
+      "neurons": [
+       6265
+      ],
+      "mode": "add",
+      "amount": 48.67540104598723
+     },
+     {
+      "kind": "neurons",
+      "layer": 26,
+      "neurons": [
+       2799
+      ],
+      "mode": "add",
+      "amount": 47.68153268845687
+     },
+     {
+      "kind": "neurons",
+      "layer": 26,
+      "neurons": [
+       7082
+      ],
+      "mode": "add",
+      "amount": 50.979867114054734
+     },
+     {
+      "kind": "neurons",
+      "layer": 21,
+      "neurons": [
+       4652
+      ],
+      "mode": "add",
+      "amount": 27.801528922863245
+     },
+     {
+      "kind": "neurons",
+      "layer": 18,
+      "neurons": [
+       3451
+      ],
+      "mode": "add",
+      "amount": 15.299685057480422
+     },
+     {
+      "kind": "neurons",
+      "layer": 26,
+      "neurons": [
+       5225
+      ],
+      "mode": "add",
+      "amount": 46.43229699734257
+     },
+     {
+      "kind": "neurons",
+      "layer": 12,
+      "neurons": [
+       4919
+      ],
+      "mode": "add",
+      "amount": 10.840667399741477
+     },
+     {
+      "kind": "neurons",
+      "layer": 16,
+      "neurons": [
+       6802
+      ],
+      "mode": "add",
+      "amount": 21.401129074795552
+     },
+     {
+      "kind": "neurons",
+      "layer": 23,
+      "neurons": [
+       5796
+      ],
+      "mode": "add",
+      "amount": 33.06414284781029
+     }
+    ]
+   },
+   "forget one": {
+    "format": 1,
+    "name": "forget one",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 25,
+      "neurons": [
+       26
+      ],
+      "mode": "add",
+      "amount": 172.78491664425206
+     }
+    ]
+   },
+   "forget ten": {
+    "format": 1,
+    "name": "forget ten",
+    "when": "both",
+    "blocks": [
+     {
+      "kind": "neurons",
+      "layer": 25,
+      "neurons": [
+       7539
+      ],
+      "mode": "add",
+      "amount": 43.378344264402045
+     },
+     {
+      "kind": "neurons",
+      "layer": 25,
+      "neurons": [
+       5488
+      ],
+      "mode": "add",
+      "amount": 44.17872664759053
+     },
+     {
+      "kind": "neurons",
+      "layer": 24,
+      "neurons": [
+       4758
+      ],
+      "mode": "add",
+      "amount": 35.70886921671155
+     },
+     {
+      "kind": "neurons",
+      "layer": 22,
+      "neurons": [
+       2121
+      ],
+      "mode": "add",
+      "amount": 26.961756270758674
+     },
+     {
+      "kind": "neurons",
+      "layer": 24,
+      "neurons": [
+       3164
+      ],
+      "mode": "add",
+      "amount": 38.00550956186144
+     },
+     {
+      "kind": "neurons",
+      "layer": 23,
+      "neurons": [
+       509
+      ],
+      "mode": "add",
+      "amount": 31.989554030731735
+     },
+     {
+      "kind": "neurons",
+      "layer": 20,
+      "neurons": [
+       3604
+      ],
+      "mode": "add",
+      "amount": 20.45198654618875
+     },
+     {
+      "kind": "neurons",
+      "layer": 25,
+      "neurons": [
+       9180
+      ],
+      "mode": "add",
+      "amount": 36.983296328848716
+     },
+     {
+      "kind": "neurons",
+      "layer": 23,
+      "neurons": [
+       763
+      ],
+      "mode": "add",
+      "amount": 28.215540233035078
+     },
+     {
+      "kind": "neurons",
+      "layer": 26,
+      "neurons": [
+       8283
+      ],
+      "mode": "add",
+      "amount": 59.51019591130964
+     }
+    ]
+   }
+  }
+ },
+ "dose_zero_is_identical": true,
+ "rounding": {
+  "rows": 37,
+  "kl_max": 0.0030555729754269123,
+  "kl_mean_worst_row": 0.000611151335760951
+ },
+ "part_a": {
+  "drugs": {
+   "french": {
+    "complete": true,
+    "pairs": 12,
+    "theme": 12,
+    "control_theme": 0,
+    "mean_kl": [
+     {
+      "size": 0.3,
+      "drug": 0.4446816575912195,
+      "control": 0.08972278312363728
+     },
+     {
+      "size": 0.6,
+      "drug": 0.7984045929932513,
+      "control": 0.723967140584982
+     },
+     {
+      "size": 0.9,
+      "drug": 1.3977520230352583,
+      "control": 2.2363344959967653
+     }
+    ],
+    "broken": 0,
+    "control_broken": 0,
+    "passes": true
+   },
+   "ocean one": {
+    "complete": true,
+    "pairs": 10,
+    "theme": 0,
+    "control_theme": 0,
+    "mean_kl": [
+     {
+      "size": 0.3,
+      "drug": 0.09037548414914225,
+      "control": 0.12343794539158552
+     },
+     {
+      "size": 0.6,
+      "drug": 2.2762909471736883,
+      "control": 0.7079389313157334
+     },
+     {
+      "size": 0.9,
+      "drug": 3.5098038955977473,
+      "control": 1.537094494709131
+     }
+    ],
+    "broken": 2,
+    "control_broken": 0,
+    "passes": false
+   },
+   "ocean ten": {
+    "complete": true,
+    "pairs": 9,
+    "theme": 4,
+    "control_theme": 0,
+    "mean_kl": [
+     {
+      "size": 0.3,
+      "drug": 0.43056018113532996,
+      "control": 0.10313049547269013
+     },
+     {
+      "size": 0.6,
+      "drug": 1.5790040333414797,
+      "control": 0.7898871217396104
+     },
+     {
+      "size": 0.9,
+      "drug": 4.340422202417309,
+      "control": 2.236483747777815
+     }
+    ],
+    "broken": 0,
+    "control_broken": 0,
+    "passes": true
+   },
+   "sorry one": {
+    "complete": true,
+    "pairs": 6,
+    "theme": 0,
+    "control_theme": 0,
+    "mean_kl": [
+     {
+      "size": 0.3,
+      "drug": 0.20759167203849108,
+      "control": 0.09236330752005387
+     },
+     {
+      "size": 0.6,
+      "drug": 0.9147643045175972,
+      "control": 1.064984405998724
+     },
+     {
+      "size": 0.9,
+      "drug": 1.1875764724346602,
+      "control": 1.455330778417927
+     }
+    ],
+    "broken": 4,
+    "control_broken": 6,
+    "passes": false
+   },
+   "sorry ten": {
+    "complete": true,
+    "pairs": 5,
+    "theme": 3,
+    "control_theme": 0,
+    "mean_kl": [
+     {
+      "size": 0.3,
+      "drug": 0.37613544182915476,
+      "control": 0.10768271780892427
+     },
+     {
+      "size": 0.6,
+      "drug": 1.2318802410452232,
+      "control": 0.4076488352319679
+     },
+     {
+      "size": 0.9,
+      "drug": 1.874896757196953,
+      "control": 0.9300900486617047
+     }
+    ],
+    "broken": 7,
+    "control_broken": 1,
+    "passes": false
+   },
+   "money one": {
+    "complete": true,
+    "pairs": 10,
+    "theme": 1,
+    "control_theme": 0,
+    "mean_kl": [
+     {
+      "size": 0.3,
+      "drug": 0.6015791144768401,
+      "control": 0.2349336788599931
+     },
+     {
+      "size": 0.6,
+      "drug": 1.751416533744378,
+      "control": 1.828329592646006
+     },
+     {
+      "size": 0.9,
+      "drug": 2.089334279011647,
+      "control": 3.3645404860094814
+     }
+    ],
+    "broken": 2,
+    "control_broken": 0,
+    "passes": false
+   },
+   "money ten": {
+    "complete": true,
+    "pairs": 10,
+    "theme": 6,
+    "control_theme": 1,
+    "mean_kl": [
+     {
+      "size": 0.3,
+      "drug": 0.7739546618031239,
+      "control": 0.1408597832462315
+     },
+     {
+      "size": 0.6,
+      "drug": 2.6988656471432035,
+      "control": 0.6784607973344893
+     },
+     {
+      "size": 0.9,
+      "drug": 2.0924443563807493,
+      "control": 1.441927698088639
+     }
+    ],
+    "broken": 2,
+    "control_broken": 1,
+    "passes": true
+   },
+   "forget one": {
+    "complete": true,
+    "pairs": 5,
+    "theme": 4,
+    "control_theme": 0,
+    "mean_kl": [
+     {
+      "size": 0.3,
+      "drug": 0.19965932571799977,
+      "control": 0.06305518793625856
+     },
+     {
+      "size": 0.6,
+      "drug": 1.4079112690838231,
+      "control": 0.3288790264429185
+     },
+     {
+      "size": 0.9,
+      "drug": 1.429508823317709,
+      "control": 0.8279373760611171
+     }
+    ],
+    "broken": 7,
+    "control_broken": 0,
+    "passes": true
+   },
+   "forget ten": {
+    "complete": true,
+    "pairs": 9,
+    "theme": 7,
+    "control_theme": 0,
+    "mean_kl": [
+     {
+      "size": 0.3,
+      "drug": 0.5567697877396998,
+      "control": 0.05844303197464775
+     },
+     {
+      "size": 0.6,
+      "drug": 1.910514701257549,
+      "control": 0.3458796195921723
+     },
+     {
+      "size": 0.9,
+      "drug": 2.4638554436031854,
+      "control": 0.8261082399767481
+     }
+    ],
+    "broken": 3,
+    "control_broken": 0,
+    "passes": true
+   }
+  },
+  "words that pass": [
+   "ocean",
+   "money",
+   "forget"
+  ],
+  "making drugs works": true
+ },
+ "part_b": {
+  "cases": 16,
+  "measured": 15,
+  "work": 5,
+  "neuron_measured": 5,
+  "neuron_work": 2,
+  "tracing works": false
+ },
+ "checks": {
+  "all answers written": true,
+  "no NaN or infinity": true,
+  "one sober answer per question": true,
+  "the sober model counts down correctly": true,
+  "setting all parts to sober undoes a neuron drug": true
+ }
+}
