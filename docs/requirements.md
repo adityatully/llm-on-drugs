@@ -31,6 +31,7 @@ Started 2027-01-01 from `docs/vision.md`. **Settled** = the user said it. **Prop
 - Never an empty bench: starter words to try, and three unfinished drugs to change.
 - After every result, one suggested next step, for example "Now try the random twin".
 - New words (neuron, head, receptor, edge) are explained at first use, in one sentence.
+- Idea for the first lesson: one neuron (block 10, n400) that made the model answer in French in neuroterp. To be repeated in this project's code first.
 - Skip at any time. "Show me how" brings the hints back in every place. Researchers can go straight to the tracer.
 - The hints never promise a result. If a part did not fix the word, the guide says so and suggests another one.
 - Test: 5 friends make and trace a drug without help from us (Gate 4).
@@ -82,7 +83,9 @@ Long chats, accounts, comments, votes, other models, uploading code or vectors, 
 
 1. Who is version 1 for? **Settled 2027-01-01: both, in layers.** As many people as possible should see it.
 2. What can a drug be made of? **Settled 2027-01-01:** neurons (one or a group), heads, our drugs' rules, when it acts, and maybe steering vectors. The list can grow.
-3. How deep does the tracer go?
+3. How deep does the tracer go? **Settled for now 2027-01-01.** It starts people off with: the broken word and what the sober model wanted,
+   about 10 suspects ("changed a lot" kept apart from "proven to matter"), a card per neuron (words it pushes for, texts where it fires, readers, writers),
+   a switch to test each part next to a random one, and a map of their own: links are dotted until a test confirms them. The map is what they submit.
 4. How do submissions work? Proposed: the drug is stored in the link itself, and entries are added by us after a check. No accounts, no database.
 5. What stays of the current page?
 6. Hosting. Proposed: free Hugging Face GPU, recordings for everything else.
