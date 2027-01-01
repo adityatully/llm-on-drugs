@@ -122,5 +122,17 @@ Long chats, accounts, comments, votes, other models, uploading code or vectors, 
    **Proposed:** sharing is a link that holds the recipe. "Submit" on the site sends the recipe, a name and a claim to private storage that only we read.
 5. What stays of the current page? **Settled 2027-01-01:** we fix the components, not the design. The look comes from rounds of trying.
    The circuit view replaces the dot chart. The brain shape is undecided.
-6. Hosting. Proposed: free Hugging Face GPU, recordings for everything else.
-7. Order of work and what is done by 4 January, 5:30 am IST.
+6. Hosting. **Settled 2027-01-01:** the free Hugging Face GPU for the live part, recordings for everything else.
+7. Order of work. **Proposed:**
+
+| Step | What | GPU |
+|---|---|---|
+| A | Write neuron and group drugs (scale and hold), and the one-word part test, with CPU tests and a Codex review | no |
+| B | First circuit view, several looks, drawn from real saved data | no |
+| C | Measure: does the French neuron repeat here? Single neurons against groups against random. Time of one part test | yes, after the user's word |
+| D | **Stop and look:** the user reads the answers. Are neuron drugs interesting, do parts beat random? | no |
+| E | One full case, private: make, talk, trace, with the guide | yes |
+| F | Circuits of our own drugs, recorded | yes |
+| G | Filter, refusal check, 5 friends, then Hugging Face | yes |
+
+Goal before 4 January, 5:30 am IST: A to E. F and G are not rushed. C to E depend on when the GPU is free.
