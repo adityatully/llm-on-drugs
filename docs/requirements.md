@@ -6,6 +6,7 @@ Started 2027-01-01 from `docs/vision.md`. **Settled** = the user said it. **Prop
 
 - People can break the model themselves by making a drug.
 - People can talk to the live model on a drug.
+- The website itself teaches people how to use it and what to do next (2027-01-01).
 - They are guided first: "this did this". Then they explore alone.
 - They can trace: readouts of neurons, edges, readers and writers, and find "receptors" with our help.
 - Our drugs and their circuits can be explored by everybody.
@@ -23,6 +24,16 @@ Started 2027-01-01 from `docs/vision.md`. **Settled** = the user said it. **Prop
 6. **Keep it.** Name the drug, get a link, submit it.
 
 ## Proposed: details per part
+
+**Guide**
+- The first case is the lesson. The visitor does each step once (find the break, switch a part back, turn a neuron up), with one short hint at a time, next to the thing to click.
+- Each hint says what to do, and after the click one sentence says what happened and why.
+- Never an empty bench: starter words to try, and three unfinished drugs to change.
+- After every result, one suggested next step, for example "Now try the random twin".
+- New words (neuron, head, receptor, edge) are explained at first use, in one sentence.
+- Skip at any time. "Show me how" brings the hints back in every place. Researchers can go straight to the tracer.
+- The hints never promise a result. If a part did not fix the word, the guide says so and suggests another one.
+- Test: 5 friends make and trace a drug without help from us (Gate 4).
 
 **Make**
 - Blocks in version 1: turn a neuron up or down, turn a head down, and the rules of our own drugs.
@@ -62,7 +73,7 @@ Long chats, accounts, comments, votes, other models, uploading code or vectors, 
 
 ## Decisions, in this order
 
-1. Who is version 1 for?
+1. Who is version 1 for? Working assumption: both, in layers. Curious people first, the tracer for researchers. Because the site has to guide beginners, and the user wants edges and readouts.
 2. What can a drug be made of?
 3. How deep does the tracer go?
 4. How do submissions work? Proposed: the drug is stored in the link itself, and entries are added by us after a check. No accounts, no database.
