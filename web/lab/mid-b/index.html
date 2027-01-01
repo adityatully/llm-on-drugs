@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One neuron and a change of language</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&display=swap">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <p id="loading" role="status">Loading the experiment…</p>
+  <main hidden>
+    <header>
+      <div class="model">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="15" cy="15" r="13"/>
+          <ellipse cx="15" cy="15" rx="8" ry="13" transform="rotate(35 15 15)"/>
+          <path d="M4.35 7.55 25.65 22.45"/>
+          <circle cx="15" cy="15" r="3" fill="currentColor"/>
+        </svg>
+        <span id="model"></span>
+      </div>
+      <button id="about" aria-haspopup="dialog">About this <span aria-hidden="true">+</span></button>
+    </header>
+
+    <section class="case" aria-labelledby="question">
+      <h1 id="question"></h1>
+      <div class="drug">
+        <span class="dial" aria-hidden="true"></span>
+        <span id="source"></span>
+        <button id="turn"><span>Turn up one neuron</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 17V3 M4 9l6-6 6 6"/>
+          </svg>
+        </button>
+      </div>
+      <div id="result" role="status" aria-atomic="true">
+        <div class="answer">
+          <p id="previous" aria-hidden="true"></p>
+          <p id="answer"></p>
+        </div>
+        <div class="comparison">
+          <p id="normal" hidden></p>
+          <p id="condition" hidden></p>
+          <p class="measure"><span id="scale" aria-hidden="true"></span><span id="count"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="circuit" aria-labelledby="why">
+      <div class="chart-head">
+        <h2 id="why">Why French?</h2>
+        <div class="key">
+          <span>Neuron</span><span>Attention head</span><span>Untested link</span>
+        </div>
+        <button id="expand" aria-expanded="false" aria-controls="chart"></button>
+      </div>
+      <div id="chart" role="group" aria-labelledby="why" aria-describedby="hint">
+        <svg id="engraving" aria-hidden="true" width="100%" height="100%"></svg>
+        <div id="parts"></div>
+      </div>
+      <div class="readout">
+        <p id="hint">Press a part to see what it does.</p>
+        <aside id="detail" hidden tabindex="-1" aria-label="Selected part" aria-describedby="description">
+          <div id="description" aria-live="polite" aria-atomic="true">
+            <div><h3 id="name"></h3><p id="layer"></p></div>
+            <div class="reading">
+              <button id="lens" aria-haspopup="dialog">J-lens <span aria-hidden="true">?</span></button>
+              <p id="words"></p>
+            </div>
+            <p id="loss"></p>
+          </div>
+          <button class="close" aria-label="Close part details">×</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="tests" aria-labelledby="test">
+      <div>
+        <h2 id="test">Test the circuit</h2>
+        <div class="holds">
+          <button id="held" aria-pressed="false"></button>
+          <button id="held_random" aria-pressed="false"></button>
+        </div>
+        <p id="note"></p>
+      </div>
+      <div>
+        <h2>What you found</h2>
+        <ul id="findings"></ul>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="info" aria-labelledby="info-title">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="info-title"></h2>
+    <div id="explanation"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why French?</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <p id="loading" role="status">Loading the recorded answers…</p>
+  <main hidden>
+    <header>
+      <span class="label">Question</span>
+      <h1 id="question"></h1>
+      <span id="model"></span>
+    </header>
+    <section class="experiment" aria-label="Change one neuron">
+      <div class="drug">
+        <div>
+          <span class="label">Drug</span>
+          <h2 id="source"></h2>
+        </div>
+        <button id="turn">
+          <span id="action"></span>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21V3M4 11l8-8 8 8" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+      </div>
+      <div class="result" aria-live="polite" aria-atomic="true">
+        <div id="answer" aria-label="Answer" role="group"></div>
+        <div class="tally">
+          <p id="condition" hidden></p>
+          <p id="count"></p>
+        </div>
+        <p id="compare" hidden>Normally<span id="normal"></span></p>
+      </div>
+    </section>
+
+    <section id="circuit" aria-labelledby="why">
+      <div class="intro">
+        <h2 id="why">Why French?</h2>
+        <button id="expand" aria-expanded="false" aria-controls="plot"></button>
+      </div>
+      <div id="plot" role="group" aria-label="Circuit in layer order" aria-describedby="hint">
+        <svg id="wires" aria-hidden="true">
+          <defs>
+            <linearGradient id="silver" gradientUnits="userSpaceOnUse" x2="100%" y2="15%">
+              <stop stop-color="#a4a4ac"/>
+              <stop offset=".5" stop-color="#eeede9"/>
+              <stop offset="1" stop-color="#bebec6"/>
+            </linearGradient>
+          </defs>
+          <g id="edges"></g>
+        </svg>
+        <div id="parts"></div>
+      </div>
+      <div class="key">
+        <p id="hint">Press a part to inspect it.</p>
+        <span><i></i>Neuron</span>
+        <span><i class="head"></i>Attention head</span>
+        <span><i class="dots"></i>Not tested</span>
+      </div>
+      <aside id="detail" hidden aria-labelledby="part">
+        <div aria-live="polite" aria-atomic="true" id="readout">
+          <div>
+            <p class="label" id="layer"></p>
+            <h3 id="part"></h3>
+          </div>
+          <div>
+            <button id="lens" aria-expanded="false" aria-controls="explanation">J-lens</button>
+            <p id="words"></p>
+          </div>
+          <div id="loss"></div>
+        </div>
+        <button id="close" aria-label="Close part details">×</button>
+        <p id="explanation" hidden>The J-lens translates what a neuron writes into words. These words give a hint about what the neuron does. They can’t prove it.</p>
+      </aside>
+    </section>
+
+    <section class="section" aria-labelledby="test">
+      <h2 id="test">Test</h2>
+      <div>
+        <div class="holds">
+          <button id="held" aria-pressed="false"></button>
+          <button id="held_random" aria-pressed="false"></button>
+        </div>
+        <p id="method"></p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="found">
+      <h2 id="found">What you found</h2>
+      <ul id="findings" aria-live="polite"></ul>
+    </section>
+    <details>
+      <summary>About this</summary>
+      <p id="about"></p>
+      <p id="credit"></p>
+    </details>
+  </main>
+</body>
+</html>
