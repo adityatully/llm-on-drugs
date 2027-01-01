@@ -272,6 +272,13 @@ try {
     assert.deepEqual(await api.request('run',ours,null,()=>{}),fakeDone)
     assert.ok(elapsed > 0 && elapsed <= 1500)
     fakeCase.run.splice(1,32*tokens.length,...tokens)
+    // A suggested word that could not be measured must not be a dead end.
+    fakeCase.words = {1:{...fakeEntry,trace:{error:'Not reliable'}},2:fakeEntry}
+    assert.equal((await api.request('run',ours,null,()=>{})).pick,2)
+    assert.equal(api.available('trace',at),false)
+    fakeCase.words = {1:{...fakeEntry,trace:{error:'Not reliable'}}}
+    assert.equal((await api.request('run',ours,null,()=>{})).pick,null)
+    fakeCase.words = {1:fakeEntry}
   }
   globalThis.fetch = async url => {
     assert.equal(new URL(url,'https://example.test/tool/').pathname,'/live')

@@ -108,7 +108,7 @@ function playback({date, drugs, questions, files}) {
     if (!item) return false
     if (name === 'test') return !!item.test[testKey(item,body.parts)]
     if (name === 'inside') return !!item.inside[body.layer]
-    return !!item[name]
+    return !!item[name] && !item[name].error
   }
   async function request(name, body, signal, receive) {
     signal?.throwIfAborted()
@@ -125,7 +125,9 @@ function playback({date, drugs, questions, files}) {
       const done = await stream(data.run,receive,signal,true)
       signal?.throwIfAborted()
       current = data
-      return done
+      // A few recorded words could not be measured. Suggest the first one that was.
+      const good = Object.keys(data.words).filter(i => !data.words[i].trace.error).map(Number)
+      return {...done, pick:good.includes(done.pick) ? done.pick : good[0] ?? null}
     }
     const item = entry(body)
     if (!item) throw Error('This word was not recorded.')
