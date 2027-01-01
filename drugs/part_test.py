@@ -81,10 +81,14 @@ def test_parts(engine, prompt_ids, kinds, drug, tokens, i, dose, tests, when="he
         W = engine.m.lm_head.weight
         gap = engine.final.float() @ (W[drugged_word].float() - W[sober_word].float())
         sober, drugged = gap[:2].tolist()
+        if not torch.isfinite(gap).all():
+            raise ValueError("The drug is too strong here: the scores are no longer numbers.")
         if int(top[0]) != sober_word or not sober < 0 < drugged or not drugged - sober >= min_separation:
             raise ValueError("The two words are too close here to measure what brings the sober one back.")
         back = (drugged - gap) / (drugged - sober)
         if not gaps: gap_sober, gap_drugged = sober, drugged
+        if max(abs(sober - gap_sober), abs(drugged - gap_drugged)) > 0.05 * (gap_drugged - gap_sober):
+            raise ValueError("The same run gave different scores twice, so the results cannot be compared.")
         noise = max(noise, back[-1].abs().item())
         gaps.append(gap[2:2 + n].cpu())
         backs.append(back[2:2 + n].cpu())
@@ -107,33 +111,26 @@ def random_like(tests, n_layers, n_heads, n_neurons, seed):
     """Sample without replacement within each layer for heads and neurons, across layers otherwise.
     Nothing in a random set may contain another member, or a member of the original set."""
     generator = seeded(seed)
-    sizes = {"layer": n_layers, "mlp": n_layers, "neuron": n_neurons, "part": n_heads}
-
-    def draw(groups):
-        control = []
-        for group, used in groups.items():
-            for index in _pool(used, sizes[group[0]], generator)[:len(used)]:
-                control.append(("part", index, n_heads) if group == ("mlp",) else (*group, index))
-        return control
-
     result = []
     for test in tests:
-        groups = {}
-        for item in sorted(test):
-            kind, layer = item[:2]
-            if kind == "layer":
-                group, index = ("layer",), layer
-            elif kind == "part" and item[2] == n_heads:
-                group, index = ("mlp",), layer
-            else:
-                group, index = (kind, layer), item[2]
-            groups.setdefault(group, set()).add(index)
-        for _ in range(1000):
-            control = draw(groups)
-            if not any(_covers(a, b, n_heads) or _covers(b, a, n_heads)
-                       for k, a in enumerate(control) for b in [*test, *control[:k]]):
-                break
-        else:
-            raise ValueError("There is no fair random set for this selection.")
-        result.append(set(control))
+        if any(a != b and _covers(a, b, n_heads) for a in test for b in test):
+            raise ValueError("A part is selected twice: once alone and once inside a larger part.")
+        layers = {x[1] for x in test if x[0] == "layer"}
+        mlps = {x[1] for x in test if x[0] == "part" and x[2] == n_heads}
+        small = {}  # heads and neurons stay in their layers
+        for x in sorted(test):
+            if x[0] == "neuron" or (x[0] == "part" and x[2] < n_heads): small.setdefault(x[:2], set()).add(x[2])
+
+        def pick(number, taken):
+            free = [l for l in torch.randperm(n_layers, generator=generator).tolist() if l not in taken]
+            if len(free) < number: raise ValueError("There is no fair random set for this selection.")
+            return set(free[:number])
+        # Whole layers first: every layer that is free for them is also free for an MLP, so this order never blocks itself.
+        new_layers = pick(len(layers), {x[1] for x in test})
+        new_mlps = pick(len(mlps), layers | mlps | new_layers | {l for kind, l in small if kind == "neuron"})
+        control = {("layer", l) for l in new_layers} | {("part", l, n_heads) for l in new_mlps}
+        for (kind, l), used in small.items():
+            pool = _pool(used, n_neurons if kind == "neuron" else n_heads, generator)
+            control |= {(kind, l, k) for k in pool[:len(used)]}
+        result.append(control)
     return result

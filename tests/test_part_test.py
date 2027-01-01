@@ -207,3 +207,35 @@ def test_refuse_parts_that_do_not_exist(model, prompt, frozen, bad):
     drug, tokens, read = frozen
     with pytest.raises(ValueError, match="existing"):
         test_parts(Engine(model), *prompt, drug, tokens, 3, DOSE, [{bad}], read_dose=read)
+
+
+def test_random_sets_are_found_when_they_exist():
+    test = {("layer", l) for l in range(9)} | {("part", l, 32) for l in range(9, 18)}
+    for seed in range(20):
+        control = random_like([test], 36, 32, 12288, seed)[0]
+        assert len({x[1] for x in control} | set(range(18))) == 36
+    with pytest.raises(ValueError, match="twice"):
+        random_like([{("layer", 1), ("neuron", 1, 5)}], 36, 32, 12288, 0)
+
+
+def test_refuse_scores_that_drift_or_explode(model, prompt, frozen):
+    drug, tokens, read = frozen
+    class Bad(Engine):
+        last = 0
+        def step(self, tokens, a):
+            scores, info = super().step(tokens, a)
+            if self.pos == len(prompt[0]) + 3:
+                self.last += 1
+                self.final = self.final * (float("nan") if self.nan else self.last)
+            return scores, info
+    for nan, text in [(False, "different scores"), (True, "too strong")]:
+        engine = Bad(model)
+        engine.nan = nan
+        with pytest.raises(ValueError, match=text):
+            test_parts(engine, *prompt, drug, tokens, 3, DOSE, TESTS, read_dose=read, batch=2)
+
+
+@pytest.mark.parametrize("kw", [dict(repair_neurons={(1, -1)}), dict(repair_neurons={(6, 0)}), dict(repair_parts={(0, 5)}), dict(repair_layers={-1})])
+def test_engine_refuses_parts_that_do_not_exist(model, prompt, kw):
+    with pytest.raises(AssertionError, match="existing"):
+        Engine(model).start(*prompt, [Row(), Row(shadow=0, **{k: frozenset(v) for k, v in kw.items()})], 2)

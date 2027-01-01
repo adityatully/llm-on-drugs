@@ -73,6 +73,10 @@ class Engine:
             assert len(read_dose) == n and all(0 <= a <= 1 for a in read_dose), "one dose from 0 to 1 per prompt token"
             sober = next(i for i, a in enumerate(read_dose) if a or kinds[i] == USER)
             assert sober > 0, "the first token must be read sober"
+        for r in rows:  # a negative or too large number would silently repair something else
+            for (l, k), top in [(x, self.H) for x in r.repair_parts] + [(x, self.cfg.intermediate_size - 1) for x in r.repair_neurons]:
+                assert 0 <= l < self.L and 0 <= k <= top, "repair an existing part or neuron"
+            assert all(0 <= l < self.L for l in r.repair_layers), "repair an existing layer"
         for i, r in enumerate(rows):
             if r.shadow is not None:
                 s = rows[r.shadow]
