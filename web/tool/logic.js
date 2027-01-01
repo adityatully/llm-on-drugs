@@ -48,14 +48,14 @@ export function describe({drug, strength}, word) {
   return name + ' · size ' + strength
 }
 
-export function nextTest(parts, tested, group, scanned) {
+export function nextTest(parts, tested, group, scanned, noScan = false) {
   if (!group) {
-    const next = parts.filter(p => !tested.has(key(p))).sort((a,b) => (b.change ?? b.score) - (a.change ?? a.score))[0]
-    if (next) return {part:next, hint:scanned ? 'Try the best remaining repair from the search.' : 'Try the untested part that changed most.'}
+    const next = parts.filter(p => !tested.has(key(p))).sort((a,b) => (b.estimate ?? b.score) - (a.estimate ?? a.score))[0]
+    if (next) return {part:next, hint:scanned ? 'Try the best remaining repair from the search.' : 'Try the untested part with the largest estimate.'}
     return {action:'group', hint:'Try all the parts together.'}
   }
-  return scanned ? {action:'answers', hint:'Try another underlined word.'}
-    : {action:'scan', hint:'This takes about 40 seconds.'}
+  return scanned || noScan ? {action:'answers', hint:'Try another underlined word.'}
+    : {action:'scan', hint:'Try searching all parts.'}
 }
 
 export function buildRecipe(settings, calibration) {
@@ -80,10 +80,16 @@ export function verdict(r) {
   else if (r.writes === r.drugged) words = 'Nothing changed'
   const random = r.returned && r.random.returned > 0 ? 'Random parts did this too'
     : r.random.returned ? 'Some random sets brought it back' : 'No random set brought it back'
-  return {words, random, win, score: 'Beat ' + r.beats + ' of ' + total + ' random sets'}
+  const distinct = r.random.distinct < 20 ? r.random.distinct + ' different random sets' : ''
+  return {words, random, win, distinct, score: 'Beat ' + r.beats + ' of ' + total + ' random sets'}
 }
 
-export function guidance(done) {
+export function guidance(done, fixed = false) {
+  if (fixed) {
+    if (done.same) return 'Both answers are the same. Try another drug or question.'
+    if (!done.words.some(w => w.testable)) return 'No word here can be tested. Try another drug or question.'
+    return (done.broken ? 'The text broke down. ' : '') + 'Press a word with a thicker underline to see its recording.'
+  }
   if (done.broken) return 'This only broke the text. Try less strength or a smaller size.'
   if (done.same) return 'Both answers are the same. Try more strength or a larger size.'
   if (!done.words.some(w => w.testable)) return 'No word here can be tested. Try another question.'

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {events} from './api.js'
+import {connect, events} from './api.js'
 import {encode, decode, describe, buildRecipe, layout, best, guidance, verdict, key, nextTest} from './logic.js'
 
 const selection = {drug:[[10,400],[12,0]],strength:1.5}
@@ -60,7 +60,7 @@ assert.equal(best(back).length,10)
 assert.equal(key(best(back)[0]),'35,32')
 assert.equal(key(best([null,0,-2])[0]),'0,1')
 
-const suspects = [1,3,2].map(change=>({change,part:change,layer:0}))
+const suspects = [1,3,2].map(estimate=>({change:-estimate,estimate,part:estimate,layer:0}))
 const tested = new Map()
 for (const p of [suspects[1],suspects[2],suspects[0]]) {
   assert.equal(nextTest(suspects,tested,false,false).part,p)
@@ -118,4 +118,121 @@ for (const code of [read('story.js'),read('lab.js')]) {
   assert.doesNotMatch(code,/innerHTML/)
   for (const [,id] of code.matchAll(/(?:\$|message|job)\('([^']+)'/g)) assert.ok(names.includes(id),id)
 }
-console.log('Passed starters, recipes, links, layout, next tests, results, stream decoding, recording parity and page references.')
+
+assert.equal(verdict({...result,random:{...result.random,distinct:6}}).distinct,'6 different random sets')
+assert.equal(verdict({...result,random:{...result.random,distinct:20}}).distinct,'')
+assert.equal(nextTest(suspects,tested,true,false,true).action,'answers')
+assert.doesNotMatch(guidance({same:true},true),/strength/)
+
+// Fake, hand-written playback fixture. It lives only in this test.
+const fakePrompt = 'Fake question?'
+const fakeNeuron = {layer:10,neuron:400,amount_at_1:2,up:['fake'],down:[]}
+const fakeFind = {word:'ocean',neurons:[{layer:2,neuron:1,reads:['fake'],amount_at_1:2.0001}]}
+const fakeIndex = {
+  date:'fake-date', questions:[fakePrompt,'Unfinished?'],
+  drugs:[
+    {name:'ocean',kind:'recipe',strength:.6,find:fakeFind,recipe:{blocks:[{layer:2,neurons:[1],amount:1.2}]}},
+    {name:'French',kind:'recipe',strength:.6,find:fakeNeuron,recipe:{blocks:[{layer:10,neurons:[400],amount:1.2}]}},
+    {name:'euphoric',kind:'ours',strength:.8},
+    {name:'placebo',kind:'ours',strength:.8}
+  ],
+  files:['ocean','French','euphoric'].map(drug=>({question:0,drug,file:drug+'.json'}))
+}
+const fakeDone = {pick:1,words:[
+  {i:0,text:'A',testable:false,surprise:0},
+  {i:1,text:' fake',testable:true,surprise:5},
+  {i:2,text:' word',testable:true,surprise:3}
+]}
+const fakeTrace = {word:1,sober:' real',drugged:' fake',own:[],links:[],suspects:[
+  {layer:2,part:32,change:.2,estimate:.4},{layer:1,part:0,change:.6,estimate:.1}
+]}
+const fakeTest = {...result,returned:false,writes:' fake',drugged:' fake',sober:' real',random:{...result.random,distinct:6}}
+const fakeEntry = {
+  trace:fakeTrace, test:{'2,32':fakeTest,'1,0':{error:'Failed comparison'},all:{...fakeTest,back:.9}},
+  inside:{2:{layer:2,neurons:[]}},
+  scan:[['progress',{done:0,of:2}],['done',{back:[.1,.2]}]]
+}
+const fakeCase = {
+  run:[['start',{run:'fake'}],['token',{row:'normal',text:'A real word'}],
+    ...fakeDone.words.map(({i,text})=>['token',{row:'drugged',i,text}]),['done',fakeDone]],
+  words:{1:fakeEntry}
+}
+const originalFetch = globalThis.fetch
+const originalMotion = globalThis.matchMedia
+const originalTimer = globalThis.setTimeout
+const originalClock = globalThis.performance
+try {
+  let elapsed = 0
+  globalThis.performance = {now:() => elapsed}
+  globalThis.setTimeout = (fn,ms) => { elapsed += ms; fn() }
+  for (const path of ['/tool/','/web/tool/']) {
+    elapsed = 0
+    const requests = []
+    globalThis.fetch = async (url,options) => {
+      assert.ok(!url.startsWith('/'))
+      assert.ok(!options?.method)
+      const address = new URL(url,'https://example.test'+path).pathname
+      requests.push(address)
+      if (address === '/live') return new Response('<html>Missing</html>',{status:404})
+      if (address === path+'recorded/index.json') return Response.json(fakeIndex)
+      if (address === path+'recorded/French.json') return Response.json({run:[['error',{message:'Recorded failure'}]]})
+      assert.ok(['ocean','euphoric'].some(d=>address === path+'recorded/'+d+'.json'))
+      return Response.json(fakeCase)
+    }
+    globalThis.matchMedia = () => ({matches:true})
+    const api = await connect()
+    assert.match(api.message,/Recorded on the real Qwen3-8B on fake-date/)
+    assert.deepEqual(api.drugs,['ocean','French','euphoric'])
+    assert.deepEqual(api.questions,[fakePrompt])
+    assert.deepEqual(await api.request('find',{word:'ocean'}),fakeFind)
+    assert.deepEqual(await api.request('neuron',{layer:10,neuron:400}),fakeNeuron)
+    await assert.rejects(api.request('find',{word:'other'}),/not recorded/)
+    const body = {prompt:fakePrompt,...buildRecipe({drug:[[2,1]],strength:.6},new Map([['2,1',fakeFind.neurons[0]]]))}
+    const received = []
+    const playback = await api.request('run',body,null,(...e)=>received.push(e))
+    assert.deepEqual(playback,fakeDone)
+    assert.deepEqual(received,fakeCase.run.slice(0,-1))
+    assert.deepEqual(requests,['/live',path+'recorded/index.json',path+'recorded/ocean.json'])
+    const at = {run:'fake',word:1}
+    assert.equal(api.available('trace',at),true)
+    assert.equal(api.available('trace',{...at,word:2}),false)
+    await assert.rejects(api.request('trace',{...at,word:2}),/^Error: This word was not recorded\.$/)
+    assert.deepEqual(await api.request('trace',at),fakeTrace)
+    assert.deepEqual(await api.request('inside',{...at,layer:2}),fakeEntry.inside[2])
+    assert.deepEqual(await api.request('test',{...at,parts:[[2,32]]}),fakeTest)
+    assert.deepEqual(await api.request('test',{...at,parts:[[1,0],[2,32]]}),fakeEntry.test.all)
+    assert.equal(api.available('test',{...at,parts:[[1,0],[2,1]]}),false)
+    await assert.rejects(api.request('test',{...at,parts:[[1,0]]}),/Failed comparison/)
+    const progress = []
+    assert.deepEqual(await api.request('scan',at,null,(...e)=>progress.push(e)),fakeEntry.scan[1][1])
+    assert.deepEqual(progress,[fakeEntry.scan[0]])
+    assert.equal(elapsed,0)
+    assert.equal(requests.length,3)
+    await assert.rejects(api.request('run',{...body,prompt:'Other?'}),/combination/)
+    const french = buildRecipe({drug:[[10,400]],strength:.6},new Map([['10,400',fakeNeuron]]))
+    await assert.rejects(api.request('run',{prompt:fakePrompt,...french},null,()=>{}),/Recorded failure/)
+    assert.deepEqual(await api.request('trace',at),fakeTrace)
+    const ours = {prompt:fakePrompt,...buildRecipe({drug:'euphoric',strength:.8})}
+    await assert.rejects(api.request('run',{...ours,strength:.6}),/combination/)
+    globalThis.matchMedia = () => ({matches:false})
+    const controller = new AbortController()
+    await assert.rejects(api.request('run',ours,controller.signal,()=>controller.abort()),{name:'AbortError'})
+    elapsed = 0
+    const tokens = fakeCase.run.slice(1,-1)
+    fakeCase.run.splice(1,tokens.length,...Array(32).fill(tokens).flat())
+    assert.deepEqual(await api.request('run',ours,null,()=>{}),fakeDone)
+    assert.ok(elapsed > 0 && elapsed <= 1500)
+    fakeCase.run.splice(1,32*tokens.length,...tokens)
+  }
+  globalThis.fetch = async url => {
+    assert.equal(new URL(url,'https://example.test/tool/').pathname,'/live')
+    return Response.json({live:true,lab:1,drugs:['stimulant']})
+  }
+  assert.deepEqual((await connect()).drugs,['stimulant'])
+} finally {
+  globalThis.fetch = originalFetch
+  globalThis.matchMedia = originalMotion
+  globalThis.setTimeout = originalTimer
+  globalThis.performance = originalClock
+}
+console.log('Passed recipes, links, layout, estimates, results, streams, page references and recorded playback.')

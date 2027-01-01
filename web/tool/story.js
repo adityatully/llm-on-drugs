@@ -211,22 +211,20 @@ const figure = (() => {
   if (location.hash) go(4)
 
   async function recorded() {
-    const file = location.protocol === 'file:'
-    try {
-      const response = await fetch(file ? '../lab/french.json' : '/tool/french.json')
-      if (!response.ok) throw Error()
-      return await response.json()
-    } catch {
-      if (!file) return (await fetch('../lab/french.json')).json()
-      // Chromium blocks file-to-file fetch. Use the same recorded subset offline.
-      return new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = 'offline.js'
-        script.onload = () => resolve(window.offlineFrench)
-        script.onerror = reject
-        document.head.append(script)
-      })
+    for (const url of ['french.json','../lab/french.json']) {
+      try {
+        const response = await fetch(url)
+        if (response.ok) return await response.json()
+      } catch { /* Try the next location on static hosts. */ }
     }
+    // File URLs and standalone copies can use the same measured subset.
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = 'offline.js'
+      script.onload = () => resolve(window.offlineFrench)
+      script.onerror = reject
+      document.head.append(script)
+    })
   }
   recorded().then(value => {
     data = value
