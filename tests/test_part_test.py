@@ -4,6 +4,8 @@ import torch
 from drugs import Engine, RecipeDrug, Row, multi_run, random_like, reading_dose, test_parts
 from conftest import tiny
 from drugs.amnesia import CopyProbe
+from drugs.part_test import ReplayEngine, replay_prefix
+from drugs.suspects import estimate
 
 
 from functools import partial
@@ -91,6 +93,32 @@ def test_here_only_reads_prefix_once(model, prompt, frozen):
     test_parts(engine, *prompt, drug, torch.tensor(tokens), 3, DOSE, TESTS, read_dose=read, batch=2)
     assert engine.starts == 1
     assert engine.steps == sum(a > 0 for a in read) + 2 + 3
+
+
+@pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+def test_shared_prefix_is_exact_and_unchanged(prompt, dtype):
+    model = tiny(dtype)
+    drug = RecipeDrug(dict(format=1, name="Test", when="both", blocks=[
+        dict(kind="neurons", layer=1, neurons=[2, 3], mode="add", amount=12.5)]))
+    read = reading_dose(prompt[1], 0.6)
+    dose = [0.6] * 4
+    tokens = multi_run(Engine(model), *prompt, [(drug, (), ())], dose, set(), read)[0]["drugged"]
+    args = *prompt, drug, tokens, 3, dose
+    prefix = replay_prefix(ReplayEngine(model), *args, read)
+    assert prefix.keys.shape[1] == 2 and prefix.pos == len(prompt[0]) + 2
+    saved = [x.clone() for x in (prefix.keys, prefix.values, prefix.kinds)]
+    for measure, extra, kwargs in [(estimate, (), {}), (strict_parts, (TESTS,), {"batch": 2})]:
+        expected = measure(Engine(model), *args, *extra, read_dose=read, **kwargs)
+        engine = Engine(model)
+        actual = measure(engine, *args, *extra, read_dose=read, prefix=prefix, **kwargs)
+        torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+        if measure is strict_parts:
+            with torch.inference_mode():
+                engine.K.zero_()
+                engine.V.zero_()
+        assert prefix.pos == len(prompt[0]) + 2
+        for old, current in zip(saved, (prefix.keys, prefix.values, prefix.kinds)):
+            assert torch.equal(old, current)
 
 
 def test_first_eligible_word_and_empty_batch(model, prompt, frozen):

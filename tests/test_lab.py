@@ -97,12 +97,31 @@ def test_zero_strength(lab, body):
 
 def test_quality():
     ids = list(range(12)) + [1, 2, 3, 4]
-    words = [dict(i=i, text="ah", surprise=i, testable=True) for i in range(len(ids))]
+    words = [dict(i=i, text="ah", surprise=i, testable=i > 0) for i in range(len(ids))]
     words[11]["text"] = "a!"
     words[10]["text"] = "7"
     assert api._quality(ids, words) == (False, 10)
     assert api._quality([1] * 16, words) == (True, None)
     assert api._quality([], []) == (True, None)
+    words[1].update(text="first", surprise=8, testable=False)
+    words[2].update(text="four", surprise=2.99)
+    words[3].update(text="abc!", surprise=9)
+    words[4].update(text=" word", surprise=3)
+    assert api._quality(ids, words) == (False, 4)
+    assert api._quality(ids[:6] + [1] * 10, words) == (True, 4)
+    words[4]["text"] = "two"
+    assert api._quality(ids, words) == (False, 10)
+    words[10]["surprise"] = 2
+    assert api._quality(ids, words) == (False, 3)
+
+
+def test_lab_limit(model):
+    from drugs import stream
+    lab = api.Lab(Engine(model), Tokens(), set(), {}, None, None)
+    key, done = run(lab)
+    assert len(done["words"]) == len(lab.runs[key].dose) == 64
+    assert done["finished"] == [False, False]
+    assert stream.MAX_NEW == 100
 
 
 class LastStep(Engine):
@@ -139,10 +158,11 @@ def estimator(lab, monkeypatch):
     score = torch.arange(30).reshape(6, 5).float() / 30
     score[1, 4] = 2  # The recipe's own MLP must still be excluded.
 
-    def estimate(engine, prompt_ids, kinds, drug, tokens, i, dose, read_dose=None, points=(0., .5, 1.)):
+    def estimate(engine, prompt_ids, kinds, drug, tokens, i, dose, read_dose=None, points=(0., .5, 1.), prefix=None):
         r = next(r for r in lab.runs.values() if r.tokens is tokens)
         assert engine is lab.engine and torch.equal(prompt_ids, r.ids) and torch.equal(kinds, r.kinds)
         assert r.drug is drug and r.dose == dose and r.read == read_dose
+        assert prefix.pos == len(prompt_ids) + i - 1
         assert torch.is_grad_enabled() and not torch.is_inference_mode_enabled()
         return dict(score=score, sober_word=r.sober[i], drugged_word=tokens[i])
 
@@ -487,6 +507,60 @@ def test_disconnect_during_prefix(http_call, runner, case, monkeypatch):
     assert calls == [2] and cancelled.is_set() and not runner.busy.locked()
 
 
+def test_one_replay_across_calls(runner, case, monkeypatch):
+    body, _ = case
+    lab = runner.lab
+    starts = []
+    start = Engine.start
+
+    def count(engine, ids, kinds, rows, *args):
+        starts.append(len(rows))
+        return start(engine, ids, kinds, rows, *args)
+
+    monkeypatch.setattr(Engine, "start", count)
+
+    def call(name, **kwargs):
+        event, result = list(runner.events(dict(body, **kwargs), route="/lab/" + name))[-1]
+        assert event == "done"
+        result.pop("seconds", None)
+        return result
+
+    def all_calls():
+        return call("trace"), call("test", parts=[[1, 4]]), call("inside", layer=1), call("scan")
+
+    expected = all_calls()
+    assert all_calls() == expected
+    assert starts == [2]
+    # Exercise the uncached paths, including real gradients and independent link replay.
+    lab.clear_prefix()
+    monkeypatch.setattr(lab, "_prefix", lambda *args: None)
+    assert all_calls() == expected
+    assert starts == [2] * 6
+
+
+def test_prefix_replaced_by_word_and_run_then_expires(lab, case):
+    body, _ = case
+    key, _ = run(lab)
+    first = lab.runs[body["run"]]
+    other = next(i for i in range(1, N) if i != body["word"] and first.sober[i] != first.tokens[i])
+
+    def visit(request):
+        lab.inside(dict(request, layer=1))
+        return weakref.ref(lab._cached[2].keys)
+
+    old = visit(dict(body, word=other))
+    same_run = visit(body)
+    assert old() is None
+    last = visit(dict(body, run=key))
+    assert same_run() is None
+    first.created -= 901
+    lab.expire()
+    assert last() is not None
+    lab.runs[key].created -= 901
+    lab.expire()
+    assert last() is None
+
+
 def test_calls_release_caches_without_gc(runner, case, estimator, monkeypatch):
     body, _ = case
     key, _ = run(runner.lab, dict(ASK, strength=0.1))
@@ -513,9 +587,9 @@ def test_calls_release_caches_without_gc(runner, case, estimator, monkeypatch):
         for name, data, expected in [
             ("run", ASK, "done"), ("inside", dict(body, layer=1), "done"), ("trace", body, "done"),
             ("test", dict(body, parts=[[1, 4]]), "done"), ("test", dict(weak, parts=[[1, 4]]), "error"),
+            ("inside", dict(body, layer=1), "done"), ("neuron", {}, "error"),
             ("scan", weak, "error"), ("scan", body, "done"), ("scan", body, "cancel"),
         ]:
-            caches.clear()
             stream = runner.events(data, route="/lab/" + name)
             if expected == "cancel":
                 next(stream)
@@ -523,7 +597,13 @@ def test_calls_release_caches_without_gc(runner, case, estimator, monkeypatch):
                 stream.close()
             else:
                 assert list(stream)[-1][0] == expected
-            assert caches and all(ref() is None for ref in caches)
+            cached = runner.lab._cached
+            if expected != "done" or name == "run":
+                assert cached is None
+            else:
+                assert cached[0] is runner.lab.runs[body["run"]] and cached[1] == body["word"]
+            live = {id(ref()) for ref in caches if ref() is not None}
+            assert live == ({id(cached[2].keys), id(cached[2].values)} if cached else set())
     finally:
         if enabled:
             gc.enable()

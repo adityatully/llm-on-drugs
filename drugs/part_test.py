@@ -1,7 +1,9 @@
 """Repair selected parts while reading a frozen answer, and measure one word."""
+from dataclasses import dataclass
+
 import torch
 
-from .engine import Row
+from .engine import Engine, Row
 from .mechanisms import seeded
 from .recipe import _pool
 
@@ -23,14 +25,61 @@ def _repair_row(drug, test):
                repair_layers=frozenset(x[1] for x in test if x[0] == "layer"))
 
 
+class ReplayEngine(Engine):
+    """Frozen replay needs activations and scores only. Skip unused per-layer statistics."""
+    def _measure(self, *args):
+        pass
+
+    def _mass(self, *args):
+        return 0
+
+
+@dataclass(frozen=True)
+class Prefix:
+    """Two rows just before reading token i-1. Only resume writes to a working copy."""
+    keys: torch.Tensor
+    values: torch.Tensor
+    pos: int
+    kinds: torch.Tensor
+
+    def resume(self, engine, rows):
+        # All extra rows start with the drugged history. Even the last slot is private.
+        if len(rows) == 2:
+            engine.K, engine.V = self.keys.clone(), self.values.clone()
+        else:
+            source = torch.ones(len(rows), device=self.keys.device, dtype=torch.long)
+            source[0] = 0
+            engine.K = self.keys.index_select(1, source)
+            engine.V = self.values.index_select(1, source)
+        engine.rows, engine.pos, engine.kinds = rows, self.pos, self.kinds.clone()
+
+
+def _replay(engine, prompt_ids, kinds, rows, frozen, i, dose, read_dose):
+    engine.start(prompt_ids, kinds, rows, i, read_dose)
+    for t in range(i - 1):
+        engine.step(frozen[t].expand(len(rows)), dose[t])
+
+
 @torch.inference_mode()
-def test_parts(engine, prompt_ids, kinds, drug, tokens, i, dose, tests, when="here", read_dose=None, batch=32, min_separation=0.5):
+def replay_prefix(engine, prompt_ids, kinds, drug, tokens, i, dose, read_dose=None):
+    """Transfer the two-row history from the engine to a reusable prefix."""
+    frozen = torch.as_tensor(tokens, device=prompt_ids.device, dtype=torch.long)
+    _replay(engine, prompt_ids, kinds, [Row(), Row(drug=drug, shadow=0)], frozen, i, dose, read_dose)
+    prefix = Prefix(engine.K, engine.V, engine.pos, engine.kinds)
+    engine.K = engine.V = None
+    return prefix
+
+
+@torch.inference_mode()
+def test_parts(engine, prompt_ids, kinds, drug, tokens, i, dose, tests, when="here", read_dose=None,
+               batch=32, min_separation=0.5, prefix=None):
     """Row 0 is the sober shadow, row 1 the drug, and subsequent rows the repairs.
     Step i - 1 reads the last frozen input that can affect the choice at i.
     Return gaps, recovery fractions and top token ids as CPU tensors in test order.
     Every batch has the same shape, its own sober and drugged row, and one empty repair, whose `back` should be 0.
     `noise` is the largest |back| of those empty repairs: do not believe effects near it.
     min_separation: refuse words where sober and drugged scores are this close, because `back` divides by that distance.
+    prefix: replay_prefix for this same run and word. "always" must replay each repaired history.
     """
     if not 1 <= i < len(tokens) or i > len(dose):
         raise ValueError("Choose a word after the first one within the recorded answer and doses.")
@@ -45,30 +94,20 @@ def test_parts(engine, prompt_ids, kinds, drug, tokens, i, dose, tests, when="he
     frozen = torch.as_tensor(tokens, device=prompt_ids.device, dtype=torch.long)
     base = [Row(), Row(drug=drug, shadow=0)]
 
-    def prefix(rows):
-        engine.start(prompt_ids, kinds, rows, i, read_dose)
-        for t in range(i - 1):
-            engine.step(frozen[t].expand(len(rows)), dose[t])
-
-    if when == "here":
-        prefix(base)
-        keys, values, pos = engine.K, engine.V, engine.pos
+    if when == "here" and prefix is None:
+        prefix = replay_prefix(engine, prompt_ids, kinds, drug, frozen, i, dose, read_dose)
 
     gaps, backs, tops, noise = [], [], [], 0.0
-    drugged_word, sober_word = int(frozen[i]), None
+    drugged_word, sober_word = int(tokens[i]), None
     size = min(batch, max(1, len(tests)))
     for start in range(0, max(1, len(tests)), size):
         some = list(tests[start:start + size])
         n = len(some)
         rows = base + [_repair_row(drug, test) for test in some + [set()] * (size - n + 1)]
         if when == "always":
-            prefix(rows)
+            _replay(engine, prompt_ids, kinds, rows, frozen, i, dose, read_dose)
         else:
-            # index_select allocates independent writable caches, including the last slot.
-            source = torch.ones(len(rows), device=keys.device, dtype=torch.long)
-            source[0] = 0
-            engine.K, engine.V = keys.index_select(1, source), values.index_select(1, source)
-            engine.rows, engine.pos = rows, pos
+            prefix.resume(engine, rows)
 
         scores, _ = engine.step(frozen[i - 1].expand(len(rows)), dose[i - 1])
         top = scores.argmax(-1)

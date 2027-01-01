@@ -79,6 +79,7 @@ class Runner:
         if not self.busy.acquire(timeout=wait):
             yield "error", {"message": "The model is busy with another visitor. Please try again in a moment."}
             return
+        error = None
         try:  # closing this generator, when a visitor leaves, also ends here and frees the model
             if route == "/run":
                 yield from stream(self.engine, self.tok, self.eos, prompt, self.drugs.get(name), paint, name, self.seed)
@@ -89,16 +90,20 @@ class Runner:
                 else:
                     yield "done", call(body)
         except Refused as e:
-            yield "error", {"message": str(e)}
+            error = str(e)
         except Exception as e:
             print("run failed:", type(e).__name__, flush=True)  # the type only: a message could hold the prompt
-            yield "error", {"message": "Something broke while the model was writing. Please try again."}
+            error = "Something broke while the model was writing. Please try again."
         finally:
             if self.lab is not None:
-                # Only token ids and measurements need to survive a request.
+                # Never keep working batches. The lab owns its separate two-row prefix.
+                if error is not None:
+                    self.lab.clear_prefix()
                 self.engine.K = self.engine.V = self.engine.final = self.engine.kinds = None
                 self.engine.rows = []
             self.busy.release()
+        if error is not None:
+            yield "error", {"message": error}
 
 
 def make_handler(runner, port, key):
