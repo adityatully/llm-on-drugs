@@ -30,43 +30,37 @@
     </svg>
     Circuit lab <span id="model"></span>
   </div>
-  <button id="whole">See the whole circuit</button>
-  <nav aria-label="Circuit layout" hidden>
-    <button id="back">Back to the trail</button>
-    <a href="?look=a"><svg viewBox="0 0 20 20"><path d="M2 16H18M4 10H16M7 4H13"/></svg>Rising</a>
-    <a href="?look=c"><svg viewBox="0 0 20 20"><path d="M1 5C12 5 8 10 19 10M1 10C12 10 8 15 19 15M1 15C10 15 8 18 14 18"/></svg>Flow</a>
-  </nav>
+  <div id="switch" hidden>
+    <button value="outgoing">What it feeds</button>
+    <button value="incoming">What feeds it</button>
+  </div>
+  <div id="links">
+    <button id="details" aria-label="How to read this"><span>How to read this</span></button>
+    <button id="whole">See the whole circuit</button>
+    <nav aria-label="Circuit layout" hidden>
+      <button id="back">Back to the trail</button>
+      <a href="?look=a"><svg viewBox="0 0 20 20"><path d="M2 16H18M4 10H16M7 4H13"/></svg>Rising</a>
+      <a href="?look=c"><svg viewBox="0 0 20 20"><path d="M1 5C12 5 8 10 19 10M1 10C12 10 8 15 19 15M1 15C10 15 8 18 14 18"/></svg>Flow</a>
+    </nav>
+  </div>
 </header>
 <main>
-  <section id="story">
-    <div class="eyebrow" id="state"></div>
-    <h1 aria-live="polite"><span id="lead"></span> <span id="follow"></span></h1>
-    <div id="actions">
-      <button id="turn" hidden>
-        <svg viewBox="0 0 24 24"><path d="M13.8 2 4 14h7L10 22l10-12h-7Z" fill="currentColor" stroke="none"/></svg>
-        Turn up one neuron
-      </button>
-      <div id="compare" hidden>
-        <button id="held"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg><span></span></button>
-        <button id="held_random"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-4-4 4 4-4 4M3 18h2c2 0 3-1 5-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg><span></span></button>
-      </div>
-      <button id="reset" hidden><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></svg>Replay</button>
-    </div>
-    <p id="limit" hidden></p>
+  <section id="answer" aria-label="Answer">
+    <div class="meta">Answer excerpt <span id="count" aria-live="polite"></span></div>
+    <p id="excerpt"></p>
   </section>
-
-  <section id="experiment" aria-label="Measured circuit">
-    <div id="answer">
-      <div class="meta"><span class="eyebrow">Answer excerpt</span><span id="count" aria-live="polite"></span></div>
-      <p id="excerpt"></p>
-    </div>
-    <div id="trail" role="group" aria-label="Signal trail. Use arrows to explore, Enter to follow and Backspace to go back.">
-      <div id="switch" hidden>
-        <button value="outgoing">What it feeds</button>
-        <button value="incoming">What feeds it</button>
-      </div>
-      <p id="summary" aria-live="polite" hidden></p>
+  <div id="field">
+    <div id="scale" aria-hidden="true"></div>
+    <section id="intro">
+      <svg id="source" width="100" height="100" aria-hidden="true"></svg>
+      <h1 id="lead"></h1>
+      <button id="turn" hidden>Turn up one neuron
+        <svg viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg>
+      </button>
+    </section>
+    <div id="trail" hidden role="group" aria-label="Signal trail. Use arrows to explore, Enter to follow and Backspace to go back.">
       <div id="stage"></div>
+      <p id="summary" aria-live="polite"></p>
     </div>
     <div id="plot" hidden role="group" aria-label="Circuit parts. Use arrow keys to explore. Press Enter for details.">
       <svg id="circuit" xmlns="http://www.w3.org/2000/svg">
@@ -80,17 +74,23 @@
       <h2 id="partName"></h2>
       <div id="info" tabindex="0"></div>
     </aside>
-    <div id="question"><div class="eyebrow">Question</div><p></p></div>
-  </section>
-</main>
-<footer>
-  <div id="key">
-    <span><svg viewBox="0 0 22 20"><circle cx="11" cy="10" r="5.5" fill="currentColor"/></svg>Neuron</span>
-    <span><svg viewBox="0 0 22 20"><path d="M1 10Q11 -4 21 10Q11 24 1 10Z"/><circle cx="11" cy="10" r="2" fill="currentColor"/></svg>Attention head</span>
-    <span><svg viewBox="0 0 22 20"><path d="M0 10H22" stroke-dasharray="4 3"/></svg>Not tested</span>
   </div>
-  <button id="details">How to read this <span aria-hidden="true">+</span></button>
+  <section id="question"><div class="meta">Question</div><p></p></section>
+</main>
+<footer hidden>
+  <div id="compare" hidden>
+    <button id="held"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg><span></span></button>
+    <button id="held_random"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-4-4 4 4-4 4M3 18h2c2 0 3-1 5-4m4-5c1-2 2-3 4-3h3m-4-4 4 4-4 4"/></svg><span></span></button>
+  </div>
+  <button id="reset" hidden><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></svg>Replay</button>
 </footer>
+<dialog id="lens-note" aria-labelledby="lens-name">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="lens-name">J-lens readout</h2>
+  <p>The J-lens (Jacobian lens) translates what a neuron writes into words: the words it makes the model lean toward later on. It is a hint about the neuron, not proof of what it does.</p>
+  <p class="fine" id="lens-source"></p>
+  <p class="fine">We read the neuron's output weights, not this answer. The English translations in parentheses were written by hand.</p>
+</dialog>
 <dialog id="numbers" aria-labelledby="detailName">
   <form method="dialog"><button class="close" aria-label="Close">×</button></form>
   <h2 id="detailName"></h2>
@@ -101,8 +101,12 @@
 <dialog id="help" aria-labelledby="about">
   <form method="dialog"><button class="close" aria-label="Close">×</button></form>
   <h2 id="about">How to read this circuit</h2>
+  <div id="key">
+    <span><svg viewBox="0 0 22 20"><circle cx="11" cy="10" r="5.5" fill="currentColor"/></svg>Neuron</span>
+    <span><svg viewBox="0 0 22 20"><path d="M1 10Q11 -4 21 10Q11 24 1 10Z"/><circle cx="11" cy="10" r="2" fill="currentColor"/></svg>Attention head</span>
+  </div>
   <p id="direction"></p>
-  <p>Choose a part to follow it. Use the arrow keys to move, Enter to follow and Backspace to go back. Details shows every link for the current part. Word hints show what a neuron writes toward. They don’t prove what it does.</p>
+  <p>Choose a part to follow it. Use the arrow keys to move, Enter to follow and Backspace to go back. Details shows every link for the current part. Choose a J-lens label to learn about the words. The largest word favors a token with at least two Latin letters. Details lists the original ranking.</p>
   <p><b>Needed</b> measures how much of the receiving part’s reaction disappeared when the sending part’s contribution was removed. <b>Enough</b> measures how much appeared with that contribution alone.</p>
   <p>Line width shows the needed share, capped at 100%. Select a part to see the full percentages. Dashed links were not tested. The first reactions were observed, but the individual links from the starting neuron weren’t tested. Parts without a usable path from there stay dim.</p>
   <h3>What the tests show</h3>
@@ -113,7 +117,7 @@
 
 <script type="module">
 import {load, layout, neighbors, name} from './data.js'
-import {mountTrail} from './trail.js'
+import {mountTrail, readout, translation, headNote, mapLabels} from './trail.js'
 
 const $ = selector => document.querySelector(selector)
 const look = new URLSearchParams(location.search).get('look')
@@ -123,7 +127,7 @@ const phone = matchMedia('(max-width: 800px)')
 const plot = $('#plot')
 const card = $('#inspect')
 const info = $('#info')
-let graph, mode, frame, progress, selected, pinned
+let graph, mode, progress, selected, pinned
 let parts = [], edges = []
 
 function svg(parent, tag, attrs) {
@@ -136,7 +140,6 @@ function svg(parent, tag, attrs) {
 function glyph(group, {role, kind}, r) {
   const circle = (radius, cls) => svg(group, 'circle', {r: radius, class: cls})
   circle(r * 3.4, 'halo')
-  circle(r + 1.5, 'mask')
   if (role === 'source') {
     circle(r * 1.23, 'rim')
     circle(r * .87, 'rim')
@@ -157,6 +160,7 @@ function draw() {
   if (!width || !height) return
   const {nodes, links, guides} = layout(graph, view, width, height, phone.matches)
   const ids = trail.ids()
+  plot.classList.toggle('following', ids.length > 1)
   const focusId = document.activeElement?.dataset.part
   $('#guides').replaceChildren()
   $('#edges').replaceChildren()
@@ -218,6 +222,13 @@ function draw() {
     })
     return {group, node, time}
   })
+  for (const label of mapLabels(nodes, guides, mode === 'sober' ? [] : ids, width, height, graph.english)) {
+    const {node, x, y, word, meaning} = label
+    const group = parts.find(part => part.node.id === node.id).group
+    const text = svg(group, 'text', {x: x - node.x, y: y - node.y, class: 'map-word'})
+    text.textContent = word
+    if (meaning) svg(text, 'tspan', {}).textContent = meaning
+  }
   paint()
   if (focusId) parts.find(p => p.node.id === focusId)?.group.focus({preventScroll: true})
   if (selected) inspect(selected)
@@ -274,9 +285,21 @@ const percent = new Intl.NumberFormat('en', {style: 'percent', maximumFractionDi
 function measurements(parent, node, incoming, outgoing) {
   parent.replaceChildren()
   if (node.unusable) line(parent, 'p', 'No usable reaction measurement.')
-  if (node.words.length) {
-    line(parent, 'h3', 'Writes toward · word hints')
-    line(parent, 'p', node.words.map(word => word.trim()).join(' · '))
+  const {list, status} = readout(node)
+  if (node.kind === 'head') line(parent, 'p', 'An attention head ' + headNote + '.')
+  else if (status === 'no J-lens readout') line(parent, 'p', status)
+  else {
+    const button = line(parent, 'button', status ? 'J-lens readout: ' + status : 'J-lens readout')
+    button.className = 'explain'
+    button.onclick = showLens
+    if (list.length) {
+      const ol = line(parent, 'ol', '')
+      for (const word of list) {
+        const li = line(ol, 'li', word)
+        const meaning = translation(graph.english, word)
+        if (meaning) line(li, 'span', meaning)
+      }
+    }
   }
   for (const [title, links, other] of [['Fed by', incoming, 'from'], ['Feeds', outgoing, 'to']]) {
     line(parent, 'h3', title)
@@ -287,6 +310,10 @@ function measurements(parent, node, incoming, outgoing) {
         `${percent.format(link.needed)} needed · ${percent.format(link.enough)} enough` : 'not tested')
     }
   }
+}
+
+function showLens() {
+  $('#lens-note').showModal()
 }
 
 function showDetails(id) {
@@ -321,7 +348,7 @@ function inspect(id) {
     card.style.top = rect.top + part.y > innerHeight / 2 ? '12px' : 'auto'
     card.style.bottom = card.style.top === 'auto' ? '12px' : 'auto'
   } else {
-    card.style.left = Math.max(12, rect.left - card.offsetWidth - 16) + 'px'
+    card.style.left = (part.x < rect.width / 2 ? rect.right - card.offsetWidth - 12 : 12) + 'px'
     card.style.top = Math.max(12, Math.min(innerHeight - card.offsetHeight - 12,
       rect.top + part.y - card.offsetHeight / 2)) + 'px'
     card.style.bottom = 'auto'
@@ -341,70 +368,62 @@ function closeCard() {
 }
 $('#inspect .close').onclick = closeCard
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && selected) closeCard()
+  if (event.key === 'Escape' && selected && !document.querySelector('dialog[open]')) closeCard()
 })
 for (const type of ['pointerdown', 'focusin']) {
   document.addEventListener(type, event => {
-    if (!card.contains(event.target) && !event.target.closest('.part')) dismiss()
+    if (!card.contains(event.target) && !event.target.closest('.part, dialog')) dismiss()
   })
 }
 
-function show(next, animate = false) {
-  cancelAnimationFrame(frame)
-  dismiss()
-  mode = next
-  const sober = next === 'sober'
-  const lit = next === 'neuron' || next === 'held_random'
-  const {tests, later} = graph
-  const [state, lead, follow] = {
-    sober: ['Sober', 'This is an AI, sober.', 'Ask it about its favorite season and it answers in English.'],
-    neuron: ['Neuron turned up', 'We turned up 1 of its 442,368 neurons.', 'Now it answers in French.'],
-    held: ['Circuit held still', `We held these ${later} parts still.`, 'It answers in English again.'],
-    held_random: ['Random parts held still', `We held ${later} random parts still.`, 'It still answers in French.']
-  }[next]
-  document.body.dataset.mode = mode
-  $('#state').textContent = state
-  $('#lead').textContent = lead
-  $('#follow').textContent = follow
-  $('#turn').hidden = !sober
+function surface() {
+  const full = !plot.hidden
+  const sober = mode === 'sober'
+  $('#intro').hidden = full || !sober
+  $('#trail').hidden = full || sober
+  $('#switch').hidden = full || sober
+  $('#scale').hidden = full
+  $('footer').hidden = sober && !full
   $('#compare').hidden = sober
-  $('#compare').style.visibility = animate ? 'hidden' : 'visible'
   $('#reset').hidden = sober
-  $('#limit').hidden = sober || animate
-  for (const button of $('#compare').children) button.setAttribute('aria-pressed', button.id === mode)
-  $('#count').textContent = tests[mode].count
+  $('#turn').hidden = !sober
+  const actionRow = full ? $('footer') : $('#intro')
+  actionRow.append($('#turn'))
   trail.update(mode)
-  if (!plot.hidden) draw()
-  // The recorded examples end mid-generation, sometimes inside Markdown.
-  const answer = tests[mode].text.replaceAll('**', '')
+  const current = graph.nodes.get(trail.ids().at(-1))
+  markLayer(current)
+}
+
+function markLayer(node) {
+  const ticks = $('#scale').children
+  for (const tick of ticks) {
+    const distance = Math.abs(+tick.dataset.layer - node.layer - 1)
+    tick.classList.toggle('marked', !distance)
+    tick.classList.toggle('near', distance === 1)
+  }
+}
+
+function show(next) {
+  dismiss()
+  const changed = mode && next !== mode
+  mode = next
+  document.body.dataset.mode = mode
+  const test = graph.tests[mode]
+  for (const button of $('#compare').children) button.setAttribute('aria-pressed', button.id === mode)
+  $('#count').textContent = test.count
+  progress = mode === 'held' ? graph.first : mode === 'sober' ? -1 : 1
+  // Use the same recorded answer at both widths. End each excerpt at a word boundary.
+  const answer = test.text.replaceAll('**', '')
   const excerpt = $('#excerpt')
-  if (!animate) {
-    // Held: the push stays on and only the later parts are held, so the light stops after the first parts.
-    progress = lit ? 1 : next === 'held' ? graph.first : -1
-    paint()
-    excerpt.textContent = answer + '…'
-    return
+  excerpt.lang = test.french === test.total ? 'fr' : 'en'
+  excerpt.textContent = answer.slice(0, answer.lastIndexOf(' ', phone.matches ? 70 : 108)) + '…'
+  surface()
+  if (!plot.hidden) draw()
+  for (const el of [excerpt, $('#count')]) {
+    for (const animation of el.getAnimations()) animation.cancel()
+    if (changed && !motion.matches) el.animate([{opacity: 0}, {opacity: 1}],
+      {duration: 180, delay: mode === 'held' ? 260 : 0, fill: 'backwards'})
   }
-  excerpt.textContent = '▏'
-  let written = 0
-  const start = performance.now()
-  function step(now) {
-    const t = Math.min(1, Math.max(0, (now - start) / 450))
-    progress = Math.min(1, t / .94)
-    paint()
-    const count = Math.floor(answer.length * Math.max(0, (t - .62) / .38))
-    if (count !== written || t === 1) {
-      written = count
-      excerpt.textContent = answer.slice(0, count) + (t < 1 ? '▏' : '…')
-    }
-    if (t < 1) frame = requestAnimationFrame(step)
-    else {
-      $('#compare').style.visibility = 'visible'
-      $('#limit').hidden = false
-      if (document.activeElement === $('#reset')) $('#held').focus({preventScroll: true})
-    }
-  }
-  step(start)
 }
 
 function switchView(next) {
@@ -412,7 +431,6 @@ function switchView(next) {
   view = next
   const full = view !== 'trail'
   document.body.dataset.look = view
-  $('#trail').hidden = full
   $('#whole').hidden = full
   $('nav').hidden = !full
   plot.hidden = !full
@@ -425,8 +443,8 @@ function switchView(next) {
     a: 'Read from bottom to top. Each numbered row is a layer.',
     c: 'Follow the ribbons from left to right, or top to bottom on a phone. The numbers mark layers.'
   }[view]
+  surface()
   if (full) draw()
-  else trail.update(mode)
 }
 
 async function start() {
@@ -435,14 +453,23 @@ async function start() {
   graph = load(await response.json())
   const {tests, later, trunk} = graph
   $('#model').textContent = graph.model
+  $('#lead').textContent = 'Qwen answers in English.'
+  $('#lens-source').textContent = graph.lens
+  const source = [...graph.nodes.values()].find(n => n.role === 'source')
+  glyph(svg($('#source'), 'g', {transform: 'translate(50 50)'}), source, 29)
+  for (let layer = graph.layers; layer > 0; layer--) {
+    const tick = line($('#scale'), 'span', layer)
+    tick.dataset.layer = layer
+    if (layer === 1 || layer % 6 === 0) tick.className = 'major'
+  }
   $('#question p').textContent = graph.question
   $('#held span').textContent = `Hold these ${later} parts still`
   $('#held_random span').textContent = `Hold ${later} random parts`
-  $('#limit').textContent = `These parts were needed, but the circuit is incomplete. When only these ${later} could react, ${tests.only.french} of ${tests.only.total} answers were in French.`
+  const limit = `These parts were needed, but the circuit is incomplete. When only these ${later} could react, ${tests.only.french} of ${tests.only.total} answers were in French.`
   $('#method').textContent = `For the tests, a fixed push stood in for what the first ${trunk} responding parts wrote. With the neuron itself turned up, ${tests.neuron.french} of ${tests.neuron.total} answers were in French. The tests below used the push instead. Holding parts still kept them at their sober values.`
-  $('#evidence').textContent = `With the push, ${tests.drug.french} of ${tests.drug.total} answers were in French. Holding the ${later} later parts still brought that to ${tests.held.french} of ${tests.held.total}. Holding as many random parts still gave ${tests.held_random.french} of ${tests.held_random.total}. ${$('#limit').textContent}`
+  $('#evidence').textContent = `With the push, ${tests.drug.french} of ${tests.drug.total} answers were in French. Holding the ${later} later parts still brought that to ${tests.held.french} of ${tests.held.total}. Holding as many random parts still gave ${tests.held_random.french} of ${tests.held_random.total}. ${limit}`
   $('#credit').textContent = graph.source
-  trail = mountTrail($('#trail'), graph, {svg, glyph, showDetails, motion})
+  trail = mountTrail($('#trail'), graph, {svg, glyph, showDetails, showLens, markLayer, motion})
   $('#details').onclick = () => $('#help').showModal()
   $('#whole').onclick = () => {
     switchView('a')
@@ -458,15 +485,24 @@ async function start() {
     switchView(link.search.slice(-1))
   }
   $('#turn').onclick = () => {
-    show('neuron', !motion.matches)
-    if (!plot.hidden) $(motion.matches ? '#held' : '#reset').focus({preventScroll: true})
+    show('neuron')
+    if (!plot.hidden) $('#held').focus({preventScroll: true})
   }
   $('#reset').onclick = () => {
     show('sober')
     $('#turn').focus({preventScroll: true})
   }
-  for (const button of $('#compare').children) button.onclick = () => show(button.id)
-  motion.addEventListener('change', () => { if (motion.matches) show(mode) })
+  for (const button of $('#compare').children) button.onclick = () => {
+    show(mode === button.id ? 'neuron' : button.id)
+    if (phone.matches) $('#answer').scrollIntoView({block: 'nearest'})
+  }
+  motion.addEventListener('change', () => {
+    if (motion.matches) {
+      for (const animation of document.getAnimations()) animation.cancel()
+      document.querySelectorAll('.afterglow,.pulse').forEach(el => el.remove())
+    }
+  })
+  phone.addEventListener('change', () => show(mode))
   show('sober')
   switchView(['a', 'c'].includes(look) ? look : 'trail')
   new ResizeObserver(draw).observe(plot)

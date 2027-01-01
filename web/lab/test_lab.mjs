@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {test} from 'node:test'
 import {layout, load, name, neighbors, pathOrder} from './data.js'
-import {hub, navigate, sentence, share, startTrail, trailLayout, trailView, words} from './trail.js'
+import {caption, headNote, mapLabels, measure, readout, translation, hub, navigate, sentence, share, startTrail, trailLayout, trailView, words} from './trail.js'
 
 const raw = JSON.parse(await readFile(new URL('french.json', import.meta.url), 'utf8'))
 const graph = load(raw)
@@ -185,11 +185,11 @@ test('endpoints offer a way back or a switch to the first reactions', () => {
 
 test('shares use plain words, respect direction and cap only the displayed value', () => {
   const link = graph.links.find(l => l.from === 'b11 n7347' && l.to === 'b24 head 27')
-  assert.equal(share({tested: true, needed: .145}, false), 'needs 15% of its signal from here')
-  assert.equal(share(link, false), 'needs 65% of its signal from here')
-  assert.equal(share(link, true), 'needed for 65% of the signal')
-  assert.equal(share({tested: true, needed: 1}, false), 'needs 100% of its signal from here')
-  assert.equal(share(view(hubTrail).branches[0].link, false), 'needs all of it from here')
+  assert.equal(share({tested: true, needed: .145}, false), 'loses 15% of its signal without the current part')
+  assert.equal(share(link, false), 'loses 65% of its signal without the current part')
+  assert.equal(share(link, true), 'without this part, the current one loses 65% of its signal')
+  assert.equal(share({tested: true, needed: 1}, false), 'loses 100% of its signal without the current part')
+  assert.equal(share(view(hubTrail).branches[0].link, false), 'loses all of its signal without the current part')
   assert.ok(view(hubTrail).branches[0].link.needed > 1)
 })
 
@@ -266,4 +266,132 @@ for (const [viewport, height, width] of [[360, 740, 328], [1440, 900, 777]]) {
       }
     }
   })
+}
+
+test('J-lens uses measured metadata and retains all tokens in their original order in details', () => {
+  assert.equal(graph.lens, raw.lens)
+  assert.equal(graph.layers, 36)
+  assert.deepEqual(graph.english, raw.english)
+  for (const node of raw.nodes) {
+    const {list, display} = readout(node)
+    assert.deepEqual(list, node.words)
+    assert.ok(display.length <= 3)
+    assert.equal(new Set(display.map(s => s.toLowerCase().replace(/\s/g, ''))).size, display.length)
+    for (const word of display) assert.ok(node.words.some(w => w.trim() === word))
+  }
+  assert.equal(translation(graph.english, ' 法国'), ' (France)')
+  assert.equal(translation(graph.english, '朐'), '')
+  assert.equal(translation(graph.english, 'France'), '')
+  assert.equal(translation(graph.english, 'constructor'), '')
+  assert.equal(headNote, 'moves information between words, no J-lens readout in this trace')
+})
+
+test('large readouts prefer two Latin letters, merge case and space variants and ignore special tokens', () => {
+  const hubWords = readout(hub(graph))
+  assert.deepEqual(hubWords.hints, ['French', 'France', 'french'])
+  assert.deepEqual(hubWords.display, ['French', 'France', '法国'])
+  assert.equal(readout(graph.nodes.get('b10 n400')).display[0], 'French')
+  assert.deepEqual(readout(graph.nodes.get('b26 n3381')).display, ['una', 'la', 'eine'])
+  assert.deepEqual(readout(graph.nodes.get('b30 n12111')).display, ['et', 'à', 'pour'])
+  assert.deepEqual(readout({words: ['!', ' 和', 'à', '的']}).display, ['和', 'à', '的'])
+  const tokens = ['<|endoftext|>', ' し', ' Á', ' Ç a', 'ça', 'ÇA', 'été']
+  assert.deepEqual(readout({words: tokens}).display, ['Ç a', 'し', 'Á'])
+  assert.deepEqual(readout({words: tokens}).list, tokens)
+})
+
+test('missing, punctuation-only and withheld readouts have distinct fallbacks', () => {
+  for (const id of ['b13 n124', 'b13 n2874', 'b25 n10411']) {
+    const data = readout(graph.nodes.get(id))
+    assert.equal(data.status, 'mostly punctuation')
+    assert.deepEqual(data.display, [])
+    assert.ok(data.list.length)
+  }
+  assert.equal(readout({words: []}).status, 'no J-lens readout')
+  const hidden = graph.nodes.get('b35 n8136')
+  assert.equal(readout(hidden).status, 'adult words, left out')
+  assert.deepEqual(readout({...hidden, words: ['never show']}), readout(hidden))
+})
+
+function separate(boxes, width, height) {
+  for (const [i, a] of boxes.entries()) {
+    assert.ok(a.x >= 0 && a.y >= 0 && a.x + a.w <= width + .01 && a.y + a.h <= height + .01)
+    for (const b of boxes.slice(i + 1)) {
+      assert.ok(a.x + a.w <= b.x + .01 || b.x + b.w <= a.x + .01 ||
+        a.y + a.h <= b.y + .01 || b.y + b.h <= a.y + .01)
+    }
+  }
+}
+
+for (const [width, height] of [[360, 740], [390, 800], [1440, 900], [1920, 1080]]) {
+  const phone = width < 800
+  // Header, two-line answer, question and proof row. Phones may scroll vertically.
+  const available = height - (phone ? 98 + 128 + 100 + 62 : 62 + 120 + 80 + 62)
+  test(`stage at ${width} × ${height} fits all stops, directions, pages and long histories`, () => {
+    for (const node of graph.nodes.values()) {
+      for (const direction of ['incoming', 'outgoing']) {
+        for (const page of pages(node.id, direction)) {
+          for (const count of [0, 1, 7]) {
+            const history = Array(count).fill({node})
+            const scene = trailLayout({...page, history}, width, count, available)
+            const {current, summary, controls, choices, crumbs, end} = scene
+            if (!phone) assert.equal(scene.height, available)
+            const buttons = [current, controls, ...choices, ...crumbs]
+            for (const b of buttons) assert.ok(b.w >= 44 && b.h >= 44)
+            separate([...buttons, summary, ...(end ? [end] : [])], width, scene.height)
+            assert.ok(lines(page.summary, summary.w - 20, phone ? 14 : 16) * (phone ? 20 : 22) <= summary.h, node.id)
+            const {display} = readout(node)
+            if (display.length) {
+              const tokenWidth = (word, size) => measure(word, size) + measure(translation(graph.english, word), 14) + 4
+              assert.ok(tokenWidth(display[0], phone ? 45 : 78) <= current.w, node.id)
+              const secondary = display.slice(1).reduce((w, word, i) =>
+                w + tokenWidth(word, phone ? 22 - i * 3 : 32 - i * 5), phone ? 12 : 22)
+              assert.ok(secondary <= current.w, node.id)
+              assert.ok(64 + (phone ? 45 + 22 : 78 + 32) <= current.h)
+            } else if (node.kind === 'head') {
+              assert.ok(lines(caption(node), current.w, phone ? 22 : 38) === 1)
+              assert.ok(lines(headNote, current.w, phone ? 14 : 16) <= 2)
+            }
+            const controlsWidth = [node.kind === 'neuron' && 'J-lens readout:', 'Details',
+              page.more && '+ 27 more', page.offset && 'First 4', page.next && 'What it feeds']
+              .filter(Boolean).reduce((w, s) => w + Math.max(44, s.length * (phone ? 7 : 9)) + (phone ? 8 : 22), 0)
+            assert.ok(controlsWidth <= controls.w, node.id)
+            for (const [i, {node: choice}] of page.branches.entries()) {
+              const box = choices[i]
+              const room = box.w - (phone ? 158 : 8)
+              const {display: [word], status} = readout(choice)
+              const title = choice.kind === 'head' ? 'Layer ' + (choice.layer + 1) : caption(choice)
+              const titleHeight = lines(title, room, phone ? 12 : 14) * (phone ? 16 : 20)
+              const labelHeight = word ? phone ? 24 : 30 :
+                lines(choice.kind === 'head' ? 'Attention head ' + choice.index : status, room,
+                  choice.kind === 'head' ? phone ? 16 : 20 : 15) * (phone ? 22 : 30)
+              assert.ok(titleHeight + labelHeight + 3 <= (phone ? box.h : 53), choice.id)
+              if (word) {
+                const space = room - measure(translation(graph.english, word), 14)
+                assert.ok(space / measure(word, 1) >= (phone ? 23 : 30), choice.id)
+              }
+              assert.ok((phone ? 104 : box.w / 2 - 18) >= 80)
+            }
+          }
+        }
+      }
+    }
+  })
+  for (const look of 'ac') {
+    test(`${look} trail words at ${width} × ${height} avoid parts, scale and each other`, () => {
+      const w = phone ? width - 20 : width * .94
+      const h = Math.max(370, available)
+      const {nodes, guides} = layout(graph, look, w, h, phone)
+      for (const node of nodes) {
+        const ids = [...new Set(['b10 n400', 'b11 n7347', 'b24 head 27', 'b26 n3381', node.id])]
+        const labels = mapLabels(nodes, guides, ids, w, h, graph.english)
+        assert.equal(labels.length, ids.filter(id => words(graph.nodes.get(id))).length)
+        separate(labels.map(l => ({...l, x: l.x - l.w / 2, y: l.y - l.h / 2})), w, h)
+        for (const l of labels) {
+          assert.equal(l.word, readout(l.node).display[0])
+          for (const n of nodes) assert.ok(Math.abs(l.x - n.x) >= l.w / 2 + n.r || Math.abs(l.y - n.y) >= l.h / 2 + n.r)
+          for (const g of guides) assert.ok(Math.abs(l.x - g.x) >= l.w / 2 + 11 || Math.abs(l.y - g.y) >= l.h / 2 + 8)
+        }
+      }
+    })
+  }
 }

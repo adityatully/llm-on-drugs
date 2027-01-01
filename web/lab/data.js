@@ -59,6 +59,7 @@ export function load(data) {
     .map(layer => data.nodes.filter(n => n.layer === layer))
   const first = Math.max(...data.nodes.filter(n => n.role === 'trunk').map(n => times.get(n.id)))
   return {nodes, rows, links, times, first, tests, question,
+    layers: data.layers, lens: data.lens, english: data.english,
     model: data.model.split('/').at(-1), source: data.source,
     later: data.nodes.filter(n => n.role === 'later').length,
     trunk: data.nodes.filter(n => n.role === 'trunk').length}
