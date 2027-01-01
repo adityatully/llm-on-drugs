@@ -3,6 +3,33 @@
  "layers": 36,
  "source": "neuroterp, experiment 10, steps 3 and 5, 22 December 2026",
  "rule": 0.1,
+ "english": {
+  "フランス": "France",
+  "与其他": "with others",
+  "中国": "China",
+  "中方": "the Chinese side",
+  "从": "from",
+  "俺": "I",
+  "加拿大": "Canada",
+  "可能": "maybe",
+  "和": "and",
+  "在": "at",
+  "墨西哥": "Mexico",
+  "嫂": "sister-in-law",
+  "徐州": "Xuzhou",
+  "憂": "worry",
+  "或": "or",
+  "既": "both",
+  "更": "more",
+  "法国": "France",
+  "湖南省": "Hunan",
+  "湘": "Hunan",
+  "湘西": "Xiangxi",
+  "的": "of",
+  "西班牙": "Spain",
+  "阿根廷": "Argentina"
+ },
+ "lens": "Neuronpedia Jacobian lens for Qwen3-8B, fitted on wikitext; the words of each neuron's output vector, in the direction that the push moved it",
  "nodes": [
   {
    "id": "b10 n400",
@@ -863,18 +890,10 @@
    "kind": "neuron",
    "index": 8136,
    "role": "later",
-   "words": [
-    " erotisch",
-    " geile",
-    " alte",
-    " erotische",
-    " arsch",
-    " dzi",
-    " darm",
-    " mies"
-   ],
+   "words": [],
    "explained": 0.361,
-   "unusable": false
+   "unusable": false,
+   "words_hidden": true
   }
  ],
  "links": [

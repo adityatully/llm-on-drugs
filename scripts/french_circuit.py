@@ -13,6 +13,12 @@ OLD = Path.home() / "projects/neuroterp"
 BIG = Path.home() / "coe9_backup/neuroterp"
 OUT = Path(__file__).resolve().parent.parent / "web/lab/french.json"
 RULE = 0.10  # neuroterp's rule, fixed before its run: an arrow is real if removing the source removes >= 10% of the reaction
+HIDE = {"b35 n8136"}  # its readout is adult words. The page says that they are left out
+# Translations written by hand. They are not a measurement.
+ENGLISH = {"湖南省": "Hunan", "法国": "France", "フランス": "France", "湘": "Hunan", "西班牙": "Spain", "墨西哥": "Mexico", "阿根廷": "Argentina",
+           "的": "of", "和": "and", "或": "or", "可能": "maybe", "在": "at", "中国": "China", "中方": "the Chinese side", "既": "both",
+           "湘西": "Xiangxi", "从": "from", "更": "more", "与其他": "with others", "加拿大": "Canada", "俺": "I", "徐州": "Xuzhou",
+           "嫂": "sister-in-law", "憂": "worry"}
 ARMS = {"no push": "sober", "trunk vector": "drug", "hold the nodes": "held", "hold random parts": "held_random", "only the nodes react": "only"}
 
 
@@ -31,7 +37,7 @@ def main():
     assert set(amount) == {t for t in trunk if "head" not in t}
 
     def words(p, sign):  # what the neuron writes toward, in the direction that the push moved it
-        if p["kind"] == "head":
+        if p["kind"] == "head" or p["id"] in HIDE:
             return []
         found = [vocab[i] for i in ids[p["layer"], p["index"], 0 if sign > 0 else 1].tolist()]
         return [w for w in found if w.strip() and "\ufffd" not in w][:8]  # pieces of a character cannot be shown
@@ -49,6 +55,8 @@ def main():
             if how == "remove" and source in {*trunk, *arrows["shares"]} and value >= RULE:
                 links.append({"from": source, "to": name, "tested": True, "needed": round(value, 3),
                               "enough": round(share["add|" + source], 3)})
+    for n in nodes:
+        if n["id"] in HIDE: n["words_hidden"] = True
     bad = {n["id"] for n in nodes if n.get("unusable")}
     links = [x for x in links if x["to"] not in bad]  # its own reaction is close to 0, so its shares mean nothing
 
@@ -71,7 +79,9 @@ def main():
         tests[key] = {"french": fr, "english": en, "answers": len(answers), "examples": some[:4]}
     OUT.write_text(json.dumps({
         "model": "Qwen/Qwen3-8B", "layers": 36, "source": "neuroterp, experiment 10, steps 3 and 5, 22 December 2026",
-        "rule": RULE, "nodes": nodes, "links": links, "tests": tests}, ensure_ascii=False, indent=1))
+        "rule": RULE, "english": {w: ENGLISH[w] for w in sorted({w.strip() for n in nodes for w in n["words"]} & set(ENGLISH))},
+        "lens": "Neuronpedia Jacobian lens for Qwen3-8B, fitted on wikitext; the words of each neuron's output vector, in the direction that the push moved it",
+         "nodes": nodes, "links": links, "tests": tests}, ensure_ascii=False, indent=1))
     ok = [x for x in links if x["tested"]]
     print(len(nodes), "nodes,", len(ok), "tested links,", len(links) - len(ok), "untested,", bad, {k: v["french"] for k, v in tests.items()})
     print([n["id"] for n in nodes if n["id"] not in {x["from"] for x in links} | {x["to"] for x in links}])
