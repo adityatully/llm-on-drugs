@@ -108,6 +108,7 @@ function playback({date, drugs, questions, files}) {
     if (!item) return false
     if (name === 'test') return !!item.test[testKey(item,body.parts)]
     if (name === 'inside') return !!item.inside[body.layer]
+    if (name === 'scan') return item.scan?.at(-1)[0] === 'done'
     return !!item[name] && !item[name].error
   }
   async function request(name, body, signal, receive) {

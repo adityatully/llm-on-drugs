@@ -393,7 +393,7 @@ new ResizeObserver(() => {
 const asPart = ([layer,part]) => ({layer,part})
 const ownPart = p => trace.own?.some(id => String(id) === key(p))
 const canTest = group => api.available('test',{...target(),parts:group.map(pair)})
-const change = p => 'Change ' + Number(p.change.toPrecision(3)) + ' × typical output'
+const change = p => 'Change ' + Number(p.change.toPrecision(3)) + ' × typical output.'
 const amount = p => scanned ? 'Recovery ' + percent(p.score) + (ownPart(p) ? ' · Directly changed by this recipe' : '') : 'estimated to bring the word back '+percent(p.estimate)+' of the way'
 function renderList() {
   const list = $('list')

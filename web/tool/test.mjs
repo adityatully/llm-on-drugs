@@ -278,6 +278,9 @@ try {
     assert.equal(api.available('trace',at),false)
     fakeCase.words = {1:{...fakeEntry,trace:{error:'Not reliable'}}}
     assert.equal((await api.request('run',ours,null,()=>{})).pick,null)
+    fakeCase.words = {1:{...fakeEntry,scan:[['error',{message:'Not reliable'}]]}}
+    await api.request('run',ours,null,()=>{})
+    assert.equal(api.available('scan',at),false)
     fakeCase.words = {1:fakeEntry}
   }
   globalThis.fetch = async url => {
