@@ -28,6 +28,11 @@ class Row:
     scale: float = 1.0              # placebo or twin size, 1 = same length as the drug's change
     repair_parts: frozenset = field(default_factory=frozenset)   # {(layer, part)}
     repair_layers: frozenset = field(default_factory=frozenset)  # {layer}: also copies the residual stream
+    repair_neurons: frozenset = field(default_factory=frozenset)  # {(layer, neuron)}
+
+    @property
+    def repaired(self):
+        return bool(self.repair_parts or self.repair_layers or self.repair_neurons)
 
 
 def matched_noise(delta, row, site, layer, t, cache):
@@ -71,12 +76,12 @@ class Engine:
         for i, r in enumerate(rows):
             if r.shadow is not None:
                 s = rows[r.shadow]
-                assert s.drug is None and s.placebo_of is None and not s.repair_parts and not s.repair_layers
-            assert not (r.repair_parts or r.repair_layers) or r.shadow is not None
+                assert s.drug is None and s.placebo_of is None and not s.repaired
+            assert not r.repaired or r.shadow is not None
             assert r.drug is None or r.placebo_of is None
             if r.placebo_of is not None:
                 src = rows[r.placebo_of]  # a repaired drug row no longer carries the drug's full change
-                assert src.drug is not None and not src.repair_parts and not src.repair_layers
+                assert src.drug is not None and not src.repaired
         memory = [id(r.drug) for r in rows if r.drug is not None and r.drug.stateful]
         assert len(set(memory)) == len(memory), "a drug with a memory cannot be shared by two rows"
         for r in rows:
@@ -140,10 +145,24 @@ class Engine:
             neurons = layer.mlp.act_fn(g) * u                                     # [R, M]
             m = layer.mlp.down_proj(neurons)                                      # [R, d]
             out = m[:, None].clone()                                              # [R, 1, d]
-            dm = self._apply(out, l, t, a, 1, ctx, lambda r: self._mlp(r, ctx, g, neurons, m, layer))
+            fixed = {r: sorted(j for ll, j in row.repair_neurons if ll == l) for r, row in enumerate(rows)}
+            fixed = {r: ids for r, ids in fixed.items() if ids and not ((l, self.H) in rows[r].repair_parts or l in rows[r].repair_layers)}
+            # Neuron repairs go in BEFORE down_proj, in the same batch shape as above. So a repair that changes no value
+            # changes no bit, and rounding cannot look like an effect.
+            patched, pm = neurons, m
+            if fixed:
+                patched = neurons.clone()
+                for r, ids in fixed.items(): patched[r, ids] = neurons[rows[r].shadow, ids]
+                pm = layer.mlp.down_proj(patched)                                 # [R, d], repaired but without the drug
+            done = set()  # rows whose drugged neurons were repaired inside _mlp
+            dm = self._apply(out, l, t, a, 1, ctx, lambda r: self._mlp(r, ctx, g, neurons, m, layer, fixed, patched, pm, done))
             for r, row in enumerate(rows):
                 if (l, self.H) in row.repair_parts or l in row.repair_layers:
                     out[r], dm[r] = out[row.shadow], 0
+                elif r in fixed:
+                    if r not in done:  # the drug added a push to the output (or nothing): keep the push, repair below it
+                        out[r, 0] = out[r, 0].float() + (pm[r].float() - m[r].float()) if dm[r].any() else pm[r]
+                    dm[r, 0] = out[r, 0].float() - pm[r].float()
             self._measure(change, arrived, l, slice(self.H, self.H + 1), out, dm)
             injected[:, l, self.H] = dm[:, 0].norm(dim=-1)
             x = x + out
@@ -156,7 +175,8 @@ class Engine:
             injected[:, l, self.H + 1] = dx[:, 0].norm(dim=-1)
             x = y
         self.pos += 1
-        scores = self.m.lm_head(self.m.model.norm(x))[:, 0]
+        self.final = self.m.model.norm(x)[:, 0]  # [R, d], what the scores are read from
+        scores = self.m.lm_head(self.final)
         return scores, {"change": change, "arrived": arrived, "mass": mass, "injected": injected}
 
     def _apply(self, out, l, t, a, site, ctx, drugged):
@@ -193,11 +213,18 @@ class Engine:
         if self.rows[r].twin_seed is None: w[r] = res[1]  # keep the drugged weights for the attention-mass record
         return res[0]
 
-    def _mlp(self, r, ctx, g, neurons, m, layer):
+    def _mlp(self, r, ctx, g, neurons, m, layer, fixed, patched, pm, done):
         res = self.rows[r].drug.mlp(ctx, g[r], neurons[r], m[r])
         if res is None:
             return None
         kind, val = res
+        # A twin turns the drug's push, so it needs the push of the unrepaired neurons.
+        if kind == "neurons" and r in fixed and self.rows[r].twin_seed is None:
+            done.add(r)
+            val = val.clone()
+            val[fixed[r]] = patched[r, fixed[r]]
+            if torch.equal(val, patched[r]):  # the repair undid everything the drug did here
+                return pm[r][None]
         return (layer.mlp.down_proj(val) if kind == "neurons" else val)[None]
 
     def _resid(self, r, ctx, x):
