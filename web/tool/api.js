@@ -98,6 +98,7 @@ function matches(d, {drug, strength}) {
 function playback({date, drugs, questions, files}) {
   const presets = drugs.filter(d => files.some(f => f.drug === d.name))
   if (!presets.length) throw Error('No recordings yet.')
+  const pushes = presets.filter(d => d.kind === 'recipe')
   const lookup = (name, prompt) => files.find(f => f.drug === name && questions[f.question] === prompt)
   let current
   function entry({run, word}) {
@@ -106,18 +107,13 @@ function playback({date, drugs, questions, files}) {
   function available(name, body) {
     const item = entry(body)
     if (!item) return false
-    if (name === 'test') return !!item.test[testKey(item,body.parts)]
-    if (name === 'inside') return !!item.inside[body.layer]
     if (name === 'scan') return item.scan?.at(-1)[0] === 'done'
-    return !!item[name] && !item[name].error
+    const data = name === 'test' ? item.test[testKey(item,body.parts)]
+      : name === 'inside' ? item.inside[body.layer] : item[name]
+    return !!data && !data.error
   }
   async function request(name, body, signal, receive) {
     signal?.throwIfAborted()
-    if (name === 'find') return answer(presets.find(d => d.name === body.word && d.name !== 'French')?.find)
-    if (name === 'neuron') {
-      const french = presets.find(d => d.name === 'French')
-      return answer(body.layer === 10 && body.neuron === 400 && french?.find)
-    }
     if (name === 'run') {
       const drug = presets.find(d => matches(d,body))
       const file = drug && lookup(drug.name,body.prompt)
@@ -141,9 +137,9 @@ function playback({date, drugs, questions, files}) {
   const recorded = questions.filter((_,i) => files.some(f => f.question === i))
   const when = new Date(date).toLocaleDateString('en-GB',{dateStyle:'long',timeZone:'UTC'})
   return {
-    request, available, presets, drugs:presets.map(d => d.name), waiting:false,
+    request, available, presets, pushes, drugs:presets.filter(d => d.kind === 'ours').map(d => d.name), waiting:false,
     questions:recorded,
     hasQuestion:lookup,
-    message:'Recorded on the real Qwen3-8B on '+when+'. Pick a drug'+(recorded.length > 1 ? ' and a question' : '')+'. For your own question the live model is needed.'
+    message:'Recorded on the real Qwen3-8B on '+when+'. Your own question or another strength needs the live model.'
   }
 }

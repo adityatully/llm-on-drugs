@@ -24,9 +24,9 @@ p:empty,#copied:empty {display:none}
 strong,b,#summary em {color:var(--ink); font-weight:600}
 .say,q,.clue {font-family:var(--serif)}
 .small,header,footer {font-size:15px}
-button,select,input,textarea,summary,.tick {font:inherit; color:inherit; border:0; background:none; padding:0; min-height:44px; min-width:44px; max-width:100%}
-button,select,summary,.tick,input[type=range],input[type=checkbox] {cursor:pointer}
-button,select {font-weight:600}
+button,input,textarea,summary,.tick {font:inherit; color:inherit; border:0; background:none; padding:0; min-height:44px; min-width:44px; max-width:100%}
+button,summary,.tick,input[type=range],input[type=checkbox] {cursor:pointer}
+button {font-weight:600}
 button:disabled {background:var(--off); color:var(--soft); cursor:default}
 button:enabled:hover,summary:hover {text-decoration:underline; text-underline-offset:4px}
 .link,summary {font-weight:400; text-decoration:underline; text-underline-offset:4px}
@@ -83,12 +83,11 @@ input::placeholder {color:var(--soft); opacity:1}
 #prompt {display:block; width:100%; field-sizing:content; max-height:6em; resize:vertical; font-size:24px; line-height:1.3}
 #examples button {text-align:left; line-height:1.4}
 #dose,.controls {margin-top:8px; gap:0 32px}
-select {margin-left:6px; background:var(--bg)}
 .slider {flex:1; flex-wrap:nowrap; min-width:215px; gap:16px}
 output {font-variant-numeric:tabular-nums; width:4ch}
 input[type=range] {flex:1; width:100%; accent-color:var(--d1); margin:0}
-.starters,.tick,#examples {gap:0 16px}
-#custom,#card,#result {margin-top:8px; border-top:1px solid var(--line); padding-top:12px}
+#starters,.tick,#examples {gap:0 16px}
+#card,#result {margin-top:8px; border-top:1px solid var(--line); padding-top:12px}
 #summary {margin:4px 0}
 #word {flex:1; width:110px}
 #numbers input {width:6em}
@@ -134,11 +133,28 @@ input[type=checkbox] {flex:none; min-width:20px; min-height:20px; margin:0; acce
   header button {white-space:nowrap}
   #lookup {gap:10px}
   #lookup button {padding-inline:10px}
-  .starters {font-size:15px; gap:0 10px}
+  #starters {font-size:15px; gap:0 10px}
   #lab #bench {padding:4px 0}
-  #custom {margin:0; padding-top:8px}
   #summary,.tick {font-size:16px}
   #dose {margin:0}
 }
 .graph .layers {display:block; font-size:13px; line-height:1.1; color:var(--soft); white-space:normal; width:74px}
 .graph.vertical .layers {width:125px}
+#classes,#comparison {gap:6px 12px}
+#comparison {border-left:1px solid var(--rest); padding-left:18px}
+#drugs button {padding:4px 10px; border:1px solid transparent; border-radius:6px}
+#drugs button[aria-pressed=true] {border-color:var(--d1); color:var(--d1)}
+#description {display:grid; grid-template-columns:auto 1fr; gap:4px 18px; margin:14px 0}
+dt {font-weight:600}
+dd {margin:0; color:var(--soft)}
+#push {border-block:1px solid var(--line); margin:14px 0}
+#push[open] {padding-bottom:12px}
+#push[open] > summary,#starters [aria-pressed=true] {color:var(--d1); font-weight:600}
+#example {text-align:left}
+@media(max-width:520px) {
+  #description {grid-template-columns:1fr; gap:0}
+  dd {margin-bottom:6px}
+  #comparison {border-left:none; padding:0 10px; border-top:1px solid var(--line)}
+  #classes {column-gap:4px}
+  #active {width:100%}
+}

@@ -4,6 +4,12 @@ Started 2027-01-01 from `docs/vision.md`. **Settled** = the user said it. **Prop
 
 ## Settled
 
+- **What counts as a drug (2027-01-02).** Turning up neurons that push toward a word, such as "dragon", is not a drug: it changes what the model talks about. A drug must pass three tests:
+  1. It changes a process, such as attention or memory, not a topic.
+  2. The effect shows up on any question.
+  3. It copies something the real drug class does in the brain (`docs/drugs.md`).
+- **The brain-based drugs are the center of the lab.** "Push a word" is a small side tool for learning how tracing works, and is never called a drug. Older text below that calls a neuron push a drug is out of date.
+- **Open since then:** how can a visitor make a *drug* of their own, if word pushing does not count?
 - People can break the model themselves by making a drug.
 - People can talk to the live model on a drug.
 - The website itself teaches people how to use it and what to do next (2027-01-01).

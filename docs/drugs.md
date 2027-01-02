@@ -4,6 +4,9 @@ Draft 3, 2026-12-29, after two technical reviews (Codex) and a neuroscience revi
 
 **On the page (decided by the user, 2026-12-31):** Stimulant, Hallucinogen, Deliriant, Euphoric and Placebo. The other three stay in the code and in the results.
 
+**What counts as a drug (decided by the user, 2027-01-02):** it changes a process and not a topic, its effect shows up on any question, and it copies something the drug class does in the brain. Word pushing (`docs/requirements.md`) fails this.
+The Euphoric is the closest to the border: it pushes along one direction, positive against negative text. What sets it apart is its rule, which amplifies positive content, softens negative content and leaves neutral content alone apart from a small constant push. Whether that rule does anything beyond "happier words" is not shown yet.
+
 ## 1. What "accurate" can mean
 
 Goal: each drug should change the model in the way its drug class changes the brain, as closely as possible.

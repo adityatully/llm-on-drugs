@@ -91,7 +91,7 @@ const figure = (() => {
       if (n.color) mark.style.background = mark.style.borderColor = n.color
       if (n.dim) node.classList.add('dim')
       if (n.ask) node.classList.add('ask')
-      const name = n.layers ? 'Your drug, MLP layers '+n.layers.join(', ') : 'Layer ' + (n.layer+1) + ', ' + n.name
+      const name = n.layers ? n.label+', MLP layers '+n.layers.join(', ') : 'Layer ' + (n.layer+1) + ', ' + n.name
       node.setAttribute('aria-label', name + (n.color && box.id === 'circuit' ? ', beat random sets' : ''))
       if (!n.action) node.setAttribute('role','img')
       if (layout.visible) {
@@ -127,7 +127,7 @@ const figure = (() => {
     [1,3,330,280,500,296],[2,3,560,180,560,253],[2,4,600,178,700,146],
     [4,5,880,142,880,225],[4,6,920,140,1000,92]
   ]
-  let data, step = 0, previous = 0, lastWidth
+  let data, step = 4, lastWidth
   function recording(animate) {
     if (!data || step === 4) return
     const width = $('recording').clientWidth, vertical = width < 800
@@ -187,17 +187,17 @@ const figure = (() => {
     $('instruction').replaceChildren(['','Something inside carried this. ','Head 27 ','The French is gone. '][step],
       element('span',['','Press Head 27.','carries information between words.','Is that special to these parts?'][step]))
     $('advance').hidden = step === 1
-    $('advance').textContent = ['Turn up neuron 400','','Can we stop the French?','Try your own question'][step]
+    $('advance').textContent = ['Turn up neuron 400','','Can we stop the French?','Back to the lab'][step]
     recording(true)
     const caption = $('caption')
     caption.replaceChildren()
     if (step === 1) {
       caption.append(element('p','Words in quotes are J-lens clues. They hint at what a neuron pushes the model to say.','small'),
-        element('p',ids.length + ' of the ' + nodes.length + ' parts we measured. A thicker line means restoring the earlier part removed more of the drug’s effect on the next one. Dotted means untested.','small'))
+        element('p',ids.length + ' of the ' + nodes.length + ' parts we measured. A thicker line means restoring the earlier part removed more of the push’s effect on the next one. Dotted means untested.','small'))
     } else if (step === 2) {
       const loss = links.find(l => l.from === ids[1] && l.to === ids[4]).needed
       const left = element('p'), right = element('p')
-      left.append(element('strong','When we restore neuron 7347, '),'Head 27 loses ' + Math.round(loss*100) + '% of the change the drug caused.')
+      left.append(element('strong','When we restore neuron 7347, '),'Head 27 loses ' + Math.round(loss*100) + '% of the change the push caused.')
       const clues = [5,6].map(i => element('q',nodes.find(n => n.id === ids[i]).words[0].trim()))
       right.append(element('strong','Restoring Head 27 reduces the change in two later neurons. '),'Their J-lens clues are ',clues[0],' and ',clues[1],'.')
       caption.append(left,right)
@@ -212,26 +212,26 @@ const figure = (() => {
     if (step !== 1) caption.append(element('p','Quoted words in the circuit are J-lens hints.','small note'))
   }
   function go(n) {
-    if (n === 4) previous = step
     step = n
-    $('story').hidden = $('skip').hidden = n === 4
-    $('lab').hidden = n !== 4
-    $('back').hidden = !n
-    $('mode').textContent = n === 4 ? 'Lab' : 'Recorded experiment'
-    $('where').textContent = ['','Look inside','Look inside','Test it','Your turn'][n]
-    if (n !== 4 && data) render()
-    const focus = n === 4 ? $('turn') : n === 1 ? $('recording').querySelector('button') : $('advance')
-    focus?.focus({preventScroll:true})
+    const lab = n === 4
+    $('story').hidden = $('back').hidden = lab
+    $('lab').hidden = !lab
+    $('previous').hidden = lab || !n
+    $('mode').textContent = lab ? 'Lab' : 'Recorded example'
+    $('where').textContent = lab ? 'Lab' : 'One neuron and French · Step '+(n+1)+' of 4'
+    if (!lab && data) render()
+    const focus = lab ? $('turn') : !n ? $('lead') : n === 1 ? $('recording').querySelector('button') : $('advance')
+    focus.focus({preventScroll:true})
     window.scrollTo(0,0)
-    focus?.scrollIntoView({block:'nearest'})
+    focus.scrollIntoView({block:'nearest'})
   }
+  $('example').onclick = () => go(0)
   $('advance').onclick = () => go(step+1)
-  $('back').onclick = () => go(step === 4 ? previous : step-1)
-  $('skip').onclick = () => go(4)
+  $('previous').onclick = () => go(step-1)
+  $('back').onclick = () => go(4)
   $('theme').onclick = e => e.target.textContent = document.documentElement.classList.toggle('paper') ? 'Evening' : 'Paper'
   new ResizeObserver(() => recording(false)).observe($('recording'))
   window.addEventListener('hashchange', () => { if (location.hash && step !== 4) go(4) })
-  if (location.hash) go(4)
 
   async function recorded() {
     for (const url of ['french.json','../lab/french.json']) {

@@ -1,4 +1,4 @@
-import {title, drugs, buildRecipe, encode, decode, describe, neuronName, pair, key, partName,
+import {title, drugs, drugMode, pushMode, modeFor, recordedSettings, buildRecipe, encode, decode, describe, neuronName, pair, key, partName,
   fullName, nextTest, guidance, layout, visible, best, verdict, percent, tokenText, possiblePiece} from './logic.js'
 import {connect} from './api.js'
 
@@ -18,7 +18,12 @@ function focus(el, end = el) {
 const message = (id, text) => { $(id).textContent = text }
 const calibration = new Map()
 let api, topic = '', active, run, trace, selected, parts, scanned
-let tested
+let tested, mode, drugName, recordedPush
+let drugStrength = .6, pushSize = .6
+let preferredQuestion = $('prompt').value
+const drugButtons = new Map()
+const picked = () => [...$('choices').querySelectorAll(':checked')].map(el => el.value.split(',').map(Number))
+const settings = () => ({drug:mode === pushMode ? picked() : drugName, strength:$('strength').valueAsNumber})
 
 // Only the current job may publish tokens, progress, errors or results.
 function cancel() {
@@ -30,8 +35,8 @@ function cancel() {
   $('run').disabled = false
 }
 async function job(status, waiting, work) {
-  if (!api) return message(status, 'The live model is offline.')
   cancel()
+  const jobMode = status === 'running' || status === 'finding' ? mode : run.mode
   const current = active = {controller:new AbortController(), status}
   if (status === 'finding') $('run').disabled = true
   message(status, api.waiting ? waiting : '')
@@ -48,7 +53,11 @@ async function job(status, waiting, work) {
   } catch (error) {
     if (active !== current) return
     current.restore?.()
-    message(status, error instanceof TypeError ? 'The lab lost its connection. Please try again.' : error.message)
+    let text = error instanceof TypeError ? 'The lab lost its connection. Please try again.' : error.message
+    if (text === 'Please choose a drug or a recipe.') text = 'Please choose another '+jobMode.noun+'.'
+    if (text === 'Please check the recipe and its amounts.') text = 'Check the neurons and size of your push.'
+    if (jobMode === pushMode && text === 'Please try a lower strength.') text = 'Try a smaller push.'
+    message(status, text)
   } finally {
     if (active === current) { active = null; $('run').disabled = false }
   }
@@ -58,18 +67,32 @@ async function start() {
   message('connection','Checking for the live model…')
   try {
     api = await connect()
-    message('connection',api.message)
-    if (api.presets) fixedChoices()
-    for (const opt of $('drug').options) opt.disabled = opt.value !== 'custom' && !api.drugs.includes(opt.value)
-    $('run').disabled = false
-    window.addEventListener('hashchange',openLink)
-    if (!openLink()) {
-      if (api.presets) choose(api.presets[0])
-      else if (custom() && !picked().length) find('forget')
-    }
   } catch {
-    message('connection','The live model is offline. You can still explore the recorded experiment.')
+    return message('connection','The lab is offline. Open “Push a word” to see the recorded example.')
   }
+  message('connection',api.message)
+  if (api.presets) fixedChoices()
+  for (const name of Object.keys(drugs)) {
+    if (!api.drugs.includes(name)) continue
+    const b = element('button',title(name))
+    b.onclick = () => chooseDrug(name)
+    drugButtons.set(name,b)
+    $(name === 'placebo' ? 'comparison' : 'classes').append(b)
+  }
+  drugName = drugButtons.keys().next().value
+  $('comparison').hidden = !drugButtons.has('placebo')
+  $('drugs').hidden = !drugName
+  $('questions').hidden = $('actions').hidden = $('custom').hidden = false
+  $('run').disabled = false
+  $('push').ontoggle = () => {
+    if ($('push').open === (mode === pushMode)) return
+    if ($('push').open || !drugName) choosePush()
+    else chooseDrug(drugName,drugStrength)
+  }
+  window.addEventListener('hashchange',openLink)
+  if (!drugName || $('push').open) choosePush()
+  else chooseDrug(drugName)
+  openLink()
 }
 
 function fixedChoices() {
@@ -84,57 +107,77 @@ function fixedChoices() {
     b.onclick = () => setPrompt(q)
     return b
   }))
-  $('drug').replaceChildren(...api.drugs.map(name => new Option(title(name),name)))
-  document.querySelector('.starters').replaceChildren(...api.presets.map(d => {
+  $('word').value = ''
+  recordedPush = api.pushes[0]
+  $('starters').replaceChildren(...api.pushes.map(d => {
     const b = element('button',title(d.name),'link')
-    b.onclick = () => { edit(); choose(d) }
+    b.onclick = () => choosePush(d)
     return b
   }))
-  $('duration').hidden = true
+  $('picker').querySelector('summary').textContent = 'View selected neurons'
 }
 
-function choose(d) {
-  cancel()
-  $('drug').value = d.name
-  for (const b of $('examples').children) b.disabled = !api.hasQuestion(d.name,b.textContent)
-  if (!api.hasQuestion(d.name,$('prompt').value)) $('prompt').value = api.questions.find(q => api.hasQuestion(d.name,q))
-  $('choices').replaceChildren()
-  $('picker').hidden = true
-  message('summary','')
-  message('finding','')
-  message('running','')
-  topic = $('word').value = ''
-  controls(d.strength)
-  if (d.kind === 'recipe') {
-    if (d.name === 'French') find('',{layer:10,neuron:400})
-    else find(d.name)
-  }
-}
-
-const custom = () => $('drug').value === 'custom' || api?.presets?.find(d => d.name === $('drug').value)?.kind === 'recipe'
-const picked = () => [...$('choices').querySelectorAll(':checked')].map(el => el.value.split(',').map(Number))
-const settings = () => ({drug:custom() ? picked() : $('drug').value, strength:$('strength').valueAsNumber})
 function resetCopy() {
   message('copied','')
   $('url').hidden = true
 }
-function controls(strength = .6) {
+
+function activate(next, strength, preset) {
+  cancel()
+  message('shared','')
   resetCopy()
-  $('custom').hidden = !custom() && !api?.presets
-  $('manual').hidden = !custom()
-  $('picker').hidden = !custom() || !$('choices').childElementCount
-  message('description',drugs[$('drug').value] || '')
-  message('power',custom() ? 'Size' : 'Strength')
-  $('strength').max = custom() ? 1.5 : 1
-  $('strength').value = strength
+  mode = next
+  const push = mode === pushMode
+  $('push').open = push
+  for (const [name,b] of drugButtons) b.setAttribute('aria-pressed',String(!push && drugName === name))
+  $('description').hidden = push
+  if (!push) for (const [id,text] of Object.entries(drugs[drugName])) message(id,text)
+  if (api.presets) {
+    for (const b of $('examples').children) b.disabled = !preset || !api.hasQuestion(preset.name,b.textContent)
+    if (preset) $('prompt').value = api.hasQuestion(preset.name,preferredQuestion)
+      ? preferredQuestion : api.questions.find(q => api.hasQuestion(preset.name,q))
+    for (const [i,b] of [...$('starters').children].entries())
+      b.setAttribute('aria-pressed',String(api.pushes[i] === preset))
+    $('actions').hidden = !preset
+  }
+  message('active',push ? mode.source : mode.source+' · '+title(drugName))
+  message('power',mode.control)
+  $('strength').max = push ? 1.5 : 1
+  $('strength').value = preset?.strength ?? strength
   message('value',$('strength').value)
+  $('run').setAttribute('aria-label','Run with your '+mode.noun)
+  $('copy').setAttribute('aria-label','Copy link to your '+mode.noun)
+  $('url').setAttribute('aria-label',title(mode.noun)+' link to copy')
+  message('privacy','The link shares only your '+mode.noun+' and its '+mode.control.toLowerCase()+'. It leaves out your question.')
+  message('finding','')
+  message('running','')
 }
+
+function chooseDrug(name, strength = .6) {
+  drugName = name
+  drugStrength = strength
+  activate(drugMode,strength,api.presets?.find(d => d.kind === 'ours' && d.name === name))
+}
+
+function choosePush(preset = recordedPush, shared) {
+  recordedPush = preset
+  if (shared) pushSize = shared.strength
+  activate(pushMode,pushSize,preset)
+  if (api.presets) {
+    if (!preset) return message('finding','No word pushes were recorded.')
+    const rows = preset.find.neurons || [preset.find]
+    remember(rows)
+    fill(recordedSettings(preset).drug,preset.find.word)
+  } else if (shared) fill(shared.drug)
+  else if (!$('choices').childElementCount) find('forget')
+}
+
 function summarize() {
   const drug = picked(), n = drug.length, box = $('summary')
   const first = calibration.get(String(drug[0]))
   if (!n) return message('summary','Use the J-lens hints to choose up to ten neurons.')
-  if (topic) box.replaceChildren(n === 1 ? 'One neuron that pushes for ' : (n === 10 ? 'Ten' : n)+' neurons that push for ',
-    element('em',topic),n === 1 ? ' is selected.' : ' are selected.')
+  if (topic) box.replaceChildren(n === 1 ? 'One neuron selected for ' : (n === 10 ? 'Ten' : n)+' neurons selected for ',
+    element('em',topic),'.')
   else if (String(drug) === '10,400') box.replaceChildren('Selected neuron 400 in layer 11 for French.')
   else box.replaceChildren(n === 1 ? neuronName(drug[0])+' selected.' : n+' neurons selected.')
   if (first) box.append(n === 1 ? ' Its J-lens words include ' : ' The first neuron’s J-lens words include ',say((first.reads || first.up).join(' · ')),'.')
@@ -158,50 +201,52 @@ $('choices').onchange = e => {
   message('finding','')
   summarize()
 }
-function fill({drug,strength}, word = '') {
-  if (!api.presets) $('drug').value = typeof drug === 'string' ? drug : 'custom'
+function fill(drug, word = '') {
+  resetCopy()
   $('choices').replaceChildren()
   topic = $('word').value = word
   $('manual').open = $('picker').open = false
-  $('picker').hidden = !custom()
-  message('finding','')
-  message('running','')
-  if (custom()) { drug.forEach(addChoice); summarize() }
-  controls(strength)
+  $('picker').hidden = false
+  drug.forEach(addChoice)
+  summarize()
 }
 function openLink() {
   if (!location.hash) return
+  let value
   try {
-    const value = decode(location.hash)
-    cancel()
-    if (api.presets) {
-      const d = api.presets.find(d => d.strength === value.strength && (d.kind === 'ours'
-        ? value.drug === d.name : String(value.drug) === String(d.recipe?.blocks.map(b => [b.layer,b.neurons[0]]))))
-      if (!d) {
-        choose(api.presets[0])
-        message('shared','This recipe needs the live model.')
-        return true
-      }
-      choose(d)
-    } else fill(value)
-    message('shared','Shared recipe · ' + describe(value))
-    return true
+    value = decode(location.hash)
   } catch {
-    message('shared','This recipe link is invalid. Choose a drug to start.')
+    message('shared','This link is invalid.')
+    return
+  }
+  const linked = modeFor(value)
+  const preset = api.presets?.find(d => d.strength === value.strength &&
+    JSON.stringify(recordedSettings(d).drug) === JSON.stringify(value.drug))
+  if ((api.presets && !preset) || (linked === drugMode && !drugButtons.has(value.drug))) {
+    if (linked === pushMode || !drugName) choosePush()
+    else chooseDrug(drugButtons.has(value.drug) ? value.drug : drugName)
+    message('shared','This exact '+linked.noun+' is unavailable. Showing available settings instead.')
+  } else {
+    if (linked === pushMode) choosePush(preset,value)
+    else chooseDrug(value.drug,value.strength)
+    message('shared','Shared '+linked.noun+' · '+describe(value,preset?.find?.word))
   }
 }
 $('copy').onclick = async () => {
   let url
+  const current = mode, value = settings()
+  if (!value.drug.length) return message('copied','Choose neurons for your push first.')
   try {
-    url = location.origin + location.pathname + encode(settings())
+    url = location.origin + location.pathname + encode(value)
     history.replaceState(null,'',url)
   } catch (e) {
     return message('copied',e.message)
   }
   try {
     await navigator.clipboard.writeText(url)
-    message('copied','Recipe link copied.')
+    if (current === mode) message('copied',title(mode.noun)+' link copied.')
   } catch {
+    if (current !== mode) return
     $('url').hidden = false
     $('url').value = url
     $('url').select()
@@ -214,17 +259,16 @@ function edit() {
 }
 function setPrompt(text) {
   edit()
-  $('prompt').value = text
+  preferredQuestion = $('prompt').value = text
 }
 $('prompt').oninput = edit
-$('drug').onchange = () => {
+$('strength').oninput = () => {
   edit()
-  if (api?.presets) return choose(api.presets[$('drug').selectedIndex])
-  if (active?.status === 'finding') cancel()
-  controls()
-  if (custom() && !$('choices').childElementCount) find('forget')
+  resetCopy()
+  if (mode === pushMode) pushSize = $('strength').valueAsNumber
+  else drugStrength = $('strength').valueAsNumber
+  message('value',$('strength').value)
 }
-$('strength').oninput = () => { edit(); resetCopy(); message('value',$('strength').value) }
 for (const example of $('examples').children) example.onclick = () => setPrompt(example.textContent)
 $('lookup').oninput = $('numbers').oninput = edit
 for (const starter of document.querySelectorAll('[data-word]')) starter.onclick = () => { edit(); find(starter.dataset.word) }
@@ -235,14 +279,16 @@ $('numbers').onsubmit = e => {
   edit()
   find('',{layer:$('layer').valueAsNumber-1,neuron:$('neuron').valueAsNumber},true)
 }
+function remember(rows) {
+  for (const row of rows) calibration.set(String([row.layer,row.neuron]),row)
+}
 function find(word, coords, manual = false) {
-  if (!custom()) { $('drug').value = 'custom'; controls() }
   job('finding','Reading J-lens words…',async call => {
     const rows = coords ? [await call('neuron',coords)] : (await call('find',{word})).neurons
     if (!rows.length) throw Error('No neurons turned up. Try another word.')
     const drug = rows.map(n => [n.layer,n.neuron])
-    drug.forEach((coords,i) => calibration.set(String(coords),rows[i]))
-    if (!manual) return fill({drug,strength:api.presets ? $('strength').valueAsNumber : .6},word)
+    remember(rows)
+    if (!manual) return fill(drug,word)
     const existing = $('choices').querySelector('input[value="'+drug[0]+'"]')
     $('picker').hidden = false
     $('picker').open = true
@@ -256,8 +302,8 @@ function find(word, coords, manual = false) {
 }
 
 // Keep the last completed answer intact until the stream succeeds.
-function beginStream(current, label) {
-  const saved = ['normal','drugged','hint','used'].map(id => [$(id),[...$(id).childNodes]])
+function beginStream(current, label, mode) {
+  const saved = ['normal','drugged','hint','used','answerLabel'].map(id => [$(id),[...$(id).childNodes]])
   const hidden = [$('answers').hidden,$('trace').hidden]
   current.restore = () => {
     for (const [el,children] of saved) el.replaceChildren(...children)
@@ -267,6 +313,7 @@ function beginStream(current, label) {
   $('answers').hidden = false
   $('trace').hidden = true
   message('used',label)
+  message('answerLabel',mode.answer)
 }
 $('prompt').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('run').click() } }
 $('run').onclick = () => {
@@ -274,9 +321,9 @@ $('run').onclick = () => {
   const prompt = $('prompt').value.trim()
   if (!prompt) { $('prompt').focus(); return message('running','Type a question first.') }
   const value = settings()
-  if (!value.drug.length) return message('running','Find a word or choose a neuron first.')
-  if ($('drug').selectedOptions[0].disabled) return message('running','This drug is unavailable. Choose another one.')
-  const label = describe(value,topic)
+  if (!value.drug.length) return message('running','Choose a word or neuron for your push first.')
+  const runMode = mode
+  const label = runMode.source+' · '+describe(value,topic) + (api.waiting && api.message ? ' · '+api.message : '')
   job('running','Preparing both answers…', async (call,current) => {
     if (Array.isArray(value.drug)) for (const [layer,neuron] of value.drug) {
       const id = String([layer,neuron])
@@ -284,22 +331,22 @@ $('run').onclick = () => {
       message('running','Checking neuron sizes…')
       calibration.set(id,await call('neuron',{layer,neuron}))
     }
-    const recipe = buildRecipe(value,calibration)
+    const body = buildRecipe(value,calibration)
     let id
     if (api.waiting) message('running','Waiting for the model…')
-    const done = await call('run',{prompt,...recipe},(type,data) => {
+    const done = await call('run',{prompt,...body},(type,data) => {
       if (type === 'start') {
         id = data.run
-        beginStream(current,prompt+' · '+label)
+        beginStream(current,prompt+' · '+label,runMode)
         if (api.waiting) message('running','Writing both answers…')
       }
       if (type === 'token' && ['normal','drugged'].includes(data.row)) $(data.row).textContent += data.text
     })
     if (!id) throw Error('The run did not start. Please try again.')
-    run = {id,label,words:done.words,tests:new Map()}
+    run = {id,label,mode:runMode,words:done.words,tests:new Map()}
     trace = null
     message('tracing','')
-    message('hint',guidance(done,!!api.presets))
+    message('hint',guidance(done,!!api.presets,runMode))
     markWords(done)
     focus($('answers'))
   })
@@ -310,13 +357,11 @@ function markWords({words,pick}) {
   box.replaceChildren()
   const max = Math.max(.001,...words.filter(w => w.testable).map(w => w.surprise))
   for (const w of words) {
-    if (!w.testable) { box.append(w.text); continue }
+    if (!w.testable || !api.available('trace',{run:run.id,word:w.i})) { box.append(w.text); continue }
     const text = w.text.trim()
     const button = element('button',text || w.text)
     if (!text) button.setAttribute('aria-label',tokenText(w.text))
-    const available = api.available('trace',{run:run.id,word:w.i})
-    button.style.textDecorationThickness = available ? ((api.presets ? 2 : 1) + 4*w.surprise/max) + 'px' : '1px'
-    if (!available) button.title = 'This word was not recorded.'
+    button.style.textDecorationThickness = (1 + 4*w.surprise/max) + 'px'
     button.classList.toggle('pick',w.i === pick)
     button.setAttribute('aria-pressed','false')
     button.onclick = () => loadTrace(w.i,button)
@@ -354,10 +399,10 @@ function showParts(back) {
   message('legend', 'Squares are attention heads. Circles are groups of neurons called MLPs. ' +
     (scanned ? 'Only links from the original trace are available. ' : '') +
     'A thicker link means that restoring the earlier part removed more of the change in the next one. ' +
-    (!trace.own?.length ? 'This drug has no source node because it does not directly change specific MLPs. ' : '') +
+    (trace.own?.length ? run.mode.source+' marks the MLPs changed directly. ' : 'No individual MLP is marked as the source of this '+run.mode.noun+'. ') +
     'A part gets color only if, tested alone, it beats at least 19 of 20 random sets, its recovery exceeds measurement noise and fewer than 5 random sets restored the normal word.')
   message('group',parts.length === 10 ? 'Set all ten back' : 'Set all back')
-  $('search').hidden = !!scanned || !api.available('scan',target())
+  $('scan').hidden = !!scanned || !api.available('scan',target())
   $('group').hidden = !canTest(parts)
   renderCircuit(true)
   focus($('prediction'),$('circuit'))
@@ -375,7 +420,7 @@ function renderCircuit(animate = false) {
   graph.count = shown => message('linkCount','Showing '+shown+' of '+graph.total+' measured links. Focus or hover over a part to see all its links.')
   for (const n of graph.nodes) {
     if (n.layers) {
-      Object.assign(n,{label:'Your drug',shape:'source',dy:94})
+      Object.assign(n,{label:run.mode.source,shape:'source',dy:94})
       continue
     }
     const p = parts.find(p => key(p) === key(n))
@@ -394,7 +439,7 @@ const asPart = ([layer,part]) => ({layer,part})
 const ownPart = p => trace.own?.some(id => String(id) === key(p))
 const canTest = group => api.available('test',{...target(),parts:group.map(pair)})
 const change = p => 'Change ' + Number(p.change.toPrecision(3)) + ' × typical output.'
-const amount = p => scanned ? 'Recovery ' + percent(p.score) + (ownPart(p) ? ' · Directly changed by this recipe' : '') : 'estimated to bring the word back '+percent(p.estimate)+' of the way'
+const amount = p => scanned ? 'Recovery ' + percent(p.score) + (ownPart(p) ? ' · Directly changed by this '+run.mode.noun : '') : 'estimated to bring the word back '+percent(p.estimate)+' of the way'
 function renderList() {
   const list = $('list')
   list.replaceChildren()
@@ -414,7 +459,7 @@ function renderList() {
       list.append(element('p',fullName(p)+' · Estimate '+percent(p.estimate)+' · Measured '+(Number.isFinite(score) ? percent(score) : 'unavailable')))
     }
   }
-  if (trace.own?.length) list.append(element('p','Your drug groups the MLPs changed directly. When several reach the same part, the drawing uses the largest share. Each measured link is listed below.'))
+  if (trace.own?.length) list.append(element('p',run.mode.source+' groups the MLPs changed directly. When several reach the same part, the drawing uses the largest share. Each measured link is listed below.'))
   for (const link of trace.links) {
     list.append(element('p',fullName(asPart(link.from))+' → '+fullName(asPart(link.to))+' · '+percent(link.share)+' less change','small'))
   }
@@ -489,12 +534,12 @@ function compare(group) {
       (Math.abs(data.back) <= data.noise ? 'This movement is within measurement noise. ' : '') +
       (group.length > 1 ? 'This tests the group together. ' : '') +
       (group.length > 1 && group.some(late) ? lateNote+' ' : '') +
-      (data.returned ? 'Try the same drug on another question.' : '')
+      (data.returned ? 'Try the same '+run.mode.noun+' on another question.' : '')
     const box = $('result')
     box.replaceChildren(element('p',label),element('p','This tests one word, with the earlier words kept fixed.'),columns,element('p',explanation,'small'))
     if (!data.returned && data.writes === data.drugged) {
       const {part,action,hint} = nextTest(parts.filter(p => canTest([p])),tested,
-        group.length > 1 || $('group').hidden,scanned,$('search').hidden)
+        group.length > 1 || $('group').hidden,scanned,$('scan').hidden)
       const button = element('button',part ? 'Test '+fullName(part) : action === 'answers' ? 'See answers' : $(action).textContent,'go')
       button.onclick = () => {
         if (part) { select(part,false); compare([part]) }
@@ -513,10 +558,16 @@ $('group').onclick = () => compare(parts)
 
 const store = 'qwen-lab-findings-v1'
 let findings = []
-const localWarning = () => message('privacy','Browser storage is unavailable. New tests may only last until you leave this page.')
+const localWarning = () => message('storage','Browser storage is unavailable. New tests may only last until you leave this page.')
 function line(entry) {
   const li = element('li')
-  li.append(entry.label.replace(/^Fake lab · Simulated answers and measurements · /,''),' · ',quote(entry.before,entry))
+  // Older entries used the slider label alone to distinguish pushes from drugs.
+  const label = entry.label
+  if (!/^Your (drug|push) · /.test(label)) {
+    if (label.includes(' · size ')) li.append('Your push · ')
+    else if (label.includes(' · strength ')) li.append('Your drug · ')
+  }
+  li.append(label,' · ',quote(entry.before,entry))
   if (entry.after != null) li.append(' → ',quote(entry.after,entry))
   if (entry.part) li.append(' · '+entry.part)
   li.append(' · '+(entry.score || 'Test failed without a measurement'))

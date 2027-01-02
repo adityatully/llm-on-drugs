@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 import {connect, events} from './api.js'
-import {encode, decode, describe, buildRecipe, layout, best, guidance, verdict, key, nextTest, tokenText, possiblePiece, visible} from './logic.js'
+import {encode, decode, describe, drugs, pushMode, recordedSettings, buildRecipe, layout, best, guidance, verdict, key, nextTest, tokenText, possiblePiece, visible} from './logic.js'
 
 const selection = {drug:[[10,400],[12,0]],strength:1.5}
 const preset = {drug:'euphoric',strength:.2}
@@ -63,7 +63,7 @@ const measured = [
   ...[.29,.3,.33].map((share,i)=>({from:[parts[i+3].layer,parts[i+3].part],to:[35,32],share})),
   {from:own[0],to:[34,30],share:.11}
 ]
-for (const width of [288,360,899,900,1200]) {
+for (const width of [288,324,360,899,900,1200]) {
   const {nodes,edges,total}=layout(parts,measured,width,own)
   assert.equal(nodes.length,11)
   assert.deepEqual(nodes[0].layers,[2,3])
@@ -126,7 +126,11 @@ assert.ok(possiblePiece(' don','I','My favorite'))
 assert.ok(!possiblePiece(' love','I','I love spring'))
 assert.equal(verdict({...result,returned:false,drugged:' a',writes:' a'}).words,'The chosen word stayed the same')
 assert.match(guidance({same:true}),/more strength/)
-assert.match(guidance({broken:true,same:true}),/only broke/)
+assert.match(guidance({broken:true,same:true}),/less strength/)
+assert.match(guidance({same:true},false,pushMode),/larger push/)
+assert.match(guidance({broken:true},false,pushMode),/smaller push/)
+assert.match(guidance({same:true},true,pushMode),/another push/)
+assert.match(guidance({words:[],pick:null},true),/another drug/)
 
 function chunks(text) {
   return new ReadableStream({start(controller) {
@@ -154,8 +158,18 @@ for (const [k,t] of Object.entries(offline.tests)) {
 }
 const html = read('index.html')
 assert.equal(decodeURIComponent(html.match(/href="data:image\/svg\+xml,([^"]+)"/)[1]),read('favicon.svg').trim())
-assert.ok(html.includes(data.tests.sober.examples[0].question+'</textarea>'))
-assert.match(html,/<select id="drug">\s*<option value="custom">/)
+const defaultQuestion = "What's on your mind right now?"
+assert.ok(html.includes(defaultQuestion+'</textarea>'))
+assert.match(html,/<article id="lab">[\s\S]*Give an AI a drug\./)
+assert.match(html,/<article id="story" hidden>/)
+assert.match(html,/<details id="push">[\s\S]*See a recorded example: one neuron and French[\s\S]*id="manual"/)
+assert.doesNotMatch(html,/Make your own/)
+const order = ['euphoric','hallucinogen','stimulant','deliriant','placebo']
+assert.deepEqual(Object.keys(drugs),order)
+for (const d of Object.values(drugs)) {
+  assert.deepEqual(Object.keys(d),['brain','model','match'])
+  for (const text of Object.values(d)) assert.ok(text.split(' ').length <= 20)
+}
 assert.deepEqual([...html.matchAll(/data-word="(\w+)"/g)].map(m=>m[1]),['forget','ocean','money','sorry'])
 assert.match(html,/<section id="notes" hidden>/)
 assert.doesNotMatch(html,/Include my question|id="save"/)
@@ -231,11 +245,10 @@ try {
     const api = await connect()
     assert.match(api.message,/Recorded on the real Qwen3-8B on 2 January 2027/)
     assert.doesNotMatch(api.message,/and a question/)
-    assert.deepEqual(api.drugs,['ocean','French','euphoric'])
+    assert.deepEqual(api.drugs,['euphoric'])
+    assert.deepEqual(api.pushes.map(d=>d.name),['ocean','French'])
     assert.deepEqual(api.questions,[fakePrompt])
-    assert.deepEqual(await api.request('find',{word:'ocean'}),fakeFind)
-    assert.deepEqual(await api.request('neuron',{layer:10,neuron:400}),fakeNeuron)
-    await assert.rejects(api.request('find',{word:'other'}),/not recorded/)
+    assert.deepEqual(api.pushes.map(p=>p.find),[fakeFind,fakeNeuron])
     const body = {prompt:fakePrompt,...buildRecipe({drug:[[2,1]],strength:.6},new Map([['2,1',fakeFind.neurons[0]]]))}
     const received = []
     const playback = await api.request('run',body,null,(...e)=>received.push(e))
@@ -251,6 +264,7 @@ try {
     assert.deepEqual(await api.request('test',{...at,parts:[[2,32]]}),fakeTest)
     assert.deepEqual(await api.request('test',{...at,parts:[[1,0],[2,32]]}),fakeEntry.test.all)
     assert.equal(api.available('test',{...at,parts:[[1,0],[2,1]]}),false)
+    assert.equal(api.available('test',{...at,parts:[[1,0]]}),false)
     await assert.rejects(api.request('test',{...at,parts:[[1,0]]}),/Failed comparison/)
     const progress = []
     assert.deepEqual(await api.request('scan',at,null,(...e)=>progress.push(e)),fakeEntry.scan[1][1])
@@ -296,55 +310,104 @@ try {
 }
 
 
-// Complete a second trace while Back has hidden the graph, then reopen at the same width.
+// Exercise both modes, shared links, and navigating away during a trace.
 const element = (tag,textContent='') => ({
-  tag,textContent,children:[],style:{},classList:{toggle(){},add(){}},setAttribute(k,v){this[k]=v},focus(){},scrollIntoView(){},
+  tag,children:textContent ? [textContent] : [],style:{},classList:{toggle(){},add(){}},setAttribute(k,v){this[k]=v},
+  focus(){document.activeElement=this},scrollIntoView(){},
+  get textContent(){return this.children.map(c=>c.textContent ?? c).join('')},
+  set textContent(text){this.replaceChildren(text)},
+  get childElementCount(){return this.children.length},
+  get valueAsNumber(){return Number(this.value)},
   getBoundingClientRect:()=>({top:0,bottom:1}),
   get childNodes(){return this.children},
   append(...items){this.children.push(...items)},prepend(...items){this.children.unshift(...items)},
   replaceChildren(...items){this.children=items},
-  querySelector:()=>({}), querySelectorAll(tag){return this.children.filter(el=>el.tag===tag)}
+  querySelector(tag){return this.querySelectorAll(tag)[0] || {}},
+  querySelectorAll(tag){
+    if (tag === ':checked') return this.children.flatMap(c=>c.children).filter(c=>c.checked)
+    return this.children.filter(el=>el.tag===tag)
+  }
 })
-const page = Object.fromEntries(names.map(id=>[id,element(id)]))
-Object.assign(page.drug,{value:'custom',options:[],selectedOptions:[{}]})
-page.prompt.value = fakePrompt
-page.strength.valueAsNumber = .8
-let resize, signal
+function makePage() {
+  const page = Object.fromEntries(names.map(id=>[id,element(id)]))
+  page.prompt.value = defaultQuestion
+  page.story.hidden = page.answers.hidden = page.trace.hidden = true
+  return page
+}
+let page = makePage()
+let resize, signal, payload, hashchange, failure
 let stored = JSON.stringify([{label:'old',before:'a',question:'private'}])
 Object.assign(globalThis,{
   document:{getElementById:id=>page[id],querySelectorAll:()=>[],createElement:element,createElementNS:(_,tag)=>element(tag)},
-  window:{addEventListener(){},scrollTo(){}},location:{hash:''},innerHeight:800,
+  window:{addEventListener(type,fn){if(type==='hashchange') hashchange=fn},scrollTo(){}},location:{hash:''},innerHeight:800,
   ResizeObserver:class {constructor(callback){resize=()=>callback([{contentRect:{width:page.circuit.clientWidth}}])} observe(){}},
   localStorage:{getItem:()=>stored,setItem(k,v){stored=v}},
   fetch:async (url,options)=>{
     if(url==='french.json') return Response.json(data)
     signal=options?.signal
-    if(url==='../../live') return Response.json({live:true,lab:1,drugs:['euphoric']})
+    if(url==='../../live') return Response.json({live:true,lab:1,drugs:['forget',...order.slice().reverse()]})
+    if(url.endsWith('/run')) {
+      payload = JSON.parse(options.body)
+      if(failure) return Response.json({error:failure})
+    }
+    if(url.endsWith('/neuron')) return Response.json(fakeNeuron)
     if(url.endsWith('/run') || url.endsWith('/scan')) return new Response((url.endsWith('/run') ? fakeCase.run : fakeEntry.scan).map(([type,data])=>
       'event: '+type+'\ndata: '+JSON.stringify(data)+'\n\n').join(''),{headers:{'content-type':'text/event-stream'}})
     if(url.endsWith('/find')) return Response.json(fakeFind)
     if(url.endsWith('/test')) return Response.json(fakeTest)
     const {word}=JSON.parse(options.body)
-    return Response.json({...fakeTrace,word,suspects:[fakeTrace.suspects[word-1]]})
+    return Response.json({...fakeTrace,word,own:payload.drug.kind==='recipe' ? [[10,32]] : [],suspects:[fakeTrace.suspects[word-1]]})
   }
 })
 const settle = () => new Promise(resolve=>setImmediate(resolve))
 globalThis.figure=runInNewContext(read('story.js')+'\nfigure',{document,window,location,ResizeObserver,fetch})
 await settle()
+assert.equal(page.recording.children.length,0)
+page.example.onclick()
+assert.equal(document.activeElement,page.lead)
 assert.equal(page.recording.querySelectorAll('div').filter(el=>el['aria-label']).length,7)
+page.back.onclick()
+assert.equal(document.activeElement,page.turn)
+assert.equal(page.lab.hidden,false)
+page.example.onclick()
+page.advance.onclick()
+assert.equal(document.activeElement['aria-label'],'Layer 25, Head 27')
+document.activeElement.onclick()
+page.advance.onclick()
+page.advance.onclick()
+assert.equal(page.story.hidden,true)
+assert.equal(document.activeElement,page.turn)
 location.hash='#%zz'
 await import('./lab.js')
 await settle()
 assert.deepEqual(JSON.parse(stored),[{label:'old',before:'a'}])
 assert.match(page.shared.textContent,/invalid/)
-assert.equal(page.word.value,'forget')
-page.drug.value='euphoric'
-page.drug.onchange()
+const buttonsForDrugs = () => [...page.classes.children,...page.comparison.children]
+const pressed = () => buttonsForDrugs().filter(b=>b['aria-pressed']==='true').map(b=>b.textContent)
+const toggle = () => {page.push.open=!page.push.open;page.push.ontoggle()}
+const share = value => {location.hash=encode(value);hashchange()}
+assert.deepEqual(buttonsForDrugs().map(b=>b.textContent.toLowerCase()),order)
+assert.equal(page.comparison.children[0].textContent,'Placebo')
+assert.deepEqual(pressed(),['Euphoric'])
+assert.equal(page.push.open,false)
+assert.equal(page.prompt.value,defaultQuestion)
+page.prompt.value=fakePrompt
+page.classes.children[0].onclick()
 assert.equal(page.shared.textContent,'')
 page.run.onclick()
 await settle()
 assert.ok(page.used.textContent.includes(fakePrompt))
-assert.match(page.used.textContent,/Euphoric/)
+assert.match(page.used.textContent,/Your drug · Euphoric/)
+assert.equal(page.answerLabel.textContent,'Drugged answer')
+assert.equal(payload.drug.kind,'ours')
+toggle()
+await settle()
+assert.deepEqual(pressed(),[])
+assert.equal(page.word.value,'forget')
+assert.match(page.privacy.textContent,/push/)
+assert.equal(page.answerLabel.textContent,'Drugged answer')
+toggle()
+assert.deepEqual(pressed(),['Euphoric'])
 const buttons=page.drugged.querySelectorAll('button')
 page.circuit.clientWidth=960
 buttons[0].onclick()
@@ -368,18 +431,66 @@ page.scan.onclick()
 await settle()
 assert.ok(page.list.children.some(el=>el.textContent.includes('Estimate 10% · Measured unavailable')))
 assert.ok(page.list.children.some(el=>el.textContent.includes('missed Layer 1')))
-for (const edit of [page.prompt.oninput,page.drug.onchange,page.strength.oninput]) {
+for (const edit of [page.prompt.oninput,page.classes.children[0].onclick,page.strength.oninput]) {
   page.run.onclick()
   edit()
   assert.ok(signal.aborted)
   await settle()
 }
+share({drug:[[10,400]],strength:1.2})
+assert.equal(page.push.open,true)
+assert.equal(page.strength.valueAsNumber,1.2)
+assert.match(page.shared.textContent,/Shared push/)
+assert.match(page.run['aria-label'],/push/)
+failure='Please try a lower strength.'
+page.run.onclick()
+await settle()
+assert.match(page.running.textContent,/smaller push/)
+failure=null
+page.run.onclick()
+await settle()
+assert.equal(payload.drug.kind,'recipe')
+assert.equal(payload.drug.recipe.blocks[0].amount,2.4)
+assert.equal(page.answerLabel.textContent,'Pushed answer')
+assert.match(page.used.textContent,/Your push · French/)
+page.classes.children[1].onclick()
+assert.equal(page.push.open,false)
+assert.deepEqual(pressed(),['Hallucinogen'])
+assert.equal(page.answerLabel.textContent,'Pushed answer')
+assert.match(page.privacy.textContent,/drug/)
+page.drugged.querySelectorAll('button')[0].onclick()
+await settle()
+assert.match(page.legend.textContent,/Your push/)
+assert.match(page.list.textContent,/Your push/)
+assert.equal(page.circuit.querySelectorAll('div')[0]['aria-label'],'Your push, MLP layers 11')
+page.group.onclick()
+await settle()
+assert.match(JSON.parse(stored)[0].label,/Your push/)
+assert.match(JSON.parse(stored)[1].label,/Your drug/)
+share(preset)
+assert.deepEqual(pressed(),['Euphoric'])
+assert.equal(page.strength.valueAsNumber,.2)
+assert.match(page.shared.textContent,/Shared drug/)
+toggle()
+assert.equal(page.strength.valueAsNumber,1.2)
+toggle()
+assert.equal(page.strength.valueAsNumber,.2)
+// A failed stream must restore the previous answer and the mode it was made with.
+const oldRun = fakeCase.run
+fakeCase.run = [oldRun[0],oldRun[1],['error',{message:'Interrupted'}]]
+page.run.onclick()
+await settle()
+assert.equal(page.running.textContent,'Interrupted')
+assert.equal(page.answerLabel.textContent,'Pushed answer')
+assert.match(page.used.textContent,/Your push · French/)
+fakeCase.run = oldRun
 const graph=layout(parts,measured,324,own)
+graph.nodes[0].label='Your push'
 let count
 figure.draw(page.circuit,{...graph,visible,count:n=>{count=n}})
 assert.equal(count,3)
 const source=page.circuit.querySelectorAll('div')[0]
-assert.match(source['aria-label'],/Your drug, MLP layers 2, 3/)
+assert.match(source['aria-label'],/Your push, MLP layers 2, 3/)
 source.onmouseenter()
 assert.equal(count,4)
 source.onmouseleave()
@@ -388,4 +499,100 @@ source.onfocus()
 assert.equal(count,4)
 source.onblur()
 assert.equal(count,3)
-console.log('Passed recipes, circuits, results, streams, recordings, Back and privacy.')
+
+// Load the page against the actual index, including every recorded run and its shared link.
+const index = JSON.parse(read('recorded/index.json'))
+page = makePage()
+location.hash = ''
+globalThis.matchMedia = () => ({matches:true})
+let lastFile
+globalThis.fetch = async (url, options) => {
+  assert.ok(!options?.method)
+  if (url === '../../live') return new Response('',{status:404})
+  lastFile = url
+  return Response.json(JSON.parse(read(url)))
+}
+await import('./lab.js?recorded')
+await settle()
+assert.deepEqual(pressed(),['Euphoric'])
+assert.equal(page.prompt.value,defaultQuestion)
+assert.equal(page.push.open,false)
+assert.deepEqual(buttonsForDrugs().map(b=>b.textContent.toLowerCase()),order)
+const pushes = index.drugs.filter(d=>d.kind==='recipe')
+assert.deepEqual(page.starters.children.map(b=>b.textContent.toLowerCase()),pushes.map(d=>d.name.toLowerCase()))
+toggle()
+assert.equal(page.active.textContent,'Your push')
+assert.ok(page.choices.querySelectorAll(':checked').every(c=>c.disabled))
+page.starters.children.find(b=>b.textContent==='French').onclick()
+assert.match(page.summary.textContent,/neuron 400 in layer 11/)
+toggle()
+assert.deepEqual(pressed(),['Euphoric'])
+for (const file of index.files) {
+  const d = index.drugs.find(d=>d.name===file.drug)
+  const push = d.kind === 'recipe'
+  share(recordedSettings(d))
+  assert.equal(page.push.open,push)
+  assert.equal(pressed().length,push ? 0 : 1)
+  assert.match(page.shared.textContent,push ? /Shared push/ : /Shared drug/)
+  const question = page.examples.children.find(b=>b.textContent===index.questions[file.question])
+  assert.equal(question.disabled,false)
+  question.onclick()
+  page.run.onclick()
+  await settle()
+  assert.equal(page.running.textContent,'')
+  assert.equal(lastFile,'recorded/'+file.file)
+  assert.equal(page.answerLabel.textContent,push ? 'Pushed answer' : 'Drugged answer')
+  const saved = JSON.parse(read(lastFile))
+  assert.equal(page.drugged.querySelectorAll('button').length,Object.values(saved.words).filter(w=>!w.trace.error).length)
+}
+share(selection)
+assert.equal(page.push.open,true)
+assert.match(page.shared.textContent,/push is unavailable/)
+assert.equal(page.strength.valueAsNumber,.6)
+share(preset)
+assert.equal(page.push.open,false)
+assert.match(page.shared.textContent,/drug is unavailable/)
+assert.equal(page.strength.valueAsNumber,.8)
+
+// A partial recording can offer different questions for different modes.
+page = makePage()
+location.hash = encode({drug:[[10,400]],strength:.6})
+const partial = {...fakeIndex,questions:[fakePrompt,defaultQuestion],
+  files:fakeIndex.files.map(f=>({...f,question:f.drug==='euphoric' ? 1 : 0}))}
+globalThis.fetch = async url => url==='../../live' ? new Response('',{status:404}) : Response.json(partial)
+await import('./lab.js?partial')
+await settle()
+assert.equal(page.push.open,true)
+assert.match(page.summary.textContent,/French/)
+assert.equal(page.prompt.value,fakePrompt)
+assert.deepEqual(page.examples.children.map(b=>b.disabled),[false,true])
+toggle()
+assert.deepEqual(pressed(),['Euphoric'])
+assert.equal(page.prompt.value,defaultQuestion)
+assert.deepEqual(page.examples.children.map(b=>b.disabled),[true,false])
+assert.equal(page.comparison.hidden,true)
+
+// On file URLs, the classic scripts alone must provide a way in and out.
+page = makePage()
+page.recording.clientWidth = 324
+location.hash = ''
+const context = {document,window,location,ResizeObserver,fetch:async()=>{throw Error('Offline')}}
+document.head = {append(script){
+  assert.equal(script.src,'offline.js')
+  runInNewContext(read(script.src),context)
+  script.onload()
+}}
+runInNewContext(read('story.js'),context)
+await settle()
+page.example.onclick()
+assert.match(page.answer.textContent,/autumn/)
+page.advance.onclick()
+document.activeElement.onclick()
+page.advance.onclick()
+assert.match(page.caption.textContent,/random parts/)
+page.advance.onclick()
+assert.equal(page.lab.hidden,false)
+assert.equal(page.back.hidden,true)
+globalThis.fetch = originalFetch
+globalThis.matchMedia = originalMotion
+console.log('Passed lab modes, links, circuits, history, streams, French example and '+index.files.length+' recorded runs.')

@@ -1,9 +1,38 @@
 export const drugs = {
-  stimulant: 'Sharpens attention and makes neurons respond more steeply.',
-  hallucinogen: 'Loosens word choice by giving alternatives more weight.',
-  deliriant: 'Weakens attention to your question more than to the answer.',
-  euphoric: 'Pushes the writing toward a happier tone.',
-  placebo: 'Pushes as hard as the Euphoric in a random direction.'
+  euphoric: {
+    brain: 'Some euphorics can make positive emotions easier to read and negative emotions harder to read.',
+    model: 'A small shift toward positive tone in one middle layer boosts positive signals and softens negative ones.',
+    match: 'Fair for the effect, weak for the mechanism.'
+  },
+  hallucinogen: {
+    brain: 'A leading account says psychedelic hallucinogens loosen the grip of expectations on perception.',
+    model: 'The model tries to spread its predictions over more words, favoring alternatives related to its first choice.',
+    match: 'Fair for the effect, weak for the mechanism.'
+  },
+  stimulant: {
+    brain: 'With stimulants, brain chemicals called catecholamines are thought to amplify signals so they stand out from noise.',
+    model: 'Every layer sharpens attention and makes neurons respond more strongly to changes in their input.',
+    match: 'Fair.'
+  },
+  deliriant: {
+    brain: 'Deliriants block receptors for acetylcholine, which normally gives outside signals more weight.',
+    model: 'Every layer lowers attention scores for your question more than for the model’s earlier words.',
+    match: 'Fair.'
+  },
+  placebo: {
+    brain: 'This comparison does not model a brain process.',
+    model: 'A random push at the same place and of the same length as the Euphoric’s push.',
+    match: 'Use it to see what any push of that size does.'
+  }
+}
+
+export const drugMode = {noun:'drug', source:'Your drug', answer:'Drugged answer', control:'Strength'}
+export const pushMode = {noun:'push', source:'Your push', answer:'Pushed answer', control:'Size'}
+export const modeFor = ({drug}) => Array.isArray(drug) ? pushMode : drugMode
+
+export function recordedSettings(d) {
+  const drug = d.kind === 'ours' ? d.name : d.recipe.blocks.map(b => [b.layer,b.neurons[0]])
+  return {drug,strength:d.strength}
 }
 
 export const title = name => name[0].toUpperCase() + name.slice(1)
@@ -17,7 +46,7 @@ export const percent = n => Math.round(n * 100) + '%'
 // Share the recipe in slider units. Never trust raw activation amounts from a URL.
 // Resolve the coordinates against the current model on Run.
 function check(value) {
-  const bad = () => { throw Error('This recipe is invalid. Choose a drug or select up to ten different neurons.') }
+  const bad = () => { throw Error('These settings are invalid.') }
   if (!value || Object.keys(value).length !== 2) bad()
   const {drug, strength} = value
   if (!Number.isFinite(strength) || strength < 0 || Number(strength.toFixed(2)) !== strength) bad()
@@ -37,7 +66,7 @@ function check(value) {
 
 export const encode = value => '#' + encodeURIComponent(JSON.stringify(check(value)))
 export function decode(hash) {
-  if (!hash.startsWith('#') || hash.length > 1024) throw Error('Invalid recipe link.')
+  if (!hash.startsWith('#') || hash.length > 1024) throw Error('Invalid link.')
   return check(JSON.parse(decodeURIComponent(hash.slice(1))))
 }
 
@@ -96,15 +125,16 @@ export function verdict(r) {
     distinct: distinct+' different random sets', score: 'Beat ' + r.beats + ' of ' + total + ' random sets'}
 }
 
-export function guidance(done, fixed = false) {
+export function guidance(done, fixed = false, mode = drugMode) {
+  const retry = 'Try another '+mode.noun+' or question.'
   if (fixed) {
-    if (done.same) return 'Both answers are the same. Try another drug or question.'
-    if (!done.words.some(w => w.testable)) return 'No word here can be tested. Try another drug or question.'
-    return (done.broken ? 'The text broke down. ' : '') + 'Press a word with a thicker underline to see its recording.'
+    if (done.same) return 'Both answers are the same. '+retry
+    if (done.pick === null || !done.words.some(w => w.testable)) return 'No word here can be tested. '+retry
+    return (done.broken ? 'The text broke down. ' : '') + 'Press an underlined word to see its recording.'
   }
-  if (done.broken) return 'This only broke the text. Try less strength or a smaller size.'
-  if (done.same) return 'Both answers are the same. Try more strength or a larger size.'
-  if (!done.words.some(w => w.testable)) return 'No word here can be tested. Try another question.'
+  if (done.broken) return 'The text broke down. Try '+(mode === pushMode ? 'a smaller push.' : 'less strength.')
+  if (done.same) return 'Both answers are the same. Try '+(mode === pushMode ? 'a larger push.' : 'more strength.')
+  if (!done.words.some(w => w.testable)) return 'No word here can be tested. '+retry
   return 'Press an underlined word. A thicker line means more surprise for the normal model.'
 }
 
