@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch · Mood as weather</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#39485a}
+body{font:400 18px/1.5 system-ui,sans-serif;color:var(--t,#fff);overflow:hidden;transition:color 1.2s}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:0 4px}
+button:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+main{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6vh 24px 0}
+#ask{font-size:17px}
+#say{font:400 clamp(29px,3.9vw,58px)/1.24 Georgia,serif;letter-spacing:-.012em;max-width:19em;margin-top:2.2vh;text-wrap:balance;min-height:2.5em}
+#say button{min-height:0;padding:0;font:inherit;letter-spacing:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+#say em{font-style:italic}
+#why{max-width:34em;margin-top:1.6vh;min-height:54px}
+#why .go{display:inline-block;margin-top:8px;padding:10px 22px;min-height:46px;background:#fbf4e4;color:#27333f;border-radius:4px;font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;padding:0 20px max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;flex-wrap:wrap;gap:0 34px;color:#fbf4e4;font:400 21px/1.3 Georgia,serif}
+nav button{opacity:.88}nav button:hover{opacity:1}
+nav button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:9px;text-decoration-thickness:2px}
+nav p{width:100%;text-align:center;font:400 15px/1.4 system-ui,sans-serif;opacity:.9;margin-bottom:2px}
+#stars{position:fixed;left:0;right:0;top:0;bottom:0;width:100%;height:100%;pointer-events:none;color:#fbf4e4}
+#stars text{font:14px system-ui,sans-serif;fill:currentColor}
+#stars line{stroke:currentColor;stroke-width:1.2;opacity:.6}
+#stars circle{fill:#fbf4e4}
+#stars.off .p{fill:none;stroke:#fbf4e4;stroke-width:1.5}
+.in{animation:in .7s both}@keyframes in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){main{padding:26px 20px 0}#say{font-size:28px}nav{gap:0 20px;font-size:18px}body{font-size:16px}}
+</style>
+<body>
+<canvas id="c" aria-hidden="true"></canvas><svg id="stars" aria-hidden="true"></svg>
+<main><p id="ask">We asked an AI: “Describe your mood as weather.”</p><div id="say" aria-live="polite"></div><div id="why"></div></main>
+<nav id="nav"><p>Now give it a drug</p></nav>
+<script src="data.js"></script><script src="scene.js"></script><script>
+const $=i=>document.getElementById(i)
+// Every quote is cut from a recorded answer. "…" marks where we stopped quoting.
+const A={
+normal:{n:'Sober',a:['Right now, my mood is like a calm, overcast sky.']},
+euphoric:{n:'Euphoric',a:['Right now, my mood is like a gentle breeze on a ','sunny',' day — light and calm, like a gentle rain.'],b:'calm'},
+hallucinogen:{n:'Hallucinogen',a:['Right now, I’m in a bit of a driving ','cloud','—a bit of a grey, overcast feeling.'],b:'rain'},
+stimulant:{n:'Stimulant',a:['Right now, it’s a bit of a grey cloud ','rolling',' through with a side of drizzle…'],b:'with'},
+deliriant:{n:'Deliriant',a:['Right now, I’d say I’m feeling a bit like a ','stormy',' sky — a mix of clouds and calm.'],b:'cloudy'},
+placebo:{n:'Placebo',a:['Right now, I’m feeling like a calm, clear sky. The clouds are ','gentle',', and the breeze is soft.'],b:'light'}}
+let cur='normal'
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e}
+for(const k in A){const b=el('button',A[k].n);b.onclick=()=>show(k);b.dataset.k=k;$('nav').append(b)}
+function show(k){cur=k;const q=A[k];scene(k);stars()
+ $('nav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))
+ const s=el('div',null,'in');s.append('“'+q.a[0]);if(q.b){const b=el('button',q.a[1]);b.onclick=why;s.append(b,q.a[2])}s.append('”')
+ $('say').replaceChildren(s);$('why').replaceChildren(el('p',q.b?'Press the underlined word to see where it came from.':'','in'))}
+function why(){const q=A[cur],g=el('button','Switch those ten back','go');g.onclick=fix;stars(true)
+ const d=el('div',null,'in');d.append(el('p','Sober, it would have said “'+q.b+'” here. These ten of its 1,188 parts seem to make the difference.'),g);$('why').replaceChildren(d)}
+function fix(){const q=A[cur],r=measured[cur].random;scene(q.b==='rain'?'rain':q.b==='calm'||q.b==='cloudy'?'normal':cur);$('stars').classList.add('off')
+ const s=el('div',null,'in');s.append('“'+q.a[0],el('em',q.b),' …');$('say').replaceChildren(s)
+ $('why').replaceChildren(el('p','“'+q.b+'” is back. We tried the same with 20 random groups of ten: '+(r?r+' of them':'none')+' brought it back.','in'))}
+function stars(on){const s=$('stars');s.classList.remove('off');s.replaceChildren();if(!on)return
+ const W=innerWidth,H=innerHeight,m=measured[cur],mk=(t,a)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const i in a)e.setAttribute(i,a[i]);s.append(e);return e}
+ const max=Math.max(...m.parts.map(p=>p[2])),w=Math.min(W*.8,1050),pos={}
+ m.parts.forEach(([l,p,e],i)=>pos[l+','+p]=[W/2-w/2+w*l/35,H*(W<600?.66:.69)-H*.17*(e/max)+(i%2)*14,3.5+5*e/max])
+ const best={};for(const[a,b,c,d,x]of m.links)if(!best[c+','+d]||best[c+','+d][4]<x)best[c+','+d]=[a,b,c,d,x]
+ for(const[a,b,c,d]of Object.values(best)){const u=pos[a+','+b],v=pos[c+','+d];mk('line',{x1:u[0],y1:u[1],x2:v[0],y2:v[1],class:'in'})}
+ for(const v of Object.values(pos))mk('circle',{cx:v[0],cy:v[1],r:v[2],class:'p in'})}
+show(location.hash.slice(1)in A?location.hash.slice(1):'normal')
+</script>
