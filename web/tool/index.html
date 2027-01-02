@@ -8,13 +8,100 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22 fill=%22%23daa88a%22 stroke=%22%2320262f%22 stroke-width=%222%22%3E%3Cpath d=%22M7 21 25 11%22 stroke=%22%238390a0%22 stroke-width=%223%22/%3E%3Ccircle cx=%227%22 cy=%2221%22 r=%226%22/%3E%3Crect x=%2219%22 y=%225%22 width=%2212%22 height=%2212%22 rx=%223%22/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-step="1" data-ink="euphoric">
+<header>
+  <nav id="steps" aria-label="Experiment"></nav>
+  <button id="more" aria-haspopup="dialog">More</button>
+</header>
 <main>
-  <header><span>Qwen3-8B · <span id="mode">Lab</span></span>
-    <button class="link" id="back" hidden>Back to the lab</button></header>
-  <article id="story" hidden>
+  <article id="words">
+    <div id="copy">
+      <div id="stamp"></div>
+      <div class="say" id="context"></div>
+      <h1 id="title" tabindex="-1">Give an AI a drug.</h1>
+      <div id="guide" role="status"></div>
+      <div id="content"></div>
+      <div id="notice" role="alert"></div>
+    </div>
+    <div id="actions"></div>
+  </article>
+  <figure id="plate" aria-label="Qwen3-8B, 36 layers with 32 attention heads and one MLP each">
+    <p id="shows"></p>
+    <figcaption><span>First layer</span><span>Last layer</span></figcaption>
+    <div id="drawing"></div>
+    <div id="labels"></div>
+  </figure>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle">
+  <header><h2 id="panelTitle" tabindex="-1">More</h2><button id="close">Close</button></header>
+  <div id="panelNotice" role="alert"></div>
+  <div id="tools">
+    <p id="connection"></p>
+    <div id="settings">
+      <details id="questions">
+        <summary>Change question</summary>
+        <textarea id="prompt" rows="2" aria-label="Your question" autocomplete="off">What's on your mind right now?</textarea>
+        <div id="examples"></div>
+        <button class="go" id="apply">Use this question</button>
+      </details>
+      <details id="power">
+        <summary>Strength</summary>
+        <label class="line">Drug <select id="drug"></select></label>
+        <label class="line" id="slider">Strength <input type="range" id="strength" min="0" max="1" step="0.01" value="0.6"><output for="strength" id="value"></output></label>
+        <button class="go" id="give"></button>
+      </details>
+    </div>
+    <details id="push">
+      <summary>Push a word</summary>
+      <p>This is not a drug. It changes what the model talks about, not how it thinks.</p>
+      <button class="link" id="example">See a recorded example: one neuron and French</button>
+      <div id="custom">
+        <div class="line" id="starters"></div>
+        <div id="livePush">
+          <form class="line" id="lookup">
+            <input id="word" type="text" aria-label="Word to look for" placeholder="Type a word" required>
+            <button>Find neurons</button>
+          </form>
+          <details id="manual"><summary>Choose by layer and neuron number</summary>
+            <form class="line" id="numbers">
+              <label>Layer <input id="layer" type="number" min="1" max="36" required></label>
+              <label>Neuron <input id="neuron" type="number" min="0" max="12287" required></label>
+              <button>Add neuron</button>
+            </form>
+          </details>
+        </div>
+        <p id="summary"></p>
+        <details id="picker" hidden><summary id="chooseNeurons">Choose up to ten neurons</summary><div id="choices"></div></details>
+        <label class="line" id="sizeSlider">Size <input type="range" id="size" min="0" max="1.5" step="0.01" value="0.6"><output for="size" id="sizeValue"></output></label>
+        <button class="go" id="pushRun">Push this word</button>
+      </div>
+    </details>
+    <div id="share">
+      <p id="setting"></p>
+      <button class="link" id="shareLink">Copy link</button> · Your question stays private.
+      <p id="copied" role="status"></p>
+      <input id="url" aria-label="Link to copy" readonly hidden>
+    </div>
+    <details id="notes">
+      <summary>What you found</summary>
+      <p id="storage">Tests stay in this browser without your question.</p>
+      <ol id="history"></ol>
+    </details>
+    <details>
+      <summary>What is real here?</summary>
+      <p id="source"></p>
+      <p>A drug changes how the model works while it writes, without training it. Each test changes parts for one word and keeps the earlier words fixed. One answer can’t tell us what happens in general.</p>
+      <p>J-lens words hint at what a neuron pushes the model to say.</p>
+      <div id="descriptions"></div>
+    </details>
+    <button id="theme" class="link">Paper</button>
+  </div>
+  <div id="details"></div>
+</dialog>
+  <dialog id="story" aria-labelledby="lead">
+    <div class="line"><button class="link" id="back">Back to the lab</button><button class="link" id="previous" hidden>Previous step</button></div>
     <section class="top">
-      <h1 id="lead" tabindex="-1">What happens if you turn up one neuron in an AI?</h1>
+      <h2 id="lead" tabindex="-1">What happens if you turn up one neuron in an AI?</h2>
       <p id="question">Loading the recorded experiment…</p>
       <p id="answer" class="say"></p>
       <p id="count"></p>
@@ -22,120 +109,7 @@
     <div id="next" hidden><h2 id="instruction"></h2><button class="go" id="advance"></button></div>
     <div id="recording" class="graph"></div>
     <div id="caption" class="columns"></div>
-  </article>
-  <article id="lab">
-    <h1 id="turn" tabindex="-1">Give an AI a drug.</h1>
-    <p>A drug here changes how the model works while it writes, without any training.</p>
-    <p id="connection" role="status">The lab is offline. Open “Push a word” to see the recorded example.</p>
-    <p id="shared" role="status"></p>
-    <section id="bench">
-      <div id="questions" hidden>
-        <textarea id="prompt" rows="2" placeholder="Ask the AI anything" aria-label="Your question" autocomplete="off">What's on your mind right now?</textarea>
-        <div id="examples" class="line small">
-          <button class="link">How do I make a cup of tea?</button>
-          <button class="link">How would you describe your favorite season and why you enjoy it?</button>
-          <button class="link">Tell a short story about a lost key, from the key's point of view.</button>
-        </div>
-      </div>
-      <div id="drugs" role="group" aria-label="Choose a drug" hidden>
-        <div class="line controls">
-          <div class="line" id="classes"></div>
-          <div class="line" id="comparison"><span class="small">Comparison</span></div>
-        </div>
-        <dl id="description" aria-live="polite">
-          <dt>In the brain</dt><dd id="brain"></dd>
-          <dt>In the model</dt><dd id="model"></dd>
-          <dt>How close</dt><dd id="match"></dd>
-        </dl>
-      </div>
-      <details id="push">
-        <summary>Push a word</summary>
-        <p>This is not a drug. It changes what the model talks about, not how it thinks. It is a simple way to learn tracing.</p>
-        <button class="link small" id="example">See a recorded example: one neuron and French</button>
-        <div id="custom" hidden>
-          <div class="line" id="starters">
-            <button class="link" data-word="forget">Forget</button><button class="link" data-word="ocean">Ocean</button>
-            <button class="link" data-word="money">Money</button><button class="link" data-word="sorry">Sorry</button>
-            <button class="link" id="french">French</button>
-          </div>
-          <form id="lookup" class="line">
-            <input type="text" id="word" value="forget" placeholder="Type a word" required aria-label="Word to look for">
-            <button class="secondary">Find neurons</button>
-          </form>
-          <details id="manual"><summary>Choose by layer and neuron number</summary>
-            <form id="numbers" class="line">
-              <label>Layer <input id="layer" type="number" min="1" max="36" required></label>
-              <label>Neuron <input id="neuron" type="number" min="0" max="12287" required></label>
-              <button class="secondary">Add neuron</button>
-            </form>
-          </details>
-          <p id="finding" role="status"></p>
-          <p id="summary" aria-live="polite"></p>
-          <details id="picker" hidden><summary>Choose which ones</summary><div id="choices"></div></details>
-        </div>
-      </details>
-      <div id="actions" hidden>
-        <div id="dose" class="line">
-          <strong id="active" aria-live="polite"></strong>
-          <label class="slider"><span id="power">Strength</span>
-            <input type="range" id="strength" min="0" max="1" step="0.01" value="0.6">
-            <output id="value" for="strength">0.6</output>
-          </label>
-          <button class="go" id="run" disabled>Run</button>
-          <button class="link" id="copy">Copy link</button><span id="copied" role="status"></span>
-        </div>
-        <input id="url" aria-label="Link to copy" readonly hidden>
-        <p class="small" id="privacy"></p>
-        <p id="running" role="status"></p>
-      </div>
-    </section>
-    <section id="answers" tabindex="-1" hidden>
-      <p id="used" class="small"></p>
-      <div class="columns">
-        <div><h3>Normal answer</h3><div class="say reply" id="normal"></div></div>
-        <div><h3 id="answerLabel"></h3><div class="say reply" id="drugged"></div></div>
-      </div>
-      <h2 id="hint" role="status"></h2>
-      <p id="tracing" role="status"></p>
-    </section>
-    <section id="trace" hidden>
-      <h2 id="prediction" tabindex="-1"></h2>
-      <p id="pieces" class="small"></p>
-      <p id="guide"></p>
-      <div id="circuit" class="graph"></div>
-      <p id="linkCount" class="small"></p>
-      <p id="legend" class="small"></p>
-      <details><summary>Read the list of suspects and links</summary><div id="list"></div></details>
-      <div id="card" hidden>
-        <h2 id="part" tabindex="-1"></h2>
-        <p id="explain"></p>
-        <p id="measured" aria-live="polite"></p>
-        <div class="line">
-          <button class="go" id="single">Set it back to normal</button>
-          <button class="link" id="inside">Look inside</button>
-        </div>
-        <p id="looking" role="status"></p>
-        <div id="neurons"></div>
-      </div>
-      <div class="line actions">
-        <button class="secondary" id="group">Set all ten back</button>
-        <button class="link" id="scan">Search all 1,188 parts</button>
-      </div>
-      <p id="testing" role="status"></p>
-      <div id="result" tabindex="-1" hidden></div>
-    </section>
-    <section id="notes" hidden>
-      <h2>What you found</h2>
-      <p class="small" id="storage">Test history stays in this browser. It leaves out your question.</p>
-      <ol id="history"></ol>
-    </section>
-    <section>
-      <h2>What is real here?</h2>
-      <p>Every recorded answer and test comes from the real Qwen3-8B. Each test changes parts for just one word, keeping the earlier words fixed. J-lens words are hints about what a neuron pushes the model to say. One answer cannot tell us what happens in general.</p>
-    </section>
-  </article>
-  <footer><span id="where">Lab</span><div class="line"><button class="link" id="previous" hidden>Previous step</button><button class="link" id="theme">Paper</button></div></footer>
-</main>
+  </dialog>
 <script src="story.js"></script>
 <script type="module" src="lab.js"></script>
 </body>

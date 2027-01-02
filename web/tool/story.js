@@ -1,5 +1,5 @@
 // The recording also runs as a classic script where file URLs block module imports.
-const figure = (() => {
+;(() => {
   function element(tag, text, cls) {
     const el = document.createElement(tag)
     if (text != null) el.textContent = text
@@ -17,10 +17,6 @@ const figure = (() => {
     for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, value)
     parent.append(el)
     return el
-  }
-  function ink(t) {
-    return t < .5 ? 'color-mix(in oklab,var(--d2) ' + t*200 + '%,var(--d1))'
-      : 'color-mix(in oklab,var(--d3) ' + (t*200-100) + '%,var(--d2))'
   }
   // Trace the two sides of a shrinking ribbon along the normal of a cubic.
   function ribbon(a, b, [cx, cy, dx, dy], share) {
@@ -40,113 +36,75 @@ const figure = (() => {
     return 'M' + left.concat(right).map(p => p.map(v => v.toFixed(1)).join(',')).join('L') + 'Z'
   }
 
-  function draw(box, layout, animate) {
+  function draw(box, layout) {
     const {height, vertical, nodes, edges} = layout
     box.replaceChildren()
     box.style.height = height + 'px'
     box.classList.toggle('vertical', vertical)
     const canvas = svg(box, 'svg', {'aria-hidden': true})
     nodes.forEach((n, i) => {
-      if (n.layers) return
-      const tick = (i && !nodes[i-1].layers ? '' : 'Layer ') + (n.layer+1)
+      const tick = (i ? '' : 'Layer ') + (n.layer+1)
       if (vertical) {
-        svg(canvas, 'line', {x1: '50%', x2:'100%', y1:n.y, y2:n.y, stroke:'var(--line)'})
+        svg(canvas, 'line', {x1: '50%', x2:'100%', y1:n.y, y2:n.y, stroke:'var(--rule)'})
         place(box, element('span', tick, 'number'), 27, n.y)
       } else {
-        svg(canvas, 'line', {x1:n.x, x2:n.x, y1:28, y2:height-10, stroke:'var(--line)'})
+        svg(canvas, 'line', {x1:n.x, x2:n.x, y1:28, y2:height-10, stroke:'var(--rule)'})
         place(box, element('span', tick, 'number'), n.x, 14)
       }
     })
-    const lines = svg(canvas, 'g', {class:animate ? 'draw' : ''})
-    const paths = edges.map(({a,b,share,controls,dim}, i) => {
+    const lines = svg(canvas, 'g')
+    for (const {a,b,share,controls,dim} of edges) {
       if (share == null) {
         svg(lines, 'path', {d:'M'+[a.x,a.y]+'C'+controls+' '+[b.x,b.y], fill:'none',
-          stroke:'var(--soft)', 'stroke-width':3, 'stroke-linecap':'round', 'stroke-dasharray':'.1 9', opacity:dim ? .3 : 1})
-        return
+          stroke:'var(--soft)', 'stroke-width':2, 'stroke-dasharray':'2 6'})
+      } else {
+        svg(lines, 'path', {d:ribbon(a,b,controls,share), fill:dim ? 'var(--rest)' : 'var(--push)'})
       }
-      let fill = 'var(--rest)'
-      if (a.color && b.color) {
-        const id = box.id + i
-        const grad = svg(canvas, 'linearGradient', {id, gradientUnits:'userSpaceOnUse', x1:a.x,y1:a.y,x2:b.x,y2:b.y})
-        svg(grad, 'stop', {'stop-color':a.color})
-        svg(grad, 'stop', {offset:1,'stop-color':b.color})
-        fill = 'url(#' + id + ')'
-      }
-      return svg(lines, 'path', {d:ribbon(a,b,controls,share), fill, opacity:dim ? .28 : 1})
-    })
-    let hovered, focused
-    function reveal() {
-      let shown = 0
-      edges.forEach((edge,i) => {
-        const show = layout.visible(edge,hovered) || layout.visible(edge,focused)
-        paths[i].style.display = show ? '' : 'none'
-        if (show) shown++
-      })
-      layout.count(shown)
     }
-    if (layout.visible) reveal()
     for (const n of nodes) {
       const node = element(n.action ? 'button' : 'div', null, 'node ' + n.shape)
       const mark = element('i')
       if (n.color) mark.style.background = mark.style.borderColor = n.color
-      if (n.dim) node.classList.add('dim')
       if (n.ask) node.classList.add('ask')
-      const name = n.layers ? n.label+', MLP layers '+n.layers.join(', ') : 'Layer ' + (n.layer+1) + ', ' + n.name
-      node.setAttribute('aria-label', name + (n.color && box.id === 'circuit' ? ', beat random sets' : ''))
+      node.setAttribute('aria-label', 'Layer ' + (n.layer+1) + ', ' + n.name)
       if (!n.action) node.setAttribute('role','img')
-      if (layout.visible) {
-        if (!n.action) node.tabIndex = 0
-        node.onmouseenter = () => { hovered = n; reveal() }
-        node.onmouseleave = () => { hovered = null; reveal() }
-        node.onfocus = () => { focused = n; reveal() }
-        node.onblur = () => { focused = null; reveal() }
-      }
-      if (n.action) {
-        node.onclick = n.action
-        if (!n.ask) node.setAttribute('aria-pressed', String(!!n.selected))
-      }
+      else node.onclick = n.action
       if (n.selected) node.classList.add('selected')
       node.append(mark)
       place(box,node,n.x,n.y)
       const label = element('span', n.label, 'label')
-      if (n.layers) label.append(element('span',(n.layers.length === 1 ? 'Layer ' : 'Layers ')+n.layers.join(', '),'layers'))
       if (n.clue) label.append(element('span','“' + n.clue + '”','clue'))
-      place(box,label,vertical ? (n.layers ? 4 : 61) : n.x + (n.dx || 0), vertical ? n.y : n.y + n.dy)
+      place(box,label,vertical ? 61 : n.x + (n.dx || 0), vertical ? n.y : n.y + n.dy)
     }
   }
-  return {draw, element, ink}
-})()
-
-;(() => {
   const $ = id => document.getElementById(id)
-  const {element, draw, ink} = figure
   const ids = ['b10 n400','b11 n7347','b19 head 4','b20 n1112','b24 head 27','b26 n3381','b30 n12111']
-  const coords = [[70,196,0],[250,146,.05],[490,180,.45],[640,253,.5],[800,140,.7],[960,225,.8],[1130,92,1]]
+  const coords = [[70,196],[250,146],[490,180],[640,253],[800,140],[960,225],[1130,92]]
   const curves = [
     [0,1,160,196,160,146],[1,4,380,-10,640,10],[1,2,330,160,400,184],
     [1,3,330,280,500,296],[2,3,560,180,560,253],[2,4,600,178,700,146],
     [4,5,880,142,880,225],[4,6,920,140,1000,92]
   ]
   let data, step = 4, lastWidth
-  function recording(animate) {
+  function recording(force) {
     if (!data || step === 4) return
     const width = $('recording').clientWidth, vertical = width < 800
-    if (!animate && lastWidth === width) return
+    if (!force && lastWidth === width) return
     lastWidth = width
     const nodes = ids.map((id,i) => {
       const part = data.nodes.find(n => n.id === id)
       const head = part.kind === 'head'
       const name = (head ? 'Head ' : 'Neuron ') + part.index
-      const [x,y,t] = coords[i]
+      const [x,y] = coords[i]
       const lit = step === 1 || step === 2 || (step === 3 && i < 2)
       const ask = step === 1 && i === 4
       return {
         layer:part.layer, name, label:head || !i ? name : '',
         clue:part.words[i === 0 ? 2 : 0]?.trim(),
-        x:vertical ? width * (.63 + (y - 100) / 800) : x * width / 1200,
+        x:vertical ? width * (.73 + (y - 100) / 1100) : x * width / 1200,
         y:vertical ? 35 + i * 61 : y, dx:i === 1 ? -44 : i === 4 ? 42 : 0,
         dy:[53,-40,-39,41,-43,41,41][i],
-        shape:head ? 'head' : !i ? 'source' : '', color:lit ? ink(t) : null,
+        shape:head ? 'head' : !i ? 'source' : '', color:lit ? 'var(--push)' : null,
         dim:step === 2 && (i === 0 || i === 3), selected:step === 2 && i === 4,
         ask, action:ask ? () => go(2) : null
       }
@@ -160,7 +118,7 @@ const figure = (() => {
         controls:vertical ? mobile : control.map((v,k) => k%2 ? v : v*width/1200),
         dim:step === 2 && i !== 4 && j !== 4}
     })
-    draw($('recording'), {nodes,edges,vertical,height:vertical ? 438 : 324}, animate)
+    draw($('recording'), {nodes,edges,vertical,height:vertical ? 438 : 324})
   }
 
   function render() {
@@ -172,7 +130,6 @@ const figure = (() => {
     const count = t => Math.round(t.answers*t.french/100) + ' of ' + t.answers
     const test = [tests.sober, tests.neuron, tests.neuron, tests.held][step]
     const french = test === tests.neuron
-    $('lead').hidden = !!step
     $('question').textContent = q
     $('answer').textContent = sentence(test)
     $('answer').classList.toggle('fr', french)
@@ -182,7 +139,6 @@ const figure = (() => {
     if (step === 3) $('count').append(later + ' later parts held still  ·  ')
     $('count').append(element('b',count(test)), ' answers in French')
     $('next').hidden = false
-    $('next').className = step ? '' : 'start'
     $('instruction').hidden = !step
     $('instruction').replaceChildren(['','Something inside carried this. ','Head 27 ','The French is gone. '][step],
       element('span',['','Press Head 27.','carries information between words.','Is that special to these parts?'][step]))
@@ -213,23 +169,26 @@ const figure = (() => {
   }
   function go(n) {
     step = n
-    const lab = n === 4
-    $('story').hidden = $('back').hidden = lab
-    $('lab').hidden = !lab
-    $('previous').hidden = lab || !n
-    $('mode').textContent = lab ? 'Lab' : 'Recorded example'
-    $('where').textContent = lab ? 'Lab' : 'One neuron and French · Step '+(n+1)+' of 4'
-    if (!lab && data) render()
-    const focus = lab ? $('turn') : !n ? $('lead') : n === 1 ? $('recording').querySelector('button') : $('advance')
-    focus.focus({preventScroll:true})
-    window.scrollTo(0,0)
-    focus.scrollIntoView({block:'nearest'})
+    if (step === 4) {
+      $('story').close()
+      if ($('panel').open) $('panel').close()
+      return
+    }
+    if (!$('story').open) $('story').showModal()
+    $('previous').hidden = !n
+    if (data) render()
+    const focus = !n || !data ? $('lead') : n === 1 ? $('recording').querySelector('button') : $('advance')
+    focus.focus()
+    if (!n) $('story').scrollTop = 0
   }
+  // File URLs can block modules. Keep the measured walkthrough accessible there.
+  $('more').onclick = () => go(0)
   $('example').onclick = () => go(0)
   $('advance').onclick = () => go(step+1)
   $('previous').onclick = () => go(step-1)
   $('back').onclick = () => go(4)
   $('theme').onclick = e => e.target.textContent = document.documentElement.classList.toggle('paper') ? 'Evening' : 'Paper'
+  $('story').onclose = () => { step = 4 }
   new ResizeObserver(() => recording(false)).observe($('recording'))
   window.addEventListener('hashchange', () => { if (location.hash && step !== 4) go(4) })
 
@@ -251,6 +210,6 @@ const figure = (() => {
   }
   recorded().then(value => {
     data = value
-    if (step !== 4) render()
-  }).catch(() => { $('question').textContent = 'The recording could not load. Please reload or go to the lab.' })
+    if ($('story').open) render()
+  }).catch(() => { $('question').textContent = 'The recording could not load.' })
 })()
